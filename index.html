@@ -213,6 +213,31 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 .empty{text-align:center;padding:30px 10px;color:var(--mut)}
 </style>
 
+<style>
+/* ===== INSTALLATION ===== */
+.inst{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border-radius:18px;padding:12px 14px;margin:14px 0 0;box-shadow:0 1px 2px rgba(40,20,10,.06);border:1.5px dashed #e3d6c4}
+.inst img{width:42px;height:42px;border-radius:11px;flex:none}
+.inst b{display:block;font-size:14.5px}.inst small{font-size:12.5px;color:var(--mut)}
+.inst span.go{margin-left:auto;background:var(--k);color:#fff;font-weight:700;font-size:13px;padding:9px 12px;border-radius:11px;flex:none}
+.sheetbg{position:absolute;inset:0;z-index:80;background:rgba(10,8,7,.55);display:flex;align-items:flex-end;animation:fd .25s}
+@keyframes fd{from{opacity:0}}
+.sheet{width:100%;background:var(--bg);border-radius:26px 26px 0 0;padding:10px 20px calc(22px + env(safe-area-inset-bottom));animation:up .35s cubic-bezier(.2,1,.3,1)}
+@keyframes up{from{transform:translateY(100%)}}
+.sheet .grab{width:40px;height:5px;border-radius:9px;background:#d8cdc0;margin:0 auto 14px}
+.sheet .hd{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.sheet .hd img{width:64px;height:64px;border-radius:16px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.sheet h3{font-size:22px;line-height:1.1}.sheet p{color:var(--mut);font-size:14px;margin-top:3px}
+.sheet ol{list-style:none;margin:16px 0 6px;counter-reset:s}
+.sheet li{counter-increment:s;display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+.sheet li:before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--k);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;flex:none}
+.sheet li i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#fff;border:1px solid var(--line);vertical-align:middle;margin:0 2px;font-style:normal}
+.sheet li i svg{width:18px;height:18px;color:#1a73e8}
+.pt{position:absolute;z-index:81;left:50%;bottom:calc(6px + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:34px;color:#fff;animation:bob 1s ease-in-out infinite;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+@keyframes bob{50%{transform:translate(-50%,8px)}}
+.perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 4px}
+.perks div{background:#fff;border-radius:14px;padding:10px;text-align:center;font-size:12px;color:#4a433c;line-height:1.3}
+.perks b{display:block;font-size:18px;margin-bottom:2px}
+</style>
 <div class="app" id="app">
   <div class="splash" id="splash"><img src="img/logo.png" alt="Pasta e Amore"></div>
   <div id="root" style="display:contents"></div>
@@ -327,6 +352,7 @@ function HOME(){const o=openNow();
   <div class="pad" style="padding-top:0">
    <button class="poster" data-tab="rev">${SNOW}<small>Noël & Nouvel An · à emporter</small><div class="t sc">${R.titre}</div><p>Entrée, plat, dessert préparés par Antoine. Réservez en ligne, retirez le 24 ou le 31.</p>
     <div class="row"><div class="pr">${R.menu} €<small>le menu complet</small></div><span class="go">Réserver</span></div></button>
+   ${INST.can()?`<button class="inst" data-inst="1"><img src="img/icon-192.png" alt=""><div><b>Ajouter l'app à mon écran</b><small>Gratuit · sans App Store · 5 secondes</small></div><span class="go">Ajouter</span></button>`:""}
    <div class="h2">Aujourd'hui</div>
    <div class="duo"><button class="tile" data-tab="midi"><div class="ph" style="background-image:url(img/burger.jpg)"></div><b>Commander pour midi</b><span>Suggestions · ${eur(M.prix)}</span></button>
     <button class="tile" data-tab="fid"><div class="ph" style="background-image:url(img/panacotta.jpg)"></div><b>Ma carte fidélité</b><span>${S.state.stamps}/${SHOP.fid.n} · ${SHOP.fid.cadeau}</span></button></div>
@@ -361,7 +387,7 @@ function TRACK(){const o=S.orders.find(x=>x.id===U.track);if(!o){U.track=null;re
    <div class="steps"><span class="fill" style="width:${st/3*72}%"></span>${STEPS.map((s,i)=>`<div class="${i<=st?"on":""} ${i===st?"now":""}"><i>${i<st?"✓":i+1}</i>${s}</div>`).join("")}</div>
    <div class="card rc"><div class="r"><b>Commande n° ${esc(o.n)}</b><b>${eur(o.total)}</b></div><div class="r muted"><span>${o.type==="rev"?`Retrait le ${esc(o.date)} déc. à ${esc(o.slot)}`:`Retrait aujourd'hui à ${esc(o.slot)}`}</span><span>${o.acompte?`Acompte ${eur(o.total*.3)} réglé`:"Paiement au retrait"}</span></div><ul style="list-style:none;margin-top:8px;font-size:14px;line-height:1.6">${items(o)}</ul></div>
    <p class="muted" style="margin-bottom:14px">Cet écran se met à jour tout seul. Un SMS vous prévient quand c'est prêt.</p>
-   <button class="btn k" data-mode="pro">Voir ce que reçoit le restaurant →</button><button class="btn o" style="margin-top:10px" data-tab="home">Retour à l'accueil</button></div></div>`}
+   ${INST.can()?`<button class="inst" data-inst="1" style="margin:0 0 12px"><img src="img/icon-192.png" alt=""><div><b>Suivez vos commandes depuis votre écran</b><small>Ajoutez l'app en 1 touche, sans App Store</small></div><span class="go">Ajouter</span></button>`:""}<button class="btn k" data-mode="pro">Voir ce que reçoit le restaurant →</button><button class="btn o" style="margin-top:10px" data-tab="home">Retour à l'accueil</button></div></div>`}
 function FID(){const f=SHOP.fid,s=Math.min(S.state.stamps,f.n),full=s>=f.n;const pop=U.stampPop;U.stampPop=false;
   return `<div class="view"><div class="mhead"><h1 class="pf">Ma carte fidélité</h1><p>${f.n} repas = ${f.cadeau}</p></div><div class="pad" style="padding-top:0">
    <div class="fc"><div class="tri">${TRI}</div><div class="top"><div class="sc"><span style="color:#5fd18f">Pasta</span> e <span style="color:#ff6b6b">Amore</span></div><img src="img/logo.png" alt=""></div>
@@ -399,6 +425,32 @@ function PCARTE(){return `<div class="card"><b style="font-size:17px">${M.titre}
   ${M.plats.map(p=>`<div class="tgl"><span>${p[1]}</span><div class="tg" style="padding:0"><button class="${S.state.off[p[0]]?"":"on"}" data-off="${p[0]}" aria-label="Disponible"></button></div></div>`).join("")}</div>
   <button class="btn o" data-reset="1">Remettre la démo à zéro</button><p class="muted" style="text-align:center;margin-top:8px">À faire avant chaque visite : garde les exemples, efface tes tests.</p>`}
 
+/* ================= INSTALLATION (sans App Store) ================= */
+const UA=navigator.userAgent||"";
+const INST={evt:null,
+ standalone:()=>{try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}},
+ ios:/iPhone|iPad|iPod/.test(UA)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),
+ inapp:/Instagram|FBAN|FBAV|FB_IAB|Snapchat|TikTok|musical_ly|Line\/|LinkedInApp|GSA\//.test(UA),
+ can(){return !this.standalone()},
+ open(){
+  const ic=`<img src="img/icon-192.png" alt="">`;
+  const head=`<div class="grab"></div><div class="hd">${ic}<div><h3 class="pf">Pasta e Amore sur votre écran</h3><p>Comme une vraie app. Gratuit, sans App Store, sans compte.</p></div></div>
+   <div class="perks"><div><b>1 touche</b>pour commander</div><div><b>0</b>téléchargement</div><div><b>Toujours</b>votre carte fidélité</div></div>`;
+  const share='<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 11v9h14v-9"/></svg></i>';
+  const plus='<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></i>';
+  let body,arrow=false;
+  if(this.evt){body=`<button class="btn" data-inst-go="1" style="margin-top:14px">Ajouter à l'écran d'accueil</button>`}
+  else if(this.inapp){body=`<ol><li><span>Touchez <b>⋯</b> en haut à droite</span></li><li><span>Choisissez <b>Ouvrir dans le navigateur</b></span></li><li><span>Puis revenez ici et touchez <b>Ajouter</b></span></li></ol>`}
+  else if(this.ios){arrow=!/iPad/.test(UA);body=`<ol><li><span>Touchez ${share} <b>Partager</b>, en bas de l'écran</span></li><li><span>Choisissez ${plus} <b>Sur l'écran d'accueil</b></span></li><li><span>Touchez <b>Ajouter</b> : c'est fait !</span></li></ol>`}
+  else{body=`<ol><li><span>Touchez <b>⋮</b> en haut à droite du navigateur</span></li><li><span>Choisissez <b>Installer l'application</b> ou <b>Ajouter à l'écran d'accueil</b></span></li></ol>`}
+  const bg=document.createElement("div");bg.className="sheetbg";bg.innerHTML=`<div class="sheet">${head}${body}<button class="btn o" data-inst-close="1" style="margin-top:10px">Plus tard</button></div>`;
+  bg.addEventListener("click",e=>{if(e.target===bg)bg.remove()});$("#app").appendChild(bg);
+  if(arrow){const a=document.createElement("div");a.className="pt";a.textContent="↓";bg.appendChild(a)}
+ }
+};
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();INST.evt=e;render.keep=true;render()});
+addEventListener("appinstalled",()=>{INST.evt=null;toast("App ajoutée ✓","Retrouvez Pasta e Amore sur votre écran d'accueil");render.keep=true;render()});
+
 /* ================= ACTIONS ================= */
 function toast(t,s){const el=document.createElement("div");el.className="toast";el.innerHTML=`<i>🔔</i><div><b>${esc(t)}</b><small>${esc(s)}</small></div>`;$("#app").appendChild(el);setTimeout(()=>el.remove(),3400);try{navigator.vibrate&&navigator.vibrate([90,60,90])}catch(e){}ding()}
 let AC=null;function ding(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;[880,1320].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type="sine";g.gain.setValueAtTime(.0001,t+i*.14);g.gain.exponentialRampToValueAtTime(.18,t+i*.14+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.14+.35);o.connect(g).connect(AC.destination);o.start(t+i*.14);o.stop(t+i*.14+.4)})}catch(e){}}
@@ -419,6 +471,9 @@ function canSend(){const id=$("#go");if(!id)return;const k=id.dataset.send;const
 
 document.addEventListener("click",async e=>{
   const t=e.target.closest("button");if(!t)return;const d=t.dataset;
+  if(d.inst){INST.open();return}
+  if(d.instClose){t.closest(".sheetbg").remove();return}
+  if(d.instGo){const ev=INST.evt;t.closest(".sheetbg").remove();if(ev){ev.prompt();try{await ev.userChoice}catch(e){}INST.evt=null;render.keep=true;render()}return}
   if(d.mode){setMode(d.mode);return}
   if(d.tab){U.tab=d.tab;U.track=null;render();const v=$(".view");if(v)v.scrollTop=0;return}
   if(d.q){const[s,id,n]=d.q.split("|");U[s][id]=Math.max(0,(U[s][id]||0)+(+n));render.keep=true;render();return}
