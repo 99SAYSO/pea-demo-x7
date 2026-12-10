@@ -689,6 +689,7 @@ function updTrack(){if(!U.trackOpen)return;const o=S.orders.find(x=>x.id===U.tra
  const el=$("#track"),y=el.scrollTop;el.innerHTML=TRACKV(o);el.scrollTop=y;const fg=$("#fg");fg.style.transition="none";fg.style.strokeDashoffset=ringOff({status:prev});void fg.getBBox();fg.style.transition="";requestAnimationFrame(()=>fg.style.strokeDashoffset=ringOff(o));
  if(o.status===2){ding("ok");buzz([120,60,120,60,200]);confetti()}else{ding();buzz(40)}}
 subs.push(updTrack);
+subs.push(()=>{const l=$("#live");if(l)l.classList.toggle("on",S.remote)});
 
 /* ======================= STORIES ======================= */
 let SV=null;
