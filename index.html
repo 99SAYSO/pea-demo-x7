@@ -145,7 +145,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 .mh p i{width:7px;height:7px;border-radius:50%;background:var(--green)}
 .search{margin:14px 20px 0;display:flex;align-items:center;gap:10px;height:48px;border-radius:16px;background:#ece5da;padding:0 14px;color:var(--mut)}
 .search input{flex:1;border:0;background:none;outline:none;font-size:15.5px;color:var(--ink)}
-.cats{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:calc(54px + var(--sat)) 20px 10px;margin-top:-38px;background:linear-gradient(var(--bg) 88%,rgba(246,242,235,0));scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.cats{position:sticky;top:calc(44px + var(--sat));z-index:20;display:flex;gap:8px;overflow-x:auto;padding:10px 20px 10px;margin-top:6px;background:linear-gradient(var(--bg) 88%,rgba(246,242,235,0));scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
 .cats button{flex:none;padding:9px 15px;border-radius:99px;font-size:13.5px;font-weight:700;background:#fff;color:var(--ink2);box-shadow:0 1px 2px rgba(0,0,0,.05);transition:.3s}
 .cats button.on{background:var(--ink);color:#fff}
 .cat{padding:8px 20px 4px}.cat h3{font-size:21px;margin:14px 0 4px}.cat>p{font-size:13px;color:var(--mut);margin-bottom:6px}
@@ -168,7 +168,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 .sh .body{overflow-y:auto;flex:1;overscroll-behavior:contain;scrollbar-width:none}
 .sh .x{position:absolute;z-index:5;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.35);color:#fff;display:grid;place-items:center;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .sh .x.d{background:#e7dfd3;color:var(--ink)}
-.pimg{height:330px;background:center/cover}
+.pimg{height:420px;background:center 62%/cover}
 .pb{padding:20px 20px 10px;position:relative;margin-top:-24px;background:var(--bg);border-radius:26px 26px 0 0}
 .pb h2{font-size:30px;line-height:1.05}.pb .d{color:var(--ink2);margin-top:8px;font-size:15px;line-height:1.5}
 .pb .pr{font-size:20px;font-weight:800;margin-top:10px}
@@ -417,16 +417,18 @@ const CATS=[
  {id:"bev",nom:"Boissons",sub:""}];
 const F=[{id:"boisson",n:"Boisson 33 cl",p:1},{id:"dessert",n:"Dessert du jour",p:2}];
 const MENU=[
- {id:"lasagne",c:"jour",n:"Lasagnes façon Toscane",d:"Bolognaise mijotée, béchamel, parmesan gratiné au four. Servies bien chaudes.",p:9.9,img:"lasagne",pop:1,o:F},
- {id:"gnocchi",c:"jour",n:"Gnocchi gratinés",d:"Gnocchi dorés à la poêle, sauce tomate et mozzarella filante.",p:9.9,img:"gnocchi",o:F},
- {id:"penne",c:"jour",n:"Penne au poulet",d:"Poulet doré, crème de parmesan, une touche de poivre noir.",p:9.9,img:"penne",o:F},
- {id:"carbo",c:"pasta",n:"Spaghetti alla carbonara",d:"La vraie : guanciale, jaune d'œuf, pecorino. Sans crème.",p:11.9,img:"hero",pop:1,o:[{id:"parm",n:"Supplément parmesan",p:1}]},
+ {id:"saumon",c:"jour",n:"Pavé de saumon en croûte de coriandre",d:"Croûte coriandre et citron vert, risetti aux légumes d'été.",p:9.9,img:"ai_saumon",pop:1,o:F},
+ {id:"cannelloni",c:"jour",n:"Cannellonis saumon fumé, ricotta, épinards",d:"Gratinés au four, pointes de pesto et sauce poivron.",p:9.9,img:"ai_cannelloni",o:F},
+ {id:"tataki",c:"jour",n:"Tataki de thon",d:"En croûte de sésame, écrasé de patates douces, beignets de pâtes aux légumes.",p:9.9,img:"ai_tataki",o:F},
+ {id:"aubergine",c:"jour",n:"Aubergine farcie",d:"Gratinée au pesto, riz noir, tomates et ricotta, basilic frais.",p:9.9,img:"ai_aubergine",o:F},
+ {id:"carbo",c:"pasta",n:"Spaghetti alla carbonara",d:"La vraie : guanciale, jaune d'œuf, pecorino. Sans crème.",p:11.9,img:"ai_carbo",pop:1,o:[{id:"parm",n:"Supplément parmesan",p:1}]},
  {id:"pesto",c:"pasta",n:"Pasta al pesto",d:"Pesto de basilic frais, pignons, parmesan.",p:10.9,img:"pesto",o:[{id:"burr",n:"Avec burrata",p:3}]},
- {id:"burger",c:"bur",n:"Burger Italien",d:"Pain focaccia, steak, tomate, roquette, pesto et parmesan.",p:12.9,img:"burger",pop:1,o:[{id:"frites",n:"Frites maison",p:2.5},{id:"double",n:"Double steak",p:3}]},
+ {id:"burger",c:"bur",n:"Burger Italien",d:"Pain focaccia maison, jambon, tomate, roquette, fromage fondu.",p:12.9,img:"ai_burger",pop:1,o:[{id:"frites",n:"Frites maison",p:2.5},{id:"double",n:"Double steak",p:3}]},
  {id:"focaccia",c:"bur",n:"Focaccia porchetta",d:"Porchetta rôtie, stracciatella fumée, roquette.",p:9.5,img:"focaccia",o:[]},
  {id:"assiette",c:"sal",n:"Assiette Toscane",d:"Pain grillé, pesto, mozzarella fondante, salade et tomates.",p:11.5,img:"assiette",o:[]},
  {id:"salade",c:"sal",n:"Salade fraîcheur",d:"Crudités, œuf mollet, graines, vinaigrette maison.",p:6.5,img:"salade",o:[]},
- {id:"tiramisu",c:"dol",n:"Tiramisù",d:"Mascarpone, café serré, cacao amer. La recette de la Nonna.",p:4.5,img:"tiramisu",pop:1,o:[]},
+ {id:"cheesecake",c:"dol",n:"Cheesecake ricotta, poire & spéculoos",d:"Caramel, éclats de pistache.",p:4.9,img:"ai_cheesecake",pop:1,o:[]},
+ {id:"tiramisu",c:"dol",n:"Tiramisù",d:"Mascarpone, café serré, cacao amer. La recette de la Nonna.",p:4.5,img:"tiramisu",o:[]},
  {id:"dolce",c:"dol",n:"Gâteau ricotta & cantucci",d:"Moelleux à la ricotta, biscuits aux amandes.",p:4.5,img:"dolce",o:[]},
  {id:"fondant",c:"dol",n:"Mousse au chocolat",d:"Chocolat noir, cœur fondant.",p:3.9,img:"fondant",o:[]},
  {id:"cookie",c:"dol",n:"Cookie aux pépites",d:"Croustillant dehors, fondant dedans.",p:2.5,img:"cookie",o:[]},
@@ -442,9 +444,9 @@ const REV={prix:39,dates:[{id:"24",l:"Jeu. 24 déc.",s:"Réveillon de Noël"},{i
 const DN={};REV.courses.forEach(c=>c.d.forEach(d=>DN[d.id]=d.n));
 const STORIES=[
  {id:"noel",n:"Noël",img:"salle",t:"Menu des Réveillons",p:"Les 24 et 31 décembre, à emporter. 39 € le menu, réservation sur l'app.",cta:["Réserver","rev"]},
- {id:"jour",n:"Du jour",img:"lasagne",t:"Lasagnes façon Toscane",p:"Le plat du jour, 9,90 €. Commandez, c'est prêt en 15 minutes.",cta:["Commander","menu"]},
- {id:"burger",n:"Burgers",img:"burger",t:"Le Burger Italien",p:"Focaccia maison, pesto, parmesan. Le préféré des habitués.",cta:["Le commander","burger"]},
- {id:"dolci",n:"Dolci",img:"tiramisu",t:"Tiramisù della Nonna",p:"Mascarpone, café serré, cacao amer.",cta:["Ajouter","tiramisu"]},
+ {id:"jour",n:"Du jour",img:"ai_saumon",t:"Saumon en croûte de coriandre",p:"Le plat du jour, 9,90 €. Commandez, c'est prêt en 15 minutes.",cta:["Commander","menu"]},
+ {id:"burger",n:"Burgers",img:"ai_burger",t:"Le Burger Italien",p:"Focaccia maison, pesto, parmesan. Le préféré des habitués.",cta:["Le commander","burger"]},
+ {id:"dolci",n:"Dolci",img:"ai_cheesecake",t:"Cheesecake ricotta & poire",p:"Spéculoos, caramel, éclats de pistache.",cta:["Ajouter","cheesecake"]},
  {id:"salle",n:"La maison",img:"facade",t:"4 rue Timbal",p:"Midi du lundi au samedi, et le soir vendredi et samedi. Sur place ou à emporter.",cta:["Itinéraire","maps"]}];
 const FID={n:10,cadeau:"un plat du jour offert"};
 
@@ -453,7 +455,7 @@ const S={orders:[],state:{stamps:7,soldout:{}},remote:false};
 let DB=null;const subs=[];const notify=()=>subs.forEach(f=>{try{f()}catch(e){console.error(e)}});
 const LK="pea3";
 function seed(){const t=Date.now(),h=36e5;return {orders:[
- {id:"ex1",n:41,type:"cmd",items:[{id:"lasagne",q:2,o:["boisson"]},{id:"tiramisu",q:2,o:[]}],total:30.8,slot:"12:30",name:"Julien",status:1,st0:1,ts:t-18*6e4,ex:true},
+ {id:"ex1",n:41,type:"cmd",items:[{id:"saumon",q:2,o:["boisson"]},{id:"tiramisu",q:2,o:[]}],total:30.8,slot:"12:30",name:"Julien",status:1,st0:1,ts:t-18*6e4,ex:true},
  {id:"ex2",n:42,type:"cmd",items:[{id:"burger",q:1,o:["frites"]},{id:"coca",q:1,o:[]}],total:17.9,slot:"12:45",name:"Sarah",status:0,st0:0,ts:t-6*6e4,ex:true},
  {id:"ex3",n:40,type:"cmd",items:[{id:"carbo",q:1,o:[]},{id:"pesto",q:1,o:[]}],total:22.8,slot:"12:15",name:"Marc",status:2,st0:2,ts:t-35*6e4,ex:true},
  {id:"ex4",n:12,type:"rev",date:"24",menus:4,ch:{fg:3,sj:1,rv:2,lb:2,tm:2,sf:2},slot:"17:00",name:"Famille Martin",status:0,st0:0,ts:t-30*h,ex:true},
@@ -530,8 +532,8 @@ function HOME(){const o=openNow();const jour=MENU.filter(x=>x.c==="jour");const 
   <div class="h2"><h2 class="serif">Aujourd'hui à midi</h2><button data-tab="menu">Toute la carte</button></div>
   <div class="car">${jour.concat([M.burger,M.tiramisu]).map(x=>`<div class="pc ${so(x.id)?"so":""}"><button data-item="${x.id}" style="display:block;width:100%;text-align:left"><div class="ph" style="background-image:url(${im(x.img)})">${so(x.id)?'<span class="tg so">Épuisé</span>':x.c==="jour"?'<span class="tg">Plat du jour</span>':""}</div></button>
     <div class="b"><b>${esc(x.n)}</b><div class="row"><span class="pr">${eur(x.p)}</span>${so(x.id)?"":`<button class="add" data-quick="${x.id}">+</button>`}</div></div></div>`).join("")}</div>
-  <div class="qa"><button class="press" data-tab="menu" style="--bgi:url(${im("burger3")})"><b>Commander<br>à emporter</b><span>Prêt en 15 min</span></button>
-   <button class="press" data-tab="fid" style="--bgi:url(${im("dolce")})"><b>Ma carte<br>fidélité</b><span>${s}/${FID.n} · un plat offert</span></button></div>
+  <div class="qa"><button class="press" data-tab="menu" style="--bgi:url(${im("ai_burger")})"><b>Commander<br>à emporter</b><span>Prêt en 15 min</span></button>
+   <button class="press" data-tab="fid" style="--bgi:url(${im("ai_cheesecake")})"><b>Ma carte<br>fidélité</b><span>${s}/${FID.n} · un plat offert</span></button></div>
   <button class="mini press" data-tab="fid"><svg class="ring" viewBox="0 0 54 54"><circle cx="27" cy="27" r="23" fill="none" stroke="#efe8dd" stroke-width="6"/><circle cx="27" cy="27" r="23" fill="none" stroke="#d2372c" stroke-width="6" stroke-linecap="round" stroke-dasharray="${2*Math.PI*23}" stroke-dashoffset="${2*Math.PI*23*(1-s/FID.n)}" transform="rotate(-90 27 27)"/><text x="27" y="32" text-anchor="middle" font-size="14" font-weight="800" fill="#16120f">${s}/${FID.n}</text></svg>
    <div><b>Plus que ${FID.n-s} repas</b><span>avant ${FID.cadeau}</span></div><span style="margin-left:auto;color:var(--mut)">${IC.chev}</span></button>
   <div class="h2"><h2 class="serif">La maison</h2></div>
@@ -573,7 +575,7 @@ function REVV(){const r=U.rv;const tot=REV.prix*r.n;const ok=U.name.trim()&&U.te
   <input class="fld" data-f="name" placeholder="Nom" value="${esc(U.name)}" autocomplete="name"><input class="fld" data-f="tel" placeholder="Téléphone" inputmode="tel" value="${esc(U.tel)}" autocomplete="tel">
   <button class="cta gold" id="rgo" style="width:100%;margin-top:10px" ${ok?"":"disabled"}>Réserver · ${eur0(tot)}</button>
   <p style="text-align:center;font-size:12.5px;opacity:.55;margin-top:8px">Réglé au retrait · annulation gratuite jusqu'au 20 décembre</p>
-  <div class="soc"><i>${["burger","hero","lasagne"].map(k=>`<span style="background-image:url(${th(k)})"></span>`).join("")}</i>${revN} menus déjà réservés</div>
+  <div class="soc"><i>${["ai_burger","ai_carbo","ai_saumon"].map(k=>`<span style="background-image:url(${th(k)})"></span>`).join("")}</i>${revN} menus déjà réservés</div>
   <div style="height:20px"></div></div>`}
 function validCh(){const r=U.rv;return REV.courses.every(c=>c.d.reduce((a,d)=>a+(r.ch[d.id]||0),0)===r.n)}
 function balance(){const r=U.rv;REV.courses.forEach(c=>{let s=c.d.reduce((a,d)=>a+(r.ch[d.id]||0),0);
@@ -589,7 +591,7 @@ function FIDV(pop){const s=Math.min(S.state.stamps,FID.n);
  <div class="prog"><b>${s>=FID.n?"Votre plat du jour est offert !":"Encore "+(FID.n-s)+" repas"}</b><div class="bar"><i style="width:${s/FID.n*100}%"></i></div><small style="color:var(--mut)">${s>=FID.n?"Montrez votre carte en caisse":"avant "+FID.cadeau}</small></div>
  <div class="qrc"><b>Votre code</b><div style="color:var(--mut);font-size:13px">Montrez-le en caisse : le tampon arrive tout seul.</div><div class="q" id="qr"></div><small style="color:var(--mut)">AMORE-0128</small></div>
  <div class="rw"><div><div class="th" style="background-image:url(${th("tiramisu")})"></div><div><b>Tiramisù offert</b><small>À votre 5e visite</small></div><span class="tag ok">Obtenu</span></div>
-  <div><div class="th" style="background-image:url(${th("lasagne")})"></div><div><b>Plat du jour offert</b><small>À votre 10e visite</small></div><span class="tag">${s}/${FID.n}</span></div>
+  <div><div class="th" style="background-image:url(${th("ai_saumon")})"></div><div><b>Plat du jour offert</b><small>À votre 10e visite</small></div><span class="tag">${s}/${FID.n}</span></div>
   <div><div class="th" style="background-image:url(${th("salle")})"></div><div><b>Surprise d'anniversaire</b><small>Le mois de votre anniversaire</small></div><span class="tag">Bientôt</span></div></div>`}
 function drawQR(){const el=$("#qr");if(!el||el.firstChild)return;try{const q=qrcode(0,"M");q.addData("AMORE-0128");q.make();el.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true}).replace(/fill="#000000"/g,'fill="#16120f"')}catch(e){}}
 function tilt(){const c=$("#card3");if(!c)return;const set=(x,y)=>{c.style.transform=`rotateY(${x*14}deg) rotateX(${-y*12}deg)`;c.style.setProperty("--hx",(x*40)+"%")};
@@ -613,9 +615,10 @@ function go(tab){if(U.tab===tab){const s=$("#s-"+tab);s.scrollTo({top:0,behavior
 function parallax(){const s=$("#s-home"),h=$("#heroImg");if(!h)return;const y=s.scrollTop;h.style.transform=`translateY(${y*.45}px) scale(${1+Math.max(0,-y)/400})`}
 $("#s-home").addEventListener("scroll",parallax,{passive:true});
 $("#s-rev").addEventListener("scroll",()=>{const h=$("#revImg");if(h)h.style.transform=`translateY(${$("#s-rev").scrollTop*.4}px)`},{passive:true});
-$("#s-menu").addEventListener("scroll",()=>{if(U.q)return;const st=$("#s-menu").scrollTop;let cur=CATS[0].id;CATS.forEach(c=>{const e=$("#cat-"+c.id);if(e&&e.offsetTop-120<=st)cur=c.id});
- if(cur!==U.cat){U.cat=cur;$$("#cats button").forEach(b=>b.classList.toggle("on",b.dataset.cat===cur));const b=$(`#cats button[data-cat="${cur}"]`);b&&b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})}},{passive:true});
+$("#s-menu").addEventListener("scroll",()=>{if(U.q||Date.now()<(U.lock||0))return;const st=$("#s-menu").scrollTop;let cur=CATS[0].id;CATS.forEach(c=>{const e=$("#cat-"+c.id);if(e&&e.offsetTop-130<=st)cur=c.id});
+ if(cur!==U.cat){U.cat=cur;$$("#cats button").forEach(b=>b.classList.toggle("on",b.dataset.cat===cur));catX($(`#cats button[data-cat="${cur}"]`))}},{passive:true});
 
+function catX(b){const c=$("#cats");if(b&&c)c.scrollTo({left:b.offsetLeft-c.clientWidth/2+b.offsetWidth/2,behavior:"smooth"})}
 /* ======================= SHEETS ======================= */
 function openSheet(html,opts={}){closeSheet(true);U.sheet=true;renderPill();const ov=document.createElement("div");ov.className="ov";const sh=document.createElement("div");sh.className="sh";sh.innerHTML=html;
  $("#app").append(ov,sh);requestAnimationFrame(()=>{ov.classList.add("on");sh.classList.add("on")});ov.onclick=()=>closeSheet();
@@ -772,7 +775,7 @@ document.addEventListener("click",async e=>{const t=e.target.closest("button,[da
  if(d.closetrack){$("#track").classList.remove("on");U.trackOpen=false;return}
  if(d.item){openItem(d.item);return}
  if(d.tab){go(d.tab);return}
- if(d.cat){U.cat=d.cat;$$("#cats button").forEach(b=>b.classList.toggle("on",b.dataset.cat===d.cat));const el=$("#cat-"+d.cat);if(el)$("#s-menu").scrollTo({top:el.offsetTop-70,behavior:"smooth"});return}
+ if(d.cat){U.cat=d.cat;$$("#cats button").forEach(b=>b.classList.toggle("on",b.dataset.cat===d.cat));const el=$("#cat-"+d.cat);if(el){U.lock=Date.now()+900;$("#s-menu").scrollTo({top:el.offsetTop-110,behavior:"smooth"});catX(t)};return}
  if(d.opt){const i=P.o.indexOf(d.opt);if(i<0)P.o.push(d.opt);else P.o.splice(i,1);t.classList.toggle("on");buzz(5);$("#ptot").textContent=eur(pTot());return}
  if(d.pq){P.q=Math.max(1,Math.min(20,P.q+(+d.pq)));$("#pq").textContent=P.q;$("#ptot").textContent=eur(pTot());buzz(5);return}
  if(t.id==="padd"){const src=$("#pimg");const p=P;closeSheet();setTimeout(()=>addToCart(p.id,p.q,p.o,src),120);return}
@@ -796,7 +799,7 @@ document.addEventListener("click",async e=>{const t=e.target.closest("button,[da
 document.addEventListener("input",e=>{const f=e.target.dataset.f;if(f){U[f]=e.target.value;saveU();updCart();const rg=$("#rgo");if(rg)rg.disabled=!(U.name.trim()&&U.tel.trim()&&validCh());}
  if(e.target.id==="q"){U.q=e.target.value;render("menu")}});
 
-function topbar(){const tb=$("#topbar");let y=0,dark=false;if(U.mode==="pro"){y=$("#proS").scrollTop;dark=true}else{const sc=$("#s-"+U.tab);y=sc?sc.scrollTop:0;dark=U.tab==="rev";if(U.tab==="home")y-=380;if(U.tab==="rev")y-=330;if(U.tab==="menu")y=0}
+function topbar(){const tb=$("#topbar");let y=0,dark=false;if(U.mode==="pro"){y=$("#proS").scrollTop;dark=true}else{const sc=$("#s-"+U.tab);y=sc?sc.scrollTop:0;dark=U.tab==="rev";if(U.tab==="home")y-=380;if(U.tab==="rev")y-=330;if(U.tab==="menu")y-=150}
  tb.classList.toggle("on",y>10&&!U.trackOpen);tb.classList.toggle("dark",dark)}
 $$(".scr").forEach(s=>s.addEventListener("scroll",topbar,{passive:true}));$("#proS").addEventListener("scroll",topbar,{passive:true});setInterval(topbar,400);
 /* ======================= DÉMARRAGE ======================= */
