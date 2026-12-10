@@ -77,6 +77,11 @@ textarea{width:100%;min-height:80px;border:1.5px solid var(--line);border-radius
 ol.plain{padding-left:20px}ol.plain li{margin:6px 0}
 .note{font-size:13px;color:var(--mut);margin-top:8px}
 .pill{display:inline-block;font-size:11.5px;font-weight:750;padding:2px 8px;border-radius:99px;background:var(--warn2);color:var(--warn);vertical-align:middle}
+.kn .fi{display:grid;grid-template-columns:96px 1fr;gap:4px 10px;font-size:14px;margin:8px 0 4px}.kn .fi b{color:var(--mut);font-weight:650;font-size:12.5px;padding-top:1px}
+.kn h4{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:14px 0 6px}
+.kn ul{padding-left:18px;font-size:14px}.kn li{margin:4px 0}
+.kn .concept{font-size:15px;line-height:1.5;background:#f6f2ea;border-radius:12px;padding:11px 13px}
+.kn .ask{background:#eef4f9;color:#1f4a6b;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:12px}
 </style>
 </head>
 <body>
@@ -92,7 +97,13 @@ const WEEK={"SEMAINE": [{"jour": "Lundi 14 déc.", "zone": "Cantepau — entraî
 const BASE="https://99sayso.github.io/pea-demo-x7/";
 const PRIX=[["Mise en place",990,null],["Abonnement",59,"mois"]];
 const TODAY=[
-{id:"pasta",nom:"Pasta e Amore",heure:"14h30",col:"#1d1612",tag:"Cuisine d'inspiration italienne · 4,9/5",
+{id:"pasta",nom:"Pasta e Amore",heure:"14h30",know:{concept:"Petit restaurant d'inspiration italienne en plein centre d'Albi : pâtes fraîches, plats du jour, burgers sur pain focaccia, desserts maison. Sur place ou à emporter.",
+  fiche:[["Adresse","4 rue Timbal, centre-ville"],["Ouverture","Midi du lundi au samedi, soir le vendredi et le samedi (sur réservation)"],["Note Google","4,8/5, environ 55 avis : clients très contents"],["Instagram","@pasta.e.amore81 : ils postent souvent (plat du jour, nouvelle carte, soirées)"],["Prix","Plat du jour 9,90 € (en formule avec boisson ou dessert), menu des réveillons 39 €"]],
+  carte:["Plats du jour qui changent : saumon en croûte de coriandre, cannellonis saumon-ricotta, tataki de thon, aubergine farcie…","Pâtes : carbonara, pesto…","Burger Italien sur focaccia maison","Desserts : cheesecake ricotta-poire-spéculoos, tiramisù"],
+  actu:["Menu des réveillons à emporter les 24 et 31 décembre (39 €), réservation par téléphone uniquement","Ils ont posté une « nouvelle carte » récemment","Ils font des soirées spéciales (ex. soirée Ekiden avec service tardif) et ouvrent même certains jours fériés"],
+  brise:["« J'ai vu votre menu des réveillons sur Insta, il a l'air top. Ça se remplit bien ? »","« Votre cheesecake ricotta-poire, c'est vous qui l'avez inventé ? »","« Ça fait combien de temps que vous êtes ouverts ? » (laisse-le raconter)"],
+  eviter:["Ne critique pas leurs photos : dis plutôt « j'ai mis vos plats en valeur »","Ne parle pas d'Uber Eats en mal : il y est peut-être. Dis « sans commission »","Ne passe pas pendant le service (12h–14h30)"],
+  inconnu:"Le nom du gérant : demande-le en arrivant et note-le."},col:"#1d1612",tag:"Cuisine d'inspiration italienne · 4,9/5",
  adr:"4 rue Timbal, Albi",tel:"05 63 54 82 43",demo:BASE,
  horaires:"Midi du lundi au samedi, plus le soir vendredi et samedi. Passe après le service : vers 14h30, la salle se vide.",
  pourquoi:"Leur menu des réveillons (39 €, les 24 et 31 décembre) se réserve uniquement par téléphone, souvent en plein service. C'est le problème que l'app règle tout de suite, et il y a une date limite : Noël.",
@@ -112,7 +123,13 @@ const TODAY=[
   ["J'ai pas le temps de m'en occuper","Vous n'avez rien à faire. Je mets tout en place, je change la carte quand vous me l'envoyez. Vous, vous recevez les commandes."],
   ["Je vais réfléchir","Bien sûr. Qu'est-ce qui vous fait hésiter ? (Écoute la réponse : c'est la vraie objection.) Je vous laisse le lien, je repasse samedi ?"],
   ["Et si j'arrête ?","Vous arrêtez l'abonnement, c'est tout. Pas de frais cachés."]]},
-{id:"story",nom:"Story Time Café",heure:"15h15",col:"#1c3428",tag:"Librairie romance & romantasy · café · Sarah et Tiphany",
+{id:"story",nom:"Story Time Café",heure:"15h15",know:{concept:"Librairie indépendante spécialisée romance et romantasy, avec un coin café. Ambiance « vieille taverne, bureau ancien » : murs vert sapin, étagères en bois, lierre. Une vraie communauté de lectrices autour d'ateliers, bookclubs et dédicaces.",
+  fiche:[["Adresse","18 rue de l'Hôtel de Ville, centre historique"],["Équipe","Sarah et Tiphany, les deux fondatrices"],["Ouverture","Mardi 13h30–19h, mercredi au samedi 10h30–13h et 13h30–19h. Fermé dimanche et lundi"],["Instagram","@story.time.cafe, environ 3 200 abonnés, très actif (vidéos, ateliers, nouveautés)"],["Congés","Fermé du 27 décembre au 11 janvier inclus"]],
+  carte:["Romance et romantasy, beaucoup d'éditions collector (Liz Tomforde, Chatterley…)","Café : iced latte à 4 €","Guide cadeaux : lampes et coussins de lecture, bougies, dragons en résine, jeux, oracles, kits à jaspage, pochettes en tissu","Goodies : porte-clés, marque-pages"],
+  actu:["CE SOIR 19h : bookclub de Noël « In My Christmas Era » (5 €)","Ven. 18 déc. : atelier marque-page & insert à liseuse spécial Noël (15 €)","Mer. 23 déc. 16h–18h : dédicace « Magical London », entrée libre","Les inscriptions passent par Instagram → Linktree → Yurplan, et des lectrices demandent en commentaire comment réserver"],
+  brise:["« Je suis votre Insta, vos ateliers ont l'air super. Vous êtes ouvertes depuis quand ? »","« Vos ateliers ont l'air de cartonner : ils sont complets à chaque fois ? »","« Le bookclub de ce soir, il y a du monde ? »"],
+  eviter:["Ne dis pas « c'est pour les jeunes filles » ou ne minimise pas la romance : c'est leur passion et leur clientèle","Ne critique pas Yurplan : propose l'app « en plus »","Ne reste pas longtemps : ce soir elles préparent le bookclub"],
+  inconnu:"Qui des deux s'occupe des réseaux et des inscriptions : demande-le."},col:"#1c3428",tag:"Librairie romance & romantasy · café · Sarah et Tiphany",
  adr:"18 rue de l'Hôtel de Ville, Albi",tel:"",demo:BASE+"st/",
  horaires:"Jeudi : 10h30–13h et 13h30–19h. Bookclub de Noël CE SOIR à 19h : passe tôt (15h–16h), après ce sera la préparation.",
  pourquoi:"Elles vivent de leur communauté : ateliers, bookclubs, dédicaces. Les inscriptions passent par Instagram, Linktree puis Yurplan, et des lectrices demandent en commentaire « faut-il réserver ? comment ça marche ? ». Elles ferment du 27 décembre au 11 janvier : l'app peut prévenir leurs lectrices à la réouverture.",
@@ -153,6 +170,13 @@ function today(){
  return `<div class="card"><b>Avant de partir</b>${chk("b",BEFORE)}</div>`+TODAY.map(v=>`
  <div class="visit"><div class="vh" style="background:${v.col}"><div class="t"><h2>${esc(v.nom)}</h2><span class="hr">${v.heure}</span></div><p>${esc(v.tag)}</p></div>
   <div class="acts"><a href="${maps(v.nom+", "+v.adr)}" target="_blank" rel="noopener"><b>📍</b>Itinéraire</a><a href="${v.demo}" target="_blank" rel="noopener"><b>📱</b>Démo cliente</a><a href="${v.demo}#pro" target="_blank" rel="noopener"><b>🧾</b>Vue pro</a></div>
+  <div class="sec kn"><h3>La boutique en 2 minutes</h3><div class="concept">${esc(v.know.concept)}</div>
+   <div class="fi">${v.know.fiche.map(f=>`<b>${esc(f[0])}</b><span>${esc(f[1])}</span>`).join("")}</div>
+   <h4>Ce qu'ils vendent</h4><ul>${v.know.carte.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+   <h4>Leur actu en ce moment</h4><ul>${v.know.actu.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+   <h4>Pour briser la glace</h4>${v.know.brise.map(x=>`<div class="say">${esc(x)}</div>`).join("")}
+   <h4>À éviter</h4><ul>${v.know.eviter.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+   <div class="ask">À découvrir sur place : ${esc(v.know.inconnu)}</div></div>
   <div class="sec"><h3>À savoir</h3><p style="font-size:14px">${esc(v.adr)}${v.tel?" · "+esc(v.tel):""}</p><p style="font-size:14px;margin-top:6px">${esc(v.horaires)}</p><div class="why" style="margin-top:10px"><b>Pourquoi ils vont acheter :</b> ${esc(v.pourquoi)}</div><p class="note">${esc(v.qui)}</p></div>
   <div class="sec"><h3>Ton speech, étape par étape</h3>${v.speech.map((s,i)=>`<div class="step"><div class="n">${i+1}</div><div class="c"><b>${esc(s[0])} ${s[1]?`<small>· ${esc(s[1])}</small>`:""}</b>${s[2].map(x=>`<div class="say">« ${esc(x)} »</div>`).join("")}${s[3]?`<div class="do">→ ${esc(s[3])}</div>`:""}
    ${i===2?`<div class="qrbox"><div class="q">${qr(v.demo)}</div><small>Le code à lui faire scanner. Il ouvre la démo cliente sur son téléphone.</small></div>`:""}</div></div>`).join("")}</div>
