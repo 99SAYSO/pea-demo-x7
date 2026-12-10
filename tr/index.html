@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1d1b18">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Tournée">
+<title>Ma tournée · Albi</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+:root{--bg:#f4f1ec;--card:#fff;--ink:#1d1b18;--mut:#706a62;--line:#e6e0d6;--acc:#1f5f4a;--acc2:#e6f0ea;--warn:#8a5a12;--warn2:#fbf0dc}
+*{box-sizing:border-box;margin:0;padding:0}
+body{padding-top:env(safe-area-inset-top);background:var(--bg);color:var(--ink);font:15.5px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:18px 14px 60px}
+h1{font-size:28px;letter-spacing:-.02em;line-height:1.1}
+.sub{color:var(--mut);margin-top:4px}
+.tabs{display:flex;gap:6px;margin:16px 0;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.tabs button{flex:1;border:0;background:#e7e1d7;border-radius:12px;min-height:44px;font:inherit;font-weight:650;font-size:14px;color:#5a544c;cursor:pointer}
+.tabs button.on{background:var(--ink);color:#fff}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.h2{font-size:12px;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);margin:22px 4px 10px}
+.visit{border-radius:22px;overflow:hidden;background:var(--card);margin-bottom:16px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.05)}
+.vh{padding:16px;color:#fff}
+.vh .t{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.vh h2{font-size:24px;line-height:1.1;letter-spacing:-.01em}
+.vh .hr{font-size:13px;font-weight:700;background:rgba(255,255,255,.18);padding:5px 10px;border-radius:99px;white-space:nowrap}
+.vh p{opacity:.85;font-size:14px;margin-top:4px}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.acts a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;border-radius:12px;background:#f3efe8;color:var(--ink);text-decoration:none;font-size:12.5px;font-weight:650;text-align:center}
+.acts a b{font-size:18px}
+.sec{padding:14px 16px;border-bottom:1px solid var(--line)}
+.sec:last-child{border:0}
+.sec h3{font-size:13px;font-weight:750;letter-spacing:.05em;text-transform:uppercase;color:var(--acc);margin-bottom:8px}
+.why{background:var(--warn2);color:var(--warn);border-radius:12px;padding:10px 12px;font-size:14px}
+.say{background:var(--acc2);border-left:4px solid var(--acc);border-radius:4px 12px 12px 4px;padding:10px 12px;margin:6px 0;font-size:15.5px}
+.step{display:flex;gap:12px;padding:10px 0}
+.step+.step{border-top:1px dashed var(--line)}
+.step .n{width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;flex:none}
+.step .c{flex:1}.step .c>b{display:block;font-size:15px}.step .c small{color:var(--mut);font-size:12.5px}
+.do{font-size:14px;color:#4a453f;margin-top:3px}
+.qrbox{display:flex;gap:14px;align-items:center;background:#f8f6f2;border-radius:14px;padding:12px;margin-top:8px}
+.qrbox .q{width:112px;height:112px;flex:none;background:#fff;border-radius:10px;padding:6px}
+.qrbox .q svg{width:100%;height:100%}
+.qrbox small{font-size:13px;color:var(--mut)}
+details{border-top:1px solid var(--line)}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;padding:11px 0;font-weight:650;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";color:var(--mut);font-weight:400;font-size:20px;line-height:1}
+details[open] summary::after{content:"–"}
+details .say{margin:0 0 12px}
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.price div{border:1.5px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.price div.on{border-color:var(--acc);background:var(--acc2)}
+.price b{display:block;font-size:13px}.price span{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em}.price small{font-size:12px;color:var(--mut)}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:15px;cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--acc);flex:none}
+.chk label.done span{color:var(--mut);text-decoration:line-through}
+textarea{width:100%;min-height:80px;border:1.5px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:15px;resize:vertical}
+.res{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.res button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:8px 12px;font:inherit;font-size:13.5px;font-weight:650;cursor:pointer}
+.res button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.day{margin-bottom:14px}
+.day h4{font-size:16px;margin:0 4px 8px}.day h4 small{color:var(--mut);font-weight:500;font-size:13px}
+.biz{background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:8px}
+.biz .t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.biz b{font-size:15.5px}.biz .tag{font-size:11.5px;font-weight:750;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.tg-ok{background:#e2efe7;color:#1c5a3c}.tg-todo{background:#f0ebe2;color:#7a7166}.tg-done{background:#1d1b18;color:#fff}
+.biz p{font-size:14px;color:#4a453f;margin-top:4px}
+.biz a{color:var(--acc);font-weight:650;font-size:13.5px;text-decoration:none;margin-right:14px}
+ol.plain{padding-left:20px}ol.plain li{margin:6px 0}
+.note{font-size:13px;color:var(--mut);margin-top:8px}
+.pill{display:inline-block;font-size:11.5px;font-weight:750;padding:2px 8px;border-radius:99px;background:var(--warn2);color:var(--warn);vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Ma tournée</h1>
+  <div class="sub" id="sub"></div>
+  <div class="tabs"><button data-v="today" class="on">Aujourd'hui</button><button data-v="sign">Il dit oui</button><button data-v="week">La semaine</button></div>
+  <div id="v"></div>
+</div>
+<script>
+const WEEK={"SEMAINE": [{"jour": "Lundi 14 déc.", "zone": "Cantepau — entraînement", "ids": ["boubo"]}, {"jour": "Mardi 15 déc.", "zone": "Centre — rue de l'Hôtel de Ville", "ids": ["story", "allegra", "concept", "wizzy"]}, {"jour": "Mercredi 16 déc.", "zone": "Centre historique et Vieil Albi", "ids": ["pasta", "sweetrose", "milano"]}, {"jour": "Jeudi 17 déc.", "zone": "Madeleine puis boulevards", "ids": ["amapola", "millet", "pizzadoc", "atelier"]}, {"jour": "Vendredi 18 déc.", "zone": "Le reste", "ids": ["pilou", "cristal"]}], "C": {"boubo": {"nom": "BOUBÖ", "tag": "Boulangerie · Pâtisserie · Chocolaterie", "adr": "222 av. Albert Thomas, Albi", "tel": "05 63 40 44 40", "creneau": "14h30 – 16h", "chance": 4, "formule": "Pro", "besoin": "Tout est prévu pour les gâteaux et les fêtes, rien pour faire revenir les clients du pain et des viennoiseries chaque matin. Boutique hors du centre : elle vit de ses habitués.", "phrase": "Vous avez déjà la boutique en ligne, il manque juste de quoi faire revenir les clients du pain chaque matin. Je vous montre votre carte de fidélité sur téléphone, ça prend 30 secondes ?", "questions": ["Vous avez une carte de fidélité aujourd'hui, même en papier ?", "Combien de clients passent chaque matin pour le pain ?", "Le click & collect de Noël, ça marche comment de votre côté ?"]}, "story": {"nom": "Story Time Café", "tag": "Librairie romance · Café", "adr": "18 rue de l'Hôtel de Ville, Albi", "tel": "", "creneau": "14h30 – 15h15", "chance": 5, "formule": "Pro", "besoin": "La fondatrice veut créer une communauté de lectrices : ateliers (jaspage, fleurs séchées), dédicaces à remplir, clientes à faire revenir.", "phrase": "Vous voulez créer une communauté de lectrices. Voici une app où elles s'inscrivent aux ateliers et gagnent un café au 5e livre.", "questions": ["Comment les gens s'inscrivent à vos ateliers aujourd'hui ?", "Il vous arrive d'avoir des places vides, ou des gens qui ne viennent pas ?", "Qu'est-ce qui ferait revenir une lectrice chaque mois ?"]}, "allegra": {"nom": "Allegra", "tag": "Épicerie fine italienne", "adr": "Rue de l'Hôtel de Ville, Albi", "tel": "", "creneau": "15h15 – 16h", "chance": 5, "formule": "Site + App", "besoin": "Pas encore de site, et la gérante veut un service en ligne (selon l'Office de tourisme). Paniers et produits importés d'Italie à faire précommander.", "phrase": "Vous prépariez un site. Voici déjà une app simple : vos clients précommandent leurs paniers et cumulent des points.", "questions": ["Où en est votre projet de site ?", "Qu'est-ce que vos clients vous demandent le plus pour Noël ?", "Vous faites des paniers cadeaux pour les entreprises ?"]}, "concept": {"nom": "L'Atelier", "tag": "Concept store · 5 créateurs d'Albi", "adr": "23 rue de l'Hôtel de Ville, Albi", "tel": "", "creneau": "16h – 16h30", "chance": 4, "formule": "Site + App", "besoin": "Cinq créateurs (gravure, fleurs séchées, crochet, couture, illustration) : des ateliers à remplir et des commandes personnalisées gérées à la main.", "phrase": "Vous êtes cinq créateurs. Voici une app où vos clients réservent vos ateliers et commandent une pièce personnalisée.", "questions": ["Qui décide pour la boutique : vous cinq ensemble ?", "Les commandes personnalisées arrivent comment aujourd'hui ?", "Vos ateliers sont complets ?"]}, "wizzy": {"nom": "Wizzy", "tag": "Sandwichs · Crêpes · Snacking", "adr": "11 rue Saint-Julien, Albi", "tel": "06 87 44 41 92", "creneau": "16h30 – 17h", "chance": 4, "formule": "Site + App", "besoin": "Clientèle jeune, aucun outil numérique trouvé. Un jeu sur téléphone + une carte de fidélité les fait revenir.", "phrase": "Vos clients sont jeunes et toujours sur leur téléphone. Voici un jeu : s'ils gagnent, ils ont une crêpe offerte.", "questions": ["Vous avez beaucoup d'étudiants et de lycéens ?", "Qu'est-ce qui marche le mieux chez vous ?", "Vous avez déjà essayé une carte de fidélité ?"]}, "pasta": {"nom": "Pasta e Amore", "tag": "Cuisine d'inspiration italienne", "adr": "4 rue Timbal, Albi", "tel": "05 63 54 82 43", "creneau": "15h – 15h30 (après le service du midi)", "chance": 5, "formule": "Pro", "besoin": "Jeune adresse notée 4,9/5. Son menu des réveillons à emporter (39 €) se réserve uniquement par téléphone : c'est l'angle. MVP complet prêt : Maquettes/Pasta e Amore.html.", "phrase": "Je me suis permis de vous créer votre application : vos clients réservent le menu des réveillons en ligne, et vous recevez tout ici, avec le récap de ce qu'il faut préparer. Je vous montre ?", "questions": ["Vous faites beaucoup d'emporter ?", "Vos clients reviennent déjà souvent ?", "Les commandes arrivent par téléphone ?"]}, "sweetrose": {"nom": "Sweet Rose", "tag": "Salon de thé · Brunch", "adr": "1 rue de l'Oulmet, Albi", "tel": "05 63 43 15 51", "creneau": "15h30 – 16h", "chance": 4, "formule": "Site + App", "besoin": "Le week-end il faut arriver avant 11h : la demande dépasse la capacité. Seulement une page Facebook.", "phrase": "Le week-end vos clients font la queue. Voici une réservation de brunch par créneaux, et une carte de fidélité pour le thé.", "questions": ["Le samedi, vous refusez combien de personnes ?", "Vous prenez des réservations aujourd'hui ?", "Vous aimeriez avoir un vrai site ?"]}, "milano": {"nom": "Le Milano", "tag": "Pizzeria · Chef sicilien", "adr": "25 rue Croix Blanche, Albi", "tel": "09 54 47 28 49", "creneau": "16h – 16h30", "chance": 4, "formule": "Premium", "besoin": "Seulement Facebook, les commandes à emporter passent par téléphone.", "phrase": "Vous n'avez que Facebook. Voici votre carte avec commande à emporter en QR code, sans commission Uber.", "questions": ["Vous êtes sur Uber Eats ou Deliveroo ?", "Combien de pizzas à emporter par soir ?", "Le téléphone sonne pendant le coup de feu ?"]}, "amapola": {"nom": "Amapola", "tag": "Kitchen & Coffee · Madeleine", "adr": "100 rue Porta, Albi", "tel": "05 63 77 63 04", "creneau": "14h30 – 15h", "chance": 4, "formule": "Site + App", "besoin": "Table Gourmande Gault&Millau sans site : la réservation du brunch et le menu de la semaine passent par Instagram ou téléphone.", "phrase": "Votre menu change chaque semaine et vous n'avez pas de site. Voici une page avec le menu du moment et la réservation du brunch.", "questions": ["Les réservations du brunch arrivent comment ?", "Combien de temps vous passez à répondre sur Instagram ?", "Vous avez des réservations qui ne viennent pas ?"]}, "millet": {"nom": "Cédric Millet", "tag": "Pâtisserie fine", "adr": "102 rue Porta, Albi", "tel": "05 67 67 41 29", "creneau": "15h – 15h30 (bonus, à côté d'Amapola)", "chance": 3, "formule": "Pro", "besoin": "Entremets et gâteaux de fête commandés à l'avance par téléphone. Les galettes des rois arrivent en janvier.", "phrase": "Vos entremets méritent d'être réservés en 2 clics. Voici votre page de précommande pour les galettes des rois, avec acompte.", "questions": ["Les commandes de gâteaux, c'est par téléphone ?", "Vous avez des commandes oubliées ou pas récupérées ?", "Combien de galettes vous faites en janvier ?"]}, "pizzadoc": {"nom": "Pizza d'Oc", "tag": "Pizzeria · Sur place et à emporter", "adr": "101 bd Valmy, Albi", "tel": "05 63 43 07 62", "creneau": "16h – 16h30", "chance": 4, "formule": "Premium", "besoin": "Commandes par téléphone, Deliveroo et Uber Eats : chaque commande plateforme lui coûte une commission.", "phrase": "Aujourd'hui vos commandes passent par téléphone ou Uber. Voici votre commande en direct, avec une pizza offerte à la 10e.", "questions": ["Combien de commandes par semaine passent par Uber et Deliveroo ?", "Quelle commission ils vous prennent ?", "Vos habitués commandent par téléphone ?"]}, "atelier": {"nom": "L'Atelier Gourmand", "tag": "Restauration rapide maison", "adr": "8 av. Général de Gaulle, Albi", "tel": "05 63 52 04 03", "creneau": "16h45 – 17h15", "chance": 4, "formule": "Site + App", "besoin": "Noté 4,8/5 mais seulement Facebook : les commandes du midi passent par téléphone ou sur place.", "phrase": "Vous n'avez que Facebook. Voici une page où vos clients commandent leur repas du midi et cumulent des points.", "questions": ["Le midi, il y a la queue ?", "Vous avez des habitués qui viennent tous les jours ?", "Les commandes par téléphone, ça vous prend du temps ?"]}, "pilou": {"nom": "Pilou", "tag": "Boulangerie · Pâtisserie artisanale", "adr": "2 rue François Arago, Albi", "tel": "", "creneau": "14h30 – 15h30", "chance": 4, "formule": "Site + App", "besoin": "Noté 4,5/5 mais aucun site : les commandes de gâteaux passent par le comptoir ou le téléphone. Galettes des rois en janvier.", "phrase": "Vos clients adorent vos pâtisseries. Imaginez qu'ils puissent réserver leur gâteau ou leur galette depuis leur téléphone, je vous montre ?", "questions": ["Les commandes de gâteaux, vous les notez où ?", "Combien de galettes en janvier ?", "Vous avez une carte de fidélité ?"]}, "cristal": {"nom": "Cristal", "tag": "Nettoyage auto", "adr": "6 rue Paul Bermond, Albi", "tel": "", "creneau": "16h – 16h30", "chance": 4, "formule": "Site + App", "besoin": "Rendez-vous par téléphone et pas de site : il perd des clients qui veulent réserver le soir.", "phrase": "Vos clients pourraient réserver leur nettoyage en 2 clics et gagner le 5e. Je vous montre ?", "questions": ["Les rendez-vous, c'est uniquement par téléphone ?", "Vous ratez des appels quand vous êtes sur une voiture ?", "Vous avez des clients réguliers ?"]}}}
+;
+const BASE="https://99sayso.github.io/pea-demo-x7/";
+const PRIX=[["Mise en place",990,null],["Abonnement",59,"mois"]];
+const TODAY=[
+{id:"pasta",nom:"Pasta e Amore",heure:"14h30",col:"#1d1612",tag:"Cuisine d'inspiration italienne · 4,9/5",
+ adr:"4 rue Timbal, Albi",tel:"05 63 54 82 43",demo:BASE,
+ horaires:"Midi du lundi au samedi, plus le soir vendredi et samedi. Passe après le service : vers 14h30, la salle se vide.",
+ pourquoi:"Leur menu des réveillons (39 €, les 24 et 31 décembre) se réserve uniquement par téléphone, souvent en plein service. C'est le problème que l'app règle tout de suite, et il y a une date limite : Noël.",
+ qui:"Demande le ou la gérante. Si c'est le rush ou qu'il n'est pas là : « Je repasse quand ? » et note le créneau.",
+ speech:[
+  ["Accroche","10 secondes",["Bonjour ! Je m'appelle Clément, j'habite à Albi et je crée des applications pour les commerces d'ici. Je me suis permis de vous créer la vôtre. Je vous la montre en une minute ?"],"Sors le téléphone, déjà ouvert sur l'app, écran d'accueil."],
+  ["Une question, puis tu écoutes","30 secondes",["Votre menu des réveillons à 39 €, les réservations arrivent comment aujourd'hui ? Par téléphone ?"],"Laisse-le parler. Ce qu'il dit (appels manqués, papier, oublis) devient ton argument."],
+  ["La démo : c'est lui le client","1 minute 30",["Tenez, scannez ce code : vous êtes un client. Réservez deux menus pour le 24.","(Tu montres ton téléphone, vue restaurant.) Regardez, ça arrive chez vous, là. Et ici, le récap : vous savez exactement combien de foie gras et de Saint-Jacques préparer."],"Montre-lui le QR ci-dessous. Il commande sur SON téléphone, tu montres la vue restaurant sur le tien : la commande arrive en direct, avec le son. Puis touche « Prête » : son écran change tout seul."],
+  ["C'est pas l'App Store","20 secondes",["Ce n'est pas une app à aller chercher sur l'App Store. Vos clients scannent un code sur votre vitrine ou votre ticket, et l'app s'ajoute sur leur écran avec votre logo, en cinq secondes. Pas de compte, pas de mot de passe, et pas de commission."],"Montre l'icône Pasta e Amore sur ton propre écran d'accueil (installe-la avant)."],
+  ["Le reste, vite","20 secondes",["Il y a aussi le menu du midi à commander à l'avance, et la carte de fidélité : au 10e repas, un plat offert. Plus de carte papier perdue."],""],
+  ["Le prix","15 secondes",["La mise en place, c'est 990 €, et vous pouvez régler en deux fois. Ensuite 59 € par mois : l'hébergement, les mises à jour, et je change votre carte dès que vous me le demandez, un SMS suffit."],"Dis le prix calmement, puis tais-toi. Le premier qui parle perd."],
+  ["La conclusion","",["Pour que ça serve pour le 24 et le 31, il faudrait qu'elle soit en ligne d'ici lundi. On la met en route ?"],"S'il hésite : « Je vous laisse le lien, testez-la ce soir. Je repasse samedi après le service, ça vous va ? » Note le jour exact."]],
+ objections:[
+  ["Les gens appellent, ça marche très bien","Gardez le téléphone ! L'app prend juste les réservations quand vous êtes en plein service et que vous ne pouvez pas décrocher. Ce sont des menus que vous ne perdez plus."],
+  ["C'est cher","Les logiciels de commande, c'est 60 à 150 € par mois, et c'est vous qui configurez tout. Ici, l'app est à votre nom et je fais tout, pour 59 € par mois. Et deux réveillons à 39 € par mois en plus, l'abonnement est payé."],
+  ["Mes clients ne vont pas télécharger une app","Justement, ils ne téléchargent rien : ils scannent, et c'est sur leur écran. Testez : scannez le code, ça prend cinq secondes."],
+  ["J'ai pas le temps de m'en occuper","Vous n'avez rien à faire. Je mets tout en place, je change la carte quand vous me l'envoyez. Vous, vous recevez les commandes."],
+  ["Je vais réfléchir","Bien sûr. Qu'est-ce qui vous fait hésiter ? (Écoute la réponse : c'est la vraie objection.) Je vous laisse le lien, je repasse samedi ?"],
+  ["Et si j'arrête ?","Vous arrêtez l'abonnement, c'est tout. Pas de frais cachés."]]},
+{id:"story",nom:"Story Time Café",heure:"15h15",col:"#1c3428",tag:"Librairie romance & romantasy · café · Sarah et Tiphany",
+ adr:"18 rue de l'Hôtel de Ville, Albi",tel:"",demo:BASE+"st/",
+ horaires:"Jeudi : 10h30–13h et 13h30–19h. Bookclub de Noël CE SOIR à 19h : passe tôt (15h–16h), après ce sera la préparation.",
+ pourquoi:"Elles vivent de leur communauté : ateliers, bookclubs, dédicaces. Les inscriptions passent par Instagram, Linktree puis Yurplan, et des lectrices demandent en commentaire « faut-il réserver ? comment ça marche ? ». Elles ferment du 27 décembre au 11 janvier : l'app peut prévenir leurs lectrices à la réouverture.",
+ qui:"Sarah ou Tiphany (ce sont les deux fondatrices). Parle-leur de leurs lectrices, pas de technique.",
+ speech:[
+  ["Accroche","10 secondes",["Bonjour ! Je m'appelle Clément, j'habite à Albi et je crée des applications pour les commerces d'ici. J'adore ce que vous faites avec vos ateliers, alors je me suis permis de vous créer votre appli. Je vous la montre en une minute ?"],"Téléphone ouvert sur l'app Story Time, écran d'accueil (la devanture avec elles deux)."],
+  ["Une question, puis tu écoutes","30 secondes",["Pour vos ateliers et le bookclub de ce soir, les inscriptions se passent comment ? J'ai vu des lectrices demander sous vos posts comment réserver."],"Écoute : messages Insta à gérer, places non payées, gens qui ne viennent pas…"],
+  ["La démo : c'est elle la lectrice","1 minute 30",["Scannez ce code : vous êtes une lectrice. Réservez une place pour l'atelier marque-page du 18.","(Tu montres ta vue librairie.) Elle arrive chez vous, avec la liste et les places restantes. Plus besoin de recopier les messages Instagram."],"Elle réserve sur SON téléphone, tu montres la vue librairie sur le tien : l'inscription arrive en direct. Ensuite, onglet « Réserver » : mettre un livre de côté (les collectors Liz Tomforde) ou un cadeau du guide de Noël."],
+  ["C'est pas l'App Store","20 secondes",["Ce n'est pas une app à aller chercher sur l'App Store. Vos lectrices scannent un code en caisse ou depuis votre bio Instagram, et l'app s'ajoute sur leur écran avec votre logo, en cinq secondes."],"Montre l'icône Story Time sur ton propre écran d'accueil."],
+  ["La carte lectrice","20 secondes",["Et la carte lectrice : au 5e livre, une boisson offerte au café. Elle est dans le téléphone, plus jamais oubliée."],"Va dans la vue librairie, onglet Carte lectrice, touche « Valider un livre » : le tampon apparaît chez elle."],
+  ["Le prix","15 secondes",["La mise en place, c'est 990 €, et vous pouvez régler en deux fois. Ensuite 59 € par mois : l'hébergement, les mises à jour, et j'ajoute vos ateliers et vos nouveautés dès que vous me les envoyez."],"Puis tais-toi."],
+  ["La conclusion","",["Vous fermez du 27 décembre au 11 janvier : si elle est prête avant, vos lectrices sont prévenues en premier de vos dates de janvier. On la lance ?"],"Si elles hésitent : « Je vous laisse le lien, regardez-la à deux après le bookclub. Je repasse samedi ? »"]],
+ objections:[
+  ["On a déjà Yurplan / Linktree","Vous pouvez les garder pour le paiement. L'app regroupe tout à votre nom : ateliers, livres mis de côté, carte lectrice. Et surtout, les lectrices l'ont sur leur écran, pas noyée dans Instagram."],
+  ["Instagram suffit","Instagram vous amène les lectrices. L'app les fait revenir : elles réservent en 10 secondes et vous les prévenez directement."],
+  ["C'est cher","Quatre places d'atelier à 15 € par mois et l'abonnement est payé. Et vous n'avez rien à configurer, je fais tout."],
+  ["On n'a pas le temps","Vous n'avez rien à gérer : je mets en place, vous m'envoyez vos dates, je les ajoute."],
+  ["On va en parler à deux","Normal, vous êtes associées. Je vous laisse le lien, testez-la ce soir après le bookclub. Je repasse samedi ?"]]}
+];
+const SIGN=[
+ ["Sur place : rien à payer, juste le contact","Ne prends aucun paiement sur place. Note : nom du gérant, nom exact du commerce, e-mail, téléphone, n° SIRET (il est sur leurs factures ou sur annuaire-entreprises.data.gouv.fr). Demande-lui ses photos et son logo par e-mail ou WhatsApp."],
+ ["Le soir même : le devis","Tu envoies un devis par e-mail : ce qui est inclus, le prix (mise en place + abonnement mensuel), le délai de mise en ligne, la durée d'engagement. Il le signe avec « Bon pour accord » (signature électronique gratuite possible)."],
+ ["À la signature : l'acompte","50 % de la mise en place par virement à la signature, le reste à la mise en ligne. Tu ne commences pas le travail sans l'acompte."],
+ ["Le mensuel : prélèvement automatique","Mandat de prélèvement SEPA signé une fois (via GoCardless ou Stripe), et c'est prélevé tout seul chaque mois. Plus fiable qu'attendre un virement."],
+ ["Chaque paiement : une facture","Une facture pour l'acompte, une pour le solde, une par mois pour l'abonnement (le logiciel les fait tout seul). Numéros qui se suivent, jamais deux fois le même."],
+ ["La mise en ligne","Sa propre adresse (son nom de domaine si possible), le QR code imprimé pour sa vitrine et sa caisse, et 10 minutes avec lui pour lui montrer sa vue pro."]];
+const AFTER=["Note le résultat ici, puis dans l'onglet Planning du tableau","S'il est intéressé : son e-mail et son nom exact","Envoie le devis le soir même","Remets la démo à zéro (vue pro → Réglages)","Fixe le jour où tu repasses s'il réfléchit"];
+const BEFORE=["Installe les 2 apps sur ton écran d'accueil (ouvre les liens dans Safari ou Chrome, puis « Ajouter »)","Vérifie que les démos sont propres (vue pro → Réglages → Remettre à zéro)","Batterie chargée, luminosité à fond","Relis l'accroche et la conclusion de chaque commerce"];
+
+const st=(()=>{try{return JSON.parse(localStorage.getItem("tournee1"))||{}}catch(e){return {}}})();
+const save=()=>{try{localStorage.setItem("tournee1",JSON.stringify(st))}catch(e){}};
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const maps=a=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(a);
+function qr(url){try{const q=qrcode(0,"M");q.addData(url);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){return ""}}
+function chk(key,items){return `<div class="chk">${items.map((t,i)=>{const k=key+i;return `<label class="${st[k]?"done":""}"><input type="checkbox" data-k="${k}" ${st[k]?"checked":""}><span>${esc(t)}</span></label>`}).join("")}</div>`}
+let V="today";
+function today(){
+ return `<div class="card"><b>Avant de partir</b>${chk("b",BEFORE)}</div>`+TODAY.map(v=>`
+ <div class="visit"><div class="vh" style="background:${v.col}"><div class="t"><h2>${esc(v.nom)}</h2><span class="hr">${v.heure}</span></div><p>${esc(v.tag)}</p></div>
+  <div class="acts"><a href="${maps(v.nom+", "+v.adr)}" target="_blank" rel="noopener"><b>📍</b>Itinéraire</a><a href="${v.demo}" target="_blank" rel="noopener"><b>📱</b>Démo cliente</a><a href="${v.demo}#pro" target="_blank" rel="noopener"><b>🧾</b>Vue pro</a></div>
+  <div class="sec"><h3>À savoir</h3><p style="font-size:14px">${esc(v.adr)}${v.tel?" · "+esc(v.tel):""}</p><p style="font-size:14px;margin-top:6px">${esc(v.horaires)}</p><div class="why" style="margin-top:10px"><b>Pourquoi ils vont acheter :</b> ${esc(v.pourquoi)}</div><p class="note">${esc(v.qui)}</p></div>
+  <div class="sec"><h3>Ton speech, étape par étape</h3>${v.speech.map((s,i)=>`<div class="step"><div class="n">${i+1}</div><div class="c"><b>${esc(s[0])} ${s[1]?`<small>· ${esc(s[1])}</small>`:""}</b>${s[2].map(x=>`<div class="say">« ${esc(x)} »</div>`).join("")}${s[3]?`<div class="do">→ ${esc(s[3])}</div>`:""}
+   ${i===2?`<div class="qrbox"><div class="q">${qr(v.demo)}</div><small>Le code à lui faire scanner. Il ouvre la démo cliente sur son téléphone.</small></div>`:""}</div></div>`).join("")}</div>
+  <div class="sec"><h3>S'il dit…</h3>${v.objections.map(o=>`<details><summary>« ${esc(o[0])} »</summary><div class="say">${esc(o[1])}</div></details>`).join("")}</div>
+  <div class="sec"><h3>Le prix</h3><div class="price" style="grid-template-columns:1fr 1fr"><div class="on"><b>Mise en place</b><span>990 €</span><small>en 1 ou 2 fois</small></div><div><b>Abonnement</b><span>59 €</span><small>par mois</small></div></div><p class="note">Un seul prix, pas de remise. S'il bloque : paiement en deux fois (moitié à la signature, moitié à la mise en ligne).</p></div>
+  <div class="sec"><h3>Après la visite</h3><div class="res">${["Intéressé","À rappeler","Repasser","Pas intéressé"].map(r=>`<button data-res="${v.id}|${r}" class="${st["r_"+v.id]===r?"on":""}">${r}</button>`).join("")}</div>
+   ${chk("a_"+v.id,AFTER)}<textarea data-note="${v.id}" placeholder="Ce qu'il a dit, le jour où tu repasses, son e-mail…">${esc(st["n_"+v.id]||"")}</textarea></div>
+ </div>`).join("")}
+function sign(){return `<div class="card"><b>Il dit oui : la marche à suivre</b><p class="note" style="margin-top:4px">Pareil pour tous les commerces.</p>${SIGN.map((s,i)=>`<div class="step"><div class="n">${i+1}</div><div class="c"><b>${esc(s[0])}</b><div class="do">${esc(s[1])}</div></div></div>`).join("")}</div>
+ <div class="card"><b>Ce qu'il te faut une fois</b><ol class="plain" style="margin-top:8px"><li>Ajouter l'activité « création de sites et d'applications web » à ta micro-entreprise (guichet unique, gratuit).</li><li>Un logiciel de facturation relié à une plateforme agréée (devis, factures, relances).</li><li>Une adresse e-mail pro et un numéro à donner.</li><li>Un modèle de devis et des conditions générales (engagement, résiliation, données des clients).</li><li>Un compte bancaire séparé pour l'activité, c'est plus simple.</li></ol><p class="note">Le détail est dans la conversation avec Claude.</p></div>`}
+function week(){const done=new Set(TODAY.map(t=>t.id));return WEEK.SEMAINE.map(d=>`<div class="day"><h4>${esc(d.jour)} <small>· ${esc(d.zone)}</small></h4>${d.ids.map(id=>{const c=WEEK.C[id];if(!c)return"";const r=st["r_"+id];
+ const tag=done.has(id)?`<span class="tag tg-done">${r?esc(r):"Vu le 10 déc."}</span>`:`<span class="tag tg-todo">Démo à préparer</span>`;
+ return `<div class="biz"><div class="t"><b>${esc(c.nom)}</b>${tag}</div><p style="color:var(--mut);font-size:13px;margin-top:0">${esc(c.tag)} · ${esc(c.creneau)}</p><p>${esc(c.phrase)}</p><p style="margin-top:6px"><a href="${maps(c.nom+", "+c.adr)}" target="_blank" rel="noopener">Itinéraire</a>${c.tel?`<a href="tel:${esc(c.tel.replace(/\s/g,""))}">${esc(c.tel)}</a>`:""}</p></div>`}).join("")}</div>`).join("")+`<p class="note">Je prépare la vraie app de chaque commerce la veille du passage.</p>`}
+function render(){document.getElementById("v").innerHTML={today,sign,week}[V]();document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===V))}
+document.getElementById("sub").textContent="Jeudi 10 décembre · 2 commerces · démos en ligne";
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.v){V=b.dataset.v;render();scrollTo(0,0)}
+ if(b.dataset.res){const[id,r]=b.dataset.res.split("|");st["r_"+id]=st["r_"+id]===r?null:r;save();render()}});
+document.addEventListener("change",e=>{const k=e.target.dataset.k;if(k){st[k]=e.target.checked;save();e.target.closest("label").classList.toggle("done",e.target.checked)}});
+document.addEventListener("input",e=>{const n=e.target.dataset.note;if(n){st["n_"+n]=e.target.value;save()}});
+render();
+</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body>
+</html>
