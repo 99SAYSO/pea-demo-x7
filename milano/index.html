@@ -200,7 +200,7 @@ const SECS=[
  {id:"k",n:"Da bere",items:[["soft","Canette 33 cl","Coca, Coca zéro, Ice Tea, Limonade, Orangina, Fanta.",3],["biere","Bière","Heineken, 1664 ou Leffe.",3.5],["eau","Eau 1 L","San Pellegrino ou Vittel.",4],["chianti","Chianti 75 cl","Rouge.",19],["lambrusco","Lambrusco 75 cl","Rouge.",22],["prosecco","Prosecco 75 cl","Pétillant.",22]]}];
 const OPTS={soft:["Coca-Cola","Coca zéro","Ice Tea","Limonade","Orangina","Fanta"],biere:[["Heineken 25 cl",3.5],["1664 25 cl",4],["Leffe 33 cl",5]],eau:["San Pellegrino","Vittel"]};
 const ALL={};SECS.forEach(s=>s.items.forEach(i=>ALL[i[0]]={id:i[0],n:i[1],d:i[2],p:i[3],img:i[4],sec:s.id}));
-const HOURS=[[[12,14],[18,22]],[[12,14],[18,22]],[],[[12,14],[18,22]],[[12,14],[18,22]],[[12,14],[18,22]],[[12,14],[18,22]]];const PREP=20,N=10;
+const HOURS=[[[12,14],[18,22]],[],[[12,14],[18,22]],[[12,14],[18,22]],[[12,14],[18,22]],[[12,14],[18,22]],[[12,14],[18,22]]];const PREP=20,N=10;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const eur=n=>(Math.round(n*100)/100).toFixed(2).replace(".",",")+" €";const eu=n=>(n%1?eur(n):n+" €");
@@ -245,7 +245,7 @@ function home(){const o=openNow(),c=cur(),m=ALL.milano;
  <div class="blist" style="margin-top:8px">${["carbonara","diavola","tiramisu"].map(id=>{const i=ALL[id];return itemRow([id,i.n,i.d,i.p])}).join("")}</div>
  <div class="infos"><a href="https://www.google.com/maps/search/?api=1&query=Le+Milano+25+rue+de+la+Croix+Blanche+Albi" target="_blank" rel="noopener">${IC.pin}<div>25 rue de la Croix Blanche<small>Vieil Alby, à 2 minutes de la cathédrale</small></div></a>
  <a href="tel:0954472849">${IC.tel}<div>09 54 47 28 49<small>Réserver une table</small></div></a>
- <div>${IC.clock}<div>12h–14h · 18h–22h<small>Fermé le mardi (horaires à confirmer)</small></div></div></div>
+ <div>${IC.clock}<div>12h–14h · 18h–22h<small>Fermé le lundi (horaires à confirmer)</small></div></div></div>
  <p class="foot">Carte et prix relevés sur Deliveroo, à confirmer avec le restaurant. Paiement sur place.</p>`}
 /* CARTE */
 function carte(){return`<div class="top"><h1 class="K">La carte</h1><p>Tout est fait à la commande, prêt en ${PREP} minutes environ.</p></div>

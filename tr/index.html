@@ -176,30 +176,6 @@ const D=[
   nego:[["Ce que tu ne baisses pas","Les 59 € par mois. C'est ce qui te fait vivre, et si tu les baisses une fois, c'est pour toujours."],["Ta carte à jouer : les 2 apps","S'ils prennent le salon ET le snack, la 2e mise en place est moins chère (par exemple 690 € au lieu de 990 €). Il a l'impression de gagner, et toi tu signes deux clients."],["Si ça bloque encore","Le paiement en 3 fois au lieu de 2, ou le premier mois offert. Une seule concession, jamais deux."],["La phrase","« Je ne baisse pas le prix de l'app, mais si on fait le salon et le snack ensemble, je vous fais la deuxième à 690 €. »"]],
   sms:"Salut, c'est Clément, je suis passé ce midi pour l'app de Barber Factory. Voilà le lien pour la montrer à ton associé : https://99sayso.github.io/pea-demo-x7/bf/ Je peux passer vous la présenter à tous les deux quand vous voulez, et on parle aussi de celle du snack. Bonne journée !"}},
 
-{id:"milano",nom:"Le Milano",heure:"17h30",col:"#6b1f1a",tag:"Pizzeria · chef sicilien · Vieil Alby",
- adr:"25 rue de la Croix Blanche, Albi",tel:"09 54 47 28 49",demo:BASE+"milano/",
- memo:["Que Facebook","Commande à emporter","Sans commission"],
- une:"Les clients commandent leurs pizzas à emporter sur leur téléphone, sans appeler et sans commission.",
- avant:[["À qui parler","Au chef (il est sicilien) ou au patron."],
-  ["Le bon moment","17h30, avant le service du soir (18h). S'il est en train d'enfourner, propose de repasser."],
-  ["Dans ta main","L'app ouverte sur l'accueil."],
-  ["Attention","Les prix de l'app viennent de Deliveroo, souvent plus chers qu'au comptoir. Dis-le avant lui."]],
- bref:[["Adresse","25 rue de la Croix Blanche, Vieil Alby, près de la cathédrale"],["Ce qu'ils font","Pizzas et pâtes. Leur signature, la Milano : jambon de Parme, roquette, mozzarella, tomates cerises, parmesan"],["Note Google","4,3/5 sur 160 avis"],["En ligne","Seulement Facebook. À emporter par téléphone, et Deliveroo"],["Horaires","Midi et soir. Fermé le mardi (à vérifier)"]],
- probleme:"Le téléphone sonne en plein coup de feu, et chaque commande Deliveroo lui coûte une commission.",
- ecoute:"Les appels pendant le rush, combien de pizzas à emporter par soir, ce qu'il paie à Deliveroo.",
- speech:[
-  ["L'accroche","10 secondes",[ACCROCHE],"Téléphone ouvert sur l'accueil."],
-  ["Une question, puis tu écoutes","30 secondes",["Le soir, les pizzas à emporter, c'est surtout par téléphone ?"],"Écoute : appels manqués, Deliveroo."],
-  ["La démo : c'est lui le client","1 minute 30",["Scannez ce code : prenez une Milano et un tiramisù, et choisissez l'heure.","La commande arrive ici, en cuisine, avec l'heure. Vous la marquez prête, et le client est prévenu."],"Il commande sur SON téléphone. Toi, tu touches « Côté cuisine » en haut : la commande arrive. Puis « Mettre au four » et « C'est prêt ».",true],
-  ["C'est pas l'App Store","20 secondes",STORE,"Montre l'icône Le Milano sur ton écran d'accueil."],
-  ["La carte de fidélité","15 secondes",["À la 10e commande, le tiramisù est offert. Plus de carte papier."],""],
-  ["Le prix","15 secondes",PRIX,PRIXDO],
-  ["La conclusion","",["Pendant les fêtes, les gens commandent plus que jamais. On la lance pour ce week-end ?"],"S'il hésite : « Je vous laisse le lien, testez-la ce soir. Je repasse mercredi ? »"]],
- obj:[["J'ai déjà Deliveroo","Gardez-le pour la livraison. L'app, c'est pour ceux qui viennent chercher : zéro commission, et le client est à vous."],
-  ["Le téléphone, ça marche","Gardez-le. L'app prend les commandes pendant le coup de feu, quand vous ne pouvez pas décrocher."],
-  ["C'est cher","Chaque commande qui passe par l'app au lieu de Deliveroo, c'est la commission que vous gardez. Quelques pizzas par semaine et c'est payé."],REFL,STOP],
- verif:["Les prix au comptoir","Les horaires et le jour de fermeture","Le prénom du chef"]},
-
 {id:"pizzadoc",nom:"Pizza d'Oc",heure:"18h00",col:"#3d4a14",tag:"Pizzas artisanales · pâte maison",
  adr:"101 bd Valmy, Albi",tel:"05 63 43 07 62",demo:BASE+"pizzadoc/",
  memo:["Pizza du mois","Les 3 tailles","Sans Uber"],
@@ -294,7 +270,31 @@ const D=[
  obj:[["Les gens appellent, ça marche","Gardez le téléphone ! L'app prend les réservations quand vous êtes en plein service et que vous ne pouvez pas décrocher. Ce sont des menus que vous ne perdez plus."],
   ["C'est cher","Deux menus des réveillons par mois en plus, et l'abonnement est payé. Et je fais tout, vous ne configurez rien."],
   ["Mes clients ne vont pas télécharger d'app","Justement, ils ne téléchargent rien : ils scannent, et c'est sur leur écran. Testez, ça prend cinq secondes."],REFL,STOP],
- verif:["Le prénom du gérant","Combien de menus des réveillons ils ont déjà","S'ils sont sur Uber Eats"]}
+ verif:["Le prénom du gérant","Combien de menus des réveillons ils ont déjà","S'ils sont sur Uber Eats"]},
+
+{id:"milano",nom:"Le Milano",heure:"Mar. 17h30",col:"#6b1f1a",tag:"Pizzeria · chef sicilien · Vieil Alby",
+ adr:"25 rue de la Croix Blanche, Albi",tel:"09 54 47 28 49",demo:BASE+"milano/",
+ memo:["Que Facebook","Commande à emporter","Sans commission"],
+ une:"Les clients commandent leurs pizzas à emporter sur leur téléphone, sans appeler et sans commission.",
+ avant:[["À qui parler","Au chef (il est sicilien) ou au patron."],
+  ["Le bon moment","Fermé le lundi. Un autre jour vers 17h30, avant le service du soir (18h). S'il est en train d'enfourner, propose de repasser."],
+  ["Dans ta main","L'app ouverte sur l'accueil."],
+  ["Attention","Les prix de l'app viennent de Deliveroo, souvent plus chers qu'au comptoir. Dis-le avant lui."]],
+ bref:[["Adresse","25 rue de la Croix Blanche, Vieil Alby, près de la cathédrale"],["Ce qu'ils font","Pizzas et pâtes. Leur signature, la Milano : jambon de Parme, roquette, mozzarella, tomates cerises, parmesan"],["Note Google","4,3/5 sur 160 avis"],["En ligne","Seulement Facebook. À emporter par téléphone, et Deliveroo"],["Horaires","Midi et soir. Fermé le lundi (trouvé fermé le lundi 14 déc.). Horaires à confirmer"]],
+ probleme:"Le téléphone sonne en plein coup de feu, et chaque commande Deliveroo lui coûte une commission.",
+ ecoute:"Les appels pendant le rush, combien de pizzas à emporter par soir, ce qu'il paie à Deliveroo.",
+ speech:[
+  ["L'accroche","10 secondes",[ACCROCHE],"Téléphone ouvert sur l'accueil."],
+  ["Une question, puis tu écoutes","30 secondes",["Le soir, les pizzas à emporter, c'est surtout par téléphone ?"],"Écoute : appels manqués, Deliveroo."],
+  ["La démo : c'est lui le client","1 minute 30",["Scannez ce code : prenez une Milano et un tiramisù, et choisissez l'heure.","La commande arrive ici, en cuisine, avec l'heure. Vous la marquez prête, et le client est prévenu."],"Il commande sur SON téléphone. Toi, tu touches « Côté cuisine » en haut : la commande arrive. Puis « Mettre au four » et « C'est prêt ».",true],
+  ["C'est pas l'App Store","20 secondes",STORE,"Montre l'icône Le Milano sur ton écran d'accueil."],
+  ["La carte de fidélité","15 secondes",["À la 10e commande, le tiramisù est offert. Plus de carte papier."],""],
+  ["Le prix","15 secondes",PRIX,PRIXDO],
+  ["La conclusion","",["Pendant les fêtes, les gens commandent plus que jamais. On la lance pour ce week-end ?"],"S'il hésite : « Je vous laisse le lien, testez-la ce soir. Je repasse mercredi ? »"]],
+ obj:[["J'ai déjà Deliveroo","Gardez-le pour la livraison. L'app, c'est pour ceux qui viennent chercher : zéro commission, et le client est à vous."],
+  ["Le téléphone, ça marche","Gardez-le. L'app prend les commandes pendant le coup de feu, quand vous ne pouvez pas décrocher."],
+  ["C'est cher","Chaque commande qui passe par l'app au lieu de Deliveroo, c'est la commission que vous gardez. Quelques pizzas par semaine et c'est payé."],REFL,STOP],
+ verif:["Les prix au comptoir","Les horaires et le jour de fermeture","Le prénom du chef"]}
 ];
 const STEPS=["Avant d'entrer","La boutique","Leur problème","Le speech","S'il dit…","Après"];
 const SIGN=[
@@ -368,7 +368,7 @@ function render(){const el=document.getElementById("v");
  document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===V));
  const on=document.querySelector(".stps .on");if(on)on.scrollIntoView({inline:"center",block:"nearest"})}
 function setCur(id,s){CUR=id;STEP=s||0;st.cur=CUR;st.step=STEP;save();render();scrollTo(0,0)}
-document.getElementById("sub").textContent="Lundi soir : Milano, Pizza d'Oc, Atelier Gourmand · mardi : Pilou, Pasta";
+document.getElementById("sub").textContent="Lundi soir : Pizza d'Oc, Atelier Gourmand · mardi : Pilou, Pasta, Milano";
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.v){V=b.dataset.v;if(b.closest(".tabs")){CUR=null;st.cur=null;save()}render();scrollTo(0,0)}
  if(b.dataset.open)setCur(b.dataset.open,0);
