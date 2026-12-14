@@ -234,15 +234,18 @@ function drawS(){const i=ALL[S.id];$("#sheet").innerHTML=`${i.img?`<div class="p
  <button class="cta pr" style="width:100%;margin:18px 0 0" data-add="1"><span>Ajouter à mon bon</span>${IC.arr}</button></div>`}
 function closeS(){$("#sheet").classList.remove("on");$("#scrim").classList.remove("on")}$("#scrim").onclick=closeS;
 /* BON */
-function bon(){const c=cur();
- if(c&&c.st!=="done"){const k=["new","prep","ready"].indexOf(c.st);return`<div class="ttl"><h2 class="S">${c.st==="ready"?"C'est prêt.":"Ta commande"}</h2><p>${c.st==="ready"?"Passe la chercher, elle t'attend au comptoir.":"On s'en occupe. Tu seras prévenu."}</p></div>
+const mine=()=>R.orders.filter(o=>o.c===U.id&&o.st!=="done").sort((a,b)=>a.t-b.t);
+function track(c,ix){const k=["new","prep","ready"].indexOf(c.st);return`${ix?"":`<div class="ttl"><h2 class="S">${c.st==="ready"?"C'est prêt.":"Ta commande"}</h2><p>${c.st==="ready"?"Passe la chercher, elle t'attend au comptoir.":"On s'en occupe. Tu seras prévenu."}</p></div>`}
   <div class="suivi">${c.st==="ready"?`<div class="seal">Prête</div>`:""}<div class="n">${esc(c.num)}</div><div class="wh">${esc(longd(c.day))}, ${c.time}h</div>
   <div class="stp">${["Reçue","Préparée","Prête"].map((s,i)=>`<span class="${i<=k?"on":""}"><i></i>${s}</span>`).join("")}</div>
   <ul>${c.it.map(x=>`<li>${esc(x.l)}</li>`).join("")}</ul></div>
-  ${c.st==="ready"?`<button class="cta pr" data-done="1"><span>Récupérée, merci</span>${IC.arr}</button>`:""}<div style="height:24px"></div>`}
- if(!U.cart.length)return`<div class="ttl"><h2 class="S">Mon bon</h2><p>Ton bon de commande est vide. Commence par une bûche ?</p></div><button class="cta pr" data-go="home"><span>Voir la vitrine</span>${IC.arr}</button><button class="cta ghost pr" data-go="carte"><span>Toute la carte</span>${IC.arr}</button>`;
+  ${c.st==="ready"?`<button class="cta pr" data-done="${c.id}"><span>Récupérée, merci</span>${IC.arr}</button>`:""}<div style="height:24px"></div>`}
+function bon(){const A=mine();let T=A.map((c,i)=>track(c,i)).join("");
+ if(A.length){if(!U.cart.length)return T+`<button class="cta" data-go="home" style="width:100%"><span>Ajouter autre chose</span>${IC.arr}</button><div style="height:24px"></div>`;
+  T+=`<div class="ttl"><h2 class="S">Un nouveau bon</h2><p>Ce que tu viens d'ajouter part dans un nouveau bon, en plus de ${A.length>1?"tes commandes":"ta commande"}.</p></div>`}
+ if(!U.cart.length)return T+`<div class="ttl"><h2 class="S">Mon bon</h2><p>Ton bon de commande est vide. Commence par une bûche ?</p></div><button class="cta pr" data-go="home"><span>Voir la vitrine</span>${IC.arr}</button><button class="cta ghost pr" data-go="carte"><span>Toute la carte</span>${IC.arr}</button>`;
  const dl=dayList();if(!U.day||!dl.includes(U.day))U.day=dl[1]||dl[0];
- return`<div class="ttl"><h2 class="S">Mon bon</h2><p>Remplis-le, on te le prépare pour le jour choisi.</p></div>
+ return T+`${T?"":`<div class="ttl"><h2 class="S">Mon bon</h2><p>Remplis-le, on te le prépare pour le jour choisi.</p></div>`}
  <div class="bon"><div class="hd"><h3 class="S">Bon de commande</h3><img src="img/logo-t.png" alt=""></div>
  ${U.cart.map((c,i)=>`<div class="l"><span class="hw">${c.q}</span><span style="flex:1">${esc(c.n)}${c.o?` · ${esc(c.o)}`:""}</span><button class="m" data-cq="${i}:-1" aria-label="Moins">−</button><button class="m" data-cq="${i}:1" aria-label="Plus">+</button></div>`).join("")}
  <label>Jour de retrait</label><div class="days">${dl.map(x=>{const l=dlab(x);return`<button class="day ${x===U.day?"on":""} ${DAYS.includes(x)?"fete":""}" data-day="${x}">${l[0]}<small>${l[1]}</small>${CIRC}</button>`}).join("")}</div>
@@ -288,7 +291,7 @@ function badges(){const n=cartN(),c=cur(),d=$("#bdot");d.hidden=!(n||c&&c.st!=="
 let last=null,lastS=null;
 subs.push(()=>{const c=cur(),st=c&&c.st;if(last&&st&&st!==last&&U.mode==="c"){buzz([60,40,60]);if(st==="prep")toast("Pilou prépare ta commande",c.num);if(st==="ready")toast("Ta commande est prête","Passe la chercher, "+c.n)}last=st;
  const s=myS();if(lastS!==null&&s>lastS&&U.mode==="c"){card.nw=1;toast("Carte cochée",`${s}/10`);setTimeout(()=>card.nw=0,600)}lastS=s;
- if($("#sheet").classList.contains("on")){badges();return}if(U.mode==="c"&&U.tab==="bon"&&U.cart.length&&!cur()){badges();return}render()});
+ if($("#sheet").classList.contains("on")){badges();return}if(U.mode==="c"&&U.tab==="bon"&&U.cart.length&&(!mine().length||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName))){badges();return}render()});
 document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const d=t.dataset;
  if(t.id==="sw"){mode(U.mode==="c"?"p":"c");return}if(d.go){go(d.go);return}if(d.pgo){pgo(d.pgo);return}
  if(d.open){openItem(d.open);return}if(d.f){S.f=+d.f;drawS();return}if(d.q){S.q=Math.max(1,S.q+ +d.q);drawS();return}
@@ -298,7 +301,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)r
  if(d.day){U.day=d.day;saveU();$$(".day").forEach(b=>b.classList.toggle("on",b===t));return}
  if(d.time){U.time=+d.time;saveU();$$("[data-time]").forEach(b=>b.classList.toggle("on",b===t));return}
  if(d.send){send();return}
- if(d.done){const c=cur();if(c)put("orders",c.id,{st:"done"});U.cur=null;saveU();render();toast("Bonnes fêtes !","Pense à faire cocher ta carte");return}
+ if(d.done){put("orders",d.done,{st:"done"});if(U.cur===d.done)U.cur=null;saveU();render();toast("Bonnes fêtes !","Pense à faire cocher ta carte");return}
  if(d.st){const[id,st]=d.st.split(":");put("orders",id,{st});return}
  if(d.so){const so=[...R.so],i=so.indexOf(d.so);if(i>=0)so.splice(i,1);else so.push(d.so);put("state","menu",{so});return}
  if(d.kp!==undefined){const k=d.kp;if(k==="←")PC=PC.slice(0,-1);else if(k==="OK"){if(PC.length===4){stamp(PC);PC=""}}else if(PC.length<4)PC+=k;if(PC.length===4&&k!=="OK"){render();setTimeout(()=>{if(PC.length===4){stamp(PC);PC="";render()}},300);return}render();return}
