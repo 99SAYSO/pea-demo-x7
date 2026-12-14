@@ -225,7 +225,7 @@ const ph=(i,cls="ph")=>i.img?`<div class="${cls}" style="background-image:url(im
 /* ---------- HOME ---------- */
 function home(){const o=openNow(),cur=curOrder();
  return`<div class="hx"><div class="sl" id="hsl">${CFG.hero.map((k,i)=>`<i class="${i?"":"on"}" style="background-image:url(img/${k}.jpg)"></i>`).join("")}</div><div class="dots" id="hdots">${CFG.hero.map((_,i)=>`<b class="${i?"":"on"}"></b>`).join("")}</div>
- <div class="in">${CFG.heroLogo===false?"":`<img class="lg" src="img/logo.png" alt="${esc(CFG.name)}">`}${CFG.showName?`<h1 class="d">${esc(CFG.name)}</h1>`:""}<p class="tg">${esc(CFG.tagline)}</p>
+ <div class="in">${CFG.heroLogo===false?"":`<img class="lg" src="img/logo.png" alt="${esc(CFG.name)}" style="${CFG.logoPlate?"background:#fff;border-radius:26px;padding:14px 18px;max-width:230px":""}">`}${CFG.showName?`<h1 class="d">${esc(CFG.name)}</h1>`:""}<p class="tg">${esc(CFG.tagline)}</p>
  <div class="tag"><span class="chip ${o[0]?"g":"c"}"><i></i>${o[1]}</span>${CFG.rating?`<span class="chip">★ ${CFG.rating} · ${CFG.nrev} avis</span>`:""}</div></div></div>
  ${cur?`<button class="big press" data-tab="order" style="width:calc(100% - 32px);text-align:left;display:block"><small>Ta commande ${esc(cur.num)}</small><b>${({new:"Envoyée, en attente",prep:"En préparation 👨‍🍳",ready:"Prête ! Tu peux passer 🎉"})[cur.st]||""}</b><small>Retrait à ${lab(cur.slot)}</small></button>`
  :`<div class="big"><b>${esc(CFG.hook.t)}</b><small>${esc(CFG.hook.s)}</small><div class="row"><button class="cta" data-tab="menu">${esc(CFG.hook.b)}</button></div></div>`}
