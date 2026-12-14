@@ -122,6 +122,8 @@ body.inbrief .acts{background:var(--card)}
 .snav{display:flex;justify-content:space-between;gap:8px;margin-top:12px}
 .snav button{border:0;background:#e7e1d7;border-radius:14px;min-height:48px;padding:0 14px;font:inherit;font-weight:700;font-size:14.5px;color:#4a453f;cursor:pointer}
 .snav .nx{background:var(--ink);color:#fff;flex:1;max-width:70%}
+.fol{margin:10px 0 4px;border:2px solid var(--acc)}.fol .dl{padding-left:18px;font-size:15px}.fol .dl li{margin:3px 0}
+.cp{margin-top:8px;width:100%;min-height:46px;border:0;border-radius:12px;background:var(--ink);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
@@ -167,7 +169,12 @@ const D=[
   ["On a déjà plein d'avis","Justement, l'avis n'est pas le but. Le but, c'est que vos clients reviennent plus souvent. Le bonus avis, on peut même le couper."],
   ["C'est cher","Un client qui revient toutes les 5 semaines, c'est une dizaine de coupes par an. Deux clients récupérés par mois et l'abonnement est payé."],
   ["Faut que j'en parle à l'équipe","Normal. Je vous laisse le lien, testez le jeu entre vous ce soir. Je repasse quand ?"],STOP],
- verif:["Le prénom du patron","S'ils ont déjà une carte de fidélité (papier ?)","Leur lien Planity et leur compte Instagram exacts"]},
+ verif:["Le prénom du patron","S'ils ont déjà une carte de fidélité (papier ?)","Leur lien Planity et leur compte Instagram exacts"],
+ suivi:{etat:"Intéressé",quand:"Vu le 14 déc. à 12h55",
+  dit:["Il est intéressé « au taquet » pour le salon","Il doit en parler à son associé avant de décider","Son associé aime négocier : il va discuter le prix","Il ouvre un snack fin janvier, et l'app l'intéresse beaucoup pour ce snack","Tu lui as laissé ton numéro"],
+  next:[["Ce soir","Si tu as son numéro, envoie-lui le SMS tout prêt plus bas, avec le lien de l'app. Sinon, c'est lui qui t'appelle : réponds vite"],["Jeudi 17 déc.","Pas de nouvelles ? Appelle le salon (06 85 04 08 66) ou repasse, et propose de montrer l'app à son associé (10 minutes)"],["Avant le RDV avec l'associé","Relis « La négo » ci-dessous et décide jusqu'où tu peux aller"],["Fin janvier","Le snack ouvre : l'app doit être prête pour l'ouverture, donc il faut signer début janvier"]],
+  nego:[["Ce que tu ne baisses pas","Les 59 € par mois. C'est ce qui te fait vivre, et si tu les baisses une fois, c'est pour toujours."],["Ta carte à jouer : les 2 apps","S'ils prennent le salon ET le snack, la 2e mise en place est moins chère (par exemple 690 € au lieu de 990 €). Il a l'impression de gagner, et toi tu signes deux clients."],["Si ça bloque encore","Le paiement en 3 fois au lieu de 2, ou le premier mois offert. Une seule concession, jamais deux."],["La phrase","« Je ne baisse pas le prix de l'app, mais si on fait le salon et le snack ensemble, je vous fais la deuxième à 690 €. »"]],
+  sms:"Salut, c'est Clément, je suis passé ce midi pour l'app de Barber Factory. Voilà le lien pour la montrer à ton associé : https://99sayso.github.io/pea-demo-x7/bf/ Je peux passer vous la présenter à tous les deux quand vous voulez, et on parle aussi de celle du snack. Bonne journée !"}},
 
 {id:"ag",nom:"L'Atelier Gourmand",heure:"13h35",col:"#2a2410",tag:"Tacos sur mesure & burgers · à côté du barber",
  adr:"8 av. Général de Gaulle, Albi",tel:"05 63 52 04 03",demo:BASE+"ag/",
@@ -311,12 +318,17 @@ let V="today",CUR=st.cur||null,STEP=st.step||0;
 function today(){
  return `<div class="card"><b>Avant de partir</b>${chk("b",BEFORE)}</div>
  <div class="h2">Ta journée, dans l'ordre</div>
- <div class="tl">${D.map(v=>{const r=st["r_"+v.id];return `<button class="tli" data-open="${v.id}">
+ <div class="tl">${D.map(v=>{const r=st["r_"+v.id]||(v.suivi&&v.suivi.etat);return `<button class="tli" data-open="${v.id}">
   <span class="tt">${v.heure}</span><span class="dot" style="background:${v.col}"></span>
   <span class="tb"><b>${esc(v.nom)}</b><small>${esc(v.tag)}</small><em>${v.memo.map(esc).join(" · ")}</em></span>
   <span class="ts">${r?`<i class="tag tg-done">${esc(r)}</i>`:`<i class="go">›</i>`}</span></button>`}).join("")}</div>
  <p class="note">Chaque fiche se lit en 6 étapes. L'étape 1 suffit si tu n'as que 30 secondes.</p>`}
 
+function suiviBox(v){const f=v.suivi;if(!f)return"";return `<div class="sbody fol"><h3>Le suivi · ${esc(f.etat)}</h3><p class="note" style="margin:-4px 0 8px">${esc(f.quand)}</p>
+  <b class="lb">Ce qu'il t'a dit</b><ul class="dl">${f.dit.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+  <b class="lb">La suite</b>${f.next.map((n,i)=>`<div class="row"><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join("")}
+  <b class="lb">La négo avec l'associé</b>${f.nego.map(n=>`<div class="row ${n[0]==="La phrase"?"":""}"><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join("")}
+  <b class="lb">Le SMS à lui envoyer ce soir</b><div class="say">${esc(f.sms)}</div><button class="cp" data-copy="${v.id}">Copier le message</button></div>`}
 function stepBody(v,s){
  if(s===0)return `<div class="big">${esc(v.une)}</div>
   ${v.avant.map(a=>`<div class="row ${a[0]==="Attention"?"warn":""}"><b>${esc(a[0])}</b><span>${esc(a[1])}</span></div>`).join("")}
@@ -339,13 +351,14 @@ function brief(){const v=D.find(x=>x.id===CUR);if(!v){CUR=null;return today()}
   <div class="t"><h2>${esc(v.nom)}</h2><span class="hr">${v.heure}</span></div><p>${esc(v.tag)}</p>
   <div class="memo">${v.memo.map((m,i)=>`<span><i>${i+1}</i>${esc(m)}</span>`).join("")}</div></div>
  <div class="acts"><a href="${maps(v.nom+", "+v.adr)}" target="_blank" rel="noopener">Itinéraire</a>${v.tel?`<a href="tel:${esc(v.tel.replace(/\s/g,""))}">Appeler</a>`:""}<a href="${v.demo}" target="_blank" rel="noopener">Ouvrir la démo</a></div>
+ ${suiviBox(v)}
  <div class="stps">${STEPS.map((n,i)=>`<button data-step="${i}" class="${i===STEP?"on":""}${i<STEP?" past":""}"><i>${i+1}</i>${n}</button>`).join("")}</div>
  <div class="sbody"><h3>${STEP+1}. ${STEPS[STEP]}</h3>${stepBody(v,STEP)}</div>
  <div class="snav">${STEP>0?`<button data-step="${STEP-1}">‹ ${STEPS[STEP-1]}</button>`:`<span></span>`}${STEP<5?`<button class="nx" data-step="${STEP+1}">${STEPS[STEP+1]} ›</button>`:`<button class="nx" data-back="1">Retour à ma journée</button>`}</div>`}
 
 function sign(){return `<div class="card"><b>Il dit oui : la marche à suivre</b><p class="note" style="margin-top:4px">Pareil pour tous les commerces.</p>${SIGN.map((s,i)=>`<div class="step"><div class="n">${i+1}</div><div class="c"><b>${esc(s[0])}</b><div class="do">${esc(s[1])}</div></div></div>`).join("")}</div>
  <div class="card"><b>Ce qu'il te faut une fois</b><ol class="plain" style="margin-top:8px"><li>Ajouter l'activité « création de sites et d'applications web » à ta micro-entreprise (guichet unique, gratuit).</li><li>Un logiciel de facturation relié à une plateforme agréée (devis, factures, relances).</li><li>Une adresse e-mail pro et un numéro à donner.</li><li>Un modèle de devis et des conditions générales (engagement, résiliation, données des clients).</li><li>Un compte bancaire séparé pour l'activité, c'est plus simple.</li></ol></div>`}
-function week(){const done=new Set(D.map(t=>t.id));return WEEK.SEMAINE.map(d=>`<div class="day"><h4>${esc(d.jour)} <small>· ${esc(d.zone)}</small></h4>${d.ids.map(id=>{const c=WEEK.C[id];if(!c)return"";const r=st["r_"+id];
+function week(){const done=new Set(D.map(t=>t.id));return WEEK.SEMAINE.map(d=>`<div class="day"><h4>${esc(d.jour)} <small>· ${esc(d.zone)}</small></h4>${d.ids.map(id=>{const c=WEEK.C[id];if(!c)return"";const r=st["r_"+id]||((D.find(x=>x.id===id)||{}).suivi||{}).etat;
  const tag=r?`<span class="tag tg-done">${esc(r)}</span>`:done.has(id)?`<span class="tag tg-ok">Fiche prête</span>`:`<span class="tag tg-todo">Fiche à venir</span>`;
  return `<div class="biz"><div class="t"><b>${esc(c.nom)}</b>${tag}</div><p style="color:var(--mut);font-size:13px;margin-top:0">${esc(c.tag)}</p><p>${esc(c.phrase)}</p><p style="margin-top:6px"><a href="${maps(c.nom+", "+c.adr)}" target="_blank" rel="noopener">Itinéraire</a>${c.tel?`<a href="tel:${esc(c.tel.replace(/\s/g,""))}">${esc(c.tel)}</a>`:""}</p></div>`}).join("")}</div>`).join("")}
 
@@ -361,6 +374,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  if(b.dataset.open)setCur(b.dataset.open,0);
  if(b.dataset.step!==undefined){STEP=+b.dataset.step;st.step=STEP;save();render();scrollTo(0,0)}
  if(b.dataset.back){CUR=null;st.cur=null;save();render();scrollTo(0,0)}
+ if(b.dataset.copy){const v=D.find(x=>x.id===b.dataset.copy);try{navigator.clipboard.writeText(v.suivi.sms);b.textContent="Copié"}catch(e){}}
  if(b.dataset.res){const[id,r]=b.dataset.res.split("|");st["r_"+id]=st["r_"+id]===r?null:r;save();render()}});
 document.addEventListener("change",e=>{const k=e.target.dataset.k;if(k){st[k]=e.target.checked;save();e.target.closest("label").classList.toggle("done",e.target.checked)}});
 document.addEventListener("input",e=>{const n=e.target.dataset.note;if(n){st["n_"+n]=e.target.value;save()}});
