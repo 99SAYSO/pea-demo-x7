@@ -183,7 +183,7 @@ h2.t{font-size:38px;line-height:1}.sub{color:var(--mut);font-size:14px;margin-to
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const eur=n=>(Math.round(n*100)/100).toFixed(2).replace(".",",")+" €";
+const eur=n=>CFG.noPrice?"":(Math.round(n*100)/100).toFixed(2).replace(".",",")+" €";
 const rid=n=>Array.from({length:n},()=>"0123456789"[Math.random()*10|0]).join("");
 const today=()=>new Date().toISOString().slice(0,10);
 const load=(k,d)=>{try{return Object.assign(d,JSON.parse(localStorage.getItem(k)||"{}"))}catch(e){return d}};
@@ -214,8 +214,8 @@ const myStamps=()=>{const c=R.clients["c_"+U.id];return c&&typeof c.s==="number"
 function openNow(){const d=new Date(),x=d.getHours()+d.getMinutes()/60,hs=CFG.hours[d.getDay()]||[];for(const h of hs)if(x>=h[0]&&x<h[1])return[1,`Ouvert · jusqu'à ${fh(h[1])}`];
  for(const h of hs)if(x<h[0])return[0,`Fermé · ouvre à ${fh(h[0])}`];for(let i=1;i<8;i++){const dd=new Date(d);dd.setDate(d.getDate()+i);const h=CFG.hours[dd.getDay()];if(h&&h.length)return[0,`Fermé · ouvre ${i===1?"demain":dd.toLocaleDateString("fr-FR",{weekday:"long"})} ${fh(h[0][0])}`]}return[0,"Fermé"]}
 function fh(h){const m=Math.round(h%1*60);return Math.floor(h)+"h"+(m?String(m).padStart(2,"0"):"")}
-function slots(){const out=[],now=new Date();for(let day=0;day<2&&out.length<10;day++){const d=new Date(now);d.setDate(now.getDate()+day);d.setSeconds(0,0);for(const h of CFG.hours[d.getDay()]||[]){for(let t=h[0];t<h[1]-.01;t+=.25){const s=new Date(d);s.setHours(Math.floor(t),Math.round(t%1*60));if(s-now>CFG.prep*6e4)out.push(s.getTime())}}}return out.slice(0,10)}
-const lab=t=>{const d=new Date(t),td=new Date();return(d.toDateString()===td.toDateString()?"":"Demain ")+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})};
+function slots(){if(CFG.days){const out=[],now=new Date();const ds=[];for(let i=0;i<(CFG.days.n||4);i++){const d=new Date(now);d.setDate(now.getDate()+i);ds.push(d.toISOString().slice(0,10))}(CFG.days.extra||[]).forEach(x=>{if(!ds.includes(x))ds.push(x)});ds.sort();for(const dd of ds)for(const h of CFG.days.times){const [Y,M,D]=dd.split("-").map(Number);const s=new Date(Y,M-1,D,Math.floor(h),Math.round(h%1*60));if(s-now>CFG.prep*6e4)out.push(s.getTime())}return out.slice(0,20)}const out=[],now=new Date();for(let day=0;day<2&&out.length<10;day++){const d=new Date(now);d.setDate(now.getDate()+day);d.setSeconds(0,0);for(const h of CFG.hours[d.getDay()]||[]){for(let t=h[0];t<h[1]-.01;t+=.25){const s=new Date(d);s.setHours(Math.floor(t),Math.round(t%1*60));if(s-now>CFG.prep*6e4)out.push(s.getTime())}}}return out.slice(0,10)}
+const lab=t=>{const d=new Date(t),td=new Date(),tm=new Date(Date.now()+864e5);const h=d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});if(d.toDateString()===td.toDateString())return(CFG.days?"Aujourd'hui ":"")+h;if(d.toDateString()===tm.toDateString())return"Demain "+h;return d.toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"}).replace(".","")+" · "+h};
 /* install */
 const INST={evt:null,standalone:()=>{try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}},ios:/iPhone|iPad|iPod/.test(navigator.userAgent),
  open(){let b;if(this.evt)b=`<button class="cta" data-instgo="1">Ajouter à l'écran d'accueil</button>`;else if(this.ios)b=`<p style="margin-top:14px">1. Touche <b>Partager</b> ⬆︎ en bas<br>2. <b>Sur l'écran d'accueil</b><br>3. <b>Ajouter</b></p>`;else b=`<p style="margin-top:14px">Menu <b>⋮</b> en haut à droite, puis <b>Installer l'application</b>.</p>`;
@@ -225,7 +225,7 @@ const ph=(i,cls="ph")=>i.img?`<div class="${cls}" style="background-image:url(im
 /* ---------- HOME ---------- */
 function home(){const o=openNow(),cur=curOrder();
  return`<div class="hx"><div class="sl" id="hsl">${CFG.hero.map((k,i)=>`<i class="${i?"":"on"}" style="background-image:url(img/${k}.jpg)"></i>`).join("")}</div><div class="dots" id="hdots">${CFG.hero.map((_,i)=>`<b class="${i?"":"on"}"></b>`).join("")}</div>
- <div class="in"><img class="lg" src="img/logo.png" alt="${esc(CFG.name)}">${CFG.showName?`<h1 class="d">${esc(CFG.name)}</h1>`:""}<p class="tg">${esc(CFG.tagline)}</p>
+ <div class="in">${CFG.heroLogo===false?"":`<img class="lg" src="img/logo.png" alt="${esc(CFG.name)}">`}${CFG.showName?`<h1 class="d">${esc(CFG.name)}</h1>`:""}<p class="tg">${esc(CFG.tagline)}</p>
  <div class="tag"><span class="chip ${o[0]?"g":"c"}"><i></i>${o[1]}</span>${CFG.rating?`<span class="chip">★ ${CFG.rating} · ${CFG.nrev} avis</span>`:""}</div></div></div>
  ${cur?`<button class="big press" data-tab="order" style="width:calc(100% - 32px);text-align:left;display:block"><small>Ta commande ${esc(cur.num)}</small><b>${({new:"Envoyée, en attente",prep:"En préparation 👨‍🍳",ready:"Prête ! Tu peux passer 🎉"})[cur.st]||""}</b><small>Retrait à ${lab(cur.slot)}</small></button>`
  :`<div class="big"><b>${esc(CFG.hook.t)}</b><small>${esc(CFG.hook.s)}</small><div class="row"><button class="cta" data-tab="menu">${esc(CFG.hook.b)}</button></div></div>`}
@@ -247,27 +247,27 @@ let HS=0;setInterval(()=>{const sl=$$("#hsl i");if(sl.length<2||U.tab!=="home")r
 function menu(){const q=id=>U.cart.filter(c=>c.id===id).reduce((a,c)=>a+c.q,0);
  return`<div class="cats" id="cats">${CFG.cats.map((c,i)=>`<button class="${i?"":"on"}" data-cat="${c.id}">${c.e} ${esc(c.n)}</button>`).join("")}</div>
  ${CFG.cats.map(c=>`<h3 class="mh d" id="cat-${c.id}">${esc(c.n)}</h3>${c.s?`<p class="sub" style="margin:-6px 20px 10px">${esc(c.s)}</p>`:""}${CFG.items.filter(i=>i.c===c.id).map(i=>{const so=R.so.includes(i.id),n=q(i.id);
-  return`<button class="it press ${so?"so":""}" data-open="${i.id}">${ph(i)}${n?`<span class="q">${n}</span>`:""}<div><b>${esc(i.n)}${i.tag?`<span class="badge">${esc(i.tag)}</span>`:""}${so?`<span class="badge" style="background:#888;color:#fff">Épuisé</span>`:""}</b><small>${esc(i.d||"")}</small><span class="p">${i.opts?"dès ":""}${eur(i.p)}</span></div><span class="add" data-add="${i.id}">+</span></button>`}).join("")}`).join("")}`}
+  return`<button class="it press ${so?"so":""}" data-open="${i.id}">${ph(i)}${n?`<span class="q">${n}</span>`:""}<div><b>${esc(i.n)}${i.tag?`<span class="badge">${esc(i.tag)}</span>`:""}${so?`<span class="badge" style="background:#888;color:#fff">Épuisé</span>`:""}</b><small>${esc(i.d||"")}</small><span class="p">${CFG.noPrice?(i.sub||""):(i.opts?"dès ":"")+eur(i.p)}</span></div><span class="add" data-add="${i.id}">+</span></button>`}).join("")}`).join("")}`}
 function openItem(id){const i=IT(id);if(R.so.includes(id)){toast("×","Épuisé pour aujourd'hui","");return}
  const sel={};(i.opts||[]).forEach((o,k)=>sel[k]=o.multi?[]:0);openItem.st={id,sel,q:1};
  const draw=()=>{const s=openItem.st;let p=i.p;(i.opts||[]).forEach((o,k)=>{if(!o.multi&&o.l[s.sel[k]].p)p=o.l[s.sel[k]].p;if(o.multi)s.sel[k].forEach(x=>p+=o.l[x].p||0)});s.price=p;
   openSheet(`<span class="grab"></span><div class="shb">${i.img?`<div class="hero2" style="background-image:url(img/${i.img}.jpg)"></div>`:`<div class="hero2" style="background:${i.bg||"var(--soft)"}">${i.e||""}</div>`}<h3 class="d">${esc(i.n)}</h3><p>${esc(i.d||"")}</p>
   <div class="opt">${(i.opts||[]).map((o,k)=>`<h4><span>${esc(o.n)}</span><span>${o.multi?(o.max?"jusqu'à "+o.max:"au choix"):"1 choix"}</span></h4><div class="ch">${o.l.map((x,j)=>`<button class="${(o.multi?s.sel[k].includes(j):s.sel[k]===j)?"on":""}" data-opt="${k}:${j}">${esc(x.n)}${x.p&&o.multi?" +"+eur(x.p):x.p?" · "+eur(x.p):""}</button>`).join("")}</div>`).join("")}</div>
   <div class="qty"><button data-q="-1">−</button><b>${s.q}</b><button data-q="1">+</button></div>
-  <button class="cta press" data-addcfg="1">Ajouter · ${eur(p*s.q)}</button></div>`)};openItem.draw=draw;draw()}
+  <button class="cta press" data-addcfg="1">Ajouter${CFG.noPrice?" au panier":" · "+eur(p*s.q)}</button></div>`)};openItem.draw=draw;draw()}
 function addCart(id,opts,price,q=1){const i=IT(id);const key=id+"|"+(opts||[]).join(",");const ex=U.cart.find(c=>c.k===key);if(ex)ex.q+=q;else U.cart.push({k:key,id,n:i.n,o:opts||[],p:price??i.p,q});saveU();cartbar(true);ding();buzz(30);
  if(U.tab==="menu"){const el=$("#s-menu"),sc=el.scrollTop;el.innerHTML=menu();el.scrollTop=sc;bindCats()}}
-function cartbar(b){const n=U.cart.reduce((a,c)=>a+c.q,0),t=U.cart.reduce((a,c)=>a+c.q*c.p,0);const el=$("#cartbar");el.classList.toggle("on",n>0&&U.mode==="client"&&U.tab!=="order");$("#cbn").textContent=`${n} article${n>1?"s":""} · ${eur(t)}`;$("#cbs").textContent=`Prêt en ${CFG.prep} min, à emporter`;if(b){el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump")}}
+function cartbar(b){const n=U.cart.reduce((a,c)=>a+c.q,0),t=U.cart.reduce((a,c)=>a+c.q*c.p,0);const el=$("#cartbar");el.classList.toggle("on",n>0&&U.mode==="client"&&U.tab!=="order");$("#cbn").textContent=`${n} article${n>1?"s":""}${CFG.noPrice?"":" · "+eur(t)}`;$("#cbs").textContent=CFG.days?"Retrait le jour que tu choisis":`Prêt en ${CFG.prep} min, à emporter`;if(b){el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump")}}
 function bindCats(){const el=$("#s-menu");const hs=[...el.querySelectorAll(".mh")];el.onscroll=()=>{if(bindCats.lock)return;let cur=hs[0];hs.forEach(h=>{if(h.offsetTop-150<el.scrollTop)cur=h});const id=cur&&cur.id.slice(4);$$("#cats button").forEach(b=>{const on=b.dataset.cat===id;if(on&&!b.classList.contains("on")){const c=$("#cats");c.scrollTo({left:b.offsetLeft-20,behavior:"smooth"})}b.classList.toggle("on",on)});tabsMini(el)}}
 /* ---------- CART / ORDER ---------- */
 function curOrder(){return U.cur?R.orders.find(o=>o.id===U.cur)||null:null}
 function cartSheet(){const t=U.cart.reduce((a,c)=>a+c.q*c.p,0),sl=slots();cartSheet.slot=cartSheet.slot&&sl.includes(cartSheet.slot)?cartSheet.slot:sl[0];
  openSheet(`<span class="grab"></span><div class="shb"><h3 class="d">Ton panier</h3><p>À emporter, tu passes juste récupérer.</p>
  <div style="margin-top:12px">${U.cart.map((c,k)=>`<div class="cl"><div><b>${esc(c.n)}</b><small>${esc(c.o.join(", "))}</small></div><div class="qb" style="margin-left:auto"><button data-cq="${k}:-1">−</button><b>${c.q}</b><button data-cq="${k}:1">+</button></div><span class="pr" style="margin-left:10px;min-width:64px;text-align:right">${eur(c.p*c.q)}</span></div>`).join("")}</div>
- <div class="opt"><h4><span>Heure de retrait</span><span>prêt en ${CFG.prep} min</span></h4><div class="slots">${sl.length?sl.map(s=>`<button class="${s===cartSheet.slot?"on":""}" data-slot="${s}">${lab(s)}</button>`).join(""):`<span class="sub">Fermé pour le moment : ta commande sera pour la prochaine ouverture.</span>`}</div></div>
+ <div class="opt"><h4><span>${CFG.days?"Jour de retrait":"Heure de retrait"}</span><span>${CFG.days?esc(CFG.days.note||""):"prêt en "+CFG.prep+" min"}</span></h4><div class="slots">${sl.length?sl.map(s=>`<button class="${s===cartSheet.slot?"on":""}" data-slot="${s}">${lab(s)}</button>`).join(""):`<span class="sub">Fermé pour le moment : ta commande sera pour la prochaine ouverture.</span>`}</div></div>
  <input id="nm" placeholder="Ton prénom" maxlength="20" value="${esc(U.name)}"><textarea id="nt" rows="2" placeholder="Une précision ? (sans oignons…)"></textarea>
- <div class="tot"><span>Total</span><span>${eur(t)}</span></div><button class="cta press" data-send="1" ${sl.length?"":"disabled"}>Envoyer ma commande</button>
- <p style="text-align:center;font-size:12px;margin-top:8px">Paiement sur place au retrait</p></div>`)}
+ ${CFG.noPrice?"":`<div class="tot"><span>Total</span><span>${eur(t)}</span></div>`}<button class="cta press" data-send="1" ${sl.length?"":"disabled"}>Envoyer ma commande</button>
+ <p style="text-align:center;font-size:12px;margin-top:8px">${CFG.noPrice?"Prix et paiement en boutique, au retrait":"Paiement sur place au retrait"}</p></div>`)}
 function send(){const nm=($("#nm").value||"").trim();if(!nm){$("#nm").focus();$("#nm").style.boxShadow="inset 0 0 0 2px #ef4444";return}U.name=nm.slice(0,20);
  const id="o"+U.id+Date.now().toString(36),num="#"+(100+((Date.now()/1000|0)%900));const t=U.cart.reduce((a,c)=>a+c.q*c.p,0);
  put("orders",id,{num,c:U.id,n:U.name,it:U.cart.map(c=>`${c.q}× ${c.n}${c.o.length?" ("+c.o.join(", ")+")":""}`),tot:Math.round(t*100)/100,slot:cartSheet.slot,note:($("#nt").value||"").slice(0,120),st:"new",t:Date.now()});
@@ -276,9 +276,9 @@ function order(){const o=curOrder();const steps=[["new","Envoyée"],["prep","En 
  const past=R.orders.filter(x=>x.c===U.id&&x.id!==U.cur).sort((a,b)=>b.t-a.t).slice(0,3);
  return`<div class="pad"><h2 class="t d">Commande</h2><p class="sub">Commande, viens chercher, c'est prêt.</p></div>
  ${o?`<div class="trk ${o.st==="ready"?"ready":""}"><div class="hd"><b>${o.st==="ready"?"C'est prêt !":"Suivi en direct"}</b><span class="num">${esc(o.num)}</span></div>
-  <div class="big2 d">${o.st==="ready"?"Passe la prendre 🎉":lab(o.slot)}</div><small style="opacity:.75">${o.st==="ready"?"Donne ton prénom au comptoir : "+esc(o.n):"Heure de retrait prévue"}</small>
+  <div class="big2 d" style="${CFG.days?"font-size:30px":""}">${o.st==="ready"?"Passe la prendre 🎉":lab(o.slot)}</div><small style="opacity:.75">${o.st==="ready"?"Donne ton prénom au comptoir : "+esc(o.n):"Heure de retrait prévue"}</small>
   <div class="st3">${steps.map((s,i)=>`<div class="${i<=k?"on":""} ${i===k&&o.st!=="ready"?"cur":""}"><i><b></b></i>${s[1]}</div>`).join("")}</div>
-  ${o.it.map(x=>`<div class="ln"><span>${esc(x)}</span></div>`).join("")}<div class="ln"><b>Total</b><b>${eur(o.tot)}</b></div>
+  ${o.it.map(x=>`<div class="ln"><span>${esc(x)}</span></div>`).join("")}${CFG.noPrice?"":`<div class="ln"><b>Total</b><b>${eur(o.tot)}</b></div>`}
   ${o.st==="ready"?`<button class="cta gh" style="width:100%;margin-top:12px" data-done="1">Récupérée, merci !</button>`:""}</div>`
  :`<div class="empty" style="margin-top:18px">Aucune commande en cours.<br><br><button class="cta" data-tab="menu">Voir la carte</button></div>`}
  ${U.cart.length?`<div style="padding:16px 20px 0"><button class="cta press" style="width:100%" data-cart="1">Finir mon panier (${U.cart.reduce((a,c)=>a+c.q,0)})</button></div>`:""}
@@ -295,7 +295,7 @@ function card(){const st=myStamps(),N=CFG.loy.n;
 function pOrders(){const td=R.orders.filter(o=>new Date(o.t).toDateString()===new Date().toDateString());const act=R.orders.filter(o=>o.st!=="done").sort((a,b)=>a.slot-b.slot);
  const ca=td.reduce((a,o)=>a+(o.tot||0),0);
  return`<div class="pad"><h2 class="t d">Commandes</h2><p class="sub">${new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})} · en direct</p></div>
- <div class="kp"><div class="hl"><small>En cours</small><b>${act.length}</b></div><div><small>Aujourd'hui</small><b>${td.length}</b></div><div><small>Chiffre via l'app</small><b>${eur(ca).replace(",00","")}</b></div><div><small>Panier moyen</small><b>${td.length?eur(ca/td.length).replace(",00",""):"–"}</b></div></div>
+ <div class="kp"><div class="hl"><small>En cours</small><b>${act.length}</b></div><div><small>Aujourd'hui</small><b>${td.length}</b></div>${CFG.noPrice?`<div><small>Retraits demain</small><b>${act.filter(o=>new Date(o.slot).getDate()===new Date(Date.now()+864e5).getDate()).length}</b></div><div><small>Articles réservés</small><b>${act.reduce((a,o)=>a+o.it.length,0)}</b></div>`:`<div><small>Chiffre via l'app</small><b>${eur(ca).replace(",00","")}</b></div><div><small>Panier moyen</small><b>${td.length?eur(ca/td.length).replace(",00",""):"–"}</b></div>`}</div>
  <div class="sec"><h3 class="d">À préparer</h3><small>par heure de retrait</small></div>
  ${act.length?act.map(o=>`<div class="oc ${o.st==="new"?"nw":""}"><div class="hd"><b>${esc(o.num)} · ${esc(o.n)}</b><span>${lab(o.slot)}</span></div><ul>${o.it.map(x=>`<li><b>${esc(x)}</b></li>`).join("")}${o.note?`<li>📝 ${esc(o.note)}</li>`:""}</ul>
   <div class="r">${o.st==="new"?`<button class="btn" data-st="${o.id}:prep">Accepter · lancer</button>`:o.st==="prep"?`<button class="btn" data-st="${o.id}:ready">C'est prêt ✓</button>`:`<button class="btn gh" data-st="${o.id}:done">Récupérée</button>`}<span style="margin-left:auto;font-weight:800;align-self:center">${eur(o.tot)}</span></div></div>`).join("")
