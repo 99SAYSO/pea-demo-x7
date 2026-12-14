@@ -145,61 +145,6 @@ const REFL=["Je vais réfléchir","Bien sûr. Qu'est-ce qui vous fait hésiter ?
 const STOP=["Et si j'arrête ?","Vous arrêtez l'abonnement, c'est tout. Pas de frais cachés."];
 
 const D=[
-{id:"bf",nom:"Barber Factory",heure:"12h55",col:"#16304f",tag:"Barber shop · ton rendez-vous coupe",
- adr:"5 av. Général de Gaulle, Albi",tel:"06 85 04 08 66",demo:BASE+"bf/",
- memo:["Ils reviennent","Le jeu","Planity reste"],
- une:"Une app à leur nom qui fait revenir les clients toutes les 5 semaines, avec un jeu où on gagne une coupe.",
- avant:[["Tu viens en client","Fais ta coupe tranquille et discute avec ton barbier. Le pitch, c'est après avoir payé."],
-  ["À qui parler","Au patron. Pendant la coupe, demande simplement « c'est vous le patron ? » ou « c'est qui le gérant ? »."],
-  ["Le bon moment","Après le paiement, si personne n'attend. Si le salon est plein : laisse le lien et propose de repasser."],
-  ["Dans ta main","L'app ouverte sur l'accueil, côté Client. L'icône Barber Factory déjà sur ton écran d'accueil."],
-  ["Attention","Le bonus « un avis Google pour rejouer » : présente-le comme une option qu'il peut couper. Google interdit les cadeaux contre un avis, il peut perdre sa fiche."]],
- bref:[["Adresse","5 av. Général de Gaulle. L'Atelier Gourmand est au 8, juste à côté"],["L'équipe","Yanis, Morgan, Otmane, Hadj et François (vus sur Instagram). Le patron : à découvrir"],["Note Google","5,0 sur 517 avis. Ils sont déjà au top en avis"],["Rendez-vous","Sur Planity. Ne le critique pas, l'app vient en plus"],["Tarifs","Classique 15 à 30 €, prestige 25 à 45 €"],["Horaires","Lundi et samedi 10h–19h, mardi au vendredi 10h–20h, fermé le dimanche"]],
- probleme:"Planity remplit l'agenda, mais rien ne fait revenir un client qui n'a pas réservé depuis deux mois. Et s'ils ont une carte de fidélité, elle est en papier.",
- ecoute:"Les clients qui disparaissent, la carte papier oubliée, les creux en semaine.",
- speech:[
-  ["Pendant la coupe","Pour briser la glace",["Ça fait longtemps que le salon est ouvert ?","517 avis à 5 étoiles, c'est énorme. C'est quoi votre secret ?"],"Laisse-le parler, c'est son salon. Ne parle pas encore de l'app."],
-  ["L'accroche","Au patron, après avoir payé",["Je m'appelle Clément, j'habite à Albi et je crée des applis pour les commerces d'ici. Je me suis permis de vous en faire une, à l'effigie du salon. Je vous la montre en une minute ?"],"Téléphone ouvert, le logo bien visible."],
-  ["Une question, puis tu écoutes","30 secondes",["Un client qui ne revient pas pendant deux mois, vous le relancez, ou il est perdu ?"],"Écoute. Ce qu'il te dit devient ton argument."],
-  ["La démo : c'est lui le client","1 minute 30",["Scannez ce code : vous êtes le client. Votre prochain rendez-vous Planity s'affiche ici, avec le compte à rebours.","Et là, le jeu : 25 points et la coupe est offerte. Essayez, c'est très dur."],"Il joue sur SON téléphone. Puis tu passes en mode Barbier (bouton en haut) : onglet Relances, les clients pas revenus depuis 35 jours, un SMS en un geste.",true],
-  ["C'est pas l'App Store","20 secondes",["Rien à télécharger : vos clients scannent le code au miroir ou à la caisse, et l'app s'ajoute sur leur écran avec votre logo. Planity, vous le gardez, l'app vient en plus."],"Montre l'icône Barber Factory sur ton écran d'accueil."],
-  ["Le prix","15 secondes",PRIX,PRIXDO],
-  ["La conclusion","",["Deux clients qui reviennent par mois et c'est remboursé. On la met en route pour janvier ?"],"S'il hésite : « Je vous laisse le lien, montrez-la à l'équipe. Je repasse jeudi ? »"]],
- obj:[["On a déjà Planity","Gardez-le, c'est très bien pour les rendez-vous. L'app fait ce que Planity ne fait pas : la carte de fidélité, le jeu, et relancer ceux qui ne reviennent plus."],
-  ["On a déjà plein d'avis","Justement, l'avis n'est pas le but. Le but, c'est que vos clients reviennent plus souvent. Le bonus avis, on peut même le couper."],
-  ["C'est cher","Un client qui revient toutes les 5 semaines, c'est une dizaine de coupes par an. Deux clients récupérés par mois et l'abonnement est payé."],
-  ["Faut que j'en parle à l'équipe","Normal. Je vous laisse le lien, testez le jeu entre vous ce soir. Je repasse quand ?"],STOP],
- verif:["Le prénom du patron","S'ils ont déjà une carte de fidélité (papier ?)","Leur lien Planity et leur compte Instagram exacts"],
- suivi:{etat:"Intéressé",quand:"Vu le 14 déc. à 12h55",
-  dit:["Il est intéressé « au taquet » pour le salon","Il doit en parler à son associé avant de décider","Son associé aime négocier : il va discuter le prix","Il ouvre un snack fin janvier, et l'app l'intéresse beaucoup pour ce snack","Tu lui as laissé ton numéro"],
-  next:[["Ce soir","Si tu as son numéro, envoie-lui le SMS tout prêt plus bas, avec le lien de l'app. Sinon, c'est lui qui t'appelle : réponds vite"],["Jeudi 17 déc.","Pas de nouvelles ? Appelle le salon (06 85 04 08 66) ou repasse, et propose de montrer l'app à son associé (10 minutes)"],["Avant le RDV avec l'associé","Relis « La négo » ci-dessous et décide jusqu'où tu peux aller"],["Fin janvier","Le snack ouvre : l'app doit être prête pour l'ouverture, donc il faut signer début janvier"]],
-  nego:[["Ce que tu ne baisses pas","Les 59 € par mois. C'est ce qui te fait vivre, et si tu les baisses une fois, c'est pour toujours."],["Ta carte à jouer : les 2 apps","S'ils prennent le salon ET le snack, la 2e mise en place est moins chère (par exemple 690 € au lieu de 990 €). Il a l'impression de gagner, et toi tu signes deux clients."],["Si ça bloque encore","Le paiement en 3 fois au lieu de 2, ou le premier mois offert. Une seule concession, jamais deux."],["La phrase","« Je ne baisse pas le prix de l'app, mais si on fait le salon et le snack ensemble, je vous fais la deuxième à 690 €. »"]],
-  sms:"Salut, c'est Clément, je suis passé ce midi pour l'app de Barber Factory. Voilà le lien pour la montrer à ton associé : https://99sayso.github.io/pea-demo-x7/bf/ Je peux passer vous la présenter à tous les deux quand vous voulez, et on parle aussi de celle du snack. Bonne journée !"}},
-
-{id:"pizzadoc",nom:"Pizza d'Oc",heure:"18h00",col:"#3d4a14",tag:"Pizzas artisanales · pâte maison",
- adr:"101 bd Valmy, Albi",tel:"05 63 43 07 62",demo:BASE+"pizzadoc/",
- memo:["Pizza du mois","Les 3 tailles","Sans Uber"],
- une:"Les clients commandent en direct sur son app, sans Uber ni Deliveroo, et gagnent une pizza à la 10e.",
- avant:[["À qui parler","Au patron, le pizzaïolo."],
-  ["Le bon moment","18h, avant l'ouverture du soir (18h30). S'il prépare le service, sois rapide ou propose de repasser."],
-  ["Dans ta main","L'app ouverte sur l'accueil."],
-  ["Attention","Ils ont déjà un site (pizzadocalbi.fr) : ne dis pas qu'ils n'ont rien. L'app, c'est la commande directe et la fidélité."]],
- bref:[["Adresse","101 bd Valmy"],["Ce qu'ils font","Pâte maison, une pizza originale chaque mois. Décembre : Saint-Jacques et persillade (11, 15 ou 25 €)"],["Tailles","26, 33 et 48 cm"],["Le midi","Formule panipizz + boisson à 7 €"],["Commandes","Téléphone, Deliveroo et Uber Eats"],["Horaires","Midi 11h30–13h30, soir 18h30–21h30. Fermé le samedi (à vérifier)"]],
- probleme:"Chaque commande Uber ou Deliveroo lui coûte une commission, et ses habitués appellent pendant le rush.",
- ecoute:"Combien de commandes passent par Uber et Deliveroo, et la commission qu'ils prennent.",
- speech:[
-  ["L'accroche","10 secondes",[ACCROCHE],"Téléphone ouvert sur l'accueil."],
-  ["Une question, puis tu écoutes","30 secondes",["Vous avez beaucoup de commandes par Uber et Deliveroo ?"],"Écoute : la commission, c'est son vrai problème."],
-  ["La démo : c'est lui le client","1 minute 30",["Scannez ce code : prenez la pizza du mois. Regardez, en 48 cm elle grandit à l'écran.","Votre commande arrive ici. « Enfourner », puis « Sortie du four » : le client est prévenu."],"Il commande sur SON téléphone. Toi, tu touches « Côté four » en haut : la boîte arrive.",true],
-  ["C'est pas l'App Store","20 secondes",STORE,"Montre l'icône Pizza d'Oc sur ton écran d'accueil."],
-  ["La carte de fidélité","15 secondes",["10 pizzas, et une 33 cm est offerte. C'est ce qui fait revenir sur votre app plutôt que sur Uber."],""],
-  ["Le prix","15 secondes",PRIX,PRIXDO],
-  ["La conclusion","",["Chaque commande qui passe par l'app au lieu d'Uber, c'est de la commission en moins. On la lance ?"],"S'il hésite : « Je vous laisse le lien, testez-la ce soir. Je repasse jeudi ? »"]],
- obj:[["J'ai déjà Uber et Deliveroo","Gardez-les pour la livraison. L'app, c'est pour vos habitués qui viennent chercher : zéro commission, et ils reviennent grâce à la carte."],
-  ["J'ai déjà un site","Votre site présente la pizzeria. L'app, elle, prend la commande et fait revenir : elle est sur l'écran du client, avec votre logo."],
-  ["C'est cher","Quelques commandes par semaine qui passent par l'app au lieu d'Uber, et la commission économisée paie l'abonnement."],REFL,STOP],
- verif:["Le jour de fermeture (samedi ?)","La part des commandes Uber et Deliveroo","Le prénom du patron"]},
-
 {id:"pilou",nom:"Pilou",heure:"Mar. 8h30",col:"#5a2a22",tag:"Boulangerie · pâtisserie artisanale",
  adr:"2 rue François Arago, Albi",tel:"05 63 34 73 17",demo:BASE+"pilou/",
  memo:["Bûche réservée","La liste du 24","Les galettes"],
@@ -272,6 +217,30 @@ const D=[
   ["C'est cher","Chaque commande qui passe par l'app au lieu de Deliveroo, c'est la commission que vous gardez. Quelques pizzas par semaine et c'est payé."],REFL,STOP],
  verif:["Les prix au comptoir","Les horaires et le jour de fermeture","Le prénom du chef"]},
 
+{id:"pizzadoc",nom:"Pizza d'Oc",heure:"Mar. 18h00",col:"#3d4a14",tag:"Pizzas artisanales · pâte maison",
+ adr:"101 bd Valmy, Albi",tel:"05 63 43 07 62",demo:BASE+"pizzadoc/",
+ memo:["Pizza du mois","Les 3 tailles","Sans Uber"],
+ une:"Les clients commandent en direct sur son app, sans Uber ni Deliveroo, et gagnent une pizza à la 10e.",
+ avant:[["À qui parler","Au patron, le pizzaïolo."],
+  ["Le bon moment","Mardi 18h, juste après le Milano (10 minutes à pied), avant l'ouverture de 18h30. S'il prépare le service, sois rapide ou propose de repasser."],
+  ["Dans ta main","L'app ouverte sur l'accueil."],
+  ["Attention","Ils ont déjà un site (pizzadocalbi.fr) : ne dis pas qu'ils n'ont rien. L'app, c'est la commande directe et la fidélité."]],
+ bref:[["Adresse","101 bd Valmy"],["Ce qu'ils font","Pâte maison, une pizza originale chaque mois. Décembre : Saint-Jacques et persillade (11, 15 ou 25 €)"],["Tailles","26, 33 et 48 cm"],["Le midi","Formule panipizz + boisson à 7 €"],["Commandes","Téléphone, Deliveroo et Uber Eats"],["Horaires","Midi 11h30–13h30, soir 18h30–21h30. Fermé le samedi (à vérifier)"]],
+ probleme:"Chaque commande Uber ou Deliveroo lui coûte une commission, et ses habitués appellent pendant le rush.",
+ ecoute:"Combien de commandes passent par Uber et Deliveroo, et la commission qu'ils prennent.",
+ speech:[
+  ["L'accroche","10 secondes",[ACCROCHE],"Téléphone ouvert sur l'accueil."],
+  ["Une question, puis tu écoutes","30 secondes",["Vous avez beaucoup de commandes par Uber et Deliveroo ?"],"Écoute : la commission, c'est son vrai problème."],
+  ["La démo : c'est lui le client","1 minute 30",["Scannez ce code : prenez la pizza du mois. Regardez, en 48 cm elle grandit à l'écran.","Votre commande arrive ici. « Enfourner », puis « Sortie du four » : le client est prévenu."],"Il commande sur SON téléphone. Toi, tu touches « Côté four » en haut : la boîte arrive.",true],
+  ["C'est pas l'App Store","20 secondes",STORE,"Montre l'icône Pizza d'Oc sur ton écran d'accueil."],
+  ["La carte de fidélité","15 secondes",["10 pizzas, et une 33 cm est offerte. C'est ce qui fait revenir sur votre app plutôt que sur Uber."],""],
+  ["Le prix","15 secondes",PRIX,PRIXDO],
+  ["La conclusion","",["Chaque commande qui passe par l'app au lieu d'Uber, c'est de la commission en moins. On la lance ?"],"S'il hésite : « Je vous laisse le lien, testez-la ce soir. Je repasse jeudi ? »"]],
+ obj:[["J'ai déjà Uber et Deliveroo","Gardez-les pour la livraison. L'app, c'est pour vos habitués qui viennent chercher : zéro commission, et ils reviennent grâce à la carte."],
+  ["J'ai déjà un site","Votre site présente la pizzeria. L'app, elle, prend la commande et fait revenir : elle est sur l'écran du client, avec votre logo."],
+  ["C'est cher","Quelques commandes par semaine qui passent par l'app au lieu d'Uber, et la commission économisée paie l'abonnement."],REFL,STOP],
+ verif:["Le jour de fermeture (samedi ?)","La part des commandes Uber et Deliveroo","Le prénom du patron"]},
+
 {id:"ag",nom:"L'Atelier Gourmand",heure:"Mer. 13h30",col:"#2a2410",tag:"Tacos sur mesure & burgers · à côté du barber",
  adr:"8 av. Général de Gaulle, Albi",tel:"05 63 52 04 03",demo:BASE+"ag/",
  memo:["Compose","Prêt à l'arrivée","Zéro commission"],
@@ -299,7 +268,38 @@ const D=[
   dit:["Le patron n'était pas là : tu as vu son petit frère","Tu lui as montré l'app, il a vraiment aimé","Il prévient le patron que tu repasses","Repasser mercredi entre 13h30 et 13h40"],
   next:[["Mercredi 13h30","Arrive à l'heure pile : c'est la fin du rush du midi, la fenêtre est courte"],["En entrant","« Bonjour, je suis Clément, votre frère vous a parlé de moi pour l'application ? » Puis la démo en entier"],["Si le petit frère est là","Fais-le parler : « Votre frère l'a testée, qu'est-ce qui lui a plu ? » Un avis de la famille vaut plus que ton pitch"]],
   nego:[["Ce que tu ne baisses pas","Les 59 € par mois."],["Si ça bloque","Le paiement en 3 fois au lieu de 2. Une seule concession."]],
-  sms:""}}
+  sms:""}},
+
+{id:"bf",nom:"Barber Factory",heure:"12h55",col:"#16304f",tag:"Barber shop · ton rendez-vous coupe",
+ adr:"5 av. Général de Gaulle, Albi",tel:"06 85 04 08 66",demo:BASE+"bf/",
+ memo:["Ils reviennent","Le jeu","Planity reste"],
+ une:"Une app à leur nom qui fait revenir les clients toutes les 5 semaines, avec un jeu où on gagne une coupe.",
+ avant:[["Tu viens en client","Fais ta coupe tranquille et discute avec ton barbier. Le pitch, c'est après avoir payé."],
+  ["À qui parler","Au patron. Pendant la coupe, demande simplement « c'est vous le patron ? » ou « c'est qui le gérant ? »."],
+  ["Le bon moment","Après le paiement, si personne n'attend. Si le salon est plein : laisse le lien et propose de repasser."],
+  ["Dans ta main","L'app ouverte sur l'accueil, côté Client. L'icône Barber Factory déjà sur ton écran d'accueil."],
+  ["Attention","Le bonus « un avis Google pour rejouer » : présente-le comme une option qu'il peut couper. Google interdit les cadeaux contre un avis, il peut perdre sa fiche."]],
+ bref:[["Adresse","5 av. Général de Gaulle. L'Atelier Gourmand est au 8, juste à côté"],["L'équipe","Yanis, Morgan, Otmane, Hadj et François (vus sur Instagram). Le patron : à découvrir"],["Note Google","5,0 sur 517 avis. Ils sont déjà au top en avis"],["Rendez-vous","Sur Planity. Ne le critique pas, l'app vient en plus"],["Tarifs","Classique 15 à 30 €, prestige 25 à 45 €"],["Horaires","Lundi et samedi 10h–19h, mardi au vendredi 10h–20h, fermé le dimanche"]],
+ probleme:"Planity remplit l'agenda, mais rien ne fait revenir un client qui n'a pas réservé depuis deux mois. Et s'ils ont une carte de fidélité, elle est en papier.",
+ ecoute:"Les clients qui disparaissent, la carte papier oubliée, les creux en semaine.",
+ speech:[
+  ["Pendant la coupe","Pour briser la glace",["Ça fait longtemps que le salon est ouvert ?","517 avis à 5 étoiles, c'est énorme. C'est quoi votre secret ?"],"Laisse-le parler, c'est son salon. Ne parle pas encore de l'app."],
+  ["L'accroche","Au patron, après avoir payé",["Je m'appelle Clément, j'habite à Albi et je crée des applis pour les commerces d'ici. Je me suis permis de vous en faire une, à l'effigie du salon. Je vous la montre en une minute ?"],"Téléphone ouvert, le logo bien visible."],
+  ["Une question, puis tu écoutes","30 secondes",["Un client qui ne revient pas pendant deux mois, vous le relancez, ou il est perdu ?"],"Écoute. Ce qu'il te dit devient ton argument."],
+  ["La démo : c'est lui le client","1 minute 30",["Scannez ce code : vous êtes le client. Votre prochain rendez-vous Planity s'affiche ici, avec le compte à rebours.","Et là, le jeu : 25 points et la coupe est offerte. Essayez, c'est très dur."],"Il joue sur SON téléphone. Puis tu passes en mode Barbier (bouton en haut) : onglet Relances, les clients pas revenus depuis 35 jours, un SMS en un geste.",true],
+  ["C'est pas l'App Store","20 secondes",["Rien à télécharger : vos clients scannent le code au miroir ou à la caisse, et l'app s'ajoute sur leur écran avec votre logo. Planity, vous le gardez, l'app vient en plus."],"Montre l'icône Barber Factory sur ton écran d'accueil."],
+  ["Le prix","15 secondes",PRIX,PRIXDO],
+  ["La conclusion","",["Deux clients qui reviennent par mois et c'est remboursé. On la met en route pour janvier ?"],"S'il hésite : « Je vous laisse le lien, montrez-la à l'équipe. Je repasse jeudi ? »"]],
+ obj:[["On a déjà Planity","Gardez-le, c'est très bien pour les rendez-vous. L'app fait ce que Planity ne fait pas : la carte de fidélité, le jeu, et relancer ceux qui ne reviennent plus."],
+  ["On a déjà plein d'avis","Justement, l'avis n'est pas le but. Le but, c'est que vos clients reviennent plus souvent. Le bonus avis, on peut même le couper."],
+  ["C'est cher","Un client qui revient toutes les 5 semaines, c'est une dizaine de coupes par an. Deux clients récupérés par mois et l'abonnement est payé."],
+  ["Faut que j'en parle à l'équipe","Normal. Je vous laisse le lien, testez le jeu entre vous ce soir. Je repasse quand ?"],STOP],
+ verif:["Le prénom du patron","S'ils ont déjà une carte de fidélité (papier ?)","Leur lien Planity et leur compte Instagram exacts"],
+ suivi:{etat:"Intéressé",quand:"Vu le 14 déc. à 12h55",
+  dit:["Il est intéressé « au taquet » pour le salon","Il doit en parler à son associé avant de décider","Son associé aime négocier : il va discuter le prix","Il ouvre un snack fin janvier, et l'app l'intéresse beaucoup pour ce snack","Tu lui as laissé ton numéro"],
+  next:[["Ce soir","Si tu as son numéro, envoie-lui le SMS tout prêt plus bas, avec le lien de l'app. Sinon, c'est lui qui t'appelle : réponds vite"],["Jeudi 17 déc.","Pas de nouvelles ? Appelle le salon (06 85 04 08 66) ou repasse, et propose de montrer l'app à son associé (10 minutes)"],["Avant le RDV avec l'associé","Relis « La négo » ci-dessous et décide jusqu'où tu peux aller"],["Fin janvier","Le snack ouvre : l'app doit être prête pour l'ouverture, donc il faut signer début janvier"]],
+  nego:[["Ce que tu ne baisses pas","Les 59 € par mois. C'est ce qui te fait vivre, et si tu les baisses une fois, c'est pour toujours."],["Ta carte à jouer : les 2 apps","S'ils prennent le salon ET le snack, la 2e mise en place est moins chère (par exemple 690 € au lieu de 990 €). Il a l'impression de gagner, et toi tu signes deux clients."],["Si ça bloque encore","Le paiement en 3 fois au lieu de 2, ou le premier mois offert. Une seule concession, jamais deux."],["La phrase","« Je ne baisse pas le prix de l'app, mais si on fait le salon et le snack ensemble, je vous fais la deuxième à 690 €. »"]],
+  sms:"Salut, c'est Clément, je suis passé ce midi pour l'app de Barber Factory. Voilà le lien pour la montrer à ton associé : https://99sayso.github.io/pea-demo-x7/bf/ Je peux passer vous la présenter à tous les deux quand vous voulez, et on parle aussi de celle du snack. Bonne journée !"}}
 ];
 const STEPS=["Avant d'entrer","La boutique","Leur problème","Le speech","S'il dit…","Après"];
 const SIGN=[
@@ -373,7 +373,7 @@ function render(){const el=document.getElementById("v");
  document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===V));
  const on=document.querySelector(".stps .on");if(on)on.scrollIntoView({inline:"center",block:"nearest"})}
 function setCur(id,s){CUR=id;STEP=s||0;st.cur=CUR;st.step=STEP;save();render();scrollTo(0,0)}
-document.getElementById("sub").textContent="Mardi : Pilou, Pasta, Milano · mercredi 13h30 : Atelier Gourmand";
+document.getElementById("sub").textContent="Mardi : Pilou, Pasta, Milano, Pizza d'Oc · mercredi 13h30 : Atelier Gourmand";
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.v){V=b.dataset.v;if(b.closest(".tabs")){CUR=null;st.cur=null;save()}render();scrollTo(0,0)}
  if(b.dataset.open)setCur(b.dataset.open,0);
