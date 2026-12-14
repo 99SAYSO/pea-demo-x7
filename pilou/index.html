@@ -240,9 +240,10 @@ function track(c,ix){const k=["new","prep","ready"].indexOf(c.st);return`${ix?""
   <div class="stp">${["Reçue","Préparée","Prête"].map((s,i)=>`<span class="${i<=k?"on":""}"><i></i>${s}</span>`).join("")}</div>
   <ul>${c.it.map(x=>`<li>${esc(x.l)}</li>`).join("")}</ul></div>
   ${c.st==="ready"?`<button class="cta pr" data-done="${c.id}"><span>Récupérée, merci</span>${IC.arr}</button>`:""}<div style="height:24px"></div>`}
-function bon(){const A=mine();let T=A.map((c,i)=>track(c,i)).join("");
+function bon(){const A=mine();let T=A.map((c,i)=>track(c,i)).join(""),F="";
  if(A.length){if(!U.cart.length)return T+`<button class="cta" data-go="home" style="width:100%"><span>Ajouter autre chose</span>${IC.arr}</button><div style="height:24px"></div>`;
-  T+=`<div class="ttl"><h2 class="S">Un nouveau bon</h2><p>Ce que tu viens d'ajouter part dans un nouveau bon, en plus de ${A.length>1?"tes commandes":"ta commande"}.</p></div>`}
+  F=`<div class="ttl" style="margin-top:8px"><h2 class="S">Déjà envoyé${A.length>1?"s":""}</h2><p>${A.length>1?"Ces commandes sont":"Cette commande est"} déjà chez Pilou.</p></div>`+A.map(c=>track(c,1)).join("");
+  T=`<div class="ttl"><h2 class="S">Un nouveau bon</h2><p>Tu as ajouté des articles : envoie ce nouveau bon à Pilou. ${A.length>1?"Tes commandes envoyées sont":"Ta commande "+esc(A[0].num)+" est"} plus bas.</p></div>`}
  if(!U.cart.length)return T+`<div class="ttl"><h2 class="S">Mon bon</h2><p>Ton bon de commande est vide. Commence par une bûche ?</p></div><button class="cta pr" data-go="home"><span>Voir la vitrine</span>${IC.arr}</button><button class="cta ghost pr" data-go="carte"><span>Toute la carte</span>${IC.arr}</button>`;
  const dl=dayList();if(!U.day||!dl.includes(U.day))U.day=dl[1]||dl[0];
  return T+`${T?"":`<div class="ttl"><h2 class="S">Mon bon</h2><p>Remplis-le, on te le prépare pour le jour choisi.</p></div>`}
@@ -253,7 +254,7 @@ function bon(){const A=mine();let T=A.map((c,i)=>track(c,i)).join("");
  <label>Au nom de</label><input id="nm" placeholder="ton prénom" maxlength="20" value="${esc(U.name)}" autocomplete="given-name">
  <label>Un mot pour le pâtissier</label><textarea id="nt" rows="1" placeholder="« Joyeux Noël Mamie » sur la plaque…"></textarea>
  <div class="sig"><span>Règlement en boutique</span><span class="H" style="font-size:26px">Pilou</span></div></div>
- <button class="cta pr" data-send="1"><span>Envoyer mon bon à Pilou</span>${IC.arr}</button><div style="height:24px"></div>`}
+ <button class="cta pr" data-send="1"><span>Envoyer mon bon à Pilou</span>${IC.arr}</button><div style="height:24px"></div>`+F}
 function send(){const nm=($("#nm").value||"").trim();if(!nm){$("#nm").focus();$("#nm").placeholder="ton prénom, pour la mettre de côté";return}U.name=nm.slice(0,20);
  const id="o"+U.id+Date.now().toString(36),num="N° "+(100+((Date.now()/1000|0)%900));
  put("orders",id,{num,c:U.id,n:U.name,it:U.cart.map(c=>({id:c.id,q:c.q,o:c.o||"",l:`${c.q} × ${c.n}${c.o?" ("+c.o+")":""}`})),day:U.day,time:U.time,note:($("#nt").value||"").slice(0,120),st:"new",t:Date.now()});
