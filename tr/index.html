@@ -200,30 +200,6 @@ const D=[
   ["C'est cher","Quelques commandes par semaine qui passent par l'app au lieu d'Uber, et la commission économisée paie l'abonnement."],REFL,STOP],
  verif:["Le jour de fermeture (samedi ?)","La part des commandes Uber et Deliveroo","Le prénom du patron"]},
 
-{id:"ag",nom:"L'Atelier Gourmand",heure:"18h40",col:"#2a2410",tag:"Tacos sur mesure & burgers · à côté du barber",
- adr:"8 av. Général de Gaulle, Albi",tel:"05 63 52 04 03",demo:BASE+"ag/",
- memo:["Compose","Prêt à l'arrivée","Zéro commission"],
- une:"Les clients composent leur tacos sur leur téléphone et passent le prendre sans attendre au comptoir.",
- avant:[["À qui parler","Au patron, ou à celui qui est en cuisine."],
-  ["Le bon moment","Le soir ouvre à 18h30 : passe vers 18h40, avant le rush. S'il y a la queue, commande un tacos et parle-lui quand ça se calme."],
-  ["Dans ta main","L'app ouverte sur l'accueil jaune."],
-  ["Attention","Ne dis pas de mal de Deliveroo, il en est peut-être content. Dis plutôt « sans commission ». Les prix de l'app viennent de Deliveroo : dis-lui que tu mettras ses vrais prix."]],
- bref:[["Adresse","8 av. Général de Gaulle, en face du barber"],["Ce qu'ils font","Tacos sur mesure (taille, viandes, sauce, sauce fromagère maison) et burgers au steak de bœuf frais"],["Note Google","4,8/5 (à vérifier sur place)"],["En ligne","Seulement Facebook, et Deliveroo"],["Horaires","Midi 11h–14h, soir 18h30–22h30 (à vérifier)"]],
- probleme:"Le midi, tout passe par le comptoir ou le téléphone : les clients attendent. Et chaque commande Deliveroo lui coûte une commission.",
- ecoute:"La queue du midi, les appels en plein rush, ce qu'il paie à Deliveroo.",
- speech:[
-  ["L'accroche","10 secondes",[ACCROCHE],"Téléphone déjà ouvert sur l'app."],
-  ["Une question, puis tu écoutes","30 secondes",["Le midi, les commandes arrivent comment ? Il y a la queue ?"],"Écoute : la queue, le téléphone, Deliveroo."],
-  ["La démo : c'est lui le client","1 minute 30",["Scannez ce code : composez votre tacos. La taille, les viandes, la sauce.","Le ticket arrive ici, en cuisine. Vous touchez « C'est prêt », et son téléphone le prévient."],"Il compose sur SON téléphone. Toi, tu touches « Vue cuisine » en haut : le ticket arrive sur le rail. Puis « Lancer » et « C'est prêt ».",true],
-  ["C'est pas l'App Store","20 secondes",STORE,"Montre l'icône sur ton écran d'accueil."],
-  ["La carte de fidélité","15 secondes",["Au 10e passage, un menu offert. Le tampon est dans le téléphone, plus de carte perdue."],"Côté cuisine, onglet Tampons."],
-  ["Le prix","15 secondes",PRIX,PRIXDO],
-  ["La conclusion","",["Si les habitués commandent avant de venir, vous gagnez du temps tous les midis. On la lance ?"],"S'il hésite : « Je vous laisse le lien, testez-la ce soir. Je repasse jeudi ? »"]],
- obj:[["J'ai déjà Deliveroo","Gardez-le pour la livraison. L'app, c'est pour ceux qui viennent chercher : zéro commission, et le client est à vous, pas à Deliveroo."],
-  ["Mes clients appellent, ça marche","Gardez le téléphone. L'app prend les commandes quand vous êtes en plein rush et que vous ne pouvez pas décrocher."],
-  ["C'est cher","Chaque commande qui passe par l'app au lieu de Deliveroo, c'est la commission que vous gardez. Quelques commandes par semaine et l'abonnement est payé."],REFL,STOP],
- verif:["Les vraies viandes et sauces des tacos","Les prix au comptoir","Le prénom du patron"]},
-
 {id:"pilou",nom:"Pilou",heure:"Mar. 8h30",col:"#5a2a22",tag:"Boulangerie · pâtisserie artisanale",
  adr:"2 rue François Arago, Albi",tel:"05 63 34 73 17",demo:BASE+"pilou/",
  memo:["Bûche réservée","La liste du 24","Les galettes"],
@@ -294,7 +270,36 @@ const D=[
  obj:[["J'ai déjà Deliveroo","Gardez-le pour la livraison. L'app, c'est pour ceux qui viennent chercher : zéro commission, et le client est à vous."],
   ["Le téléphone, ça marche","Gardez-le. L'app prend les commandes pendant le coup de feu, quand vous ne pouvez pas décrocher."],
   ["C'est cher","Chaque commande qui passe par l'app au lieu de Deliveroo, c'est la commission que vous gardez. Quelques pizzas par semaine et c'est payé."],REFL,STOP],
- verif:["Les prix au comptoir","Les horaires et le jour de fermeture","Le prénom du chef"]}
+ verif:["Les prix au comptoir","Les horaires et le jour de fermeture","Le prénom du chef"]},
+
+{id:"ag",nom:"L'Atelier Gourmand",heure:"Mer. 13h30",col:"#2a2410",tag:"Tacos sur mesure & burgers · à côté du barber",
+ adr:"8 av. Général de Gaulle, Albi",tel:"05 63 52 04 03",demo:BASE+"ag/",
+ memo:["Compose","Prêt à l'arrivée","Zéro commission"],
+ une:"Les clients composent leur tacos sur leur téléphone et passent le prendre sans attendre au comptoir.",
+ avant:[["À qui parler","Au patron, ou à celui qui est en cuisine."],
+  ["Le bon moment","Le soir ouvre à 18h30 : passe vers 18h40, avant le rush. S'il y a la queue, commande un tacos et parle-lui quand ça se calme."],
+  ["Dans ta main","L'app ouverte sur l'accueil jaune."],
+  ["Attention","Ne dis pas de mal de Deliveroo, il en est peut-être content. Dis plutôt « sans commission ». Les prix de l'app viennent de Deliveroo : dis-lui que tu mettras ses vrais prix."]],
+ bref:[["Adresse","8 av. Général de Gaulle, en face du barber"],["Ce qu'ils font","Tacos sur mesure (taille, viandes, sauce, sauce fromagère maison) et burgers au steak de bœuf frais"],["Note Google","4,8/5 (à vérifier sur place)"],["En ligne","Seulement Facebook, et Deliveroo"],["Horaires","Midi 11h–14h, soir 18h30–22h30 (à vérifier)"]],
+ probleme:"Le midi, tout passe par le comptoir ou le téléphone : les clients attendent. Et chaque commande Deliveroo lui coûte une commission.",
+ ecoute:"La queue du midi, les appels en plein rush, ce qu'il paie à Deliveroo.",
+ speech:[
+  ["L'accroche","10 secondes",[ACCROCHE],"Téléphone déjà ouvert sur l'app."],
+  ["Une question, puis tu écoutes","30 secondes",["Le midi, les commandes arrivent comment ? Il y a la queue ?"],"Écoute : la queue, le téléphone, Deliveroo."],
+  ["La démo : c'est lui le client","1 minute 30",["Scannez ce code : composez votre tacos. La taille, les viandes, la sauce.","Le ticket arrive ici, en cuisine. Vous touchez « C'est prêt », et son téléphone le prévient."],"Il compose sur SON téléphone. Toi, tu touches « Vue cuisine » en haut : le ticket arrive sur le rail. Puis « Lancer » et « C'est prêt ».",true],
+  ["C'est pas l'App Store","20 secondes",STORE,"Montre l'icône sur ton écran d'accueil."],
+  ["La carte de fidélité","15 secondes",["Au 10e passage, un menu offert. Le tampon est dans le téléphone, plus de carte perdue."],"Côté cuisine, onglet Tampons."],
+  ["Le prix","15 secondes",PRIX,PRIXDO],
+  ["La conclusion","",["Si les habitués commandent avant de venir, vous gagnez du temps tous les midis. On la lance ?"],"S'il hésite : « Je vous laisse le lien, testez-la ce soir. Je repasse jeudi ? »"]],
+ obj:[["J'ai déjà Deliveroo","Gardez-le pour la livraison. L'app, c'est pour ceux qui viennent chercher : zéro commission, et le client est à vous, pas à Deliveroo."],
+  ["Mes clients appellent, ça marche","Gardez le téléphone. L'app prend les commandes quand vous êtes en plein rush et que vous ne pouvez pas décrocher."],
+  ["C'est cher","Chaque commande qui passe par l'app au lieu de Deliveroo, c'est la commission que vous gardez. Quelques commandes par semaine et l'abonnement est payé."],REFL,STOP],
+ verif:["Les vraies viandes et sauces des tacos","Les prix au comptoir","Le prénom du patron"],
+ suivi:{etat:"RDV mercredi",quand:"Vu le 14 déc. à 18h40 · RDV mercredi 16 déc. entre 13h30 et 13h40",
+  dit:["Le patron n'était pas là : tu as vu son petit frère","Tu lui as montré l'app, il a vraiment aimé","Il prévient le patron que tu repasses","Repasser mercredi entre 13h30 et 13h40"],
+  next:[["Mercredi 13h30","Arrive à l'heure pile : c'est la fin du rush du midi, la fenêtre est courte"],["En entrant","« Bonjour, je suis Clément, votre frère vous a parlé de moi pour l'application ? » Puis la démo en entier"],["Si le petit frère est là","Fais-le parler : « Votre frère l'a testée, qu'est-ce qui lui a plu ? » Un avis de la famille vaut plus que ton pitch"]],
+  nego:[["Ce que tu ne baisses pas","Les 59 € par mois."],["Si ça bloque","Le paiement en 3 fois au lieu de 2. Une seule concession."]],
+  sms:""}}
 ];
 const STEPS=["Avant d'entrer","La boutique","Leur problème","Le speech","S'il dit…","Après"];
 const SIGN=[
@@ -327,8 +332,8 @@ function today(){
 function suiviBox(v){const f=v.suivi;if(!f)return"";return `<div class="sbody fol"><h3>Le suivi · ${esc(f.etat)}</h3><p class="note" style="margin:-4px 0 8px">${esc(f.quand)}</p>
   <b class="lb">Ce qu'il t'a dit</b><ul class="dl">${f.dit.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
   <b class="lb">La suite</b>${f.next.map((n,i)=>`<div class="row"><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join("")}
-  <b class="lb">La négo avec l'associé</b>${f.nego.map(n=>`<div class="row ${n[0]==="La phrase"?"":""}"><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join("")}
-  <b class="lb">Le SMS à lui envoyer ce soir</b><div class="say">${esc(f.sms)}</div><button class="cp" data-copy="${v.id}">Copier le message</button></div>`}
+  <b class="lb">${v.id==="bf"?"La négo avec l'associé":"La négo"}</b>${f.nego.map(n=>`<div class="row ${n[0]==="La phrase"?"":""}"><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join("")}
+  ${f.sms?`<b class="lb">Le SMS à lui envoyer ce soir</b><div class="say">${esc(f.sms)}</div><button class="cp" data-copy="${v.id}">Copier le message</button>`:""}</div>`}
 function stepBody(v,s){
  if(s===0)return `<div class="big">${esc(v.une)}</div>
   ${v.avant.map(a=>`<div class="row ${a[0]==="Attention"?"warn":""}"><b>${esc(a[0])}</b><span>${esc(a[1])}</span></div>`).join("")}
@@ -368,7 +373,7 @@ function render(){const el=document.getElementById("v");
  document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===V));
  const on=document.querySelector(".stps .on");if(on)on.scrollIntoView({inline:"center",block:"nearest"})}
 function setCur(id,s){CUR=id;STEP=s||0;st.cur=CUR;st.step=STEP;save();render();scrollTo(0,0)}
-document.getElementById("sub").textContent="Lundi soir : Pizza d'Oc, Atelier Gourmand · mardi : Pilou, Pasta, Milano";
+document.getElementById("sub").textContent="Mardi : Pilou, Pasta, Milano · mercredi 13h30 : Atelier Gourmand";
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.v){V=b.dataset.v;if(b.closest(".tabs")){CUR=null;st.cur=null;save()}render();scrollTo(0,0)}
  if(b.dataset.open)setCur(b.dataset.open,0);
