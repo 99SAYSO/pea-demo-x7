@@ -99,6 +99,26 @@ input,textarea{font:inherit;color:inherit}
 .feat,.cat,.meet{transition:transform .16s var(--out)}.feat:active,.cat:active,.meet:active{transform:scale(.98)}
 .v.enter .cats>*{animation:up .5s var(--out) both}.v.enter .cats>*:nth-child(2){animation-delay:60ms}.v.enter .cats>*:nth-child(3){animation-delay:110ms}.v.enter .cats>*:nth-child(4){animation-delay:150ms}
 .v.enter .body>*{animation:up .55s var(--out) both;animation-delay:.1s}
+
+/* caractère Allegra : 1874, les collines du logo, le tour d'Italie */
+.vit .ciao{font-family:var(--serif);font-style:italic;font-weight:600;font-size:22px;color:var(--gold2);display:block;margin-bottom:2px}
+.hills{display:block;width:100%;height:34px;margin:30px 0 22px}
+.est{margin:0 16px;border:1.5px solid var(--gold);border-radius:18px;padding:20px 18px;text-align:center;background:var(--paper);position:relative}
+.est .yr{font-family:var(--serif);font-weight:600;font-size:54px;line-height:.95;color:var(--green2);letter-spacing:.01em}
+.est .ov{display:block;margin-bottom:6px}
+.est p{font-family:var(--serif);font-style:italic;font-weight:500;font-size:19px;line-height:1.3;color:var(--ink);margin-top:8px}
+.est img{height:34px;margin-top:10px}
+.tour{margin:0 16px;position:relative;padding-left:34px}
+.tour:before{content:"";position:absolute;left:11px;top:12px;bottom:28px;width:2px;background:var(--gold)}
+.stop{position:relative;display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:8px 0}
+.stop:before{content:"";position:absolute;left:-29px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
+.stop.me:before{background:var(--green);border-color:var(--green)}
+.stop .ph{flex:none;width:62px;height:62px;border-radius:50%;background:#efe6cf center/cover}
+.stop .rg{font-family:var(--serif);font-style:italic;font-weight:600;font-size:21px;color:var(--green2);line-height:1.05;display:block}
+.stop small{color:var(--mut);font-size:14px;display:block;margin-top:2px}
+.stop{transition:transform .16s var(--out)}.stop:active{transform:scale(.98)}
+.v.enter .tour>*{animation:up .5s var(--out) both}.v.enter .tour>*:nth-child(2){animation-delay:60ms}.v.enter .tour>*:nth-child(3){animation-delay:110ms}
+.meet .sig{height:34px;filter:brightness(0) invert(1);opacity:.9;display:block;margin-bottom:6px}
 .lead{padding:22px 22px 0}
 .lead h1{font-size:36px;line-height:1.04}
 .lead p{color:#4e4c40;margin-top:10px;font-size:16.5px;max-width:33ch}
@@ -360,17 +380,22 @@ const mine=()=>R.orders.filter(o=>o.c===U.id&&o.st!=="done").sort((a,b)=>a.t-b.t
 const TY={cof:"Coffret de Noël",res:"Réservation",rdv:"Rendez-vous avec Astrid"};
 const STL=o=>o.ty==="rdv"?({new:["En attente de confirmation",""],ok:["Confirmé","ok"]})[o.st]:({new:["Reçue",""],prep:["En préparation",""],ready:["Prête en boutique","go"]})[o.st];
 /* HOME */
+const TOUR=[["Dolomites","D'où vient Astrid","","astrid"],["Lombardie","Le caviar Ars Italica","caviar","caviar"],["Émilie-Romagne","Le vinaigre balsamique de Modène","balsa","balsared"],["Toscane","La truffe Savini Tartufi","truffe","truffe"],["Latium","L'huile d'olive DOP Tuscia","dop","dop"],["Sicile","Panettone, marmelades et limonade","confitures","confitures"]];
 const CIMG={noel:"cof_dg",lux:"caviar",oli:"balsared",cuc:"sauces",bev:"vins",cad:"totes"};
 function home(){const o=openNow(),M=mine();
  return`<div class="vit" role="img" aria-label="La façade d'Allegra"><div class="lg"><img src="img/logo.png" alt="Allegra Épicerie"></div>
-  <div class="tx"><div class="ov">Épicerie fine italienne · Albi</div><h1 class="S">L'Italie gourmande, au cœur d'Albi</h1><div class="st ${o[0]?"":"c"}"><i></i>${o[1]}</div></div></div>
+  <div class="tx"><span class="ciao">${new Date().getHours()<18?"Buongiorno,":"Buonasera,"}</span><div class="ov">Épicerie fine italienne · Albi</div><h1 class="S">L'Italie gourmande, au cœur d'Albi</h1><div class="st ${o[0]?"":"c"}"><i></i>${o[1]}</div></div></div>
  <div class="body">
  ${M.length?`<div class="mine" style="margin-top:0;margin-bottom:16px">${M.map(x=>{const s=STL(x);return`<button class="mi" data-track="${x.id}"><span class="c"><b>${TY[x.ty]}</b><small>${x.ty==="rdv"?dlong(x.slot)+" à "+hm(x.slot):"Retrait "+dlong(x.day)}</small></span><span class="chip ${s[1]}">${s[0]}</span></button>`}).join("")}</div>`:""}
  <button class="feat" data-go="cof"><span class="in"><span class="tagn">Noël</span><h2 class="S">Offrez un coffret composé par Astrid</h2><p>Votre budget, votre mot sur la carte. Prêt en boutique.</p><span class="go">Composer mon coffret ${IC.arr}</span></span></button>
  <div class="h2"><h2 class="S">Les rayons</h2><button data-go="bot">Tout voir</button></div>
  <div class="cats">${CAT.map(c=>`<button class="cat" data-cat="${c.id}" style="background-image:url(img/${CIMG[c.id]}_t.jpg)"><b>${c.n}</b></button>`).join("")}</div>
+ <div class="h2"><h2 class="S">Le tour d'Italie d'Astrid</h2></div>
+ <div class="tour">${TOUR.map(t=>`<button class="stop ${t[2]?"":"me"}" ${t[2]?`data-open="${t[2]}"`:`data-go="ast"`}><div class="ph" style="background-image:url(img/${t[3]}_t.jpg)${t[2]?"":";background-position:30% center"}"></div><span><span class="rg">${t[0]}</span><small>${t[1]}</small></span></button>`).join("")}</div>
+ <svg class="hills" viewBox="0 0 390 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26c40-18 70-18 110-6s70 12 110 0 70-18 110-6 40 10 60 4v16H0z" fill="#e2ecd3"/><path d="M0 30c50-12 90-10 140-2s90 6 130-2 80-6 120 2v6H0z" fill="#b8841c" opacity=".35"/></svg>
+ <div class="est"><span class="ov">Une famille d'épiciers</span><div class="yr">1874</div><p>Six générations, des Dolomites au Vieil Alby.</p><img src="img/signature.png" alt="Astrid K."></div>
  <div class="h2"><h2 class="S">Un conseil ?</h2></div>
- <button class="meet" data-go="ast"><span class="in"><h2 class="S">Astrid vous guide</h2><p>Un cadeau, une recette, un vin : en boutique, en visio ou par téléphone.</p><span class="go" style="display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:#fff;color:var(--green2);font-weight:600;font-size:15px;border-radius:99px;padding:10px 16px">Prendre rendez-vous ${IC.arr}</span></span></button>
+ <button class="meet" data-go="ast"><span class="in"><img class="sig" src="img/signature.png" alt=""><h2 class="S">Astrid vous guide</h2><p>Un cadeau, une recette, un vin : en boutique, en visio ou par téléphone.</p><span class="go" style="display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:#fff;color:var(--green2);font-weight:600;font-size:15px;border-radius:99px;padding:10px 16px">Prendre rendez-vous ${IC.arr}</span></span></button>
  <div class="h2"><h2 class="S">La boutique</h2></div>
  <div class="infos"><a href="https://www.google.com/maps/search/?api=1&query=Allegra+%C3%89picerie+30+rue+de+l%27H%C3%B4tel+de+Ville+Albi" target="_blank" rel="noopener">${IC.pin}<div>30 rue de l'Hôtel de Ville<small>Vieil Alby, avec une petite terrasse dans la cour</small></div></a>
  <a href="tel:0973894723">${IC.tel}<div>09 73 89 47 23<small>Appeler la boutique</small></div></a>
