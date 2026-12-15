@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" href="img/icon-192.png"><link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pizza d'Oc">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500;700;800&family=Gelasio:wght@600;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>window.FBREADY=new Promise(r=>window.__fbres=r);setTimeout(()=>window.__fbres&&window.__fbres(null),12000);</script>
 <style>
 :root{--bg:#fcfcfa;--ink:#2d2d2b;--ink2:#6a6862;--lime:#a8c437;--lime2:#d8e79a;--lime3:#5f7414;--kraft:#c9a172;--kraft2:#e7cfae;--tom:#c4442c;--line:#dedad0;--out:cubic-bezier(.23,1,.32,1);--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom)}
@@ -117,6 +117,95 @@ nav.bar .dot{position:absolute;top:8px;right:calc(50% - 34px);min-width:19px;hei
 #toast{position:absolute;z-index:120;left:14px;right:14px;top:calc(12px + var(--sat));padding:14px 18px;background:var(--ink);color:var(--bg);border-radius:16px;transform:translateY(-150%);transition:transform 380ms var(--out)}#toast.on{transform:none}#toast b{font-family:"Shantell Sans";font-size:18px;display:block}#toast small{opacity:.75}
 #splash{position:absolute;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;transition:opacity 500ms var(--out),visibility 500ms}#splash img{width:70%;animation:in 800ms var(--out) both}#splash.out{opacity:0;visibility:hidden}
 </style>
+<style id="v2">
+/* v2 : d'après la maquette ChatGPT (papier crème, vert anis, noir, kraft, croix occitane) */
+:root{--bg:#f5f0e4;--paper:#fffdf6;--dk:#1f1f1c;--lime:#b5cf3a;--lime2:#e6efbf}
+.G{font-family:Gelasio,Georgia,serif;font-weight:700;letter-spacing:-.01em}
+.oc{display:inline-block;width:1em;height:1em;vertical-align:-.12em}
+.hm2{position:relative;text-align:center;padding:calc(var(--sat) + 22px) 16px 0;overflow:hidden}
+.hm2 .lg{height:96px}
+.hm2 .croix{position:absolute;right:-26px;top:calc(var(--sat) + 78px);width:110px;height:110px;opacity:.85;animation:cx 1s var(--out) .2s both}
+@keyframes cx{from{opacity:0;transform:rotate(-40deg) scale(.7)}}
+.hm2 .tg{font-family:"Shantell Sans";font-weight:700;font-size:21px;margin-top:2px}
+.hm2 .ad{display:inline-flex;gap:6px;align-items:center;font-size:14.5px;margin-top:4px}
+.bdg{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 16px 0}
+.bdg div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;line-height:1.2;text-align:center;padding:0 6px}
+.bdg div+div{border-left:1px solid #cfc8b6}
+.bdg svg{width:26px;height:26px}
+.hcard{position:relative;display:block;width:calc(100% - 32px);margin:18px 16px 0;min-height:270px;border-radius:20px;background:var(--dk);color:#fff;text-align:left;overflow:hidden;padding:18px}
+.hcard .pz{position:absolute;right:-118px;top:36px;width:250px;height:250px;border-radius:50%;background:url(img/pmois_hd_t.jpg) center/cover;box-shadow:0 18px 40px rgba(0,0,0,.4);animation:spin 80s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hcard .tape{display:inline-block;background:var(--lime);color:var(--dk);font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;transform:rotate(-2deg);border-radius:3px}
+.hcard h2{position:relative;font-size:27px;line-height:1.08;margin-top:12px;max-width:58%}
+.hcard p{position:relative;font-size:14px;line-height:1.4;color:#e4e1d6;margin-top:8px;max-width:54%}
+.hcard .cta{position:relative;display:inline-flex;align-items:center;gap:10px;margin-top:16px;background:var(--lime);color:var(--dk);font-weight:800;font-size:16px;border-radius:12px;padding:12px 18px}
+.hcard{transition:transform .16s var(--out)}.hcard:active{transform:scale(.98)}
+.hh{display:flex;justify-content:space-between;align-items:baseline;padding:0 20px;margin:26px 0 12px}
+.hh h2{font-size:24px}.hh button{font-size:14.5px;font-weight:700}
+.prow{display:flex;gap:12px;overflow-x:auto;padding:0 16px 4px;scrollbar-width:none;scroll-snap-type:x mandatory}.prow::-webkit-scrollbar{display:none}
+.pc2{flex:none;width:140px;height:140px;border-radius:16px;position:relative;overflow:hidden;background:#2a2a26;scroll-snap-align:start;text-align:left}
+.pc2 .pv{position:absolute;inset:0;display:grid;place-items:center}
+.pc2 .pv svg{width:150px;height:150px;margin-top:-10px}
+.pc2:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.75))}
+.pc2 b{position:absolute;z-index:1;left:10px;bottom:9px;color:#fff;font-family:Gelasio,serif;font-size:17px}
+.pc2{transition:transform .16s var(--out)}.pc2:active{transform:scale(.96)}
+/* barre du bas */
+nav.bar#cnav{background:var(--dk);border-top:0;border-radius:22px 22px 0 0;height:calc(74px + var(--sab))}
+nav.bar#cnav button,nav.bar#cnav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#bdb8aa;font-family:Onest;font-weight:600;font-size:12px;text-decoration:none;position:relative}
+nav.bar#cnav button svg,nav.bar#cnav a svg{width:23px;height:23px}
+nav.bar#cnav button.on{color:var(--lime)}
+nav.bar#cnav svg.u{display:none}
+nav.bar#cnav .bag{flex:0 0 74px}
+nav.bar#cnav .bag span.c{width:62px;height:62px;margin-top:-30px;border-radius:50%;background:var(--lime);color:var(--dk);display:grid;place-items:center;box-shadow:0 0 0 5px var(--bg)}
+nav.bar#cnav .bag span.c svg{width:27px;height:27px}
+nav.bar#cnav .bag.on{color:var(--dk)}
+nav.bar#cnav .dot{top:-24px;right:4px}
+/* feuille pizza */
+.sheet .hero{height:250px;margin:-1px -1px 0;background:center/cover;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}
+.sheet .hero.pie{display:grid;place-items:center;background:#2a2a26;-webkit-mask-image:none;mask-image:none;border-radius:0 0 30px 30px}
+.sheet .hero.pie svg{width:220px;height:220px;animation:spin 60s linear infinite}
+.sheet .ttl2{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.sheet .ttl2 h3{font-family:Gelasio,serif;font-size:27px;line-height:1.1}
+.sheet .ttl2 svg{flex:none;width:40px;height:40px;margin-top:2px}
+.szl{font-family:Gelasio,serif;font-weight:700;font-size:19px;margin:16px 0 10px}
+.sz4{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sz4 button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;height:150px;border-radius:16px;border:2px solid var(--line);background:var(--paper);padding:10px 4px;transition:transform .16s var(--out),border-color .2s,background-color .2s}
+.sz4 button .im{border-radius:50%;background:center/cover;margin-bottom:auto;margin-top:auto;transition:transform .35s var(--out)}
+.sz4 button .im svg{width:100%;height:100%;display:block}
+.sz4 b{font-size:17px}.sz4 small{font-weight:700;font-size:14px;color:var(--ink2)}
+.sz4 button.on{border-color:var(--lime);background:var(--lime2)}
+.sz4 button.on .im{transform:scale(1.08)}
+.sz4 button .ck{position:absolute;top:-9px;right:-6px;width:26px;height:26px;border-radius:50%;background:var(--lime);display:grid;place-items:center;animation:pop .3s var(--out)}
+.sz4 button:active{transform:scale(.96)}
+.addb{display:flex;justify-content:center;gap:10px;width:100%;margin-top:16px;min-height:56px;align-items:center;border-radius:14px;background:var(--lime);color:var(--dk);font-weight:800;font-size:17px}
+/* suivi */
+.trk2 .ph{height:220px;margin:0 -0px;background:url(img/boite.jpg) center 45%/cover;-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent);mask-image:linear-gradient(180deg,#000 75%,transparent)}
+.trk2 .in{padding:4px 18px 0}
+.trk2 h2{font-size:27px}.trk2 .n{font-size:14px;color:var(--ink2);margin-top:2px}
+.tl{margin-top:16px;position:relative}
+.tl .s{position:relative;display:flex;gap:14px;align-items:center;padding:10px 12px;border-radius:14px}
+.tl .s+.s:before{content:"";position:absolute;left:31px;top:-14px;height:20px;width:2px;background:#c9c2b0}
+.tl .s .b{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:2px solid #d6cfbd;color:var(--ink2)}
+.tl .s .b svg{width:20px;height:20px}
+.tl .s.done .b{background:var(--lime);border-color:var(--lime);color:var(--dk)}
+.tl .s.cur{background:var(--lime2)}
+.tl .s.cur .b{background:var(--lime);border-color:var(--lime);color:var(--dk);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(181,207,58,.3)}}
+.tl .s b{display:block;font-size:16.5px}.tl .s small{display:block;color:var(--ink2);font-size:13.5px}
+.tl .s .tm{margin-left:auto;white-space:nowrap;font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.pick{display:flex;gap:12px;align-items:center;margin-top:14px;padding:14px;background:var(--paper);border:1px solid var(--line);border-radius:14px;text-decoration:none;color:inherit}
+.pick svg{flex:none;width:26px;height:26px}.pick b{display:block}.pick small{color:var(--ink2)}
+.eta{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:12px;padding:14px;border-radius:14px;background:var(--lime2);font-weight:800;font-size:16.5px}
+.eta svg{width:22px;height:22px}
+.eta.ok{background:var(--lime)}
+.cx{display:block;width:100%;height:100%;object-fit:contain}
+.hm2 .croix .cx{animation:none}
+.sheet .ttl2 .cx{flex:none;width:40px;height:40px}
+.bdg span .cx{width:26px;height:26px}
+.trk2 .lnn{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.trk2 .tot{display:flex;justify-content:space-between;padding:12px 0 0;font-weight:800;font-size:16.5px}
+.trk2 .lnn:first-of-type{margin-top:14px}
+</style>
 </head>
 <body>
 <div class="app" id="app">
@@ -124,7 +213,7 @@ nav.bar .dot{position:absolute;top:8px;right:calc(50% - 34px);min-width:19px;hei
 <button class="sw" id="sw"><i id="live"></i><span id="swl">Côté four</span></button>
 <div class="side" id="client">
  <section class="v on" id="v-home"></section><section class="v" id="v-carte"></section><section class="v" id="v-box"></section><section class="v" id="v-fid"></section>
- <nav class="bar" id="cnav"><button data-go="home" class="on">Accueil</button><button data-go="carte">Les pizzas</button><button data-go="box">Ma boîte<span class="dot" id="cdot" hidden></span></button><button data-go="fid">Fidélité</button></nav>
+ <nav class="bar" id="cnav"><button data-go="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</button><button data-go="carte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 0-3 3-3 7h3v11"/></svg>La carte</button><button data-go="box" class="bag" aria-label="Ma commande"><span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span class="dot" id="cdot" hidden></span></button><button data-go="fid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h4M7 14h7"/></svg>Fidélité</button><a href="tel:0563430762"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Appeler</a></nav>
 </div>
 <div class="side off" id="pro">
  <section class="v on" id="p-four"></section><section class="v" id="p-stock"></section><section class="v" id="p-stamp"></section>
@@ -137,6 +226,7 @@ nav.bar .dot{position:absolute;top:8px;right:calc(50% - 34px);min-width:19px;hei
 const D={"P": [{"id": "mois", "c": "x", "n": "Pizza de décembre", "d": "Base tomate, emmental, mozzarella, noix de Saint-Jacques, persillade.", "p": [11, 15, 25], "img": "pmois", "tag": "Du mois"}, {"id": "margaritat", "c": "t", "n": "Margarita", "d": "Tomate, emmental, mozzarella", "p": [7.0, 10.5, 17.0], "img": null, "tag": null}, {"id": "reginat", "c": "t", "n": "Regina", "d": "Tomate, emmental, jambon, mozzarella, champignons", "p": [9.0, 13.0, 21.0], "img": null, "tag": null}, {"id": "orientalet", "c": "t", "n": "Orientale", "d": "Tomate, emmental, merguez, mozzarella, poivrons", "p": [9.5, 13.5, 22.0], "img": null, "tag": null}, {"id": "countryt", "c": "t", "n": "Country", "d": "Tomate, emmental, lardons, mozzarella, œufs, crème fraîche", "p": [10.0, 14.0, 23.0], "img": null, "tag": null}, {"id": "margajambont", "c": "t", "n": "Marga jambon", "d": "Tomate, emmental, mozzarella, jambon", "p": [8.0, 11.5, 19.0], "img": null, "tag": null}, {"id": "chorizot", "c": "t", "n": "Chorizo", "d": "Tomate, emmental, chorizo, mozzarella, poivrons", "p": [9.5, 13.5, 22.0], "img": null, "tag": null}, {"id": "royalet", "c": "t", "n": "Royale", "d": "Tomate, emmental, lardons, mozzarella, jambon, oignons, champignons", "p": [10.0, 14.0, 23.0], "img": null, "tag": null}, {"id": "provenalet", "c": "t", "n": "Provençale", "d": "Tomate, emmental, tomates fraîches, mozzarella, oignons, persillade, poivrons, olives", "p": [10.0, 14.0, 23.0], "img": null, "tag": null}, {"id": "3fromagesc", "c": "c", "n": "3 fromages", "d": "Crème fraîche, emmental, mozzarella, chèvre", "p": [9.5, 13.5, 22.0], "img": null, "tag": null}, {"id": "lorenzac", "c": "c", "n": "Lorenza", "d": "Crème fraîche, emmental, mozzarella, lardons, oignons", "p": [10.0, 14.0, 23.0], "img": null, "tag": null}, {"id": "chickenclubc", "c": "c", "n": "Chicken club", "d": "Crème fraîche, emmental, mozzarella, poulet, poivrons, champignons, olives", "p": [10.5, 14.5, 24.0], "img": null, "tag": null}, {"id": "bostonc", "c": "c", "n": "Boston", "d": "Crème fraîche, emmental, mozzarella, jambon, roquefort, champignons", "p": [10.5, 14.5, 24.0], "img": null, "tag": null}, {"id": "hotstuffc", "c": "c", "n": "Hot stuff", "d": "Crème fraîche, emmental, mozzarella, chorizo, lardons, oignons, persillade", "p": [11.0, 15.0, 25.0], "img": null, "tag": null}, {"id": "gersoisec", "c": "c", "n": "Gersoise", "d": "Crème fraîche, mozzarella, magret fumé, lardons, champignons, chèvre", "p": [12.0, 16.0, 26.0], "img": null, "tag": null}, {"id": "4fromagesc", "c": "c", "n": "4 fromages", "d": "Crème fraîche, emmental, mozzarella, chèvre, roquefort", "p": [10.5, 14.5, 24.0], "img": null, "tag": null}, {"id": "hawaennec", "c": "c", "n": "Hawaïenne", "d": "Crème fraîche, emmental, mozzarella, jambon, ananas", "p": [10.0, 14.0, 23.0], "img": null, "tag": null}, {"id": "fermirec", "c": "c", "n": "Fermière", "d": "Crème fraîche, mozzarella, poulet, curry, oignons, champignons", "p": [10.5, 14.5, 24.0], "img": null, "tag": null}, {"id": "pizzadeschefc", "c": "c", "n": "Pizza des chefs", "d": "Crème fraîche, mozzarella, poulet, ananas, amandes, miel", "p": [11.0, 15.0, 25.0], "img": null, "tag": null}, {"id": "montagnardec", "c": "c", "n": "Montagnarde", "d": "Crème fraîche, mozzarella, lardons, pommes de terre, reblochon", "p": [11.0, 15.0, 25.0], "img": null, "tag": null}, {"id": "kbabc", "c": "c", "n": "Kébab", "d": "Crème fraîche, mozzarella, sauce blanche, viande kébab, oignons, tomates", "p": [11.0, 15.0, 25.0], "img": null, "tag": null}, {"id": "pizzadoco", "c": "o", "n": "Pizza d'Oc", "d": "Tomate, emmental, mozzarella, chorizo, persillade, chèvre", "p": [11.0, 15.0, 25.0], "img": null, "tag": "Maison"}, {"id": "jambonchvremo", "c": "o", "n": "Jambon chèvre miel", "d": "Tomate, mozzarella, jambon, chèvre, crème, miel", "p": [10.0, 14.0, 23.0], "img": null, "tag": null}, {"id": "buffaloo", "c": "o", "n": "Buffalo", "d": "Tomate, mozzarella, bœuf haché, oignons, crème, persillade", "p": [11.0, 15.0, 25.0], "img": null, "tag": null}, {"id": "cheeserivero", "c": "o", "n": "Cheese river", "d": "Tomate, mozzarella, lardons, champignons, chèvre, chorizo", "p": [11.0, 15.0, 25.0], "img": null, "tag": null}, {"id": "cowboyo", "c": "o", "n": "Cowboy", "d": "Crème fraîche, mozzarella, bœuf haché, oignons, barbecue, chorizo", "p": [11.0, 15.0, 25.0], "img": null, "tag": null}, {"id": "westerno", "c": "o", "n": "Western", "d": "Tomate, mozzarella, jambon, oignons, poivrons, chorizo, olives", "p": [11.0, 15.0, 25.0], "img": null, "tag": null}, {"id": "basquaiseo", "c": "o", "n": "Basquaise", "d": "Tomate, mozzarella, poulet, poivrons, oignons, tomates, olives", "p": [11.0, 15.0, 25.0], "img": null, "tag": null}, {"id": "gascogneo", "c": "o", "n": "Gascogne", "d": "Crème fraîche, mozzarella, champignons, magret fumé, gésiers confits, œuf", "p": [12.5, 16.5, 26.5], "img": null, "tag": null}, {"id": "mexicanao", "c": "o", "n": "Mexicana", "d": "Tomate, mozzarella, chorizo, poulet, poivrons", "p": [11.0, 15.0, 25.0], "img": null, "tag": null}, {"id": "amricaineo", "c": "o", "n": "Américaine", "d": "Crème fraîche, mozzarella, barbecue, bœuf haché, oignons, frites", "p": [11.0, 15.0, 25.0], "img": null, "tag": null}, {"id": "meatpancakeo", "c": "o", "n": "Meat pancake", "d": "Tomate, mozzarella, jambon, chorizo, lardons, merguez", "p": [11.0, 15.0, 25.0], "img": null, "tag": null}, {"id": "italienneo", "c": "o", "n": "Italienne", "d": "Tomate, mozzarella, jambon sec, oignons, tomates, roquette, Grana Padano", "p": [11.0, 15.0, 25.0], "img": null, "tag": null}, {"id": "dliciousoneo", "c": "o", "n": "Délicious one", "d": "Tomate, mozzarella, chorizo, lardons, champignons, poivrons, persillade", "p": [11.0, 15.0, 25.0], "img": null, "tag": null}, {"id": "suprmeo", "c": "o", "n": "Suprême", "d": "Crème fraîche, mozzarella, magret fumé, foie gras, confiture de figues", "p": [12.5, 16.5, 26.5], "img": null, "tag": null}, {"id": "tonnom", "c": "m", "n": "Tonno", "d": "Tomate, mozzarella, thon, oignons, poivrons, tomates fraîches", "p": [10.5, 14.5, 24.0], "img": null, "tag": null}, {"id": "fruitsdemerm", "c": "m", "n": "Fruits de mer", "d": "Tomate, mozzarella, calamars, poulpes, coques, moules, persillade", "p": [10.5, 14.5, 24.0], "img": null, "tag": null}, {"id": "napolitainem", "c": "m", "n": "Napolitaine", "d": "Tomate, mozzarella, anchois, tomates fraîches, oignons, olives", "p": [10.5, 14.5, 24.0], "img": null, "tag": null}, {"id": "saumonm", "c": "m", "n": "Saumon", "d": "Crème fraîche, mozzarella, saumon, jus de citron", "p": [11.5, 15.5, 25.5], "img": null, "tag": null}], "X": [{"id": "calzone", "c": "t", "n": "Calzone", "d": "Tomate, emmental, jambon, mozzarella, champignons, œufs. Uniquement en 33 cm.", "p": 14, "opts": null}, {"id": "pp-jambon", "c": "p", "n": "Panipizz jambon", "d": "Tomate, jambon, emmental, mozzarella.", "p": 6, "opts": null}, {"id": "pp-chicken", "c": "p", "n": "Panipizz chicken", "d": "Crème fraîche, poulet, curry, champignons, mozzarella.", "p": 7, "opts": null}, {"id": "pp-4f", "c": "p", "n": "Panipizz 4 fromages", "d": "", "p": 7, "opts": null}, {"id": "pp-saumon", "c": "p", "n": "Panipizz saumon", "d": "", "p": 7.5, "opts": null}, {"id": "formule", "c": "p", "n": "Formule midi", "d": "Un panipizz au choix + une boisson 33 cl.", "p": 7, "opts": [{"n": "Panipizz", "l": [{"n": "Jambon"}, {"n": "Chicken"}, {"n": "4 fromages"}, {"n": "Saumon"}]}, {"n": "Boisson", "l": [{"n": "Coca"}, {"n": "Coca zéro"}, {"n": "Ice Tea"}, {"n": "Orangina"}]}]}, {"id": "wings", "c": "e", "n": "Wings grillées", "d": "Ailes de poulet grillées.", "p": 8, "opts": [{"n": "Quantité", "l": [{"n": "~350 g", "p": 8}, {"n": "~700 g", "p": 14}]}]}, {"id": "rings", "c": "e", "n": "Onion rings", "d": "", "p": 7, "opts": [{"n": "Quantité", "l": [{"n": "~350 g", "p": 7}, {"n": "~700 g", "p": 12}]}]}, {"id": "calamars", "c": "e", "n": "Calamars à la romaine", "d": "", "p": 7.5, "opts": [{"n": "Quantité", "l": [{"n": "~350 g", "p": 7.5}, {"n": "~700 g", "p": 13}]}]}, {"id": "bj", "c": "d", "n": "Ben & Jerry's", "d": "", "p": 3.5, "opts": [{"n": "Format", "l": [{"n": "100 ml", "p": 3.5}, {"n": "465 ml", "p": 8}]}]}, {"id": "magnum", "c": "d", "n": "Magnum", "d": "", "p": 3, "opts": null}, {"id": "muffin", "c": "d", "n": "Muffin", "d": "", "p": 3, "opts": null}, {"id": "soda", "c": "b", "n": "Canette 33 cl", "d": "", "p": 2, "opts": null}, {"id": "sodab", "c": "b", "n": "Bouteille soda", "d": "", "p": 4, "opts": null}, {"id": "redbull", "c": "b", "n": "Red Bull", "d": "", "p": 2.5, "opts": null}, {"id": "heineken", "c": "b", "n": "Heineken", "d": "", "p": 2.5, "opts": null}, {"id": "vin", "c": "b", "n": "Bouteille de vin 75 cl", "d": "", "p": 9, "opts": null}]};
 const CATS=[["x","Du mois"],["t","Traditionnelles","Base tomate"],["c","Bases crème"],["o","Originales"],["m","De la mer"],["p","Midi","Formule panipizz + boisson à 7 €"],["e","Entrées"],["d","Desserts"],["b","Boissons"]];
 const SZ=[26,33,48];
+const CROIX=`<img class="cx" src="img/croix.png" alt="">`;
 const HOURS=[[[18.5,21.5]],[[11.5,13.5],[18.5,21.5]],[[11.5,13.5],[18.5,21.5]],[[11.5,13.5],[18.5,21.5]],[[11.5,13.5],[18.5,21.5]],[[11.5,13.5],[18.5,21.5]],[]];const PREP=20,N=10;
 const ALL={};D.P.forEach(p=>ALL[p.id]=Object.assign({kind:"p"},p));D.X.forEach(x=>ALL[x.id]=Object.assign({kind:"x"},x));
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -175,13 +265,14 @@ const cur=()=>U.cur?R.orders.find(o=>o.id===U.cur)||null:null;
 const cartN=()=>U.cart.reduce((a,c)=>a+c.q,0),cartT=()=>U.cart.reduce((a,c)=>a+c.q*c.p,0);const qn=id=>U.cart.filter(c=>c.id===id).reduce((a,c)=>a+c.q,0);
 /* HOME */
 function home(){const o=openNow(),c=cur(),m=ALL.mois;
- return`<div class="top"><img class="lg" src="img/logo.png" alt="Pizza d'Oc"><div class="open ${o[0]?"":"c"}"><i></i>${o[1]}</div>
- <h1 class="M">Pâte maison, <u>une pizza originale</u> chaque mois.</h1></div>
- ${c&&c.st!=="done"?`<button class="go lime pr" data-go="box"><span>Ta boîte ${esc(c.num)} · ${({new:"reçue",prep:"au four",ready:"prête !"})[c.st]}</span>${IC.arr}</button>`:""}
- <button class="mois pr" data-open="mois"><div class="ph" style="background-image:url(img/pmois_t.jpg)"></div><div><small>La pizza de décembre</small><b>Saint-Jacques &amp; persillade</b><span>11 € · 15 € · 25 €</span></div></button>
- <button class="go pr" data-go="carte"><span>Choisir ma pizza</span>${IC.arr}</button>
- <div class="sizes"><h2 class="M">Trois tailles, à la vraie échelle</h2><p>La 48 cm, c'est 3,4 fois plus de pizza que la 26.</p>
- <div class="scale">${SZ.map((s,i)=>`<div>${pie("echelle"+i,Math.round(s*3.1),"t")}<b>${s} cm</b>${["pour 1","pour 1 ou 2","pour 3 ou 4"][i]}</div>`).join("")}</div></div>
+ const pc=id=>{const i=ALL[id];return`<button class="pc2" data-open="${id}"><span class="pv">${pie(i.id,150,i.c)}</span><b>${esc(i.n)}</b></button>`};
+ return`<div class="hm2"><img class="lg" src="img/logo.png" alt="Pizza d'Oc"><span class="croix">${CROIX}</span>
+  <div class="tg">Pizzeria artisanale à Albi</div><div class="ad">${IC.pin}101 boulevard Valmy</div></div>
+ <div class="bdg"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 21V8M12 8c-3-1-5-3-5-6 3 0 5 2 5 6zM12 8c3-1 5-3 5-6-3 0-5 2-5 6zM12 13c-3-1-5-3-5-6M12 13c3-1 5-3 5-6M12 17c-3-1-5-3-5-5M12 17c3-1 5-3 5-5"/></svg>Pâte maison</div><div><span style="width:26px;height:26px">${CROIX}</span>Une pizza originale chaque mois</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>À emporter</div></div>
+ ${c&&c.st!=="done"?`<button class="go lime pr" data-go="box"><span>Commande ${esc(c.num)} · ${({new:"reçue",prep:"au four",ready:"prête !"})[c.st]}</span>${IC.arr}</button>`:""}
+ <button class="hcard" data-open="mois"><span class="pz" role="img" aria-label="La pizza du mois"></span><span class="tape">Pizza du mois</span><h2 class="G">Saint-Jacques Persillade</h2><p>Base tomate, emmental, mozzarella, noix de Saint-Jacques, persillade.</p><span class="cta">Commander ${IC.arr}</span></button>
+ <div class="hh"><h2 class="G">Nos pizzas</h2><button data-go="carte">Voir la carte →</button></div>
+ <div class="prow">${["margaritat","reginat","orientalet","royalet","provenalet","3fromagesc","lorenzac"].filter(k=>ALL[k]).map(pc).join("")}</div>
  <div class="h"><h3 class="M">La pizzeria</h3></div>
  <div class="info"><a href="https://www.google.com/maps/search/?api=1&query=Pizza+d%27Oc+101+boulevard+Valmy+Albi" target="_blank" rel="noopener">${IC.pin}<div>101 boulevard Valmy, Albi<small>Sur place ou à emporter</small></div></a>
  <a href="tel:0563430762">${IC.tel}<div>05 63 43 07 62<small>Commander par téléphone</small></div></a>
@@ -196,21 +287,24 @@ function bindCarte(){const el=$("#v-carte"),hs=[...el.querySelectorAll(".sec")];
 let S=null;
 function openItem(id){if(R.so.includes(id))return;S={id,s:1,o:[],q:1};drawS();$("#sheet").classList.add("on");$("#scrim").classList.add("on")}
 function sprice(){const i=ALL[S.id];if(Array.isArray(i.p))return i.p[S.s];const op=i.opts&&i.opts[0];if(op&&op.l[S.o[0]||0]&&op.l[S.o[0]||0].p)return op.l[S.o[0]||0].p;return i.p}
-function drawS(){const i=ALL[S.id],isP=Array.isArray(i.p);
- $("#sheet").innerHTML=`<div class="in"><h3 class="M">${esc(i.n)}</h3>${i.d?`<p>${esc(i.d)}</p>`:""}
- ${isP?`<div class="board">${i.id==="mois"?`<div style="width:${[150,190,250][S.s]}px;height:${[150,190,250][S.s]}px;border-radius:50%;background:url(img/pmois_t.jpg) center/cover;border:3px solid #2d2d2b;transition:width 380ms var(--out),height 380ms var(--out)"></div>`:pie(i.id,[150,190,250][S.s],i.c)}</div>
-  <div class="sz3">${SZ.map((s,k)=>`<button class="${S.s===k?"on":""}" data-s="${k}"><b>${s} cm</b><small>${eu(i.p[k])}</small></button>`).join("")}</div><div class="vs">${["Parfaite pour une personne","La plus commandée","3,4× la 26, pour toute la tablée"][S.s]}</div>`:""}
+function drawS(){const i=ALL[S.id],isP=Array.isArray(i.p),ph=i.id==="mois";
+ const im=(k,px)=>ph?`<span class="im" style="width:${px}px;height:${px}px;background-image:url(img/pmois_hd_t.jpg)"></span>`:`<span class="im" style="width:${px}px;height:${px}px">${pie(i.id,px,i.c)}</span>`;
+ $("#sheet").innerHTML=`${isP?(ph?`<div class="hero" style="background-image:url(img/pmois_hd.jpg)"></div>`:`<div class="hero pie">${pie(i.id,220,i.c)}</div>`):""}<div class="in"><div class="ttl2"><h3>${esc(i.n)}</h3>${isP?CROIX:""}</div>${i.d?`<p>${esc(i.d)}</p>`:""}
+ ${isP?`<div class="szl">Choisissez votre taille</div><div class="sz4">${SZ.map((sz,k)=>`<button class="${S.s===k?"on":""}" data-s="${k}">${S.s===k?`<span class="ck"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1f1f1c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>`:""}${im(k,[50,66,86][k])}<b>${sz} cm</b><small>${eu(i.p[k])}</small></button>`).join("")}</div><div class="vs">${["Parfaite pour une personne","La plus commandée","3,4× la 26, pour toute la tablée"][S.s]}</div>`:""}
  ${!isP&&i.opts?i.opts.map((op,k)=>`<div class="ch">${op.l.map((x,j)=>`<button class="${(S.o[k]||0)===j?"on":""}" data-o="${k}:${j}">${esc(x.n)}${x.p?" · "+eu(x.p):""}</button>`).join("")}</div>`).join(""):""}
  <div class="qty"><button data-q="-1" aria-label="Moins">−</button><b>${S.q}</b><button data-q="1" aria-label="Plus">+</button></div>
- <button class="go pr" style="width:100%;margin:16px 0 0" data-add="1"><span>Dans ma boîte</span><span>${eur(sprice()*S.q)}</span></button></div>`}
+ <button class="addb" data-add="1">Ajouter au panier — ${eur(sprice()*S.q)}</button></div>`}
 function closeS(){$("#sheet").classList.remove("on");$("#scrim").classList.remove("on")}$("#scrim").onclick=closeS;
 /* BOX */
 let SL=null;
 function box(){const c=cur();
- if(c&&c.st!=="done"){const k=["new","prep","ready"].indexOf(c.st);return`<div class="ttl"><h2 class="M">${c.st==="ready"?"Elle est prête !":"Ta boîte"}</h2><p>${c.st==="ready"?"Passe la prendre au 101 bd Valmy.":"On s'en occupe, tu seras prévenu."}</p></div>
-  <div class="box"><div class="stamp">${pie("tampon",30,"t")} PIZZA D'OC · ALBI</div><div class="label"><div class="big">${esc(c.num)}</div><div style="text-align:center;font-weight:600;margin-top:4px">${esc(c.n)} · ${c.st==="ready"?"prête":"retrait "+hm(c.slot)}</div>
-  <div class="steps">${["Reçue","Au four","Prête"].map((s,i)=>`<span class="${i<=k?"on":""}">${s}</span>`).join("")}</div>
-  ${c.it.map(x=>`<div class="lnn"><span class="t">${esc(x.l)}</span><span>${eur(x.p)}</span></div>`).join("")}<div class="tot"><span>Total</span><span>${eur(c.tot)}</span></div></div></div>
+ if(c&&c.st!=="done"){const k=["new","prep","ready"].indexOf(c.st),mins=Math.max(1,Math.round((c.slot-Date.now())/6e4));
+  const ST=[["Commande reçue","Votre commande a bien été prise en compte.",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>',hm(c.t)],["Au four","Votre pizza est en cours de cuisson.",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="7" y="9" width="10" height="7" rx="1"/><path d="M7 6.5h2M11 6.5h2"/></svg>',k===1?"en cours":""],["Prête !","Votre commande sera à retirer au comptoir.",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 3 20h18z"/><circle cx="12" cy="13" r="1.3" fill="currentColor"/><circle cx="10" cy="17" r="1.1" fill="currentColor"/><circle cx="14.5" cy="16.5" r="1.1" fill="currentColor"/></svg>',hm(c.slot)]];
+  return`<div class="trk2"><div class="ph" role="img" aria-label="Une boîte Pizza d'Oc"></div><div class="in"><h2 class="G">${c.st==="ready"?"Elle est prête !":"Suivi de votre commande"}</h2><div class="n">Commande ${esc(c.num)} · ${esc(c.n)}</div>
+  <div class="tl">${ST.map((x,i)=>`<div class="s ${i<k||(i===k&&i===2)?"done":""} ${i===k&&i<2?"cur":""}"><span class="b">${x[2]}</span><span><b>${x[0]}</b><small>${x[1]}</small></span><span class="tm">${x[3]}</span></div>`).join("")}</div>
+  <a class="pick" href="https://www.google.com/maps/dir/?api=1&destination=Pizza+d%27Oc+101+boulevard+Valmy+Albi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 9l2-5h14l2 5M4 9h16v11H4zM9 20v-6h6v6"/></svg><span><b>Retrait à emporter</b><small>101 boulevard Valmy, Albi</small></span>${IC.arr}</a>
+  <div class="eta ${c.st==="ready"?"ok":""}">${IC.clock}${c.st==="ready"?"Elle vous attend au comptoir":`Prête dans environ ${mins} min`}</div>
+  ${c.it.map(x=>`<div class="lnn"><span class="t">${esc(x.l)}</span><span>${eur(x.p)}</span></div>`).join("")}<div class="tot"><span>Total, à régler sur place</span><span>${eur(c.tot)}</span></div></div></div>
   ${c.st==="ready"?`<button class="go lime pr" data-done="1"><span>Récupérée, merci</span>${IC.arr}</button>`:""}<div style="height:24px"></div>`}
  if(!U.cart.length)return`<div class="ttl"><h2 class="M">Ta boîte</h2><p>Elle est vide. Choisis une pizza, on la met dedans.</p></div><button class="go pr" data-go="carte"><span>Voir les pizzas</span>${IC.arr}</button>`;
  const sl=slots();SL=SL&&sl.includes(SL)?SL:sl[0];
