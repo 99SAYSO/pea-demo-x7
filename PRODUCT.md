@@ -22,3 +22,11 @@ Clément sells small web apps (PWA, opened from a link, installable) to independ
 - Pilou: pastry chef's notebook — cream paper, their script logo, bûches as a shop window, order form like a notebook.
 - Le Milano: Vieil Alby trattoria — Albi brick and terracotta, menu as the chalkboard on their façade, touches of green-white-red.
 - Pizza d'Oc: handmade Occitan — hand-drawn line, anise green and charcoal, Occitan cross, size picker with three pizzas at real scale.
+
+## Niveau exigé (demandé par Clément le 15/12)
+Chaque app doit donner envie au commerçant dès le premier regard, et se comprendre sans explication.
+- Ses vraies photos, son logo, ses couleurs, ses mots. Rien de générique.
+- Du mouvement partout où il aide : entrée des écrans en cascade, photo d'accueil qui se pose, retour au toucher sur chaque bouton, feuilles qui glissent, et un moment fort à l'envoi d'une commande.
+- Une action principale par écran, lisible en 2 secondes.
+- Mouvement : transform et opacity seulement, ease-out fort, moins de 300 ms pour l'interface, prefers-reduced-motion respecté.
+- Avant de livrer : test du parcours complet à deux téléphones, détecteur Impeccable à zéro, regard sur les captures.
