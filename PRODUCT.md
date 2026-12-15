@@ -82,3 +82,8 @@ Exemples : `i/cup/*` (Pasta e Amore), `st/img/v2/*` (Story Time).
 - Ne jamais envoyer les propositions automatiques de ChatGPT (ex. « Fais-moi une vidéo de démo… ») : elles coûtent cher.
 - Si le 5 h passe sous ~20 % : finir l'intégration côté Claude et reprendre ChatGPT après la remise à zéro.
 - Projets ChatGPT : un projet « App · <commerce> » par commerce, chaque discussion rangée dedans.
+
+## Règle 15/12 13h : reprendre le CODE de ChatGPT, jamais refaire de mémoire
+- Quand ChatGPT a un rendu validé, télécharger son fichier HTML (bouton Télécharger de l'aperçu du fichier dans la discussion) sans redemander à Clément ; il arrive dans ~/Downloads (accès en lecture accordé).
+- Extraire les images intégrées en fichiers, garder son HTML/CSS/JS tel quel. Ne toucher qu'au strict nécessaire : mode ?embed (pas d'en-tête), et brancher l'étape finale sur l'app réelle (postMessage → panier/Firebase/suivi).
+- Exemple : Pasta e Amore, onglet « Ma cup » = cup/index.html?embed (V4 ChatGPT à l'identique) dans une iframe ; message {type:'pea-cup',ids} → addToCart + openCart.

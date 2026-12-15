@@ -446,6 +446,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 .card3 .back b{font-family:Fraunces,serif;font-size:21px;display:block;line-height:1.1}.card3 .back small{color:var(--mut);font-size:12.5px}
 .fliph{text-align:center;color:var(--mut);font-size:12.5px;margin-top:12px;display:flex;justify-content:center;gap:6px;align-items:center}
 .fliph i{font-style:normal;display:inline-block;animation:spin 2.4s var(--e1) infinite}@keyframes spin{0%,50%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}
+#s-cup{padding:0!important;overflow:hidden!important}#cupF{display:block;border:0;width:100%;height:calc(100% - 84px - var(--sab));background:#fcf3e5}
 </style>
 <style id="v2">
 /* ===== v2 : leur monde — briques d'Albi, enseigne noire au logo manuscrit, coulure de sauce, ardoise, cup kraft ===== */
@@ -730,7 +731,7 @@ const FID={n:10,cadeau:"un plat du jour offert"};
 const V4="i/v4/";
 const CUP={steps:[
  {k:"taille",n:"La cup",o:[{id:"petite",n:"Petite",s:.86,p:null},{id:"moyenne",n:"Moyenne",s:.94,p:null},{id:"grande",n:"Grande",s:1,p:null}]},
- {k:"pates",n:"Les pâtes",o:[{id:"penne",n:"Pâtes classiques",img:"02-penne"},{id:"ravioli",n:"Pâtes farcies",img:"03-raviolis"},{id:"gnocchi",n:"Gnocchis",img:"04-gnocchis"},{id:"tagliatelle",n:"Tagliatelles",img:"05-tagliatelles"}]},
+ {k:"pates",n:"Les pâtes",o:[{id:"penne",n:"Penne",img:"02-penne"},{id:"ravioli",n:"Raviolis",img:"03-raviolis"},{id:"gnocchi",n:"Gnocchis",img:"04-gnocchis"},{id:"tagliatelle",n:"Tagliatelles",img:"05-tagliatelles"}]},
  {k:"sauce",n:"La sauce",o:[{id:"carbo",n:"Creamy Carbo",img:"06-carbonara"},{id:"bolo",n:"Bolo",img:"07-bolognaise"},{id:"pesto",n:"So Pesto !",img:"08-pesto"},{id:"champi",n:"Chik'n Champi",img:"09-poulet-champignons"},{id:"tpc",n:"TPC",img:"10-tomate-poivrons-chorizo"},{id:"cheezy",n:"Crazy Cheezy",img:"11-fromagere"}]},
  {k:"fromage",n:"Le fromage",o:[{id:"rape",n:"Râpé italien",img:"12-rape-italien",bits:["copeau-1","copeau-2"]},{id:"mozza",n:"Mozzarella",img:"13-mozzarella",bits:["mozza-1","mozza-2","mozza-3","mozza-4","mozza-5","mozza-6"]},{id:"emmental",n:"Emmental",img:"14-emmental",bits:["copeau-1","copeau-2"]}]}],sel:{},bits:[]};
 M.cup={id:"cup",n:"Ma cup",p:0,img:V4+"01-cup.webp",o:CUP.steps.flatMap(s=>s.o.map(o=>({id:o.id,n:o.n,p:o.p||0})))};
@@ -758,7 +759,7 @@ function cupStage(){}
 function wobble(){const s=$("#stage .cst4");if(!s)return;s.classList.remove("wob");void s.offsetWidth;s.classList.add("wob");buzz(12)}
 function cupPick(k,v){const was=CUP.sel[k];if(was===v)return;CUP.sel[k]=v;buzz(8);
  if(k==="fromage"||(k==="sauce"&&CUP.sel.fromage))makeBits(CUP.sel.fromage);
- const sc=$("#s-cup"),y=sc.scrollTop;sc.innerHTML=CUPV();sc.scrollTop=y;placeBar();renderPill();
+ const sc=$("#s-cup"),y=sc.scrollTop;cupRender();placeBar();renderPill();
  $("#stage").innerHTML=stageHTML(k==="taille"?null:(k==="sauce"&&CUP.sel.fromage&&was?"sauce":k))+'<i class="shadow"></i>';
  if(k==="taille")wobble();else setTimeout(wobble,k==="fromage"?650:520);
  const nx=CUP.steps.findIndex(s=>!CUP.sel[s.k]);if(nx>0&&!was){const el=$$(".cst")[nx],st=$("#stage");if(el&&st){const top=el.getBoundingClientRect().top-st.getBoundingClientRect().bottom-8;if(top>40)sc.scrollBy({top,behavior:"smooth"})}}}
@@ -934,13 +935,13 @@ function renderTabs(){const n=$("#tabs");n.innerHTML='<span class="ind" id="ind"
 function moveInd(){const b=$(`#tabs button[data-tab="${U.tab}"]`),ind=$("#ind");if(!b||!ind)return;ind.style.left=(b.offsetLeft+6)+"px";ind.style.width=(b.offsetWidth-12)+"px";$$("#tabs button").forEach(x=>x.classList.toggle("on",x===b))}
 function render(which){const all=!which;
  if(all||which==="home"){const el=$("#s-home"),y=el.scrollTop;el.innerHTML=HOME();el.scrollTop=y;countdown();parallax();wireHome()}
- if(all||which==="cup"){const el=$("#s-cup"),y=el.scrollTop;el.innerHTML=CUPV();el.scrollTop=y;placeBar()}
+ if(all||which==="cup"){const el=$("#s-cup"),y=el.scrollTop;cupRender();placeBar()}
  if(all||which==="menu"){const el=$("#s-menu"),y=el.scrollTop;const f=document.activeElement&&document.activeElement.id==="q";el.innerHTML=MENUV();el.scrollTop=y;if(f){const i=$("#q");i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
  if(all||which==="rev"){const el=$("#s-rev"),y=el.scrollTop;const fa=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.f;el.innerHTML=REVV();el.scrollTop=y;reveal(el);if(fa){const i=el.querySelector(`[data-f="${fa}"]`);i&&(i.focus(),i.setSelectionRange(i.value.length,i.value.length))}}
  if(all||which==="fid"){$("#s-fid").innerHTML=FIDV(render.pop);render.pop=false;drawQR();tilt();reveal($("#s-fid"))}
  renderPill()}
 function renderPill(){const n=U.cart.reduce((a,l)=>a+l.q,0),t=U.cart.reduce((a,l)=>a+lineTotal(l),0);$("#pc").textContent=n;{const pp=$("#pp");if(+pp.dataset.v!==t)countUp(pp,t,eur,450)}
- $("#pill").classList.toggle("show",n>0&&U.mode==="client"&&(U.tab==="menu"||U.tab==="home"||(U.tab==="cup"&&!Object.keys(CUP.sel).length))&&!U.sheet)}
+ $("#pill").classList.toggle("show",n>0&&U.mode==="client"&&(U.tab==="menu"||U.tab==="home")&&!U.sheet)}
 function go(tab){if(U.tab===tab){const s=$("#s-"+tab);s.scrollTo({top:0,behavior:"smooth"});return}U.tab=tab;$$(".scr").forEach(s=>s.classList.toggle("on",s.id==="s-"+tab));{const cb=$("#client > .cupbar");if(cb)cb.style.display=tab==="cup"?"":"none"}moveInd();buzz(6);
  if(tab==="fid")render("fid");renderPill();const s=$("#s-"+tab);s.scrollTop=0}
 function parallax(){const s=$("#s-home"),h=$("#heroImg");if(!h)return;const y=s.scrollTop;h.style.transform=`translateY(${y*.12}px) rotate(${Math.min(y,300)*.012}deg)`}
@@ -1172,6 +1173,13 @@ try{if(location.hash==="#pro")setMode("pro")}catch(e){}
 setTimeout(()=>{$("#splash").classList.add("out");moveInd()},1300);
 setInterval(()=>{if(U.mode==="pro"&&U.ptab==="live")renderPro()},60000);
 if(U.track){const o=()=>S.orders.find(x=>x.id===U.track&&(x.status||0)<3);setTimeout(()=>{if(o()&&U.mode==="client")openTrack()},1600)}
+/* Cup : page ChatGPT V4 intégrée telle quelle (cup/index.html?embed) */
+function CUPV(){return '<iframe id="cupF" src="cup/?embed" title="Compose ta cup" allow="vibrate"></iframe>'}
+function cupRender(){const sc=$("#s-cup");if(!sc.querySelector("#cupF"))sc.innerHTML=CUPV()}
+placeBar=function(){$$(".cupbar,#cupbar").forEach(x=>x.style.display="none")};
+addEventListener("message",e=>{const d=e.data;if(!d||d.type!=="pea-cup"||!Array.isArray(d.ids))return;
+ addToCart("cup",1,d.ids,null);buzz([20,40,20]);openCart()});
+
 }
 </script>
 <script type="module">
