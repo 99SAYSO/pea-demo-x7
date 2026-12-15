@@ -139,8 +139,8 @@ const WEEK={"SEMAINE": [{"jour": "Lundi 14 déc.", "zone": "Cantepau — entraî
 const BASE="https://99sayso.github.io/pea-demo-x7/";
 const ACCROCHE="Bonjour ! Je m'appelle Clément, j'habite à Albi et je crée des applications pour les commerces d'ici. Je me suis permis de vous créer la vôtre. Je vous la montre en une minute ?";
 const STORE=["Ce n'est pas une app à aller chercher sur l'App Store. Vos clients scannent un code sur la vitrine ou à la caisse, et l'app s'ajoute sur leur écran avec votre logo, en cinq secondes. Pas de compte, pas de mot de passe."];
-const PRIX=["La mise en place, c'est 990 €, et vous pouvez régler en deux fois. Ensuite 59 € par mois : l'hébergement, les mises à jour, et je change ce que vous voulez dès que vous me l'envoyez."];
-const PRIXDO="Dis le prix calmement, puis tais-toi. Le premier qui parle perd.";
+const PRIX=["La mise en place, c'est 990 €, payable en deux fois. Ensuite 59 € par mois, tout compris : l'hébergement, les mises à jour, et je change ce que vous voulez dès que vous me le demandez.","Et si un jour elle ne vous sert plus, vous arrêtez l'abonnement, sans frais."];
+const PRIXDO="Dis le prix d'une voix posée, sans t'excuser, puis tais-toi. Le premier qui parle perd.";
 const REFL=["Je vais réfléchir","Bien sûr. Qu'est-ce qui vous fait hésiter ? (Écoute : c'est la vraie objection.) Je vous laisse le lien, je repasse quand ?"];
 const STOP=["Et si j'arrête ?","Vous arrêtez l'abonnement, c'est tout. Pas de frais cachés."];
 
@@ -157,13 +157,14 @@ const D=[
  probleme:"Pour Noël, les commandes de bûches sont notées à la main au comptoir ou au téléphone. Le 24, il faut retrouver les papiers et savoir combien en produire.",
  ecoute:"Le cahier de commandes, les bûches épuisées, les commandes oubliées.",
  speech:[
-  ["L'accroche","10 secondes",[ACCROCHE],"Téléphone ouvert sur la Vitrine."],
+  ["L'accroche","10 secondes",["Bonjour ! Je m'appelle Clément, je crée des applis pour les commerces d'Albi. J'ai créé celle de Pilou : vos clients réservent leur bûche sur leur téléphone. Elle est prête, je vous la montre en une minute."],"Téléphone ouvert sur la Vitrine."],
   ["Une question, puis tu écoutes","30 secondes",["Les commandes de bûches pour Noël, vous les notez où ?"],"Écoute : cahier, téléphone, oublis."],
+  ["Ce que ça change pour lui","20 secondes",["Vos clients réservent leur bûche le soir, depuis chez eux. Vous ne notez plus rien à la main.","Chaque matin, vous avez la liste exacte de ce qu'il faut produire pour le 24, le 25 et le 31. Plus d'oubli, plus de papier perdu.","Et en janvier, la même app prend les commandes de galettes."],"Dis-le en le regardant, sans « peut-être » ni « je pense ». Tu affirmes."],
   ["La démo : c'est lui le client","1 minute 30",["Scannez ce code : choisissez une bûche, puis entourez votre jour, le 24.","Et voilà la liste de production du 24 : combien de bûches de chaque. Plus de cahier."],"Il réserve sur SON téléphone. Toi, tu touches « Côté boutique » en haut : la liste par jour de retrait.",true],
   ["C'est pas l'App Store","20 secondes",STORE,"Montre l'icône Pilou sur ton écran d'accueil."],
   ["Les galettes et la carte","20 secondes",["En janvier, c'est pareil pour les galettes des rois. Et la carte de fidélité : au 10e passage, une viennoiserie offerte."],""],
   ["Le prix","15 secondes",PRIX,PRIXDO],
-  ["La conclusion","",["Pour que ça serve pour Noël, il faudrait la lancer cette semaine. On y va ?"],"S'il hésite : « Je vous laisse le lien. Pour les galettes, on a encore le temps : je repasse jeudi ? »"]],
+  ["La conclusion","",["Elle est prête. Je mets vos bûches et vos prix dès aujourd'hui, et elle prend les commandes de Noël cette semaine. On démarre ?"],"S'il hésite : « Je vous laisse le lien. Pour les galettes, on a encore le temps : je repasse jeudi ? »"]],
  obj:[["Mes clients préfèrent venir","Ils continuent de venir. L'app, c'est pour ceux qui veulent réserver le soir depuis le canapé, sans appeler."],
   ["On a déjà trop de travail pour Noël","C'est justement pour ça : la liste se fait toute seule, vous n'avez rien à recopier. Et c'est moi qui m'occupe de tout."],
   ["C'est cher","Quelques bûches réservées en plus et l'abonnement est payé. Et elle resservira pour les galettes en janvier."],REFL,STOP],
@@ -181,13 +182,14 @@ const D=[
  probleme:"Leur menu des réveillons (39 €, les 24 et 31 décembre) se réserve seulement par téléphone, souvent en plein service. Et Noël arrive : il y a une date limite.",
  ecoute:"Les appels manqués, le papier, les oublis.",
  speech:[
-  ["L'accroche","10 secondes",[ACCROCHE],"Sors le téléphone, déjà ouvert sur l'app."],
+  ["L'accroche","10 secondes",["Bonjour ! Je m'appelle Clément, je crée des applis pour les commerces d'Albi. J'ai créé celle de Pasta e Amore : vos clients réservent le menu des réveillons sur leur téléphone. Elle est prête, je vous la montre en une minute."],"Sors le téléphone, déjà ouvert sur l'app."],
   ["Une question, puis tu écoutes","30 secondes",["Votre menu des réveillons à 39 €, les réservations arrivent comment ? Par téléphone ?"],"Ce qu'il te dit devient ton argument."],
+  ["Ce que ça change pour lui","20 secondes",["Les réservations du 24 et du 31 arrivent toutes seules, même quand vous êtes en plein service et que vous ne pouvez pas décrocher.","Et vous avez le récap de ce qu'il faut préparer, sans rien recopier."],"Dis-le en le regardant, sans « peut-être » ni « je pense ». Tu affirmes."],
   ["La démo : c'est lui le client","1 minute 30",["Scannez ce code : vous êtes un client. Réservez deux menus pour le 24.","Regardez, ça arrive chez vous, là. Et ici le récap : vous savez combien de foie gras et de Saint-Jacques préparer."],"Il commande sur SON téléphone, toi tu montres la vue restaurant : la commande arrive en direct, avec le son. Puis touche « Prête » : son écran change tout seul.",true],
   ["C'est pas l'App Store","20 secondes",STORE,"Montre l'icône Pasta e Amore sur ton écran d'accueil."],
   ["Le reste, vite","20 secondes",["Il y a aussi le plat du midi à commander à l'avance, et la carte de fidélité : au 10e repas, un plat offert."],""],
   ["Le prix","15 secondes",PRIX,PRIXDO],
-  ["La conclusion","",["Pour que ça serve pour le 24 et le 31, il faudrait qu'elle soit en ligne cette semaine. On la met en route ?"],"S'il hésite : « Je vous laisse le lien, testez-la ce soir. Je repasse mercredi après le service ? »"]],
+  ["La conclusion","",["Elle est prête. Si je la mets en ligne cette semaine, elle prend vos réservations pour le 24 et le 31. On démarre ?"],"S'il hésite : « Je vous laisse le lien, testez-la ce soir. Je repasse mercredi après le service ? »"]],
  obj:[["Les gens appellent, ça marche","Gardez le téléphone ! L'app prend les réservations quand vous êtes en plein service et que vous ne pouvez pas décrocher. Ce sont des menus que vous ne perdez plus."],
   ["C'est cher","Deux menus des réveillons par mois en plus, et l'abonnement est payé. Et je fais tout, vous ne configurez rien."],
   ["Mes clients ne vont pas télécharger d'app","Justement, ils ne téléchargent rien : ils scannent, et c'est sur leur écran. Testez, ça prend cinq secondes."],REFL,STOP],
@@ -205,13 +207,14 @@ const D=[
  probleme:"Les inscriptions aux ateliers passent par Instagram, puis Linktree, puis Yurplan. Des lectrices demandent en commentaire comment réserver. Et pendant la fermeture de janvier, elles n'ont pas de moyen simple de prévenir leurs lectrices.",
  ecoute:"Les messages Insta à gérer, les places réservées qui ne viennent pas, les lectrices perdues entre deux liens.",
  speech:[
-  ["L'accroche","10 secondes",["Bonjour ! Je m'appelle Clément, j'habite à Albi et je crée des applications pour les commerces d'ici. J'adore ce que vous faites avec vos ateliers, alors je me suis permis de vous créer votre appli. Je vous la montre en une minute ?"],"Téléphone ouvert sur l'accueil Story Time."],
+  ["L'accroche","10 secondes",["Bonjour ! Je m'appelle Clément, je crée des applis pour les commerces d'Albi. J'adore ce que vous faites avec vos ateliers. J'ai créé l'app de Story Time : vos lectrices réservent une place en dix secondes. Elle est prête, je vous la montre en une minute."],"Téléphone ouvert sur l'accueil Story Time."],
   ["Une question, puis tu écoutes","30 secondes",["Pour vos ateliers, les inscriptions se passent comment ? J'ai vu des lectrices demander sous vos posts comment réserver."],"Écoute : messages Insta, places, absentes."],
+  ["Ce que ça change pour lui","20 secondes",["Les inscriptions aux ateliers arrivent dans une liste, avec les places restantes. Vous ne gérez plus ça dans les messages Instagram.","Et vos lectrices ont Story Time sur leur écran : vous les prévenez en premier de vos dates et de vos nouveautés."],"Dis-le en le regardant, sans « peut-être » ni « je pense ». Tu affirmes."],
   ["La démo : c'est elle la lectrice","1 minute 30",["Scannez ce code : vous êtes une lectrice. Réservez une place pour l'atelier marque-page du 18.","L'inscription arrive chez vous, avec la liste et les places restantes. Plus besoin de recopier les messages Instagram."],"Elle réserve sur SON téléphone, toi tu passes côté librairie : l'inscription arrive en direct. Puis montre « mettre un livre de côté ».",true],
   ["C'est pas l'App Store","20 secondes",["Vos lectrices scannent un code en caisse ou depuis votre bio Instagram, et l'app s'ajoute sur leur écran avec votre logo, en cinq secondes."],"Montre l'icône Story Time sur ton écran d'accueil."],
   ["La carte lectrice","20 secondes",["Et la carte lectrice : au 5e livre, une boisson offerte au café. Elle est dans le téléphone, jamais oubliée."],""],
   ["Le prix","15 secondes",PRIX,PRIXDO],
-  ["La conclusion","",["Vous fermez du 27 décembre au 11 janvier : si elle est prête avant, vos lectrices sont prévenues en premier de vos dates de janvier. On la lance ?"],"Si elles hésitent : « Je vous laisse le lien, regardez-la à deux ce soir. Je repasse samedi ? »"]],
+  ["La conclusion","",["Elle est prête. Si on la lance avant votre fermeture du 27, vos lectrices ont vos dates de janvier en premier. On démarre ?"],"Si elles hésitent : « Je vous laisse le lien, regardez-la à deux ce soir. Je repasse samedi ? »"]],
  obj:[["On a déjà Yurplan et Linktree","Gardez-les pour le paiement si vous voulez. L'app regroupe tout à votre nom, et les lectrices l'ont sur leur écran, pas noyée dans Instagram."],
   ["Instagram suffit","Instagram vous amène les lectrices. L'app les fait revenir : elles réservent en dix secondes et vous les prévenez directement."],
   ["C'est cher","Quatre places d'atelier à 15 € par mois et l'abonnement est payé. Et vous n'avez rien à configurer."],
@@ -230,13 +233,14 @@ const D=[
  probleme:"Son site montre la boutique, mais on ne peut rien y commander : il faut remplir un formulaire pour un rendez-vous. À Noël, les gens veulent commander un coffret cadeau vite, sans appeler.",
  ecoute:"Les coffrets de Noël faits à la main, les rendez-vous visio qui ne marchent pas, les clients qui appellent pour réserver.",
  speech:[
-  ["L'accroche","10 secondes",["Bonjour ! Je m'appelle Clément, j'habite à Albi et je crée des applications pour les commerces d'ici. J'ai vu sur votre site que vous vouliez vendre en ligne avec des conseils personnalisés, alors je me suis permis de vous créer votre appli. Je vous la montre en une minute ?"],"Téléphone ouvert sur l'accueil Allegra."],
+  ["L'accroche","10 secondes",["Bonjour ! Je m'appelle Clément, je crée des applis pour les commerces d'Albi. J'ai vu sur votre site que vous vouliez vendre en ligne avec vos conseils. J'ai créé l'app d'Allegra, qui fait exactement ça. Elle est prête, je vous la montre en une minute."],"Téléphone ouvert sur l'accueil Allegra."],
   ["Une question, puis tu écoutes","30 secondes",["Pour Noël, les coffrets cadeaux, vos clients vous les commandent comment ?"],"Écoute : téléphone, formulaire, au comptoir."],
+  ["Ce que ça change pour lui","20 secondes",["Vos clients commandent un coffret de Noël en deux minutes, avec leur budget et leur mot sur la carte. Vous recevez la demande, prête à préparer.","Et ils prennent rendez-vous avec vous, en visio ou en boutique, sans formulaire."],"Dis-le en le regardant, sans « peut-être » ni « je pense ». Tu affirmes."],
   ["La démo : c'est elle la cliente","1 minute 30",["Scannez ce code : composez un coffret. Pour qui, le budget, salé ou sucré, et le mot sur la carte.","Le coffret arrive chez vous, avec le mot à glisser dedans. Et là, la liste de ce qu'il faut préparer pour le 24."],"Elle commande sur SON téléphone. Toi, tu passes « Côté boutique » : la demande arrive. Montre « À préparer », puis l'onglet Astrid : un rendez-vous visio pris en deux gestes, qu'elle confirme d'un bouton.",true],
   ["C'est pas l'App Store","20 secondes",STORE,"Montre l'icône Allegra sur ton écran d'accueil."],
   ["Ce qui est à elle","15 secondes",["Ce sont vos photos, votre logo, et même votre signature sur la carte du coffret. Je mettrai vos vrais produits et vos prix."],""],
   ["Le prix","15 secondes",PRIX,PRIXDO],
-  ["La conclusion","",["Noël, c'est dans neuf jours. Si on la lance cette semaine, vos clients commandent leurs coffrets dès ce week-end. On y va ?"],"Si elle hésite : « Je vous laisse le lien, montrez-la à Olivier ce soir. Je repasse jeudi ? »"]],
+  ["La conclusion","",["Elle est prête, avec vos photos. Si on la lance cette semaine, vos clients commandent leurs coffrets avant Noël. On démarre ?"],"Si elle hésite : « Je vous laisse le lien, montrez-la à Olivier ce soir. Je repasse jeudi ? »"]],
  obj:[["J'ai déjà mon site","Gardez-le, il est très beau. L'app fait ce que votre site ne fait pas encore : on commande, on réserve, on prend rendez-vous avec vous, et c'est sur l'écran du client."],
   ["Mes clients préfèrent venir","Ils continueront. L'app, c'est pour ceux qui veulent offrir un coffret sans avoir le temps de passer deux fois, et pour vos clients d'ailleurs qui vous ont connue en vacances."],
   ["C'est cher","Quelques coffrets de Noël en plus et la mise en place est payée. Et l'app sert toute l'année : Pâques, fête des pères, rentrée."],
@@ -255,13 +259,14 @@ const D=[
  probleme:"Le téléphone sonne en plein coup de feu, et chaque commande Deliveroo lui coûte une commission.",
  ecoute:"Les appels pendant le rush, combien de pizzas à emporter par soir, ce qu'il paie à Deliveroo.",
  speech:[
-  ["L'accroche","10 secondes",[ACCROCHE],"Téléphone ouvert sur l'accueil."],
+  ["L'accroche","10 secondes",["Bonjour ! Je m'appelle Clément, je crée des applis pour les commerces d'Albi. J'ai créé celle du Milano : vos clients commandent leurs pizzas à emporter, et la commande arrive chez vous en cuisine. Elle est prête, je vous la montre en une minute."],"Téléphone ouvert sur l'accueil."],
   ["Une question, puis tu écoutes","30 secondes",["Le soir, les pizzas à emporter, c'est surtout par téléphone ?"],"Écoute : appels manqués, Deliveroo."],
+  ["Ce que ça change pour lui","20 secondes",["Pendant le coup de feu, les commandes à emporter arrivent toutes seules, avec l'heure de retrait. Plus besoin de décrocher.","Chaque commande passée par l'app, c'est zéro commission."],"Dis-le en le regardant, sans « peut-être » ni « je pense ». Tu affirmes."],
   ["La démo : c'est lui le client","1 minute 30",["Scannez ce code : prenez une Milano et un tiramisù, et choisissez l'heure.","La commande arrive ici, en cuisine, avec l'heure. Vous la marquez prête, et le client est prévenu."],"Il commande sur SON téléphone. Toi, tu touches « Côté cuisine » en haut : la commande arrive. Puis « Mettre au four » et « C'est prêt ».",true],
   ["C'est pas l'App Store","20 secondes",STORE,"Montre l'icône Le Milano sur ton écran d'accueil."],
   ["La carte de fidélité","15 secondes",["À la 10e commande, le tiramisù est offert. Plus de carte papier."],""],
   ["Le prix","15 secondes",PRIX,PRIXDO],
-  ["La conclusion","",["Pendant les fêtes, les gens commandent plus que jamais. On la lance pour ce week-end ?"],"S'il hésite : « Je vous laisse le lien, testez-la ce soir. Je repasse mercredi ? »"]],
+  ["La conclusion","",["Elle est prête. Je mets vos prix et vos photos cette semaine, et vos clients commandent dès ce week-end. On démarre ?"],"S'il hésite : « Je vous laisse le lien, testez-la ce soir. Je repasse mercredi ? »"]],
  obj:[["J'ai déjà Deliveroo","Gardez-le pour la livraison. L'app, c'est pour ceux qui viennent chercher : zéro commission, et le client est à vous."],
   ["Le téléphone, ça marche","Gardez-le. L'app prend les commandes pendant le coup de feu, quand vous ne pouvez pas décrocher."],
   ["C'est cher","Chaque commande qui passe par l'app au lieu de Deliveroo, c'est la commission que vous gardez. Quelques pizzas par semaine et c'est payé."],REFL,STOP],
@@ -279,13 +284,14 @@ const D=[
  probleme:"Chaque commande Uber ou Deliveroo lui coûte une commission, et ses habitués appellent pendant le rush.",
  ecoute:"Combien de commandes passent par Uber et Deliveroo, et la commission qu'ils prennent.",
  speech:[
-  ["L'accroche","10 secondes",[ACCROCHE],"Téléphone ouvert sur l'accueil."],
+  ["L'accroche","10 secondes",["Bonjour ! Je m'appelle Clément, je crée des applis pour les commerces d'Albi. J'ai créé celle de Pizza d'Oc : vos habitués commandent en direct chez vous, sans passer par Uber. Elle est prête, je vous la montre en une minute."],"Téléphone ouvert sur l'accueil."],
   ["Une question, puis tu écoutes","30 secondes",["Vous avez beaucoup de commandes par Uber et Deliveroo ?"],"Écoute : la commission, c'est son vrai problème."],
+  ["Ce que ça change pour lui","20 secondes",["Vos habitués commandent chez vous en direct : chaque commande sur l'app, c'est la commission d'Uber que vous gardez.","Et avec la carte de fidélité, ils ont une raison de revenir sur votre app plutôt que sur Uber."],"Dis-le en le regardant, sans « peut-être » ni « je pense ». Tu affirmes."],
   ["La démo : c'est lui le client","1 minute 30",["Scannez ce code : prenez la pizza du mois. Regardez, en 48 cm elle grandit à l'écran.","Votre commande arrive ici. « Enfourner », puis « Sortie du four » : le client est prévenu."],"Il commande sur SON téléphone. Toi, tu touches « Côté four » en haut : la boîte arrive.",true],
   ["C'est pas l'App Store","20 secondes",STORE,"Montre l'icône Pizza d'Oc sur ton écran d'accueil."],
   ["La carte de fidélité","15 secondes",["10 pizzas, et une 33 cm est offerte. C'est ce qui fait revenir sur votre app plutôt que sur Uber."],""],
   ["Le prix","15 secondes",PRIX,PRIXDO],
-  ["La conclusion","",["Chaque commande qui passe par l'app au lieu d'Uber, c'est de la commission en moins. On la lance ?"],"S'il hésite : « Je vous laisse le lien, testez-la ce soir. Je repasse jeudi ? »"]],
+  ["La conclusion","",["Elle est prête, avec toute votre carte. On la lance cette semaine ?"],"S'il hésite : « Je vous laisse le lien, testez-la ce soir. Je repasse jeudi ? »"]],
  obj:[["J'ai déjà Uber et Deliveroo","Gardez-les pour la livraison. L'app, c'est pour vos habitués qui viennent chercher : zéro commission, et ils reviennent grâce à la carte."],
   ["J'ai déjà un site","Votre site présente la pizzeria. L'app, elle, prend la commande et fait revenir : elle est sur l'écran du client, avec votre logo."],
   ["C'est cher","Quelques commandes par semaine qui passent par l'app au lieu d'Uber, et la commission économisée paie l'abonnement."],REFL,STOP],
@@ -303,13 +309,14 @@ const D=[
  probleme:"Le midi, tout passe par le comptoir ou le téléphone : les clients attendent. Et chaque commande Deliveroo lui coûte une commission.",
  ecoute:"La queue du midi, les appels en plein rush, ce qu'il paie à Deliveroo.",
  speech:[
-  ["L'accroche","10 secondes",[ACCROCHE],"Téléphone déjà ouvert sur l'app."],
+  ["L'accroche","10 secondes",["Bonjour ! Je m'appelle Clément, je crée des applis pour les commerces d'Albi. J'ai créé celle de L'Atelier Gourmand : vos clients composent leur tacos, et la commande arrive chez vous en cuisine. Elle est prête, je vous la montre en une minute."],"Téléphone déjà ouvert sur l'app."],
   ["Une question, puis tu écoutes","30 secondes",["Le midi, les commandes arrivent comment ? Il y a la queue ?"],"Écoute : la queue, le téléphone, Deliveroo."],
+  ["Ce que ça change pour lui","20 secondes",["Le midi, vos habitués commandent avant d'arriver : moins de queue au comptoir, et plus besoin de décrocher le téléphone en plein rush.","Chaque commande passée par l'app, c'est zéro commission. Et le client est à vous, pas à Deliveroo."],"Dis-le en le regardant, sans « peut-être » ni « je pense ». Tu affirmes."],
   ["La démo : c'est lui le client","1 minute 30",["Scannez ce code : composez votre tacos. La taille, les viandes, la sauce.","Le ticket arrive ici, en cuisine. Vous touchez « C'est prêt », et son téléphone le prévient."],"Il compose sur SON téléphone. Toi, tu touches « Vue cuisine » en haut : le ticket arrive sur le rail. Puis « Lancer » et « C'est prêt ».",true],
   ["C'est pas l'App Store","20 secondes",STORE,"Montre l'icône sur ton écran d'accueil."],
   ["La carte de fidélité","15 secondes",["Au 10e passage, un menu offert. Le tampon est dans le téléphone, plus de carte perdue."],"Côté cuisine, onglet Tampons."],
   ["Le prix","15 secondes",PRIX,PRIXDO],
-  ["La conclusion","",["Si les habitués commandent avant de venir, vous gagnez du temps tous les midis. On la lance ?"],"S'il hésite : « Je vous laisse le lien, testez-la ce soir. Je repasse jeudi ? »"]],
+  ["La conclusion","",["Elle est prête. Je mets vos vrais prix et vos viandes cette semaine, et vos clients commandent dès ce week-end. On démarre ?"],"S'il hésite : « Je vous laisse le lien, testez-la ce soir. Je repasse jeudi ? »"]],
  obj:[["J'ai déjà Deliveroo","Gardez-le pour la livraison. L'app, c'est pour ceux qui viennent chercher : zéro commission, et le client est à vous, pas à Deliveroo."],
   ["Mes clients appellent, ça marche","Gardez le téléphone. L'app prend les commandes quand vous êtes en plein rush et que vous ne pouvez pas décrocher."],
   ["C'est cher","Chaque commande qui passe par l'app au lieu de Deliveroo, c'est la commission que vous gardez. Quelques commandes par semaine et l'abonnement est payé."],REFL,STOP],
@@ -334,12 +341,13 @@ const D=[
  ecoute:"Les clients qui disparaissent, la carte papier oubliée, les creux en semaine.",
  speech:[
   ["Pendant la coupe","Pour briser la glace",["Ça fait longtemps que le salon est ouvert ?","517 avis à 5 étoiles, c'est énorme. C'est quoi votre secret ?"],"Laisse-le parler, c'est son salon. Ne parle pas encore de l'app."],
-  ["L'accroche","Au patron, après avoir payé",["Je m'appelle Clément, j'habite à Albi et je crée des applis pour les commerces d'ici. Je me suis permis de vous en faire une, à l'effigie du salon. Je vous la montre en une minute ?"],"Téléphone ouvert, le logo bien visible."],
+  ["L'accroche","Au patron, après avoir payé",["Bonjour ! Je m'appelle Clément, je crée des applis pour les commerces d'Albi. J'ai créé celle de Barber Factory, à votre nom et à vos couleurs. Elle est prête, je vous la montre en une minute."],"Téléphone ouvert, le logo bien visible."],
   ["Une question, puis tu écoutes","30 secondes",["Un client qui ne revient pas pendant deux mois, vous le relancez, ou il est perdu ?"],"Écoute. Ce qu'il te dit devient ton argument."],
+  ["Ce que ça change pour lui","20 secondes",["Avec cette app, un client qui n'est pas revenu depuis 5 semaines, vous le relancez en un geste, au lieu de le perdre.","Votre carte de fidélité est dans son téléphone : il ne la perd plus, et il a une raison de revenir chez vous plutôt qu'ailleurs."],"Dis-le en le regardant, sans « peut-être » ni « je pense ». Tu affirmes."],
   ["La démo : c'est lui le client","1 minute 30",["Scannez ce code : vous êtes le client. Votre prochain rendez-vous Planity s'affiche ici, avec le compte à rebours.","Et là, le jeu : 25 points et la coupe est offerte. Essayez, c'est très dur."],"Il joue sur SON téléphone. Puis tu passes en mode Barbier (bouton en haut) : onglet Relances, les clients pas revenus depuis 35 jours, un SMS en un geste.",true],
   ["C'est pas l'App Store","20 secondes",["Rien à télécharger : vos clients scannent le code au miroir ou à la caisse, et l'app s'ajoute sur leur écran avec votre logo. Planity, vous le gardez, l'app vient en plus."],"Montre l'icône Barber Factory sur ton écran d'accueil."],
   ["Le prix","15 secondes",PRIX,PRIXDO],
-  ["La conclusion","",["Deux clients qui reviennent par mois et c'est remboursé. On la met en route pour janvier ?"],"S'il hésite : « Je vous laisse le lien, montrez-la à l'équipe. Je repasse jeudi ? »"]],
+  ["La conclusion","",["Elle est prête, il ne reste qu'à mettre vos infos exactes. On la lance avant les fêtes, ou début janvier ?"],"S'il hésite : « Je vous laisse le lien, montrez-la à l'équipe. Je repasse jeudi ? »"]],
  obj:[["On a déjà Planity","Gardez-le, c'est très bien pour les rendez-vous. L'app fait ce que Planity ne fait pas : la carte de fidélité, le jeu, et relancer ceux qui ne reviennent plus."],
   ["On a déjà plein d'avis","Justement, l'avis n'est pas le but. Le but, c'est que vos clients reviennent plus souvent. Le bonus avis, on peut même le couper."],
   ["C'est cher","Un client qui revient toutes les 5 semaines, c'est une dizaine de coupes par an. Deux clients récupérés par mois et l'abonnement est payé."],
@@ -387,6 +395,7 @@ function suiviBox(v){const f=v.suivi;if(!f)return"";return `<div class="sbody fo
 function stepBody(v,s){
  if(s===0)return `<div class="big">${esc(v.une)}</div>
   ${v.avant.map(a=>`<div class="row ${a[0]==="Attention"?"warn":""}"><b>${esc(a[0])}</b><span>${esc(a[1])}</span></div>`).join("")}
+  <div class="row"><b>Le ton</b><span>Tu es sûr de ton produit. Dis « j'ai créé », « elle est prête », « ça va vous faire gagner du temps ». Jamais « petit », « peut-être », « je me suis permis », « désolé de vous déranger ».</span></div>
   <div class="ph"><small>Ta première phrase</small><div class="say">« ${esc(v.speech.find(x=>x[0]==="L'accroche")[2][0])} »</div></div>
   <div class="ph"><small>Ta dernière phrase</small><div class="say">« ${esc(v.speech[v.speech.length-1][2][0])} »</div></div>`;
  if(s===1)return `<div class="fi">${v.bref.map(f=>`<b>${esc(f[0])}</b><span>${esc(f[1])}</span>`).join("")}</div>
