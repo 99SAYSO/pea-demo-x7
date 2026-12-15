@@ -206,6 +206,10 @@ input,textarea{font:inherit;color:inherit}
 .cartbar.on{transform:none;opacity:1;pointer-events:auto}
 @keyframes cbump{40%{transform:scale(1.04)}}.cartbar.bump{animation:cbump .35s cubic-bezier(.23,1,.32,1)}
 #client.hc .v{padding-bottom:96px}
+
+#forno{background:#f8eedf!important}#forno iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}
+.oven2{position:relative;height:190px;margin:10px -6px 0;pointer-events:none}.oven2 iframe{width:100%;height:100%;border:0;background:transparent}
+.oven2.wait{opacity:.55;filter:saturate(.6)}
 </style>
 </head>
 <body>
@@ -221,7 +225,7 @@ input,textarea{font:inherit;color:inherit}
  <section class="v on" id="p-pass"></section><section class="v" id="p-stock"></section><section class="v" id="p-stamp"></section>
  <nav class="bar" id="pnav"><button data-pgo="pass" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9l8-5 8 5v11"/><path d="M8 20v-6h8v6"/></svg>Commandes<span class="dot" id="pdot" hidden></span></button><button data-pgo="stock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 8l8 8"/></svg>Ruptures</button><button data-pgo="stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h4M7 14h7"/></svg>Fidélité</button></nav>
 </div>
-<div id="forno" aria-live="polite"><div><div class="ov"><div class="glow"></div><div class="pz"></div></div><h2>Al forno !</h2><p>Ta commande part chez le chef</p></div></div>
+<div id="forno" aria-live="polite"><iframe id="fornoF" src="forno.html?embed" title="Al forno !" tabindex="-1"></iframe></div>
 <div id="scrim"></div><div class="sheet" id="sheet"></div>
 <div id="toast" role="status"><b id="tt"></b><small id="ts"></small></div>
 </div>
@@ -307,7 +311,7 @@ function com(){const c=cur();
  if(c&&c.st!=="done"){const k=["new","prep","ready"].indexOf(c.st),rd=c.st==="ready";return`<div class="top"><h1 class="K">Ta commande</h1><p>${esc(c.num)} · au nom de ${esc(c.n)}</p></div>
   <div class="live ${rd?"ready":""}"><div class="stage">
    ${rd?`<div class="stampP">Pronta !</div><br>`:""}<small>${rd?"elle t'attend au comptoir":c.st==="prep"?"ta pizza est au four":"le chef a reçu ta commande"}</small><div class="big">${rd?"C'est prêt":"Prête à "+hm(c.slot)}</div>
-   ${rd?"":`<div class="oven ${c.st==="new"?"wait":""}"><div class="arch"></div><i class="fl"></i><i class="fl"></i><i class="fl"></i><div class="pz"></div></div>`}
+   ${rd?"":`<div class="oven2 ${c.st==="new"?"wait":""}"><iframe src="forno.html#loop" title="Ta pizza au four" tabindex="-1" loading="eager"></iframe></div>`}
    <div class="prog">${["Reçue","Au four","Prête"].map((s,i)=>`<span class="${i<=k?"on":""}">${s}</span>`).join("")}</div></div>
    <div class="body">${c.it.map(x=>`<div class="ln"><span class="t">${esc(x.l)}</span><span>${eur(x.p)}</span></div>`).join("")}<div class="tot"><span>Total, à régler sur place</span><span>${eur(c.tot)}</span></div></div></div>
   ${rd?`<div class="pad"><button class="btn pr" data-done="1"><span>Je l'ai récupérée</span>${IC.arr}</button></div>`:""}`}
@@ -324,7 +328,7 @@ function com(){const c=cur();
 function send(){const nm=($("#nm").value||"").trim();if(!nm){$("#nm").focus();$("#nm").placeholder="ton prénom, s'il te plaît";return}U.name=nm.slice(0,20);
  const id="o"+U.id+Date.now().toString(36),num="N° "+(100+((Date.now()/1000|0)%900));
  put("orders",id,{num,c:U.id,n:U.name,it:U.cart.map(c=>({l:`${c.q} × ${c.n}${c.o?" ("+c.o+")":""}`,p:c.q*c.p})),tot:Math.round(cartT()*100)/100,slot:SL,note:($("#nt").value||"").slice(0,120),st:"new",t:Date.now()});
- U.cur=id;U.cart=[];saveU();buzz([40,30,40]);go("com");const f=$("#forno");f.classList.remove("on");void f.offsetWidth;f.classList.add("on");setTimeout(()=>f.classList.remove("on"),2600)}
+ U.cur=id;U.cart=[];saveU();buzz([40,30,40]);go("com");const f=$("#forno");f.classList.remove("on");void f.offsetWidth;f.classList.add("on");try{$("#fornoF").contentWindow.playForno()}catch(e){}setTimeout(()=>f.classList.remove("on"),3300)}
 /* FIDÉLITÉ */
 function pie(n,nw){const A=i=>(i*36-90)*Math.PI/180,P=(r,a)=>[100+r*Math.cos(a),100+r*Math.sin(a)].map(v=>v.toFixed(1)).join(" "),W=(r,i)=>`M100 100L${P(r,A(i)+.012)}A${r} ${r} 0 0 1 ${P(r,A(i+1)-.012)}Z`;
  let o=`<svg class="pie" viewBox="0 0 200 200" role="img" aria-label="${n} parts sur ${N}">`;

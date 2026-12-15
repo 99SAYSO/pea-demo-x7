@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>Le Milano — Al forno !</title>
+<!-- Animation « Al forno ! » : conçue par GPT-6.3 Astra (ChatGPT), intégrée et ajustée par Claude. Seule image : img/top.jpg -->
+<style>
+*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:#f8eedf}
+#forno{--creme:#f8eedf;--rouge:#a8231d;--vert:#1e5631;position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:100%;place-items:center;width:100%;min-height:100vh;min-height:100svh;color:var(--vert);
+ background:radial-gradient(ellipse at 50% 47%,#ffdaa8 0%,#fbe8cc 28%,transparent 52%),var(--creme);text-align:center;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;user-select:none}
+#forno::before,#forno::after{content:"";position:absolute;pointer-events:none;background-color:#fff8e9;background-image:linear-gradient(90deg,rgba(168,35,29,.46) 50%,transparent 50%),linear-gradient(rgba(168,35,29,.46) 50%,transparent 50%);background-size:19px 19px}
+#forno::before{width:220px;height:165px;top:-99px;left:-92px;transform:rotate(-23deg);outline:1px dashed rgba(255,247,220,.85);outline-offset:-6px;box-shadow:0 3px 4px rgba(83,35,12,.09),0 8px 18px rgba(83,35,12,.08)}
+#forno::after{bottom:0;left:0;right:0;height:max(16px,env(safe-area-inset-bottom));background-size:17px 17px;opacity:.9}
+#forno .cadre{position:relative;width:min(100%,52svh,460px);aspect-ratio:390/740;container-type:inline-size}
+#forno .marque,#forno .message{position:absolute;left:0;width:100%}
+#forno .marque{top:7%;color:var(--rouge)}
+#forno .localisation{display:flex;align-items:center;justify-content:center;gap:11px;margin-bottom:8px;color:var(--vert);font-size:2.85cqw;font-weight:700;letter-spacing:1.55px}
+#forno .localisation::before,#forno .localisation::after{content:"";width:25px;height:1px;background:currentColor;opacity:.7}
+#forno .logo{width:47%;margin:auto}
+#forno .logo svg,#forno .titre svg{display:block;width:100%;overflow:visible}
+#forno .signature{display:block;width:31%;margin:-2px auto 0}
+#forno .four{position:absolute;top:21%;left:0;display:block;width:100%;overflow:visible;pointer-events:none}
+#forno .pelle{opacity:0}
+#forno .pizza,#forno .pelle,#forno .feu,#forno .eclat,#forno .fumee{transform-box:view-box;transform-origin:0 0}
+#forno .message{top:69%;pointer-events:none}
+#forno .titre{width:68%;margin:0 auto;color:var(--rouge);font-size:54px;line-height:1}
+#forno .description{margin:15px 0 0;font-size:4.15cqw;font-weight:500;letter-spacing:-.3px;line-height:1.45;color:#28412c}
+#forno .ornement{display:block;width:18%;margin:7% auto 0;overflow:visible}
+#forno .feu{animation:danse var(--duree) ease-in-out var(--retard) infinite alternate}
+@keyframes danse{0%{transform:skewX(-7deg) scale(.93,.78);opacity:.84}27%{transform:skewX(4deg) scale(1.09,1.08);opacity:1}48%{transform:skewX(-2deg) scale(.97,.86);opacity:.91}73%{transform:skewX(6deg) scale(1.03,1.16);opacity:1}100%{transform:skewX(9deg) scale(.86,.94);opacity:.9}}
+#forno .coeur-feu{transform-origin:0 0;transform-box:view-box;animation:coeur var(--coeur) ease-in-out var(--retard) infinite alternate}
+@keyframes coeur{0%{transform:scale(.8,.72) skewX(-5deg);opacity:.58}58%{transform:scale(1.04,1.12) skewX(7deg);opacity:1}100%{transform:scale(.9,.88) skewX(-3deg);opacity:.83}}
+#forno .lueur{animation:luire 1.65s ease-in-out infinite alternate}
+#forno .lueur-secondaire{animation:luire 2.15s ease-in-out -.8s infinite alternate}
+@keyframes luire{0%{opacity:.29}30%{opacity:.61}47%{opacity:.44}72%{opacity:.78}100%{opacity:.92}}
+#forno .eclat{opacity:0;animation:etincelle var(--duree) linear var(--retard) infinite}
+@keyframes etincelle{0%{transform:translate(0,0) scale(.45);opacity:0}12%{opacity:1}38%{transform:translate(var(--x),-28px) scale(1);opacity:.95}68%{transform:translate(var(--z),-61px) scale(.6);opacity:.7}100%{transform:translate(var(--fin),-105px) scale(.12);opacity:0}}
+#forno .fumee{opacity:0;animation:vapeur var(--duree) ease-out var(--retard) infinite}
+@keyframes vapeur{0%{transform:translate(0,0) scale(.35);opacity:0}28%{opacity:.14}60%{transform:translate(var(--x),-42px) scale(.92);opacity:.09}100%{transform:translate(var(--z),-92px) scale(1.5);opacity:0}}
+#forno .dorure{opacity:.1;animation:cuisson 5.2s ease-in-out infinite alternate}
+@keyframes cuisson{0%{opacity:.045}38%{opacity:.11}70%{opacity:.19}100%{opacity:.24}}
+#forno .reflet-pizza{animation:reflet 2.3s ease-in-out infinite alternate}
+@keyframes reflet{from{opacity:.08}to{opacity:.32}}
+#forno.loop{display:block;min-height:0;width:100%;background:transparent;overflow:hidden}
+#forno.loop::before,#forno.loop::after,#forno.loop .marque,#forno.loop .message,#forno.loop .pelle{display:none}
+#forno.loop .cadre{width:100%;height:100%;aspect-ratio:auto}
+#forno.loop .four{position:static;width:100%;height:auto;max-height:100%;overflow:hidden}
+#forno.loop .effets{opacity:.58}
+#forno.loop .feu{animation-duration:var(--duree-lente)}
+#forno.loop .lueur{animation-duration:2.8s}
+#forno.loop .dorure{animation-duration:7s}
+@media (prefers-reduced-motion:reduce){#forno *,#forno *::before,#forno *::after{animation:none!important}#forno .lueur,#forno .lueur-secondaire{opacity:.6}#forno .dorure{opacity:.13}#forno .reflet-pizza{opacity:.15}#forno .eclat,#forno .fumee{opacity:0}}
+</style></head><body>
+<main id="forno" aria-label="Validation de la commande"><div class="cadre">
+<header class="marque"><div class="localisation">PIZZERIA · ALBI</div><div class="logo" aria-label="Le Milano">Le Milano</div>
+<svg class="signature" viewBox="0 0 120 10" aria-hidden="true"><path fill="currentColor" d="M1 7Q48 -4 119 4Q51 1 1 9Z"/></svg></header>
+<svg class="four" viewBox="0 0 390 320" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Une pizza qui cuit dans un four à bois">
+<defs>
+<radialGradient id="halo"><stop offset="0" stop-color="#ffce56"/><stop offset=".45" stop-color="#ff871d" stop-opacity=".75"/><stop offset="1" stop-color="#ff5200" stop-opacity="0"/></radialGradient>
+<radialGradient id="ombre"><stop offset="0" stop-color="#351209"/><stop offset=".55" stop-color="#4f1c0c" stop-opacity=".55"/><stop offset="1" stop-color="#562206" stop-opacity="0"/></radialGradient>
+<radialGradient id="fournaise" cy=".87" r=".75"><stop offset="0" stop-color="#ffc74b"/><stop offset=".35" stop-color="#dd420e"/><stop offset=".65" stop-color="#671e0e"/><stop offset="1" stop-color="#200e0a"/></radialGradient>
+<linearGradient id="sole" x2="0" y2="1"><stop offset="0" stop-color="#ffac46"/><stop offset=".35" stop-color="#b5481c"/><stop offset=".78" stop-color="#713017"/><stop offset="1" stop-color="#411d11"/></linearGradient>
+<linearGradient id="terre" x2=".2" y2="1"><stop offset="0" stop-color="#ffd395"/><stop offset=".12" stop-color="#e89861"/><stop offset=".68" stop-color="#bd5130"/><stop offset="1" stop-color="#772919"/></linearGradient>
+<linearGradient id="pierre" x2=".25" y2="1"><stop offset="0" stop-color="#ffe2ad"/><stop offset=".6" stop-color="#f0b575"/><stop offset="1" stop-color="#ca7540"/></linearGradient>
+<linearGradient id="flamme" x2=".18" y2="1"><stop offset="0" stop-color="#ef3404" stop-opacity=".2"/><stop offset=".35" stop-color="#ff6000"/><stop offset=".65" stop-color="#ffab13"/><stop offset=".86" stop-color="#ffdf4d"/><stop offset="1" stop-color="#fff8b4"/></linearGradient>
+<linearGradient id="feuBlanc" x2="0" y2="1"><stop offset="0" stop-color="#ffe573"/><stop offset="1" stop-color="#fffbd0"/></linearGradient>
+<radialGradient id="nuage"><stop offset="0" stop-color="#ffe7cc"/><stop offset=".6" stop-color="#fff1d9" stop-opacity=".65"/><stop offset="1" stop-color="#fff1d9" stop-opacity="0"/></radialGradient>
+<linearGradient id="bois"><stop offset="0" stop-color="#af5b25"/><stop offset=".13" stop-color="#f6bc72"/><stop offset=".5" stop-color="#dc9046"/><stop offset=".9" stop-color="#edab5c"/><stop offset="1" stop-color="#8f411c"/></linearGradient>
+<linearGradient id="croute" x2="0" y2="1"><stop offset="0" stop-color="#ffc33d"/><stop offset=".7" stop-color="#ed9b31"/><stop offset=".87" stop-color="#c5661d"/><stop offset="1" stop-color="#793112"/></linearGradient>
+<linearGradient id="refletChaud" x2="0" y2="1"><stop offset="0" stop-color="#ffce72"/><stop offset=".5" stop-color="#ff9800" stop-opacity=".2"/><stop offset="1" stop-color="#a43a00" stop-opacity="0"/></linearGradient>
+<path id="bouche" d="M66 245V213a129 129 0 0 1 258 0v32Z"/>
+<clipPath id="dedans"><use href="#bouche"/></clipPath>
+<clipPath id="rond"><circle r="77"/></clipPath>
+<path id="lame" d="M-83 -7Q-82 -30 0 -31T83 -7L85 15Q85 31 36 34Q7 36 17 58L-4 60Q-10 36 -36 34Q-85 31 -85 15Z"/>
+<g id="feuille"><path fill="#214d29" d="M0 0Q-5 -24 32 -21Q27 3 0 0"/><path fill="#678039" d="M0 0Q-5 -24 32 -21Q10 -15 0 0"/><path fill="none" stroke="#b3a95f" stroke-width=".8" stroke-linecap="round" d="M0 0Q9 -13 26 -18M8 -8L10 -17M13 -12L23 -10M18 -15L20 -19"/></g>
+<g id="basilic"><use href="#feuille" transform="rotate(-32)"/><use href="#feuille" transform="rotate(32) scale(1.2)"/><use href="#feuille" transform="rotate(80) scale(.78)"/></g>
+</defs>
+<ellipse cx="195" cy="275" rx="195" ry="25" fill="url(#ombre)" opacity=".55"/>
+<ellipse class="lueur-secondaire" cx="195" cy="178" rx="192" ry="157" fill="url(#halo)" opacity=".3"/>
+<path fill="#692c1e" d="M23 248V213a172 172 0 0 1 344 0v35Z"/>
+<use href="#bouche" fill="url(#fournaise)"/>
+<g clip-path="url(#dedans)">
+ <g id="fond" fill="none" stroke="#180d0a" opacity=".36" stroke-width="1.8"></g>
+ <ellipse class="lueur" cx="195" cy="165" rx="152" ry="109" fill="url(#halo)"/>
+ <path fill="url(#sole)" d="M66 186H324V246H66Z"/>
+ <path fill="none" stroke="#451407" stroke-width="1.4" opacity=".55" d="M60 209H330M60 232H330M120 187L33 249M270 187L357 249M179 187L164 249M211 187L226 249"/>
+ <ellipse class="lueur" cx="187" cy="176" rx="162" ry="97" fill="url(#halo)"/>
+ <g id="flammes"></g><g id="buches"></g><g id="braises"></g><g id="air" class="effets"></g>
+</g>
+<g id="arc"></g>
+<path d="M54 241V213a141 141 0 0 1 282 0v28" fill="none" stroke="#ff9b37" stroke-width="21" opacity=".19"/>
+<g class="lueur"><path d="M59 241V213a136 136 0 0 1 272 0v28" fill="none" stroke="#ff8d21" stroke-width="13" opacity=".33"/><path d="M65 241V213a130 130 0 0 1 260 0v28" fill="none" stroke="#ffc45b" stroke-width="3"/></g>
+<g><path fill="#7e301c" d="M177 38Q195 35 213 38L206 86H184Z"/><path fill="url(#pierre)" d="M179 39Q195 37 211 39L204 82H186Z"/>
+<path fill="#994329" d="M195 76Q193 67 195 56Q188 51 195 44Q202 51 196 56V76M195 70Q186 68 186 60Q193 62 195 70M195 65Q195 56 204 55Q203 63 195 65M195 60Q187 58 186 51Q194 53 195 60"/></g>
+<path fill="#73301a" d="M12 252H378L375 269L367 274H23L14 269Z"/>
+<path fill="url(#terre)" d="M12 252H378L376 267H14Z"/>
+<path fill="#ffcc89" d="M27 243H363L378 253H12Z"/>
+<path fill="none" stroke="#74311e" stroke-width="2" d="M117 243L113 253V267M273 243L277 253V267"/>
+<g id="grain"></g>
+<use href="#basilic" transform="translate(48 272) rotate(-78) scale(.93)"/>
+<use href="#basilic" transform="translate(45 271) rotate(23) scale(.77)"/>
+<use href="#basilic" transform="translate(336 271) rotate(-15) scale(.86)"/>
+<g transform="translate(195 212)">
+ <ellipse class="ombre-contact" cy="8" rx="97" ry="29" fill="url(#ombre)"/>
+ <g class="pelle">
+  <path fill="#723012" d="M-12 44L9 40L153 370H111Z"/><path fill="url(#bois)" d="M-11 38L9 38L151 370H115Z"/>
+  <path fill="none" stroke="#985026" stroke-width=".85" opacity=".8" d="M0 50L122 350M5 50L130 350"/>
+  <path fill="none" stroke="#ffda91" stroke-width="1.2" opacity=".55" d="M2 57L126 350"/>
+  <use href="#lame" fill="#723012" y="4"/><use href="#lame" fill="url(#bois)"/>
+  <path fill="none" stroke="#8e461c" stroke-width=".75" opacity=".55" stroke-linecap="round" d="M-58 -19Q-20 -26 58 -19M-75 21Q-20 23 10 20T79 21M-63 26Q-43 29 65 25M-28 30L36 29M-3 35L6 55"/>
+  <path fill="none" stroke="#ffe0a2" stroke-width=".7" opacity=".7" d="M-71 17Q-24 21 73 17M-51 28Q0 31 51 27"/>
+ </g>
+ <g class="pizza">
+  <ellipse cy="6" rx="84" ry="26" fill="url(#ombre)"/>
+  <ellipse cy="4" rx="77" ry="22" fill="url(#croute)"/>
+  <g transform="scale(1 .285)"><g clip-path="url(#rond)">
+   <image id="photoPizza" href="img/top.jpg" x="-80" y="-80" width="163" height="163" preserveAspectRatio="xMidYMid slice"/>
+   <circle class="dorure" r="77" fill="#df700d"/><circle class="reflet-pizza" r="77" fill="url(#refletChaud)"/></g>
+   <circle r="76.5" fill="none" stroke="#ffca70" stroke-width="1.5" opacity=".48"/></g>
+ </g>
+</g>
+</svg>
+<div class="message" role="status" aria-live="polite"><h1 class="titre" aria-label="Al forno !">Al forno !</h1>
+<p class="description">Ta commande part chez le chef</p>
+<svg class="ornement" viewBox="0 0 66 26" aria-hidden="true"><path stroke="currentColor" stroke-width=".8" opacity=".55" d="M1 17H20M46 17H65"/><use href="#basilic" transform="translate(31 22) rotate(-70) scale(.48)"/></svg></div>
+</div></main>
+<script>
+(()=>{"use strict";
+const four=document.getElementById("forno");const el=s=>four.querySelector(s);
+const mouvementReduit=matchMedia("(prefers-reduced-motion: reduce)");const DUREE_SEQUENCE=3000;
+let animations=[],minuterie=null;
+function inserer(id,c){el("#"+id).innerHTML=c}
+function serie(n,f){return Array.from({length:n},(_,i)=>f(i)).join("")}
+let graine=78;function h(min,max){graine=(graine*16807)%2147483647;return min+(max-min)*graine/2147483647}
+/* Lettrage vectorisé, inspiré de Playfair Display Bold Italic */
+const lettres={
+A:[98,"M-14 0L-13-3Q-6-4 4-19L66-107H74L80-13Q81-3 87-3V0H42L43-3Q57-3 56-16L54-40H22L9-21Q-4-3 17-3L16 0ZM24-43H54L52-83Z"],
+l:[45,"M21-13Q19-5 24-5T33-17L36-24H39C33-3 26 2 15 2Q-4 2 3-22L26-100Q30-110 17-110L18-113Q36-113 53-119Z"],
+f:[51,"M-7 28L21-76Q32-117 60-117C93-117 80-84 61-91Q50-99 68-113Q54-121 46-89L15 26Z"],
+o:[79,"M50-77C37-77 22-33 22-11Q22-1 27-1C40-1 55-46 55-66Q55-77 50-77ZM2-23C2-48 21-80 50-80Q75-80 75-55C75-28 55 2 26 2Q2 2 2-23Z"],
+r:[70,"M23 0H2L21-65Q23-72 19-72T9-60L6-53H3Q11-80 28-80Q44-80 39-59L36-48Q48-80 63-80C86-80 74-46 55-53Q44-63 63-76Q45-77 23 0Z"],
+n:[90,"M24 0H2L21-65Q23-72 19-72T9-60L6-53H3Q11-80 27-80Q44-80 39-59L36-47Q52-80 70-80Q90-80 82-57L67-13Q64-5 69-5T81-24H84Q77 2 60 2Q39 2 48-22L62-62Q66-73 60-72Q47-71 24 0Z"],
+"!":[47,"M18-30Q23-52 25-94Q26-117 41-117Q60-117 42-82Q26-51 21-29ZM4-7C4-23 28-27 28-12C28 4 4 7 4-7Z"],
+L:[91,"M84-32L77 0H-6V-3Q6-3 10-16L30-90Q34-103 21-103V-106H70L69-103Q57-103 53-90L33-16Q29-3 42-3H48Q69-3 81-32Z"],
+e:[70,"M23-30Q19 11 56-19L59-18C44 9 0 10 0-19C0-49 26-80 55-80C84-80 69-44 23-30ZM24-34C55-48 60-87 46-74Q32-62 24-34Z"],
+M:[138,"M113-106H149L148-103Q136-103 132-90L113-16Q109-3 122-3L121 0H73L74-3Q85-3 89-16L111-97L48 1H45L33-91L14-19Q10-3 25-3V0H-6V-3Q7-3 11-19L30-90Q34-103 21-103L22-106H56L64-30Z"],
+i:[48,"M27-103C27-118 54-122 53-106C53-91 26-88 27-103ZM21-65Q24-72 19-72T7-53H4Q11-80 29-80Q48-80 40-59L25-13Q22-5 27-5T39-24H42Q34 2 18 2Q-2 2 6-22Z"],
+a:[84,"M56-67L58-77L80-80L60-13Q57-5 62-5T74-24H77Q70 2 54 2Q37 2 41-16Q31 2 17 2Q0 2 0-16C0-57 52-103 56-67ZM26-6C40-6 64-74 49-74C35-74 12-6 26-6Z"],
+" ":[36,""]};
+function lettrage(mot){let x=14;const t=Array.from(mot,c=>{const[w,d]=lettres[c];const d0=x;x+=w;if(!d)return"";const barre=c==="f"?'<path d="M8-75L9-78H59L58-75Z"/>':"";return`<g transform="translate(${d0} 120)"><path d="${d}"/>${barre}</g>`}).join("");
+ return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${x+5} 152" aria-hidden="true" fill="currentColor" fill-rule="evenodd">${t}</svg>`}
+el(".logo").innerHTML=lettrage("Le Milano");el(".titre").innerHTML=lettrage("Al forno !");
+function texture(n,x,y,w,hh){return serie(n,()=>{const c=h(0,1)<.45?"#ffe9a8":"#5f2011";return`<ellipse cx="${h(x,x+w).toFixed(2)}" cy="${h(y,y+hh).toFixed(2)}" rx="${h(.25,1.8).toFixed(2)}" ry="${h(.18,.68).toFixed(2)}" fill="${c}" opacity=".38"/>`})}
+inserer("fond",serie(5,i=>{const y=91+i*23,dc=i%2*23;return`<path transform="translate(${dc} 0)" d="M45 ${y}H340M70 ${y}v-23M118 ${y}v-23M166 ${y}v-23M214 ${y}v-23M262 ${y}v-23M310 ${y}v-23"/>`}));
+const teintes=["#9b2516","#792515","#fa9135","#b33219","#ce5828"];
+const voute=serie(17,i=>{const a=(i-8)*180/17,t=teintes[i%teintes.length];return`<g transform="translate(195 213) rotate(${a})"><path fill="url(#terre)" d="M-14.6 -169Q0 -172 14.6 -169L11 -129Q0 -126 -11 -129Z"/><path fill="${t}" opacity=".35" d="M-14 -168H14L11 -129H-11Z"/><path stroke="#ffbb74" stroke-width=".9" fill="none" opacity=".9" d="M-13 -166Q0 -169 13 -167M-10 -130L10 -130"/><path fill="#661f14" opacity=".42" d="M13 -168L12 -128H-11L9 -133Z"/>${texture(35,-11,-166,22,33)}</g>`});
+const piliers=[24,325].map(x=>`<g><rect x="${x}" y="214" rx="2" width="41" height="28" fill="url(#terre)"/><path d="M${x+2} 216h37" stroke="#ffd19b" stroke-width="1" opacity=".7"/>${texture(38,x,214,41,27)}</g>`).join("");
+inserer("arc",voute+piliers);inserer("grain",texture(190,19,246,352,20));
+const sil=["M-11 0C-30 -25 6 -33 -7 -53C8 -47 1 -31 9 -34C24 -50 -9 -57 14 -85C6 -59 38 -44 19 -17Q24 -21 26 -31Q33 -2 9 2Z",
+"M-15 0C-28 -18 -9 -31 -15 -45C-1 -38 -8 -25 2 -24C18 -44 -12 -56 6 -79C3 -62 27 -47 18 -28C34 -34 26 -8 12 1Z",
+"M-12 0Q-23 -17 -11 -31Q-15 -19 -3 -20C13 -39 -16 -53 8 -74C-1 -53 28 -43 13 -19Q23 -26 23 -34Q32 -8 8 2Z"];
+inserer("flammes",serie(16,i=>{const x=87+i*14,s=i%2?1:-1,w=s*h(.69,1.24),hh=h(.48,1.18)*(1-Math.abs(i-7.5)*.064),d=h(.57,1.23),r=-h(0,2.5),c=h(.32,.78);
+ return`<g transform="translate(${x} 187) scale(${w} ${hh})"><g class="feu" style="--duree:${d}s;--duree-lente:${d*1.9}s;--retard:${r}s;--coeur:${c}s"><path fill="url(#flamme)" d="${sil[i%3]}"/><g class="coeur-feu"><path fill="url(#feuBlanc)" d="M-5 0C-20 -17 4 -19 -2 -39Q11 -34 5 -19Q17 -26 15 -39Q27 -17 10 0Z"/></g></g></g>`}));
+inserer("buches",[[84,185,-10],[237,174,8],[99,170,11]].map(([x,y,a])=>`<g transform="translate(${x} ${y}) rotate(${a})"><rect width="68" height="14" rx="6" fill="#391408"/><path fill="none" stroke="#ea5212" stroke-linecap="round" stroke-width="1.3" d="M4 3L22 4L34 2M42 8L55 7L59 3M9 10L18 8L24 9L29 6"/><ellipse cx="62" cy="7" rx="6" ry="7" fill="#9d3010" stroke="#fb7818"/><ellipse cx="62" cy="7" rx="3" ry="4" fill="none" stroke="#48180a" opacity=".8"/></g>`).join(""));
+const cb=["#4c160a","#ff5e05","#ffc732","#932208","#642012","#ed4108"];
+inserer("braises",serie(94,i=>`<ellipse cx="${h(82,307)}" cy="${h(181,199)}" rx="${h(1,6)}" ry="${h(1,3)}" fill="${cb[i%cb.length]}"/>`));
+const et=serie(19,i=>`<g transform="translate(${h(103,288)} ${h(174,191)})"><g class="eclat" style="--duree:${h(1.1,2.6)}s;--retard:-${h(0,4)}s;--x:${h(-14,14)}px;--z:${h(-22,22)}px;--fin:${h(-28,28)}px"><ellipse rx="${h(.55,1.15)}" ry="${h(1.1,2.6)}" fill="${i%3?"#fff397":"#ff9d27"}"/></g></g>`);
+const fu=serie(5,()=>`<g transform="translate(${h(115,275)} 181)"><g class="fumee" style="--duree:${h(3.1,5.2)}s;--retard:-${h(0,5)}s;--x:${h(-17,17)}px;--z:${h(-27,27)}px"><ellipse fill="url(#nuage)" rx="22" ry="15"/><ellipse fill="url(#nuage)" cx="9" cy="-10" rx="14" ry="17"/></g></g>`);
+inserer("air",fu+et);
+/* Moteur de la séquence : Web Animations API, transform/opacity uniquement */
+function annuler(){animations.forEach(a=>a.cancel());animations=[];clearTimeout(minuterie);minuterie=null}
+function animer(s,k,d,r=0,f="backwards"){const a=el(s).animate(k,{duration:d,delay:r,fill:f,easing:"linear"});animations.push(a);return a}
+function pose(x,y,e,c="ease-out",o=1,a=0){return{transform:`translate(${x}px, ${y}px) rotate(${a}deg) scale(${e})`,opacity:o,easing:c}}
+function trajectoire(s,et){const d=et[et.length-1][0];return animer(s,et.map(([t,p])=>({...p,offset:t/d})),d)}
+function fin(){minuterie=setTimeout(()=>four.dispatchEvent(new CustomEvent("forno:end",{bubbles:true})),DUREE_SEQUENCE)}
+function setFornoLoop(on=true){annuler();four.classList.toggle("loop",!!on);four.setAttribute("aria-label",on?"Ta pizza est au four":"Validation de la commande")}
+function playForno(){setFornoLoop(false);if(mouvementReduit.matches||typeof Element.prototype.animate!=="function"){fin();return}
+ const entree=[[0,pose(-45,365,2.06,"cubic-bezier(.15,.64,.19,1)",1,-3)],[480,pose(-14,110,1.72,"ease-in-out",1,-1)],[640,pose(-16,117,1.74,"cubic-bezier(.45,.02,.28,1)",1,-1.3)],[1140,pose(-1,6,1.02,"ease-in",1,0)]];
+ trajectoire(".pizza",[...entree,[1300,pose(0,-4,.98,"cubic-bezier(.17,.8,.25,1)")],[1480,pose(0,0,1)]]);
+ trajectoire(".pelle",[...entree,[1280,pose(2,27,1.08,"cubic-bezier(.35,.03,.62,1)",1,.5)],[1790,pose(65,400,1.96,"ease-in",1,3)],[1940,pose(90,600,2.1,"linear",0,4)]]);
+ animer(".ombre-contact",[{opacity:0},{opacity:.15,offset:.55},{opacity:1}],540,870);
+ animer(".dorure",[{opacity:0},{opacity:.02,offset:.55},{opacity:.12}],1450,0);
+ animer(".titre",[{transform:"translateY(17px) scale(.965)",opacity:0,easing:"cubic-bezier(.16,1,.3,1)"},{transform:"translateY(0) scale(1)",opacity:1}],570,1640);
+ animer(".description",[{transform:"translateY(11px)",opacity:0,easing:"cubic-bezier(.22,1,.36,1)"},{transform:"translateY(0)",opacity:1}],500,1840);
+ animer(".ornement",[{transform:"translateY(7px) scale(.75)",opacity:0,easing:"cubic-bezier(.22,1,.36,1)"},{transform:"translateY(0) scale(1)",opacity:1}],440,2000);
+ fin()}
+window.playForno=playForno;window.setFornoLoop=setFornoLoop;
+const embed=location.search.includes("embed");if(location.hash==="#loop"){document.body.style.background="transparent";setFornoLoop(true)}else if(!embed)playForno();
+})();
+</script></body></html>
