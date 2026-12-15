@@ -260,7 +260,7 @@ const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const fh=h=>Math.floor(h)+"h"+(h%1?String(Math.round(h%1*60)).padStart(2,"0"):"");
 function openNow(){const d=new Date(),x=d.getHours()+d.getMinutes()/60,hs=HOURS[d.getDay()];for(const h of hs)if(x>=h[0]&&x<h[1])return[1,"Ouvert · jusqu'à "+fh(h[1])];for(const h of hs)if(x<h[0])return[0,"Fermé · ouvre à "+fh(h[0])];return[0,"Fermé · à demain"]}
 function slots(){const o=[],now=new Date();for(let day=0;day<3&&o.length<8;day++){const d=new Date(now);d.setDate(now.getDate()+day);for(const h of HOURS[d.getDay()])for(let t=h[0];t<h[1]-.01;t+=.25){const s=new Date(d);s.setHours(Math.floor(t),Math.round(t%1*60),0,0);if(s-now>PREP*6e4)o.push(s.getTime())}}return o.slice(0,8)}
-const hm=t=>{const d=new Date(t);return d.getHours()+"h"+String(d.getMinutes()).padStart(2,"0")};const h=d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});return d.toDateString()===td.toDateString()?h:d.toDateString()===tm.toDateString()?"demain "+h:d.toLocaleDateString("fr-FR",{weekday:"short"})+" "+h};
+const hm=t=>{const d=new Date(t),td=new Date(),tm=new Date(Date.now()+864e5);const h=d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}).replace(":","h");return d.toDateString()===td.toDateString()?h:d.toDateString()===tm.toDateString()?"demain "+h:d.toLocaleDateString("fr-FR",{weekday:"short"})+" "+h};
 const myS=()=>{const c=R.clients["c_"+U.id];return c&&typeof c.s==="number"?c.s:U.st};
 const cur=()=>U.cur?R.orders.find(o=>o.id===U.cur)||null:null;
 const cartN=()=>U.cart.reduce((a,c)=>a+c.q,0),cartT=()=>U.cart.reduce((a,c)=>a+c.q*c.p,0);
