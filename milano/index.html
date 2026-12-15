@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" href="img/icon-192.png"><link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Le Milano">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Caveat:wght@600;700&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700;1,800;1,900&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>window.FBREADY=new Promise(r=>window.__fbres=r);setTimeout(()=>window.__fbres&&window.__fbres(null),12000);</script>
 <style>
 :root{--cream:#f8f2e8;--paper:#fffcf6;--terra:#c26a3f;--terra2:#9c4d2a;--wall:#e9b48c;--red:#b5302a;--basil:#2f6b3c;--ink:#241b16;--mut:#7a685b;--line:#eadfce;--sans:"Hanken Grotesk",system-ui,sans-serif;--serif:"Young Serif",Georgia,serif;--ease:cubic-bezier(.22,1,.36,1)}
@@ -221,7 +221,7 @@ input,textarea{font:inherit;color:inherit}
  <section class="v on" id="p-pass"></section><section class="v" id="p-stock"></section><section class="v" id="p-stamp"></section>
  <nav class="bar" id="pnav"><button data-pgo="pass" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9l8-5 8 5v11"/><path d="M8 20v-6h8v6"/></svg>Commandes<span class="dot" id="pdot" hidden></span></button><button data-pgo="stock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 8l8 8"/></svg>Ruptures</button><button data-pgo="stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h4M7 14h7"/></svg>Fidélité</button></nav>
 </div>
-<div id="forno" aria-live="polite"><div><div class="ov"><div class="glow"></div><div class="pz"></div></div><h2 class="K">Al forno !</h2><p>Ta commande part chez le chef</p></div></div>
+<div id="forno" aria-live="polite"><div><div class="ov"><div class="glow"></div><div class="pz"></div></div><h2>Al forno !</h2><p>Ta commande part chez le chef</p></div></div>
 <div id="scrim"></div><div class="sheet" id="sheet"></div>
 <div id="toast" role="status"><b id="tt"></b><small id="ts"></small></div>
 </div>
@@ -269,24 +269,27 @@ const itemRow=i=>{const so=R.so.includes(i[0]),n=qn(i[0]);return`<button class="
 const PLUS='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
 /* HOME */
 function home(){const o=openNow(),c=cur(),m=ALL.milano;
- const pk=id=>{const i=ALL[id],so=R.so.includes(id);return`<button class="pk" data-open="${id}">${i.img?`<div class="ph" style="background-image:url(img/${i.img}_t.jpg)">`:`<div class="ph no">${esc(i.n)}`}${so?"":`<span class="pl">${PLUS}</span>`}</div><div class="tx"><b>${esc(i.n)}</b><small>${esc(i.d)}</small><span class="p">${eu(i.p)}</span></div></button>`};
- return`<div class="cover" role="img" aria-label="La façade du Milano"></div>
- <div class="rc"><span class="hello">${new Date().getHours()<18?"Buongiorno !":"Buonasera !"}</span><div class="lg" role="img" aria-label="Le Milano"></div><h1 class="K">Le Milano</h1><p>Pizzas et pâtes du chef sicilien, au pied de la cathédrale.</p>
-  <div class="meta"><span class="${o[0]?"":"c"}"><i></i>${o[1]}</span><span>Prêt en ${PREP} min</span><span>À emporter</span></div>
-  ${c&&c.st!=="done"?`<button class="btn pr" data-go="com"><span>Commande ${esc(c.num)} · ${({new:"reçue",prep:"au four",ready:"prête !"})[c.st]}</span>${IC.arr}</button>`:`<button class="btn pr" data-go="carte"><span>Commander à emporter</span>${IC.arr}</button>`}</div>
- <div class="hsec"><div><span class="it-w">la firma</span><h2 class="K">La pizza de la maison<span class="tri"></span></h2></div></div>
- <div class="star"><div class="ph" role="img" aria-label="La pizza Milano"><span class="tag">Notre signature</span></div><div class="in"><h3 class="K">La Milano</h3><p>${esc(m.d)}</p><span class="hand">le jambon de Parme, posé après cuisson</span>
-  <div class="row"><b>${eu(m.p)}</b>${R.so.includes("milano")?`<span style="color:var(--mut);font-weight:700">Plus disponible</span>`:`<button class="add" data-quick="milano">${PLUS}Ajouter</button>`}</div></div></div>
- <div class="hsec"><div><span class="it-w">le preferite</span><h2 class="K">Les préférées<span class="tri"></span></h2></div><button data-go="carte">Toute la carte</button></div>
- <div class="scroll">${["capra","pesto","carbonara","diavola","tiramisu"].map(pk).join("")}</div>
- <div class="chef"><div class="K">Un chef sicilien,<br>au cœur du Vieil Alby</div><p>Pizzas et pâtes faites à la commande, à deux minutes de la cathédrale.</p><span class="hand">fatto a mano, ogni giorno</span><svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="3"><circle cx="50" cy="50" r="44"/><path d="M50 6v88M6 50h88M19 19l62 62M81 19 19 81"/></svg></div>
- <div class="hsec"><div><span class="it-w">dove siamo</span><h2 class="K">Nous trouver<span class="tri"></span></h2></div></div>
- <div class="infos" style="margin-top:0"><a href="https://www.google.com/maps/search/?api=1&query=Le+Milano+25+rue+de+la+Croix+Blanche+Albi" target="_blank" rel="noopener">${IC.pin}<div>25 rue de la Croix Blanche<small>Vieil Alby, à 2 minutes de la cathédrale</small></div></a>
- <a href="tel:0954472849">${IC.tel}<div>09 54 47 28 49<small>Réserver une table</small></div></a>
- <div>${IC.clock}<div>12h–14h · 18h–22h<small>Fermé le lundi (horaires à confirmer)</small></div></div></div>
+ const dish=id=>{const i=ALL[id],so=R.so.includes(id);return`<button class="dish" data-open="${id}">${i.img?`<span class="ph" style="background-image:url(img/${i.img}_t.jpg)"></span>`:`<span class="ph no"><span>${esc(i.n)}</span></span>`}<span><b>${esc(i.n)}</b><small>${esc(i.d)}</small><span class="p">${eu(i.p)}${so?"":`<i>+</i>`}</span></span></button>`};
+ return`<div class="hm"><div class="nap" aria-hidden="true"></div>
+  <div class="eyb"><i></i>Pizzeria · Albi<i></i></div>
+  <h1 class="K ttl">Le Milano</h1>
+  <svg class="sw2" viewBox="0 0 240 22" fill="none" aria-hidden="true"><path d="M8 18C70 6 150 2 232 6" stroke="#a8231d" stroke-width="4" stroke-linecap="round"/></svg>
+  <div class="pzz"><div class="disc" role="img" aria-label="La pizza Milano"></div>
+   <div class="tag"><b>La Milano</b><span>Jambon de Parme posé après cuisson, roquette, mozzarella.</span><em>${eu(m.p)}</em></div>
+   <span class="st ${o[0]?"":"c"}"><i></i>${o[1]}</span></div></div>
+ <div class="acts">${c&&c.st!=="done"?`<button class="btn pr" data-go="com"><span>Commande ${esc(c.num)} · ${({new:"reçue",prep:"au four",ready:"prête !"})[c.st]}</span>${IC.arr}</button>`:`<button class="btn pr" data-go="carte"><span>Commander à emporter</span>${IC.arr}</button>`}
+  <a class="btn ol" href="tel:0954472849">${IC.tel}Appeler le restaurant</a></div>
+ <div class="ging" style="margin-top:26px"></div>
+ <div class="hsec2"><h2 class="K">Les préférées</h2><button data-go="carte">Toute la carte</button></div>
+ <div class="dl">${["milano","capra","pesto","carbonara","tiramisu"].map(dish).join("")}</div>
+ <div class="ging" style="margin-top:26px"></div>
+ <div class="hsec"><h2 class="K">Nous trouver</h2></div>
+ <div class="albi" role="img" aria-label="La cathédrale Sainte-Cécile et le Pont-Vieux d'Albi"></div>
+ <div class="adr">${IC.pin}<div>25 rue de la Croix Blanche<small>81000 Albi · au pied de la cathédrale</small><small>12h–14h · 18h–22h · fermé le lundi (à confirmer)</small></div></div>
+ <div class="pad"><a class="btn pr" href="https://www.google.com/maps/dir/?api=1&destination=Le+Milano+25+rue+de+la+Croix+Blanche+Albi" target="_blank" rel="noopener" style="text-decoration:none"><span>Itinéraire</span>${IC.arr}</a><a class="btn ol" href="tel:0954472849">${IC.tel}Appeler</a></div>
  <p class="foot">Carte et prix relevés sur Deliveroo, à confirmer avec le restaurant. Paiement sur place.</p>`}
 /* CARTE */
-function carte(){return`<div class="top"><span class="it-w">il menù</span><h1 class="K">La carte</h1><p>Tout est fait à la commande, prêt en ${PREP} minutes environ.</p></div>
+function carte(){return`<div class="top"><h1 class="K">La carte</h1><p>Tout est fait à la commande, prêt en ${PREP} minutes environ.</p></div>
  <div class="tabs3" id="t3">${SECS.map((s,i)=>`<button class="${i?"":"on"}" data-sec="${s.id}">${esc(s.n)}</button>`).join("")}</div>
  ${SECS.map(s=>`<div class="bsec" id="sec-${s.id}"><h2 class="K">${esc(s.n)}</h2>${s.s?`<p>${esc(s.s)}</p>`:""}${s.img?`<div class="ph" style="background-image:url(img/${s.img}_t.jpg)"></div>`:""}</div><div class="blist">${s.items.map(itemRow).join("")}</div>`).join("")}`}
 function bindCarte(){const el=$("#v-carte"),hs=[...el.querySelectorAll(".bsec")];el.onscroll=()=>{if(bindCarte.l)return;let c=hs[0];hs.forEach(h=>{if(h.offsetTop-100<el.scrollTop)c=h});const id=c.id.slice(4);$$("#t3 button").forEach(b=>{const on=b.dataset.sec===id;if(on&&!b.classList.contains("on"))$("#t3").scrollTo({left:b.offsetLeft-16,behavior:"smooth"});b.classList.toggle("on",on)})}}
@@ -301,16 +304,16 @@ function closeS(){$("#sheet").classList.remove("on");$("#scrim").classList.remov
 /* COMMANDE */
 let SL=null;
 function com(){const c=cur();
- if(c&&c.st!=="done"){const k=["new","prep","ready"].indexOf(c.st),rd=c.st==="ready";return`<div class="top"><span class="it-w">la comanda</span><h1 class="K">Ta commande</h1><p>${esc(c.num)} · au nom de ${esc(c.n)}</p></div>
+ if(c&&c.st!=="done"){const k=["new","prep","ready"].indexOf(c.st),rd=c.st==="ready";return`<div class="top"><h1 class="K">Ta commande</h1><p>${esc(c.num)} · au nom de ${esc(c.n)}</p></div>
   <div class="live ${rd?"ready":""}"><div class="stage">
    ${rd?`<div class="stampP">Pronta !</div><br>`:""}<small>${rd?"elle t'attend au comptoir":c.st==="prep"?"ta pizza est au four":"le chef a reçu ta commande"}</small><div class="big">${rd?"C'est prêt":"Prête à "+hm(c.slot)}</div>
    ${rd?"":`<div class="oven ${c.st==="new"?"wait":""}"><div class="arch"></div><i class="fl"></i><i class="fl"></i><i class="fl"></i><div class="pz"></div></div>`}
    <div class="prog">${["Reçue","Au four","Prête"].map((s,i)=>`<span class="${i<=k?"on":""}">${s}</span>`).join("")}</div></div>
    <div class="body">${c.it.map(x=>`<div class="ln"><span class="t">${esc(x.l)}</span><span>${eur(x.p)}</span></div>`).join("")}<div class="tot"><span>Total, à régler sur place</span><span>${eur(c.tot)}</span></div></div></div>
   ${rd?`<div class="pad"><button class="btn pr" data-done="1"><span>Je l'ai récupérée</span>${IC.arr}</button></div>`:""}`}
- if(!U.cart.length)return`<div class="top"><span class="it-w">la comanda</span><h1 class="K">Ta commande</h1><p>Elle est vide pour l'instant. Choisis sur la carte, tout est fait à la commande.</p></div><div class="pad"><button class="btn pr" data-go="carte"><span>Voir la carte</span>${IC.arr}</button></div>`;
+ if(!U.cart.length)return`<div class="top"><h1 class="K">Ta commande</h1><p>Elle est vide pour l'instant. Choisis sur la carte, tout est fait à la commande.</p></div><div class="pad"><button class="btn pr" data-go="carte"><span>Voir la carte</span>${IC.arr}</button></div>`;
  const sl=slots();SL=SL&&sl.includes(SL)?SL:sl[0];
- return`<div class="top"><span class="it-w">la comanda</span><h1 class="K">Ta commande</h1><p>À emporter, prête en ${PREP} minutes environ.</p></div>
+ return`<div class="top"><h1 class="K">Ta commande</h1><p>À emporter, prête en ${PREP} minutes environ.</p></div>
  <div class="tk"><div class="hd"><b>À emporter</b><span>${cartN()} article${cartN()>1?"s":""}</span></div>
  ${U.cart.map((c,i)=>`<div class="ln"><span class="t">${c.q} × ${esc(c.n)}${c.o?`<small>${esc(c.o)}</small>`:""}</span><button class="m" data-cq="${i}:-1" aria-label="Moins">−</button><button class="m" data-cq="${i}:1" aria-label="Plus">+</button><span>${eur(c.p*c.q)}</span></div>`).join("")}
  <label>À quelle heure tu passes ?</label><div class="slots">${sl.map(s=>`<button class="${s===SL?"on":""}" data-slot="${s}">${hm(s)}</button>`).join("")}</div>
@@ -327,10 +330,10 @@ function pie(n,nw){const A=i=>(i*36-90)*Math.PI/180,P=(r,a)=>[100+r*Math.cos(a),
  let o=`<svg class="pie" viewBox="0 0 200 200" role="img" aria-label="${n} parts sur ${N}">`;
  for(let i=0;i<N;i++){const m=A(i+.5);if(i<n){const t=(r,d,c,rr)=>`<circle cx="${(100+r*Math.cos(m+d)).toFixed(1)}" cy="${(100+r*Math.sin(m+d)).toFixed(1)}" r="${rr}" fill="${c}"/>`;
    o+=`<g class="sl ${nw&&i===n-1?"nw":""}"><path d="${W(94,i)}" fill="#e2a03f"/><path d="${W(80,i)}" fill="#c8372d"/><path d="${W(75,i)}" fill="#f4d98a"/>${t(56,-.14,"#c8372d",7)}${t(40,.16,"#2f8a46",5)}${t(64,.2,"#fffaf0",6)}${t(24,-.05,"#c8372d",4)}</g>`}
-  else o+=`<path d="${W(94,i)}" fill="none" stroke="#6b5b4e" stroke-width="1.5" stroke-dasharray="4 4"/>${i===N-1?`<text x="${(100+60*Math.cos(m)).toFixed(1)}" y="${(100+60*Math.sin(m)+3).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="800" fill="#f6c73b" font-family="Hanken Grotesk">OFFERT</text>`:""}`}
+  else o+=`<path d="${W(94,i)}" fill="none" stroke="#b9ab94" stroke-width="1.5" stroke-dasharray="4 4"/>${i===N-1?`<text x="${(100+60*Math.cos(m)).toFixed(1)}" y="${(100+60*Math.sin(m)+3).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="800" fill="#a8231d" font-family="Hanken Grotesk">OFFERT</text>`:""}`}
  return o+"</svg>"}
 
-function tess(){const s=myS();return`<div class="top"><span class="it-w">la tessera</span><h1 class="K">Ta carte</h1><p>Une part par commande. La pizza complète, et le tiramisù est pour la maison.</p></div>
+function tess(){const s=myS();return`<div class="top"><h1 class="K">Ta carte</h1><p>Une part par commande. La pizza complète, et le tiramisù est pour la maison.</p></div>
  <div class="card"><div class="hd"><img src="img/logo.png" alt=""><div><h3 class="K">Le Milano</h3><small>${U.name?esc(U.name)+" · ":""}${s} sur ${N}</small></div></div>
  ${pie(s,tess.nw)}
  <div class="rw">${s>=N?"Ton tiramisù t'attend !":`ancora ${N-s} ! Encore ${N-s} part${N-s>1?"s":""} avant le tiramisù`}</div></div>
@@ -388,82 +391,110 @@ const fs=getFirestore(app);const ROOT="apps/milano/";
 window.__fbres({collection:p=>({doc:id=>{const r=doc(fs,ROOT+p,id);return{set:d=>setDoc(r,d),delete:()=>deleteDoc(r)}},onSnapshot:(cb,er)=>onSnapshot(collection(fs,ROOT+p),q=>cb({docs:q.docs.map(s=>({id:s.id,data:()=>s.data()}))}),er)})});window.__fbres=null}catch(e){window.__fbres&&window.__fbres(null)}
 </script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
-<style id="v5">
-.app{overflow:clip}.hsec button{white-space:nowrap;flex:none}
-/* v5 : l'enseigne du Milano (noir, jaune, tricolore, store banne) */
-:root{--nero:#16110e;--giallo:#f6c73b;--hand:"Caveat",cursive}
-.K{font-family:"Unbounded",var(--sans);font-weight:700;text-transform:uppercase;letter-spacing:.01em}
-.tri{display:inline-block;width:14px;height:5px;background:#f3efe4;border-left:14px solid #2f8a46;border-right:14px solid var(--red);box-sizing:content-box;border-radius:2px}
-.it-w{font-family:var(--hand);font-weight:700;font-size:22px;color:var(--red);line-height:1;display:block;transform:rotate(-2deg);transform-origin:left}
-#splash{background:var(--nero)}#splash img{width:70%;border-radius:0;box-shadow:none}
-/* banne : bandeau noir à festons */
-.top{position:relative;background:var(--nero);color:#fff;padding:calc(env(safe-area-inset-top) + 58px) 20px 26px;margin-bottom:22px}
-.top h1{font-size:25px;line-height:1.1;color:var(--giallo)}
-.top p{color:#cfc4b8;margin-top:8px}
-.top .it-w{color:#fff;margin-bottom:4px}
-.top:after{content:"";position:absolute;left:0;right:0;bottom:-11px;height:12px;background:radial-gradient(circle at 12px 0,var(--nero) 11.5px,transparent 12px) 0 0/24px 12px repeat-x}
-#pro .top:after{display:none}#pro .top{background:transparent;margin-bottom:0;padding-bottom:8px}
-.tabs3{top:0}
-.bar{background:var(--nero);border-top:0}.bar button{color:#a89a8c}.bar button.on{color:var(--giallo)}
-.sw{background:var(--giallo);color:var(--nero)}
+<style id="v6">
+/* v6 : d'après la maquette ChatGPT (crème, script rouge, vichy, boutons verts) */
+:root{font-variant-numeric:lining-nums;--cream:#f8eedf;--paper:#fffaf1;--red:#a8231d;--basil:#1e5631;--ink:#1d2a1f;--mut:#5f584c;--line:#e8dcc6;--scr:"Playfair Display",Georgia,serif;--vichy:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Crect width='12' height='12' fill='%23fbf4e8'/%3E%3Crect width='6' height='12' fill='%23b3261e' opacity='.5'/%3E%3Crect width='12' height='6' fill='%23b3261e' opacity='.5'/%3E%3C/svg%3E")}
+.app{background:var(--cream);overflow:clip}
+.K{font-variant-numeric:lining-nums;font-family:var(--scr);font-style:italic;font-weight:800;letter-spacing:-.01em;color:var(--red)}
+#splash{background:var(--cream)}#splash img{display:none}
+#splash:before{content:"Le Milano";font-family:var(--scr);font-style:italic;font-weight:900;font-size:64px;color:var(--red);animation:moUp .7s cubic-bezier(.23,1,.32,1) both}
+.ging{height:10px;background:var(--vichy) 0 0/12px 12px}
+.sw{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.bar{background:var(--cream);border-top:0;position:relative;padding-top:14px}
+.bar:before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--vichy) 0 0/12px 12px}
+.bar button{color:#5f584c}.bar button.on{color:var(--basil)}
+.bar button.on:after{content:"";position:absolute;bottom:2px;left:26%;right:26%;height:3px;border-radius:2px;background:var(--basil)}
+.btn.pr{background:var(--basil);color:#fff;border-radius:16px}
+.btn.ol{background:transparent;border:2px solid var(--basil);color:var(--basil);border-radius:16px;justify-content:center;gap:10px;margin-top:10px;text-decoration:none}
+/* en-têtes */
+.top{text-align:center;padding:calc(env(safe-area-inset-top) + 56px) 20px 0;background:transparent;color:var(--ink)}
+.top h1{font-size:46px;line-height:1.05}
+.top p{color:var(--mut);margin:6px auto 0;max-width:30ch}
+.top:after{content:"";display:block;height:10px;margin:16px -20px 0;background:var(--vichy) 0 0/12px 12px}
 /* accueil */
-.cover{height:270px}
-.cover:after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(180deg,rgba(22,17,14,0),rgba(22,17,14,.9))}
-.rc{background:var(--nero);color:#fff;border-radius:20px;padding:20px 18px 18px;margin-top:-70px;text-align:left;box-shadow:0 14px 34px rgba(0,0,0,.25)}
-.rc .lg{position:static;width:150px;height:74px;margin:0 0 6px -6px;border:0;border-radius:0;background:url(img/logo.png) left center/contain no-repeat}
-.rc h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.rc p{color:#e9dfd3;font-size:15.5px;margin-top:0}
-.rc .hello{font-family:var(--hand);font-weight:700;font-size:30px;color:var(--giallo);line-height:1;position:absolute;right:16px;top:22px;transform:rotate(-6deg)}
-.rc .meta{justify-content:flex-start}
-.rc .meta span{background:#2a221c;color:#fff}
-.rc .btn.pr{background:var(--giallo);color:var(--nero)}
-.hsec{align-items:flex-end;margin:34px 0 14px}
-.hsec h2{font-size:17px;line-height:1.2}.hsec h2 .tri{display:block;margin-top:8px}
-.hsec .it-w{margin-bottom:2px}
-.star{border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
-.star .ph{height:260px}
-.star .tag{background:var(--nero);color:var(--giallo);font-family:"Unbounded";font-size:10px;letter-spacing:.06em}
-.star h3{font-size:22px}
-.star .hand{font-family:var(--hand);font-weight:700;font-size:21px;color:var(--basil);display:block;margin-top:8px;transform:rotate(-1.5deg);transform-origin:left}
-.pk .ph.no{font-family:"Unbounded";font-size:13px;text-transform:uppercase;background:var(--nero);color:var(--giallo)}
-.chef{margin:34px 16px 0;background:var(--basil);color:#fff;border-radius:20px;padding:18px;position:relative;overflow:hidden}
-.chef .K{font-size:16px;line-height:1.25;color:#fff}
-.chef p{margin-top:8px;font-size:15px;opacity:.95;max-width:30ch}
-.chef .hand{font-family:var(--hand);font-weight:700;font-size:26px;color:var(--giallo);display:block;margin-top:10px;transform:rotate(-3deg);transform-origin:left}
-.chef svg{position:absolute;right:-18px;bottom:-22px;width:130px;height:130px;opacity:.22}
+.hm{position:relative;overflow:hidden;padding:calc(env(safe-area-inset-top) + 34px) 0 0}
+.nap{position:absolute;left:-40px;top:-30px;width:150px;height:110px;background:var(--vichy) 0 0/14px 14px;transform:rotate(-22deg);box-shadow:0 6px 14px rgba(0,0,0,.08);opacity:.95}
+.eyb{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:700;color:var(--basil);font-size:16px;position:relative}
+.eyb i{width:40px;height:1.5px;background:var(--basil)}
+.ttl{position:relative;text-align:center;font-size:74px;line-height:.95;margin-top:6px}
+.sw2{display:block;width:62%;margin:-2px auto 0;height:22px}
+.sw2 path{stroke-dasharray:300;stroke-dashoffset:300;animation:draw 1s cubic-bezier(.23,1,.32,1) .5s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pzz{position:relative;height:330px;margin-top:4px}
+.pzz .disc{position:absolute;right:-170px;top:10px;width:380px;height:380px;border-radius:50%;background:url(img/top.jpg) center/118%;box-shadow:0 24px 50px rgba(0,0,0,.22);animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pzz .tag{position:absolute;left:18px;top:34px;max-width:44%}
+.pzz .tag b{display:block;font-family:var(--scr);font-style:italic;font-weight:800;font-size:28px;color:var(--red);line-height:1.05}
+.pzz .tag span{display:block;color:var(--ink);font-size:14.5px;margin-top:6px;line-height:1.35}
+.pzz .tag em{display:inline-block;margin-top:10px;font-style:normal;font-weight:800;font-size:20px;color:var(--ink)}
+.pzz .st{position:absolute;left:18px;bottom:30px;display:inline-flex;align-items:center;gap:7px;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:7px 12px;font-size:13px;font-weight:700}
+.pzz .st i{width:8px;height:8px;border-radius:50%;background:var(--basil)}.pzz .st.c i{background:var(--red)}
+.acts{position:relative;z-index:2;padding:0 20px;margin-top:-6px}
+.hsec{justify-content:center;text-align:center;margin:30px 0 14px}
+.hsec h2{font-size:34px}
+.hsec2{display:flex;justify-content:space-between;align-items:baseline;padding:0 20px;margin:30px 0 12px}
+.hsec2 h2{font-size:30px}.hsec2 button{font-size:14.5px;font-weight:700;color:var(--basil)}
+.dl{margin:0 16px}
+.dish{display:flex;gap:16px;align-items:center;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid var(--line)}
+.dish .ph{flex:none;width:128px;height:96px;border-radius:14px;background:#efe3cd center/cover;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.dish .ph.no{display:grid;place-items:center;background:var(--vichy) 0 0/12px 12px;font-family:var(--scr);font-style:italic;font-weight:800;font-size:22px;color:var(--red)}
+.dish .ph.no span{background:var(--paper);border-radius:10px;padding:2px 10px}
+.dish b{display:block;font-size:17.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.dish small{display:block;color:var(--mut);font-size:13.5px;margin-top:3px;line-height:1.35}
+.dish .p{display:flex;align-items:center;gap:10px;margin-top:8px;font-weight:800;font-variant-numeric:tabular-nums}
+.dish .p i{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--basil);color:var(--basil);display:grid;place-items:center;font-style:normal}
+.dish{transition:transform .16s cubic-bezier(.23,1,.32,1)}.dish:active{transform:scale(.98)}
+.albi{margin:6px 0 0;height:240px;background:url(img/albi.jpg) center 40%/cover;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 60%,transparent 100%)}
+.adr{display:flex;gap:12px;align-items:flex-start;justify-content:center;padding:6px 24px 14px;font-size:17px;font-weight:700;color:var(--ink)}
+.adr svg{flex:none;color:var(--ink);margin-top:3px}
+.adr small{display:block;font-weight:500;color:var(--mut);font-size:14px}
+.foot{text-align:center}
 /* carte */
-.bsec h2{font-size:18px}.bsec p{font-family:var(--hand);font-weight:700;font-size:21px;color:var(--red)}
-.sheet h3{font-size:21px;line-height:1.15}
-/* suivi : le four */
-.live .stage{background:var(--nero)}.live.ready .stage{background:var(--basil)}
-.live .stage .big{font-family:"Unbounded";font-weight:700;text-transform:uppercase;font-size:24px;line-height:1.15;color:var(--giallo)}
-.live.ready .stage .big{color:#fff}
-.live .stage small{font-family:var(--hand);font-weight:700;font-size:22px;opacity:1}
-.oven{position:relative;height:96px;margin:14px 0 2px;border-radius:14px;background:#231a15;overflow:hidden;display:grid;place-items:center}
+.tabs3{background:var(--cream)}
+.tabs3 button{background:var(--paper);border:1.5px solid var(--line);color:var(--ink);font-weight:700}
+.tabs3 button.on{background:var(--basil);border-color:var(--basil);color:#fff}
+.bsec{text-align:center;padding:22px 20px 4px}.bsec h2{font-size:32px}.bsec p{color:var(--mut)}
+.bsec .ph{display:none}
+.blist{padding:0 16px}
+.it{gap:16px}
+.it .th{order:-1;width:118px;height:88px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.it b{font-weight:800;font-size:17px}
+.it .plus{border-color:var(--basil);color:var(--basil)}
+.it .q{background:var(--basil)}
+.sheet{background:var(--paper)}.sheet h3{font-size:34px}
+.cartbar{background:var(--basil)}
+/* commande & suivi */
+.tk{border-top:8px solid transparent;border-image:var(--vichy) 8 round}
+.live .stage{background:var(--basil)}.live.ready .stage{background:var(--red)}
+.live .stage .big{font-variant-numeric:lining-nums;font-family:var(--scr);font-style:italic;font-weight:800;font-size:34px;color:#fff;line-height:1.05}
+.live .stage small{font-size:15px;opacity:.9}
+.stampP{font-family:var(--scr);font-style:italic;font-weight:900;font-size:26px;color:#fff;border:3px solid #fff;border-radius:12px;padding:4px 14px;transform:rotate(-6deg);display:inline-block;margin-bottom:12px;animation:pop .5s cubic-bezier(.23,1,.32,1)}
+.oven{position:relative;height:96px;margin:14px 0 2px;border-radius:14px;background:rgba(0,0,0,.18);overflow:hidden}
 .oven .arch{position:absolute;left:50%;bottom:0;width:200px;height:84px;margin-left:-100px;border-radius:100px 100px 0 0;background:#3a1d10}
 .oven .fl{position:absolute;bottom:0;width:22px;height:44px;border-radius:50% 50% 20% 20%;background:#f08a24;transform-origin:50% 100%;animation:flk .9s ease-in-out infinite alternate}
 .oven .fl:nth-child(2){left:calc(50% - 62px)}.oven .fl:nth-child(3){left:calc(50% + 40px);height:36px;animation-duration:.7s;background:#f6b63b}.oven .fl:nth-child(4){left:calc(50% - 86px);height:26px;animation-duration:1.1s;background:#f6b63b}
 @keyframes flk{from{transform:scaleY(.7) scaleX(1.05)}to{transform:scaleY(1.1) scaleX(.92)}}
-.oven .pz{position:relative;z-index:1;width:64px;height:22px;border-radius:50%;background:#e9a23b;border-bottom:5px solid #c9812a;margin-top:38px}
+.oven .pz{position:absolute;left:50%;bottom:8px;margin-left:-32px;width:64px;height:22px;border-radius:50%;background:#e9a23b;border-bottom:5px solid #c9812a}
 .oven.wait .fl{animation:none;opacity:.25;transform:scaleY(.4)}.oven.wait .pz{opacity:.5}
-.stampP{display:inline-block;font-family:"Unbounded";font-weight:800;font-size:22px;color:#fff;border:3px solid #fff;border-radius:10px;padding:6px 14px;transform:rotate(-6deg);margin-bottom:12px;animation:pop .5s var(--ease)}
-/* fidélité : la pizza se remplit part par part */
-.card{background:var(--nero)}
-.card h3{font-size:16px;color:var(--giallo)}
-.pie{display:block;width:230px;height:230px;margin:18px auto 4px}
-.pie .sl{transform-origin:100px 100px}
-.pie .sl.nw{animation:slin .6s var(--ease)}
+/* fidélité */
+.card{background:var(--paper);color:var(--ink);border:1px solid var(--line);padding-top:26px;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:var(--vichy) 0 0/12px 12px}
+.card h3{font-family:var(--scr);font-style:italic;font-weight:800;font-size:24px;color:var(--red)}
+.card .hd small{color:var(--mut)}
+.card .hd img{display:none}
+.pie{display:block;width:230px;height:230px;margin:18px auto 4px}.pie .sl{transform-origin:100px 100px}.pie .sl.nw{animation:slin .6s cubic-bezier(.23,1,.32,1)}
 @keyframes slin{from{opacity:0;transform:scale(1.25)}}
-.card .rw{font-family:var(--hand);font-weight:700;font-size:23px;text-align:center;color:#fff}
-/* moment fort : la pizza part au four */
-#forno{position:absolute;inset:0;z-index:65;background:var(--nero);display:grid;place-items:center;text-align:center;color:#fff;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s}
+.card .rw{text-align:center;font-weight:700;color:var(--ink)}
+/* moment fort */
+#forno{position:absolute;inset:0;z-index:65;background:var(--basil);display:grid;place-items:center;text-align:center;color:#fff;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s}
 #forno.on{opacity:1;visibility:visible}
-#forno .ov{position:relative;width:240px;height:150px;margin:0 auto;border-radius:120px 120px 0 0;background:#3a1d10;overflow:hidden;border:10px solid #7a4a2c;border-bottom:0}
+#forno .ov{position:relative;width:240px;height:150px;margin:0 auto;border-radius:120px 120px 0 0;background:#3a1d10;overflow:hidden;border:10px solid #b3261e;border-bottom:0}
 #forno .glow{position:absolute;inset:auto 0 0 0;height:70px;background:#f08a24;border-radius:50% 50% 0 0;transform-origin:50% 100%;animation:flk .8s ease-in-out infinite alternate}
 #forno .pz{position:absolute;left:50%;bottom:6px;width:120px;height:34px;margin-left:-60px;border-radius:50%;background:#e9a23b;border-bottom:7px solid #c9812a;animation:slide 1.3s cubic-bezier(.23,1,.32,1) .3s both}
 @keyframes slide{from{transform:translateY(150px) scale(1.5)}}
-#forno h2{font-size:21px;color:var(--giallo);margin-top:24px;animation:moUp .5s cubic-bezier(.23,1,.32,1) 1.2s both}
-#forno p{font-family:var(--hand);font-weight:700;font-size:26px;margin-top:6px;animation:moUp .5s cubic-bezier(.23,1,.32,1) 1.35s both}
+#forno h2{font-family:var(--scr);font-style:italic;font-weight:900;font-size:44px;margin-top:22px;animation:moUp .5s cubic-bezier(.23,1,.32,1) 1.2s both}
+#forno p{font-size:16px;opacity:.9;margin-top:4px;animation:moUp .5s cubic-bezier(.23,1,.32,1) 1.35s both}
+#pro .top{text-align:left}#pro .top:after{display:none}#pro .top h1{color:#f3ebe0;font-size:38px}
 </style>
 <style id="mo">
 @keyframes moUp{from{opacity:0;transform:translateY(14px)}}

@@ -34,3 +34,13 @@ Chaque app doit donner envie au commerçant dès le premier regard, et se compre
 - Photos produit (demandé le 15/12) : toujours recadrées et centrées sur le produit, en haute définition. Si la photo d'origine est faible (Instagram, Deliveroo), l'améliorer avec le ChatGPT de Clément sans changer le produit (même forme, mêmes étiquettes), puis comparer à l'original avant de l'utiliser. Si la photo d'origine est déjà nette, on garde l'originale.
 - Références visuelles (demandé le 15/12, à retenir) : avant de dessiner, REGARDER de vraies apps sur Mobbin avec le Chrome de Clément (ex. mobbin.com/explore/mobile/screens/shop-storefront, visible sans compte), en capture d'écran, pas seulement lire des articles. Noter ce qu'on reprend (affichage, animations) et le dire à Clément.
 - Caractère (demandé le 15/12) : la structure vient de ce qui marche (Mobbin), mais chaque app porte des éléments qu'on ne trouve que chez ce commerce : son enseigne et ses couleurs, ses mots, un objet ou un geste à lui. Ex. Milano : noir et jaune de l'enseigne, tricolore, festons du store, four animé, pizza qui se remplit part par part. Allegra : 1874, signature d'Astrid, tour d'Italie des produits, collines du logo. Une app « propre mais sans caractère » n'est pas finie.
+
+## Duo ChatGPT + Claude (demandé par Clément le 15/12, pour chaque commerce)
+1. ChatGPT (dans le Chrome de Clément) dessine la maquette : 3 écrans de téléphone côte à côte, à partir d'un prompt envoyé par Claude.
+2. Claude reconstruit l'app d'après la maquette : vraies données (carte, prix, horaires, adresse), vraies photos (améliorées par ChatGPT si besoin, sans changer le produit), animations, commande + suivi en direct + fidélité + vue commerçant, corrections de lisibilité.
+3. ChatGPT fait aussi les illustrations utiles (ex. cathédrale d'Albi pour Le Milano).
+4. Ne jamais garder un plat ou un texte inventé par la maquette : seulement ce que le commerce vend vraiment.
+5. Vidéo de démo de l'app : Hyperframes (skill installée dans /home/claude/hf/.agents/skills/hyperframes). Les animations DANS l'app restent en CSS.
+
+Prompt type pour ChatGPT :
+« Crée une maquette d'application mobile pour [NOM], [type de commerce] à Albi ([adresse]). Montre 3 écrans d'iPhone côte à côte : l'accueil, [écran principal : la carte / la réservation / la boutique], et [écran 3 : suivi de commande ou nous trouver]. Inspire-toi de leur identité : [couleurs, logo, enseigne, ambiance, détails du lieu]. Leurs vrais produits : [liste]. Style d'une vraie app premium d'aujourd'hui : typographie forte, grandes photos appétissantes, boutons clairs, beaucoup d'air, un détail graphique qui leur appartient. Textes en français. Format paysage, haute définition. »
