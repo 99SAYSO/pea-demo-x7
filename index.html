@@ -447,7 +447,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 .fliph{text-align:center;color:var(--mut);font-size:12.5px;margin-top:12px;display:flex;justify-content:center;gap:6px;align-items:center}
 .fliph i{font-style:normal;display:inline-block;animation:spin 2.4s var(--e1) infinite}@keyframes spin{0%,50%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}
 #s-cup{padding:0!important;overflow:hidden!important}#cupF{display:block;border:0;width:100%;height:calc(100% - 84px - var(--sab));background:#fcf3e5}
-</style>
+#s-home{padding:0!important;overflow:hidden!important}#homeF{display:block;border:0;width:100%;height:calc(100% - 84px - var(--sab));background:#fcf3e5}#track.ifr{overflow:hidden;background:#fcf3e5}#trkF{display:block;border:0;width:100%;height:calc(100% - 74px - var(--sab))}#track .trkbar{position:absolute;left:0;right:0;bottom:0;padding:10px 16px calc(12px + var(--sab));background:#fcf3e5}#track .trkbar .cta{width:100%}</style>
 <style id="v2">
 /* ===== v2 : leur monde — briques d'Albi, enseigne noire au logo manuscrit, coulure de sauce, ardoise, cup kraft ===== */
 :root{--bg:#f7f0e4;--ink:#16120f;--red:#c8231d;--red2:#a51b16;--green:#1f7a3e;--kraft:#c79a62;--brick:#b8664a;--slate:#22201d}
@@ -934,7 +934,7 @@ const TABS=[["home","Accueil",IC.home],["cup","Ma cup",IC.cup],["menu","La carte
 function renderTabs(){const n=$("#tabs");n.innerHTML='<span class="ind" id="ind"></span>'+TABS.map(([k,l,i])=>`<button data-tab="${k}" class="${U.tab===k?"on":""}">${i}${l}${k==="rev"?'<span class="nb">Noël</span>':""}</button>`).join("");moveInd()}
 function moveInd(){const b=$(`#tabs button[data-tab="${U.tab}"]`),ind=$("#ind");if(!b||!ind)return;ind.style.left=(b.offsetLeft+6)+"px";ind.style.width=(b.offsetWidth-12)+"px";$$("#tabs button").forEach(x=>x.classList.toggle("on",x===b))}
 function render(which){const all=!which;
- if(all||which==="home"){const el=$("#s-home"),y=el.scrollTop;el.innerHTML=HOME();el.scrollTop=y;countdown();parallax();wireHome()}
+ if(all||which==="home"){homeRender()}
  if(all||which==="cup"){const el=$("#s-cup"),y=el.scrollTop;cupRender();placeBar()}
  if(all||which==="menu"){const el=$("#s-menu"),y=el.scrollTop;const f=document.activeElement&&document.activeElement.id==="q";el.innerHTML=MENUV();el.scrollTop=y;if(f){const i=$("#q");i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
  if(all||which==="rev"){const el=$("#s-rev"),y=el.scrollTop;const fa=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.f;el.innerHTML=REVV();el.scrollTop=y;reveal(el);if(fa){const i=el.querySelector(`[data-f="${fa}"]`);i&&(i.focus(),i.setSelectionRange(i.value.length,i.value.length))}}
@@ -1009,8 +1009,8 @@ async function sendRev(){const b=$("#rgo");b.disabled=true;b.textContent="Envoi�
 const ST={cmd:[["Reçue","🧾","Commande reçue","Le chef l'a sous les yeux."],["En préparation","👨‍🍳","En cuisine","On prépare votre commande, avec amore."],["Prête","🛍️","C'est prêt !","Votre commande vous attend au comptoir."],["Récupérée","♥","Buon appetito !","Merci et à très vite."]],
  rev:[["Réservée","🎄","Réservation confirmée","Vos menus des fêtes sont notés."],["En préparation","👨‍🍳","En cuisine","Le chef prépare vos menus."],["Prête","🎁","C'est prêt !","Vos menus vous attendent."],["Récupérée","♥","Buone feste !","Merci et joyeuses fêtes."]]};
 let lastSt=null;
-function openTrack(){const o=S.orders.find(x=>x.id===U.track);if(!o)return;const el=$("#track");el.innerHTML=TRACKV(o);el.classList.add("on");lastSt=o.status;U.trackOpen=true;
- setTimeout(()=>{const fg=$("#fg");if(fg)fg.style.strokeDashoffset=ringOff(o)},80);if(o.status===0){ding("ok");confetti()}}
+function openTrack(){const o=S.orders.find(x=>x.id===U.track);if(!o)return;const el=$("#track");el.classList.toggle("ifr",o.type!=="rev");el.innerHTML=o.type==="rev"?TRACKV(o):TRACKF();el.classList.add("on");lastSt=o.status;U.trackOpen=true;
+ setTimeout(()=>{const fg=$("#fg");if(fg)fg.style.strokeDashoffset=ringOff(o)},80);if(o.status===0){ding("ok");if(o.type==="rev")confetti()}}
 function ringOff(o){const C=2*Math.PI*80;return C*(1-[.12,.5,1,1][Math.min(o.status||0,3)])}
 function TRACKV(o){const L=ST[o.type]||ST.cmd;const st=Math.min(o.status||0,3);const C=2*Math.PI*80;
  const eta=o.type==="rev"?`${(REV.dates.find(d=>d.id===o.date)||{}).l||""} · retrait à ${String(o.slot).replace(":","h")}`:st>=2?"Au comptoir, 4 rue Timbal":`Prête vers ${o.slot==="Dès que possible"?new Date(o.ts+15*6e4).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}).replace(":","h"):o.slot.replace(":","h")}`;
@@ -1024,6 +1024,7 @@ function TRACKV(o){const L=ST[o.type]||ST.cmd;const st=Math.min(o.status||0,3);c
   ${INST.can()?`<button class="inst press" data-inst="1" style="width:100%;margin:0 0 12px"><img src="img/icon-192.png" alt=""><div><b>Gardez l'app sur votre écran</b><small>Commandes, réveillons, carte fidélité</small></div><span class="go">Ajouter</span></button>`:""}
   <button class="cta" data-mode="pro" style="width:100%">Voir ce que reçoit le restaurant →</button></div>`}
 function updTrack(){if(!U.trackOpen)return;const o=S.orders.find(x=>x.id===U.track);if(!o)return;if(o.status===lastSt)return;const prev=lastSt;lastSt=o.status;
+ if($("#trkF")){sendTrack();if(o.status===2){ding("ok");buzz([120,60,120,60,200])}else{ding();buzz(40)}return}
  const el=$("#track"),y=el.scrollTop;el.innerHTML=TRACKV(o);el.scrollTop=y;const fg=$("#fg");if(fg){fg.style.transition="none";fg.style.strokeDashoffset=ringOff({status:prev});void fg.getBBox();fg.style.transition="";requestAnimationFrame(()=>fg.style.strokeDashoffset=ringOff(o))}
  if(o.status===2){ding("ok");buzz([120,60,120,60,200]);confetti()}else{ding();buzz(40)}}
 subs.push(updTrack);
@@ -1173,10 +1174,30 @@ try{if(location.hash==="#pro")setMode("pro")}catch(e){}
 setTimeout(()=>{$("#splash").classList.add("out");moveInd()},1300);
 setInterval(()=>{if(U.mode==="pro"&&U.ptab==="live")renderPro()},60000);
 if(U.track){const o=()=>S.orders.find(x=>x.id===U.track&&(x.status||0)<3);setTimeout(()=>{if(o()&&U.mode==="client")openTrack()},1600)}
+/* Accueil + suivi : pages ChatGPT intégrées telles quelles (home/, suivi/) */
+const ABS=p=>new URL(p,location.href).href;
+function frameTop(f,b){if(!f||!f.contentWindow)return;f.contentWindow.postMessage({type:"pea-top",top:Math.round(b-f.getBoundingClientRect().top)},"*")}
+function homeTop(){const f=$("#homeF");if(!f)return;let b=$("#mode").getBoundingClientRect().bottom;const la=$("#la");if(la&&la.classList.contains("on")){const lb=la.getBoundingClientRect().bottom;if(lb>b)b=lb}frameTop(f,b)}
+function homeData(){const f=$("#homeF");if(!f||!f.contentWindow)return;const plats=MENU.filter(x=>x.c==="jour"&&!so(x.id)).map(x=>({id:x.id,nom:x.n,photo:ABS(im(x.img))}));
+ f.contentWindow.postMessage({type:"pea-home",plats,facade:ABS("i/facade.jpg"),points:Math.min(S.state.stamps,FID.n)},"*");homeTop()}
+function homeRender(){const sc=$("#s-home");if(!sc.querySelector("#homeF")){sc.innerHTML='<iframe id="homeF" src="home/?embed" title="Accueil Pasta E Amore"></iframe>';$("#homeF").addEventListener("load",()=>{homeData();setTimeout(homeTop,450)})}else homeData()}
+addEventListener("resize",()=>{homeTop();sendTrackTop()});
+function TRACKF(){return `<iframe id="trkF" src="suivi/?demo=0" title="Suivi de commande"></iframe><button class="x d" data-closetrack="1" style="position:absolute;z-index:3;top:calc(12px + var(--sat));right:14px;width:38px;height:38px;border-radius:50%;background:#e7dfd3;display:grid;place-items:center">${IC.x}</button><div class="trkbar"><button class="cta" data-mode="pro">Voir ce que reçoit le restaurant →</button></div>`}
+function trackData(o){const st=Math.min(o.status||0,3);const t=o.slot==="Dès que possible"?new Date(o.ts+15*6e4).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}):String(o.slot||"");
+ return {status:st,n:o.n,name:o.name,lines:(o.items||[]).map(l=>`${l.q} × ${l.id==="cup"?cupName(l.o):(M[l.id]||{}).n||l.id}`),ready:t.replace(":","h"),times:[o.ts],total:o.total>0?eur(o.total):""}}
+function sendTrack(){const f=$("#trkF"),o=S.orders.find(x=>x.id===U.track);if(!f||!f.contentWindow||!o)return;f.contentWindow.postMessage({type:"pea-track",data:trackData(o)},"*");sendTrackTop()}
+function sendTrackTop(){const f=$("#trkF"),x=$("#track [data-closetrack]");if(f&&x)frameTop(f,x.getBoundingClientRect().top-4)}
+addEventListener("message",e=>{const d=e.data;if(!d||typeof d!=="object")return;
+ if(d.type==="pea-track-ready")sendTrack();
+ if(d.type==="pea-nav"){const to=d.to;buzz(8);
+  if(to==="cup"||to==="menu"||to==="fid")go(to);else if(to==="reveillons")go("rev");else if(to==="item"&&d.id)openItem(d.id);
+  else if(to==="itineraire")window.open("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("Pasta e Amore, "+SHOP.adr),"_blank","noopener");
+  else if(to==="tel")location.href="tel:"+SHOP.tel.replace(/\s/g,"")}});
+
 /* Cup : page ChatGPT V4 intégrée telle quelle (cup/index.html?embed) */
 function CUPV(){return '<iframe id="cupF" src="cup/?embed" title="Compose ta cup" allow="vibrate"></iframe>'}
 function cupTop(){const f=$("#cupF");if(!f||!f.contentWindow)return;const r=f.getBoundingClientRect().top;let b=$("#mode").getBoundingClientRect().bottom;const la=$("#la");if(la&&la.classList.contains("on")){const lb=la.getBoundingClientRect().bottom;if(lb>b)b=lb}f.contentWindow.postMessage({type:"pea-top",top:Math.round(b-r)},"*")}
-function cupTopSoon(){cupTop();setTimeout(cupTop,450);setTimeout(cupTop,1200)}
+function cupTopSoon(){const f=()=>{cupTop();homeTop()};f();setTimeout(f,450);setTimeout(f,1200)}
 addEventListener("resize",cupTopSoon);
 function cupRender(){const sc=$("#s-cup");if(!sc.querySelector("#cupF")){sc.innerHTML=CUPV();$("#cupF").addEventListener("load",cupTopSoon)}cupTopSoon()}
 placeBar=function(){$$(".cupbar,#cupbar").forEach(x=>x.style.display="none")};
