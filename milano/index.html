@@ -172,6 +172,40 @@ input,textarea{font:inherit;color:inherit}
 #toast{position:absolute;z-index:60;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;border-radius:16px;padding:12px 16px;transform:translateY(20px);opacity:0;pointer-events:none;transition:all .3s var(--ease)}
 #toast.on{transform:none;opacity:1}#toast b{display:block}#toast small{opacity:.8}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* accueil v4 : fiche restaurant (réf. iFood, Shake Shack, Swiggy vus sur Mobbin) */
+.cover{height:250px;background:url(img/facade.jpg) center 12%/cover;position:relative;overflow:hidden}
+.cover:before{content:"";position:absolute;inset:0;background:inherit}
+.v.enter .cover:before{animation:moSettle 1.5s cubic-bezier(.23,1,.32,1) both}
+.rc{position:relative;z-index:2;margin:-56px 16px 0;background:var(--paper);border-radius:22px;padding:44px 18px 18px;text-align:center;box-shadow:0 1px 2px rgba(60,30,10,.06),0 14px 34px rgba(60,30,10,.12)}
+.rc .lg{position:absolute;left:50%;top:-38px;width:96px;height:76px;margin-left:-48px;border-radius:16px;background:#1c1512 url(img/logo.png) center/86% no-repeat;border:3px solid var(--paper)}
+.rc h1{font-size:32px;line-height:1.05}
+.rc p{color:var(--mut);font-size:15px;margin-top:4px}
+.rc .meta{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.rc .meta span{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;background:var(--cream);border-radius:99px;padding:6px 11px}
+.rc .meta i{width:8px;height:8px;border-radius:50%;background:var(--basil)}.rc .meta .c i{background:var(--red)}
+.rc .btn{margin-top:16px}
+.hsec{display:flex;justify-content:space-between;align-items:baseline;padding:0 20px;margin:30px 0 12px}
+.hsec h2{font-size:24px}.hsec button{font-size:14px;font-weight:700;color:var(--red)}
+.star{margin:0 16px;background:var(--paper);border-radius:22px;overflow:hidden;box-shadow:0 1px 2px rgba(60,30,10,.06),0 10px 30px rgba(60,30,10,.08)}
+.star .ph{height:240px;background:url(img/top.jpg) center/cover;position:relative}
+.star .tag{position:absolute;left:12px;top:12px;background:var(--basil);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:5px 10px}
+.star .in{padding:16px 18px 18px}
+.star h3{font-size:28px}.star p{color:#5a4a3f;font-size:15px;margin-top:4px}
+.star .row{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.star .row b{font-size:21px;font-variant-numeric:tabular-nums}
+.star .add{padding:12px 20px;font-size:15.5px;background:var(--red)}
+.pk{flex:none;width:158px;text-align:left;scroll-snap-align:start;background:var(--paper);border-radius:18px;overflow:hidden;box-shadow:0 1px 2px rgba(60,30,10,.06)}
+.pk .ph{height:128px;background:var(--wall) center/cover;position:relative}
+.pk .ph.no{display:grid;place-items:center;font-family:var(--serif);font-size:19px;color:#fff;background:var(--terra);padding:10px;text-align:center;line-height:1.1}
+.pk .pl{position:absolute;right:8px;bottom:-16px;width:36px;height:36px;border-radius:50%;background:var(--paper);color:var(--red);display:grid;place-items:center;box-shadow:0 2px 8px rgba(40,20,10,.2)}
+.pk .tx{padding:12px 12px 14px}
+.pk b{display:block;font-weight:750;font-size:15.5px}.pk small{display:block;color:var(--mut);font-size:13px;line-height:1.3;margin-top:2px;height:34px;overflow:hidden}
+.pk span.p{display:block;font-weight:800;font-size:15px;margin-top:6px;font-variant-numeric:tabular-nums}
+.it .th{flex:none;width:84px;height:84px;border-radius:14px;background:center/cover}
+.cartbar{position:absolute;z-index:20;left:12px;right:12px;bottom:calc(74px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;min-height:54px;border-radius:16px;background:var(--basil);color:#fff;padding:0 18px;font-weight:750;box-shadow:0 8px 24px rgba(20,40,20,.3);transform:translateY(30px);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.23,1,.32,1),opacity .25s}
+.cartbar.on{transform:none;opacity:1;pointer-events:auto}
+@keyframes cbump{40%{transform:scale(1.04)}}.cartbar.bump{animation:cbump .35s cubic-bezier(.23,1,.32,1)}
+#client.hc .v{padding-bottom:96px}
 </style>
 </head>
 <body>
@@ -180,6 +214,7 @@ input,textarea{font:inherit;color:inherit}
 <button class="sw" id="sw"><i id="live"></i><span id="swl">Côté cuisine</span></button>
 <div class="side" id="client">
  <section class="v on" id="v-home"></section><section class="v" id="v-carte"></section><section class="v" id="v-com"></section><section class="v" id="v-tess"></section>
+ <button class="cartbar" id="cb" data-go="com"><span id="cbt"></span><span>Voir ma commande →</span></button>
  <nav class="bar" id="cnav"><button data-go="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</button><button data-go="carte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 3.5 5.5C8.5 2.8 15.5 2.8 20.5 5.5z"/><circle cx="10" cy="9" r="1"/><circle cx="14" cy="12" r="1"/></svg>La carte</button><button data-go="com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Commande<span class="dot" id="cdot" hidden></span></button><button data-go="tess"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h4M7 14h7"/></svg>Fidélité</button></nav>
 </div>
 <div class="side off" id="pro">
@@ -193,7 +228,7 @@ input,textarea{font:inherit;color:inherit}
 const SECS=[
  {id:"r",n:"Pizze rosse",s:"Base tomate",img:"milano",items:[["margherita","Margherita","Sauce tomate, mozzarella, basilic.",16],["napoli","Napoli","Sauce tomate, mozzarella, câpres, anchois, olives.",17.5],["regina","Regina","Sauce tomate, mozzarella, champignons, jambon blanc, olives.",18.5],["diavola","Diavola","Sauce tomate, mozzarella, oignons, saucisse pimentée, olives.",18],["4stagioni","Quattro stagioni","Sauce tomate, mozzarella, champignons, jambon, artichaut, olives.",18],["vegetariana","Vegetariana","Sauce tomate, mozzarella, oignons, aubergines, poivrons, courgettes.",18.5],["calzone","Calzone classico","Sauce tomate, mozzarella, champignons, jambon, parmesan, œuf.",21.5],["milano","Milano","Après cuisson : jambon de Parme, roquette, billes de mozzarella, tomates cerises, parmesan.",22,"milano"]]},
  {id:"b",n:"Pizze bianche",s:"Base crème fraîche",img:"bianca",items:[["capra","Capra","Crème fraîche, mozzarella, chèvre, miel, noix.",17.5,"bianca"],["carbonara","Carbonara","Crème fraîche, mozzarella, lardons, oignons, parmesan, œuf.",18.8],["pollo","Pollo","Crème fraîche, mozzarella, poulet aux épices, poivrons, roquette.",18],["5formaggi","5 Formaggi","Crème, mozzarella, chèvre, brie, bleu d'Auvergne, parmesan.",18],["salmone","Salmone","Crème, mozzarella, saumon, oignons, champignons, citron.",20.5],["magretina","Magretina","Après cuisson : magret séché, foie gras, roquette, tomates séchées, figue.",23]]},
- {id:"s",n:"La speciale",s:"Base pesto",img:"top",items:[["pesto","Pesto","Pesto, mozzarella, trilogie de tomates cerises. Après cuisson : burrata, noix.",22,"top"]]},
+ {id:"s",n:"La speciale",s:"Base pesto",items:[["pesto","Pesto","Pesto, mozzarella, trilogie de tomates cerises. Après cuisson : burrata, noix.",22]]},
  {id:"p",n:"Pasta",s:"Pâtes fraîches du chef",items:[["pchampi","Champignon","Crème, champignons, ciboulette, herbes.",16.5],["pbolo","Bolognese","Tomate, viande hachée, céleri, carotte, oignon.",18.5],["ppesto","Pesto verde","Basilic, parmesan, huile d'olive, ail, noix.",18.5],["psalmone","Salmone","Crème, saumon, échalotes, herbes.",20.5],["pcarbo","Carbonara","Crème, lardons, œuf.",19.5],["ppomo","Pomodoro e basilico","Tomates, oignons, basilic.",16.5]]},
  {id:"i",n:"Insalate",items:[["caprese","Caprese","Salade, tomates, mozzarella, parmesan, pesto.",16.5],["iveg","Vegetariana","Salade, oignons rouges, aubergines, courgettes, poivrons, parmesan.",16.5],["siciliana","Siciliana","Salade, oignons rouges, thon, olives, tomates, parmesan.",16.9]]},
  {id:"d",n:"Dolci",items:[["tiramisu","Tiramisù","Maison.",6.5],["panna","Panna cotta","Maison, coulis de fruits rouges.",5]]},
@@ -229,21 +264,22 @@ const myS=()=>{const c=R.clients["c_"+U.id];return c&&typeof c.s==="number"?c.s:
 const cur=()=>U.cur?R.orders.find(o=>o.id===U.cur)||null:null;
 const cartN=()=>U.cart.reduce((a,c)=>a+c.q,0),cartT=()=>U.cart.reduce((a,c)=>a+c.q*c.p,0);
 const qn=id=>U.cart.filter(c=>c.id===id).reduce((a,c)=>a+c.q,0);
-const itemRow=i=>{const so=R.so.includes(i[0]),n=qn(i[0]);return`<button class="it ${so?"so":""}" data-open="${i[0]}"><span class="c"><b>${esc(i[1])}</b>${n?`<span class="q">×${n}</span>`:""}<small>${so?"Plus disponible ce soir":esc(i[2])}</small></span><span class="r">${eu(i[3])}<span class="plus">+</span></span></button>`};
+const itemRow=i=>{const so=R.so.includes(i[0]),n=qn(i[0]);return`<button class="it ${so?"so":""}" data-open="${i[0]}"><span class="c"><b>${esc(i[1])}</b>${n?`<span class="q">×${n}</span>`:""}<small>${so?"Plus disponible ce soir":esc(i[2])}</small></span><span class="r">${eu(i[3])}<span class="plus">+</span></span>${i[4]?`<span class="th" style="background-image:url(img/${i[4]}_t.jpg)"></span>`:""}</button>`};
 const PLUS='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
 /* HOME */
 function home(){const o=openNow(),c=cur(),m=ALL.milano;
- const mini=[["pesto","top"],["capra","bianca"]];
- return`<div class="hero" role="img" aria-label="La façade du Milano"></div>
- <div class="intro"><h1 class="K">Le Milano</h1><div class="stripe"><i></i><i></i><i></i></div><p>Pizzas et pâtes du chef sicilien, au pied de la cathédrale. Commande ici, passe la prendre.</p><div class="open ${o[0]?"":"c"}"><i></i>${o[1]}</div>
- ${c&&c.st!=="done"?`<button class="btn pr" data-go="com"><span>Commande ${esc(c.num)} · ${({new:"reçue",prep:"au four",ready:"prête !"})[c.st]}</span>${IC.arr}</button>`:`<button class="btn pr" data-go="carte"><span>Commander à emporter</span>${IC.arr}</button>`}</div>
- <div class="sec-t"><h2 class="K">La signature</h2></div>
- <div class="sig"><div class="ph" role="img" aria-label="La pizza Milano"></div><div class="in"><small>La pizza de la maison</small><h3 class="K">La Milano</h3><p>${esc(m.d.replace("Après cuisson : ","Jambon de Parme posé après cuisson, ").replace("jambon de Parme, ",""))}</p>
-  <div class="row"><b>${eu(m.p)}</b>${R.so.includes("milano")?`<span style="color:var(--mut);font-weight:700">Plus disponible</span>`:`<button class="add" data-open="milano">${PLUS}Ajouter</button>`}</div></div></div>
- <div class="sec-t"><h2 class="K">Les incontournables</h2><button data-go="carte">Toute la carte</button></div>
- <div class="scroll">${mini.map(([id,img])=>{const i=ALL[id];return`<button class="mini" data-open="${id}"><div class="ph" ${img?`style="background-image:url(img/${img}_t.jpg)"`:""}></div><b>${esc(i.n)}</b><small>${esc(i.d.split(",").slice(0,2).join(","))}</small><span>${eu(i.p)}</span></button>`}).join("")}</div>
- <div class="blist" style="margin-top:8px">${["carbonara","diavola","tiramisu"].map(id=>{const i=ALL[id];return itemRow([id,i.n,i.d,i.p])}).join("")}</div>
- <div class="infos"><a href="https://www.google.com/maps/search/?api=1&query=Le+Milano+25+rue+de+la+Croix+Blanche+Albi" target="_blank" rel="noopener">${IC.pin}<div>25 rue de la Croix Blanche<small>Vieil Alby, à 2 minutes de la cathédrale</small></div></a>
+ const pk=id=>{const i=ALL[id],so=R.so.includes(id);return`<button class="pk" data-open="${id}">${i.img?`<div class="ph" style="background-image:url(img/${i.img}_t.jpg)">`:`<div class="ph no">${esc(i.n)}`}${so?"":`<span class="pl">${PLUS}</span>`}</div><div class="tx"><b>${esc(i.n)}</b><small>${esc(i.d)}</small><span class="p">${eu(i.p)}</span></div></button>`};
+ return`<div class="cover" role="img" aria-label="La façade du Milano"></div>
+ <div class="rc"><div class="lg" role="img" aria-label="Le Milano"></div><h1 class="K">Le Milano</h1><p>Pizzas et pâtes du chef sicilien · Vieil Alby</p>
+  <div class="meta"><span class="${o[0]?"":"c"}"><i></i>${o[1]}</span><span>Prêt en ${PREP} min</span><span>À emporter</span></div>
+  ${c&&c.st!=="done"?`<button class="btn pr" data-go="com"><span>Commande ${esc(c.num)} · ${({new:"reçue",prep:"au four",ready:"prête !"})[c.st]}</span>${IC.arr}</button>`:`<button class="btn pr" data-go="carte"><span>Commander à emporter</span>${IC.arr}</button>`}</div>
+ <div class="hsec"><h2 class="K">La signature</h2></div>
+ <div class="star"><div class="ph" role="img" aria-label="La pizza Milano"><span class="tag">La pizza de la maison</span></div><div class="in"><h3 class="K">La Milano</h3><p>${esc(m.d)}</p>
+  <div class="row"><b>${eu(m.p)}</b>${R.so.includes("milano")?`<span style="color:var(--mut);font-weight:700">Plus disponible</span>`:`<button class="add" data-quick="milano">${PLUS}Ajouter</button>`}</div></div></div>
+ <div class="hsec"><h2 class="K">Les plus demandées</h2><button data-go="carte">Toute la carte</button></div>
+ <div class="scroll">${["capra","pesto","carbonara","diavola","tiramisu"].map(pk).join("")}</div>
+ <div class="hsec"><h2 class="K">Nous trouver</h2></div>
+ <div class="infos" style="margin-top:0"><a href="https://www.google.com/maps/search/?api=1&query=Le+Milano+25+rue+de+la+Croix+Blanche+Albi" target="_blank" rel="noopener">${IC.pin}<div>25 rue de la Croix Blanche<small>Vieil Alby, à 2 minutes de la cathédrale</small></div></a>
  <a href="tel:0954472849">${IC.tel}<div>09 54 47 28 49<small>Réserver une table</small></div></a>
  <div>${IC.clock}<div>12h–14h · 18h–22h<small>Fermé le lundi (horaires à confirmer)</small></div></div></div>
  <p class="foot">Carte et prix relevés sur Deliveroo, à confirmer avec le restaurant. Paiement sur place.</p>`}
@@ -311,15 +347,16 @@ function go(t){closeS();U.tab=t;saveU();$$("#client .v").forEach(v=>v.classList.
 function pgo(t){U.ptab=t;saveU();$$("#pro .v").forEach(v=>v.classList.toggle("on",v.id==="p-"+t));$$("#pnav button").forEach(b=>b.classList.toggle("on",b.dataset.pgo===t));$("#p-"+t).innerHTML=PV[t]();$("#p-"+t).scrollTop=0;badges()}
 function render(){if(U.mode==="c"){const el=$("#v-"+U.tab),sc=el.scrollTop;el.innerHTML=V[U.tab]();el.scrollTop=sc;if(U.tab==="carte")bindCarte()}else{const el=$("#p-"+U.ptab),sc=el.scrollTop;el.innerHTML=PV[U.ptab]();el.scrollTop=sc}badges()}
 function mode(m){U.mode=m;saveU();$("#client").classList.toggle("off",m!=="c");$("#pro").classList.toggle("off",m==="c");$("#swl").textContent=m==="c"?"Côté cuisine":"Côté client";if(m==="c")go(U.tab);else pgo(U.ptab)}
-function badges(){const n=cartN(),c=cur(),d=$("#cdot");d.hidden=!(n||c&&c.st!=="done");d.textContent=n||(c&&c.st==="ready"?"!":"•");const p=R.orders.filter(o=>o.st==="new").length,pd=$("#pdot");pd.hidden=!p;pd.textContent=p}
+function badges(){const n=cartN(),c=cur(),d=$("#cdot");const co=U.mode==="c"&&n>0&&U.tab!=="com";$("#cb").classList.toggle("on",co);$("#client").classList.toggle("hc",co);$("#cbt").textContent=n+" article"+(n>1?"s":"")+" · "+eur(cartT());d.hidden=!(n||c&&c.st!=="done");d.textContent=n||(c&&c.st==="ready"?"!":"•");const p=R.orders.filter(o=>o.st==="new").length,pd=$("#pdot");pd.hidden=!p;pd.textContent=p}
 let last=null,lastS=null;
 subs.push(()=>{const c=cur(),st=c&&c.st;if(last&&st&&st!==last&&U.mode==="c"){buzz([60,40,60]);if(st==="prep")toast("Au four !","Ta commande "+c.num+" est en cuisson");if(st==="ready")toast("C'est prêt !","Passe la prendre, "+c.n)}last=st;
  const s=myS();if(lastS!==null&&s>lastS&&U.mode==="c"){tess.nw=1;toast("Un tampon de plus",`${s}/${N}`);setTimeout(()=>tess.nw=0,600)}lastS=s;
  if($("#sheet").classList.contains("on")){badges();return}if(U.mode==="c"&&U.tab==="com"&&U.cart.length&&!cur()){badges();return}render()});
 document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const d=t.dataset;
  if(t.id==="sw"){mode(U.mode==="c"?"p":"c");return}if(d.go){go(d.go);return}if(d.pgo){pgo(d.pgo);return}
+ if(d.quick){const i=ALL[d.quick];const k=i.id+"|";const ex=U.cart.find(c=>c.k===k);if(ex)ex.q++;else U.cart.push({k,id:i.id,n:i.n,o:"",p:i.p,q:1});saveU();buzz(25);toast(i.n,"Ajouté à ta commande");render();const f=$("#cb");f.classList.remove("bump");void f.offsetWidth;f.classList.add("bump");return}
  if(d.open){openItem(d.open);return}if(d.o){S.o=+d.o;drawS();return}if(d.q){S.q=Math.max(1,S.q+ +d.q);drawS();return}
- if(d.add){const i=ALL[S.id],op=OPTS[S.id];const o=op?(Array.isArray(op[S.o])?op[S.o][0]:op[S.o]):"";const p=price();const k=i.id+"|"+o;const ex=U.cart.find(c=>c.k===k);if(ex)ex.q+=S.q;else U.cart.push({k,id:i.id,n:i.n,o,p,q:S.q});saveU();closeS();buzz(25);toast(i.n,"Ajouté à ta commande");if(U.tab==="carte"||U.tab==="home")render();badges();return}
+ if(d.add){const i=ALL[S.id],op=OPTS[S.id];const o=op?(Array.isArray(op[S.o])?op[S.o][0]:op[S.o]):"";const p=price();const k=i.id+"|"+o;const ex=U.cart.find(c=>c.k===k);if(ex)ex.q+=S.q;else U.cart.push({k,id:i.id,n:i.n,o,p,q:S.q});saveU();closeS();buzz(25);toast(i.n,"Ajouté à ta commande");if(U.tab==="carte"||U.tab==="home")render();badges();const f=$("#cb");f.classList.remove("bump");void f.offsetWidth;f.classList.add("bump");return}
  if(d.sec){bindCarte.l=1;const h=$("#sec-"+d.sec);$$("#t3 button").forEach(b=>b.classList.toggle("on",b===t));$("#t3").scrollTo({left:t.offsetLeft-18,behavior:"smooth"});$("#v-carte").scrollTo({top:h.offsetTop-64,behavior:"smooth"});setTimeout(()=>bindCarte.l=0,700);return}
  if(d.cq){const[k,dq]=d.cq.split(":").map(Number);U.cart[k].q+=dq;if(U.cart[k].q<1)U.cart.splice(k,1);saveU();render();return}
  if(d.slot){SL=+d.slot;$$("[data-slot]").forEach(b=>b.classList.toggle("on",b===t));return}
