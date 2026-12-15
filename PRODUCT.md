@@ -96,3 +96,4 @@ Exemples : `i/cup/*` (Pasta e Amore), `st/img/v2/*` (Story Time).
 3. Ensuite seulement, ChatGPT CODE les écrans en reprenant fidèlement SES PROPRES mockups validés (les rejoindre au message ou les citer explicitement : « reproduis exactement le mockup X »).
 4. Claude reprend son code à l'identique et branche les vraies données.
 Ne jamais lui demander de coder un écran sans mockup validé au préalable.
+- Règle 15/12 14h03 : après relecture de la maquette, toutes les corrections visuelles/contenu sont données à ChatGPT DANS le message « code-la » (liste numérotée), jamais retouchées dans son code après coup. Claude ne fait que brancher les vraies données (photos, prix/totaux, commandes, Firebase) à l'intégration.
