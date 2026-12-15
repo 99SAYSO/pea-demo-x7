@@ -30,3 +30,4 @@ Chaque app doit donner envie au commerçant dès le premier regard, et se compre
 - Une action principale par écran, lisible en 2 secondes.
 - Mouvement : transform et opacity seulement, ease-out fort, moins de 300 ms pour l'interface, prefers-reduced-motion respecté.
 - Avant de livrer : test du parcours complet à deux téléphones, détecteur Impeccable à zéro, regard sur les captures.
+- Références (demandé le 15/12) : avant chaque app, partir de ce qui marche dans les apps du même métier (commande à emporter, épicerie fine, librairie, barber…) et y mettre la direction artistique du commerce. Accueil : une grande photo, 2 ou 3 choix clairs, puis des sections séparées. Jamais de texte fin ou clair sur fond clair : vérifier la lisibilité des titres et des italiques.
