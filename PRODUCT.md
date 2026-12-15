@@ -97,3 +97,4 @@ Exemples : `i/cup/*` (Pasta e Amore), `st/img/v2/*` (Story Time).
 4. Claude reprend son code à l'identique et branche les vraies données.
 Ne jamais lui demander de coder un écran sans mockup validé au préalable.
 - Règle 15/12 14h03 : après relecture de la maquette, toutes les corrections visuelles/contenu sont données à ChatGPT DANS le message « code-la » (liste numérotée), jamais retouchées dans son code après coup. Claude ne fait que brancher les vraies données (photos, prix/totaux, commandes, Firebase) à l'intégration.
+- 15/12 14h20 : Pasta e Amore = 6 écrans ChatGPT intégrés à l'identique (home, cup, suivi, reveillons, carte, fidelite). Messages : pea-menu/pea-add/pea-item/pea-cart (carte), pea-rev → feuille « Votre réservation » (nom, tél) → sendRev (reveillons), pea-fid {stamps,n,qr} (fidélité). Seuls restent à moi : panier, fiche plat, suivi des réveillons, vue restaurant.

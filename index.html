@@ -447,7 +447,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 .fliph{text-align:center;color:var(--mut);font-size:12.5px;margin-top:12px;display:flex;justify-content:center;gap:6px;align-items:center}
 .fliph i{font-style:normal;display:inline-block;animation:spin 2.4s var(--e1) infinite}@keyframes spin{0%,50%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}
 #s-cup{padding:0!important;overflow:hidden!important}#cupF{display:block;border:0;width:100%;height:calc(100% - 84px - var(--sab));background:#fcf3e5}
-#s-home{padding:0!important;overflow:hidden!important}#homeF{display:block;border:0;width:100%;height:calc(100% - 84px - var(--sab));background:#fcf3e5}#track.ifr{overflow:hidden;background:#fcf3e5}#trkF{display:block;border:0;width:100%;height:calc(100% - 74px - var(--sab))}#track .trkbar{position:absolute;left:0;right:0;bottom:0;padding:10px 16px calc(12px + var(--sab));background:#fcf3e5}#track .trkbar .cta{width:100%}</style>
+#s-home{padding:0!important;overflow:hidden!important}#homeF{display:block;border:0;width:100%;height:calc(100% - 84px - var(--sab));background:#fcf3e5}#track.ifr{overflow:hidden;background:#fcf3e5}#trkF{display:block;border:0;width:100%;height:calc(100% - 74px - var(--sab))}#track .trkbar{position:absolute;left:0;right:0;bottom:0;padding:10px 16px calc(12px + var(--sab));background:#fcf3e5}#track .trkbar .cta{width:100%}#s-menu,#s-rev,#s-fid{padding:0!important;overflow:hidden!important}.gptF{display:block;border:0;width:100%;height:calc(100% - 84px - var(--sab));background:#fcf3e5}</style>
 <style id="v2">
 /* ===== v2 : leur monde — briques d'Albi, enseigne noire au logo manuscrit, coulure de sauce, ardoise, cup kraft ===== */
 :root{--bg:#f7f0e4;--ink:#16120f;--red:#c8231d;--red2:#a51b16;--green:#1f7a3e;--kraft:#c79a62;--brick:#b8664a;--slate:#22201d}
@@ -936,12 +936,12 @@ function moveInd(){const b=$(`#tabs button[data-tab="${U.tab}"]`),ind=$("#ind");
 function render(which){const all=!which;
  if(all||which==="home"){homeRender()}
  if(all||which==="cup"){const el=$("#s-cup"),y=el.scrollTop;cupRender();placeBar()}
- if(all||which==="menu"){const el=$("#s-menu"),y=el.scrollTop;const f=document.activeElement&&document.activeElement.id==="q";el.innerHTML=MENUV();el.scrollTop=y;if(f){const i=$("#q");i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
- if(all||which==="rev"){const el=$("#s-rev"),y=el.scrollTop;const fa=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.f;el.innerHTML=REVV();el.scrollTop=y;reveal(el);if(fa){const i=el.querySelector(`[data-f="${fa}"]`);i&&(i.focus(),i.setSelectionRange(i.value.length,i.value.length))}}
- if(all||which==="fid"){$("#s-fid").innerHTML=FIDV(render.pop);render.pop=false;drawQR();tilt();reveal($("#s-fid"))}
+ if(all||which==="menu"){gptTab("menu","carte",menuData)}
+ if(all||which==="rev"){gptTab("rev","reveillons",null)}
+ if(all||which==="fid"){gptTab("fid","fidelite",fidData);render.pop=false}
  renderPill()}
 function renderPill(){const n=U.cart.reduce((a,l)=>a+l.q,0),t=U.cart.reduce((a,l)=>a+lineTotal(l),0);$("#pc").textContent=n;{const pp=$("#pp");if(+pp.dataset.v!==t)countUp(pp,t,eur,450)}
- $("#pill").classList.toggle("show",n>0&&U.mode==="client"&&(U.tab==="menu"||U.tab==="home")&&!U.sheet)}
+ $("#pill").classList.toggle("show",n>0&&U.mode==="client"&&U.tab==="home"&&!U.sheet);const mf=$("#menuF");if(mf)menuData(mf)}
 function go(tab){if(U.tab===tab){const s=$("#s-"+tab);s.scrollTo({top:0,behavior:"smooth"});return}U.tab=tab;$$(".scr").forEach(s=>s.classList.toggle("on",s.id==="s-"+tab));{const cb=$("#client > .cupbar");if(cb)cb.style.display=tab==="cup"?"":"none"}moveInd();buzz(6);if(tab==="cup")setTimeout(()=>cupTopSoon(),60);
  if(tab==="fid")render("fid");renderPill();const s=$("#s-"+tab);s.scrollTop=0}
 function parallax(){const s=$("#s-home"),h=$("#heroImg");if(!h)return;const y=s.scrollTop;h.style.transform=`translateY(${y*.12}px) rotate(${Math.min(y,300)*.012}deg)`}
@@ -1005,7 +1005,7 @@ async function sendRev(){const b=$("#rgo");b.disabled=true;b.textContent="Envoi�
  const o={id:nid(),n:nextN("rev"),type:"rev",date:r.date,menus:r.n,ch:Object.fromEntries(Object.entries(r.ch).filter(([,v])=>v>0)),slot:r.slot,name:U.name.trim().slice(0,30),tel:U.tel.trim().slice(0,20),status:0,st0:0,ts:Date.now()};
  if(DB&&!S.orders.find(x=>x.id===o.id))S.orders.push(o);
  try{await API.add(o)}catch(e){toast("!","Envoi impossible","Vérifiez votre connexion");render("rev");return}
- U.track=o.id;saveU();render();setTimeout(()=>openTrack(),150)}
+ closeSheet(true);U.track=o.id;saveU();render();setTimeout(()=>openTrack(),150)}
 const ST={cmd:[["Reçue","🧾","Commande reçue","Le chef l'a sous les yeux."],["En préparation","👨‍🍳","En cuisine","On prépare votre commande, avec amore."],["Prête","🛍️","C'est prêt !","Votre commande vous attend au comptoir."],["Récupérée","♥","Buon appetito !","Merci et à très vite."]],
  rev:[["Réservée","🎄","Réservation confirmée","Vos menus des fêtes sont notés."],["En préparation","👨‍🍳","En cuisine","Le chef prépare vos menus."],["Prête","🎁","C'est prêt !","Vos menus vous attendent."],["Récupérée","♥","Buone feste !","Merci et joyeuses fêtes."]]};
 let lastSt=null;
@@ -1175,7 +1175,7 @@ setTimeout(()=>{$("#splash").classList.add("out");moveInd()},1300);
 setInterval(()=>{if(U.mode==="pro"&&U.ptab==="live")renderPro()},60000);
 if(U.track){const o=()=>S.orders.find(x=>x.id===U.track&&(x.status||0)<3);setTimeout(()=>{if(o()&&U.mode==="client")openTrack()},1600)}
 /* Accueil + suivi : pages ChatGPT intégrées telles quelles (home/, suivi/) */
-const ABS=p=>new URL(p,location.href).href;
+function ABS(p){return new URL(p,location.href).href}
 function frameTop(f,b){if(!f||!f.contentWindow)return;f.contentWindow.postMessage({type:"pea-top",top:Math.round(b-f.getBoundingClientRect().top)},"*")}
 function homeTop(){const f=$("#homeF");if(!f)return;let b=$("#mode").getBoundingClientRect().bottom;const la=$("#la");if(la&&la.classList.contains("on")){const lb=la.getBoundingClientRect().bottom;if(lb>b)b=lb}frameTop(f,b)}
 function homeData(){const f=$("#homeF");if(!f||!f.contentWindow)return;const plats=MENU.filter(x=>x.c==="jour"&&!so(x.id)).map(x=>({id:x.id,nom:x.n,photo:ABS(im(x.img))}));
@@ -1193,6 +1193,31 @@ addEventListener("message",e=>{const d=e.data;if(!d||typeof d!=="object")return;
   if(to==="cup"||to==="menu"||to==="fid")go(to);else if(to==="reveillons")go("rev");else if(to==="item"&&d.id)openItem(d.id);
   else if(to==="itineraire")window.open("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("Pasta e Amore, "+SHOP.adr),"_blank","noopener");
   else if(to==="tel")location.href="tel:"+SHOP.tel.replace(/\s/g,"")}});
+
+/* Réveillons, carte, fidélité : pages ChatGPT intégrées telles quelles */
+function gptTab(tab,dir,data){const sc=$("#s-"+tab);let f=sc.querySelector("iframe");
+ if(!f){sc.innerHTML=`<iframe class="gptF" id="${tab}F" src="${dir}/?embed" title="${dir}"></iframe>`;f=sc.querySelector("iframe");f.addEventListener("load",()=>{data&&data(f);tabTop(f)})}
+ else{data&&data(f);tabTop(f)}}
+function tabTop(f){setTimeout(()=>frameTop(f,$("#mode").getBoundingClientRect().bottom+4),30)}
+function menuData(f){if(!f||!f.contentWindow)return;const n=U.cart.reduce((a,l)=>a+l.q,0),t=U.cart.reduce((a,l)=>a+lineTotal(l),0);
+ f.contentWindow.postMessage({type:"pea-menu",cats:CATS.map(c=>({id:c.id,nom:c.nom,sub:c.sub||""})),items:MENU.filter(x=>!so(x.id)).map(x=>({id:x.id,c:x.c,n:x.n,d:x.d||"",p:x.p,photo:x.img?ABS(im(x.img)):""})),cart:{count:n,total:t}},"*")}
+var QRD=null;function qrData(){if(QRD)return QRD;try{const q=qrcode(0,"M");q.addData("AMORE-0128");q.make();QRD=q.createDataURL(8,2)}catch(e){QRD=""}return QRD}
+function fidData(f){if(!f||!f.contentWindow)return;f.contentWindow.postMessage({type:"pea-fid",stamps:Math.min(S.state.stamps,FID.n),n:FID.n,qr:qrData()},"*")}
+function revSheet(){const r=U.rv;const d=REV.dates.find(x=>x.id===r.date)||{};const tot=REV.prix*r.n;const ok=U.name.trim()&&U.tel.trim()&&validCh();
+ openSheet(`<span class="grab d"></span><button class="x d" data-close="1">${IC.x}</button><div class="body" style="padding:26px 18px calc(20px + var(--sab))"><h2 class="serif" style="font-size:26px;margin:4px 0 6px">Votre réservation</h2>
+ <p style="color:var(--mut);margin:0 0 14px">${esc(d.l||"")} · ${esc(d.s||"")} · retrait à ${String(r.slot).replace(":","h")}</p>
+ <div class="rc" style="margin-bottom:14px">${Object.entries(r.ch).filter(([,v])=>v>0).map(([k,v])=>`<div class="l"><span>${v} × ${esc(DN[k]||k)}</span></div>`).join("")}</div>
+ <div class="lbl">À quel nom ?</div><input class="fld" data-f="name" placeholder="Nom" value="${esc(U.name)}" autocomplete="name"><input class="fld" data-f="tel" placeholder="Téléphone" inputmode="tel" value="${esc(U.tel)}" autocomplete="tel">
+ <button class="cta red" id="rgo" style="width:100%;margin-top:12px" ${ok?"":"disabled"}>Réserver · ${r.n} menu${r.n>1?"s":""} · ${eur0(tot)}</button>
+ <p style="text-align:center;font-size:12.5px;color:var(--mut);margin-top:8px">Réglé au retrait · annulation gratuite jusqu'au 20 décembre</p></div>`)}
+addEventListener("message",e=>{const d=e.data;if(!d||typeof d!=="object")return;
+ if(d.type==="pea-add"&&M[d.id]){addToCart(d.id,1,[],null);buzz(10)}
+ else if(d.type==="pea-item"&&M[d.id])openItem(d.id);
+ else if(d.type==="pea-cart")openCart();
+ else if(d.type==="pea-rev"&&d.ch&&REV.dates.some(x=>x.id===String(d.date))&&REV.slots.includes(d.slot)){
+  const n=Math.max(1,Math.min(20,+d.menus||1));const ch={};REV.courses.forEach(c=>c.d.forEach(x=>{ch[x.id]=Math.max(0,Math.min(n,+d.ch[x.id]||0))}));
+  U.rv={date:String(d.date),n,slot:d.slot,ch};saveU();buzz(10);revSheet()}});
+subs.push(()=>{const m=$("#menuF");if(m)menuData(m);const fi=$("#fidF");if(fi)fidData(fi)});
 
 /* Cup : page ChatGPT V4 intégrée telle quelle (cup/index.html?embed) */
 function CUPV(){return '<iframe id="cupF" src="cup/?embed" title="Compose ta cup" allow="vibrate"></iframe>'}
