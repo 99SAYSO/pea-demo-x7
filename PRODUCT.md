@@ -60,3 +60,9 @@ Pour animer des objets réalistes (ingrédients qui tombent dans une cup, marque
 2. Capturer la planche par quarts (zoom pleine résolution), détourer avec `/tmp/key.py` (clé verte + suppression du débordement vert), recadrer chaque élément, enregistrer en WebP avec transparence.
 3. Animer en CSS (chute avec élan et écrasement, pluie de particules, balancement, vol sur `offset-path`).
 Exemples : `i/cup/*` (Pasta e Amore), `st/img/v2/*` (Story Time).
+
+## Règles ajoutées le 15/12/2026 (midi), à appliquer à chaque app
+- Chaque nouvelle discussion ChatGPT : mode **Work** → modèle **GPT-6.3 Astra**, effort Minimal / Moyen / Élevé selon la demande (Élevé pour une animation) → puis envoyer.
+- Maquette : demander **tous les écrans nécessaires**, pas seulement 3.
+- **Utiliser les images de ChatGPT telles quelles** (décors, cartes, illustrations, plats), ne pas les redessiner en CSS. Lui demander de les **isoler** une par une pour les intégrer proprement.
+- **Relecture obligatoire** de chaque app : parcourir chaque écran et chaque état animé image par image, chercher détourages ratés, éléments parasites, traits en trop.
