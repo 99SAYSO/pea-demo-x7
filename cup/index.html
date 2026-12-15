@@ -85,7 +85,7 @@ header{height:72px}main{display:grid;grid-template-columns:48% 52%;align-items:c
 .options img{height:38px}.group:nth-child(2) button{height:80px}.group:nth-child(2) img{height:48px}
 footer{padding:18px 0 0;background:none;border:none;position:static;box-shadow:none;backdrop-filter:none}.price{margin:0 0 10px}.rays{left:10%}
 }
-html.embed header{display:none}html.embed{--hero:clamp(245px,calc(100svh - 470px - var(--safe)),360px)}html.embed h1{margin-top:52px}html.embed .stage{top:94px}html.embed main{padding-bottom:calc(98px + var(--safe))}
+html.embed header{display:none}html.embed{--hero:clamp(245px,calc(100svh - 470px - var(--safe)),360px)}html.embed h1{margin-top:calc(var(--top,44px) + 8px)}html.embed .stage{top:calc(var(--top,44px) + 50px)}html.embed .hero{height:calc(var(--hero) + var(--top,44px) - 44px)}html.embed main{padding-bottom:calc(98px + var(--safe))}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style><!--Copyright 2018 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces)
 
@@ -314,7 +314,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </dialog>
 <script>
 'use strict';
-const EMBED=location.search.includes('embed');if(EMBED)document.documentElement.classList.add('embed');
+const EMBED=location.search.includes('embed');addEventListener('message',e=>{const d=e.data;if(d&&d.type==='pea-top'&&isFinite(d.top))document.documentElement.style.setProperty('--top',Math.max(0,d.top)+'px')});if(EMBED)document.documentElement.classList.add('embed');
 const IDS=[['petite','moyenne','grande'],['penne','ravioli','gnocchi','tagliatelle'],['carbo','bolo','pesto','champi','tpc','cheezy'],['rape','mozza','emmental']];
 const $=q=>document.querySelector(q);
 const stack=$('#stack'),lip=$('.lip'),choices=$('#choices'),modal=$('#modal'),scene=$('#scene'),slot=$('#slot'),next=$('#next'),submit=$('#submitOrder'),hint=$('#hint');

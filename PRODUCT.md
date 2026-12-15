@@ -87,3 +87,4 @@ Exemples : `i/cup/*` (Pasta e Amore), `st/img/v2/*` (Story Time).
 - Quand ChatGPT a un rendu validé, télécharger son fichier HTML (bouton Télécharger de l'aperçu du fichier dans la discussion) sans redemander à Clément ; il arrive dans ~/Downloads (accès en lecture accordé).
 - Extraire les images intégrées en fichiers, garder son HTML/CSS/JS tel quel. Ne toucher qu'au strict nécessaire : mode ?embed (pas d'en-tête), et brancher l'étape finale sur l'app réelle (postMessage → panier/Firebase/suivi).
 - Exemple : Pasta e Amore, onglet « Ma cup » = cup/index.html?embed (V4 ChatGPT à l'identique) dans une iframe ; message {type:'pea-cup',ids} → addToCart + openCart.
+- Après import d'une page ChatGPT : vérifier le cadrage dans l'app réelle (barre du haut, bouton client/restaurant, pastille de commande en cours, barre d'onglets, encoche iPhone) et caler les dimensions. Ex. cup : le parent envoie {type:'pea-top',top} à l'iframe, qui décale titre et cup d'autant.
