@@ -66,3 +66,9 @@ Exemples : `i/cup/*` (Pasta e Amore), `st/img/v2/*` (Story Time).
 - Maquette : demander **tous les écrans nécessaires**, pas seulement 3.
 - **Utiliser les images de ChatGPT telles quelles** (décors, cartes, illustrations, plats), ne pas les redessiner en CSS. Lui demander de les **isoler** une par une pour les intégrer proprement.
 - **Relecture obligatoire** de chaque app : parcourir chaque écran et chaque état animé image par image, chercher détourages ratés, éléments parasites, traits en trop.
+
+## Méthode mise à jour le 15/12/2026 (12h30) : tout se fait chez ChatGPT d'abord
+1. Une discussion ChatGPT par commerce (Work → GPT-6.3 Astra, effort Élevé pour l'animation). Lui expliquer le contexte complet : qui on est, le commerce (adresse, concept, vrais produits, vrais prix), l'objectif (le patron doit vouloir l'app au premier regard), qui fait quoi (lui : visuel + animations ; Claude : intégration dans la vraie app).
+2. ChatGPT crée les écrans ET les anime (accueil, commande, suivi, fidélité…). Il publie une page de test (*.chatgpt.site).
+3. Claude teste chaque écran comme un client, très pointilleux (détourage, liserés, proportions, réalisme, textes justes, logique des messages, mobile 390 px), et renvoie une liste de corrections numérotées. On itère chez ChatGPT tant que ce n'est pas parfait, car il peut régénérer ses images correctement.
+4. Quand le rendu est validé : Claude porte le tout dans l'app réelle (Firebase, vue commerçant, suivi, fidélité), améliore ce qui peut l'être, relit, met en ligne.
