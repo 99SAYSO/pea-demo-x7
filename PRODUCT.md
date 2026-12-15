@@ -89,3 +89,10 @@ Exemples : `i/cup/*` (Pasta e Amore), `st/img/v2/*` (Story Time).
 - Exemple : Pasta e Amore, onglet « Ma cup » = cup/index.html?embed (V4 ChatGPT à l'identique) dans une iframe ; message {type:'pea-cup',ids} → addToCart + openCart.
 - Après import d'une page ChatGPT : vérifier le cadrage dans l'app réelle (barre du haut, bouton client/restaurant, pastille de commande en cours, barre d'onglets, encoche iPhone) et caler les dimensions. Ex. cup : le parent envoie {type:'pea-top',top} à l'iframe, qui décale titre et cup d'autant.
 - 15/12 13h35 : Pasta e Amore = 3 écrans ChatGPT intégrés à l'identique : home/ (accueil, ?embed, reçoit pea-home {plats,facade,points}, envoie pea-nav), cup/ (pea-cup), suivi/ (?demo=0, reçoit pea-track {status,n,name,lines,ready,times,total}). Réveillons/carte/fidélité/vue restaurant restent les miens.
+
+## ORDRE OBLIGATOIRE avec ChatGPT (règle de Clément, 15/12 13h42)
+1. ChatGPT crée d'abord les MOCKUPS (images) de tous les écrans du commerce.
+2. Clément / Claude valident les mockups.
+3. Ensuite seulement, ChatGPT CODE les écrans en reprenant fidèlement SES PROPRES mockups validés (les rejoindre au message ou les citer explicitement : « reproduis exactement le mockup X »).
+4. Claude reprend son code à l'identique et branche les vraies données.
+Ne jamais lui demander de coder un écran sans mockup validé au préalable.
