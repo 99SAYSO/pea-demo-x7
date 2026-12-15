@@ -72,3 +72,13 @@ Exemples : `i/cup/*` (Pasta e Amore), `st/img/v2/*` (Story Time).
 2. ChatGPT crée les écrans ET les anime (accueil, commande, suivi, fidélité…). Il publie une page de test (*.chatgpt.site).
 3. Claude teste chaque écran comme un client, très pointilleux (détourage, liserés, proportions, réalisme, textes justes, logique des messages, mobile 390 px), et renvoie une liste de corrections numérotées. On itère chez ChatGPT tant que ce n'est pas parfait, car il peut régénérer ses images correctement.
 4. Quand le rendu est validé : Claude porte le tout dans l'app réelle (Firebase, vue commerçant, suivi, fidélité), améliore ce qui peut l'être, relit, met en ligne.
+
+## Quota ChatGPT (forfait Plus de Clément) — à surveiller à chaque session
+- Deux limites : fenêtre de 5 h et limite hebdomadaire. Vérifier avant toute grosse tâche : bouton « Utilisation » en bas à gauche de ChatGPT (ex. 15/12 13h : 5 h = 57 % restants, semaine = 90 %).
+- Astra est le modèle le plus gourmand (environ 5 à 45 messages par 5 h sur Plus). Sol en permet environ 3 fois plus, Luna énormément plus.
+- Règle d'effort : Élevé uniquement pour créer une animation ou une nouvelle version complète ; Moyen pour une série de corrections ; Minimal pour une petite retouche ou une question.
+- Regrouper toutes les corrections dans UN seul message numéroté (un aller-retour = une consommation).
+- Images simples (planche d'éléments, une image isolée) : pas besoin d'Élevé.
+- Ne jamais envoyer les propositions automatiques de ChatGPT (ex. « Fais-moi une vidéo de démo… ») : elles coûtent cher.
+- Si le 5 h passe sous ~20 % : finir l'intégration côté Claude et reprendre ChatGPT après la remise à zéro.
+- Projets ChatGPT : un projet « App · <commerce> » par commerce, chaque discussion rangée dedans.
