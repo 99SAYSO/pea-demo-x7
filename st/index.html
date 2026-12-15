@@ -488,7 +488,7 @@ function HOME(){const o=openNow();const s=Math.min(S.state.stamps,FID.n);
   <div class="hpic"><img src="${im("ai_cozy")}" alt="Holiday Ever After, chez Story Time"></div>
  </header>
  <div class="sheet0 v2">
-  <button class="evc press rv" data-goev="e23"><i class="rib"><svg viewBox="0 0 24 24"><path d="M4 18V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2 2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v11h-6a2 2 0 0 0-2 2 2 2 0 0 0-2-2z"/></svg></i><div><b>Dédicace Magical London</b><small>mercredi 23 décembre · 16h–18h · entrée libre</small><em>${taken("e23")} lectrices viennent</em></div><span class="ch">›</span></button>
+  <button class="evc press rv" data-goev="e23"><i class="rib"><svg viewBox="0 0 24 24"><path d="M4 18V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2 2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v11h-6a2 2 0 0 0-2 2 2 2 0 0 0-2-2z"/></svg></i><div><b>Dédicace Magical London</b><small>mercredi 23 décembre · 16h–18h · entrée libre</small>${taken("e23")>1?`<em>${taken("e23")} lectrices viennent</em>`:`<em>Dites-nous que vous venez</em>`}</div><span class="ch">›</span></button>
   <div class="orn rv"><i></i><span>Prochains ateliers</span><b>♡</b><i></i></div>
   <button class="evc press rv" data-goev="e18"><i class="rib"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 8l-3.6 3 1.1 4.8L12 13.3 8 15.8 9.1 11 5.5 8l4.7-.4z"/></svg></i><div><b>Atelier marque-page de Noël</b><small>vendredi 18 décembre · 15 €</small><em>${Math.max(0,EV.e18.cap-taken("e18"))} places restantes</em></div><span class="ch">›</span></button>
   <button class="cta em big press" data-tab="res"><svg viewBox="0 0 24 24"><path d="M7 3h10a1 1 0 0 1 1 1v17l-6-4-6 4V4a1 1 0 0 1 1-1z"/></svg>Mettre un livre de côté</button>
