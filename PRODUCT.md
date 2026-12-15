@@ -44,3 +44,19 @@ Chaque app doit donner envie au commerçant dès le premier regard, et se compre
 
 Prompt type pour ChatGPT :
 « Crée une maquette d'application mobile pour [NOM], [type de commerce] à Albi ([adresse]). Montre 3 écrans d'iPhone côte à côte : l'accueil, [écran principal : la carte / la réservation / la boutique], et [écran 3 : suivi de commande ou nous trouver]. Inspire-toi de leur identité : [couleurs, logo, enseigne, ambiance, détails du lieu]. Leurs vrais produits : [liste]. Style d'une vraie app premium d'aujourd'hui : typographie forte, grandes photos appétissantes, boutons clairs, beaucoup d'air, un détail graphique qui leur appartient. Textes en français. Format paysage, haute définition. »
+
+## Animations : GPT-6.3 Astra (ajouté le 15/12/2026)
+Pour toute animation qui doit impressionner (enfournement, cup qui se remplit, tampon, écran de confirmation), on ne fait plus de « bloc de couleur qui tourne ».
+1. ChatGPT, mode **Work**, modèle **GPT-6.3 Astra**, effort **Élevé**.
+2. Joindre la capture de l'app + la vraie photo produit. Brief : style, couleurs exactes, chorégraphie seconde par seconde, état en boucle pour le suivi.
+3. Contraintes à toujours écrire : UN fichier HTML autonome, aucune librairie, SVG + CSS + JS (canvas autorisé), seule image externe = la photo de l'app, mobile 390x844, transform/opacity uniquement, prefers-reduced-motion, fonctions `playX()` + mode boucle, **code complet dans la réponse, pas de fichier ni de lien**.
+4. Si ChatGPT demande « Allow ChatGPT to use your Chrome? » : **Refuser** (il teste dans son propre environnement).
+5. Récupérer le code avec la lecture de page, le recréer dans `<app>/<nom>.html`, le filmer image par image (Playwright) pour vérifier, puis l'intégrer dans l'app en iframe (`?embed` pour la séquence, `#loop` pour la boucle).
+Exemple : `milano/forno.html` (four à bois, pelle, vraie pizza, « Al forno ! »).
+
+## Éléments animables : planche de sprites sur fond vert (ajouté le 15/12/2026)
+Pour animer des objets réalistes (ingrédients qui tombent dans une cup, marque-page à tamponner, dragon qui vole) :
+1. Dans la conversation de la maquette, demander à ChatGPT une planche d'éléments séparés, même style, sur **fond vert chroma #00FF00 parfaitement plat**, en grille.
+2. Capturer la planche par quarts (zoom pleine résolution), détourer avec `/tmp/key.py` (clé verte + suppression du débordement vert), recadrer chaque élément, enregistrer en WebP avec transparence.
+3. Animer en CSS (chute avec élan et écrasement, pluie de particules, balancement, vol sur `offset-path`).
+Exemples : `i/cup/*` (Pasta e Amore), `st/img/v2/*` (Story Time).
