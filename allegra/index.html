@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" href="img/icon-192.png"><link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Allegra">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Caveat:wght@500;600&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>window.FBREADY=new Promise(r=>window.__fbres=r);setTimeout(()=>window.__fbres&&window.__fbres(null),12000);</script>
 <style>
 :root{--bg:#fbf6ea;--paper:#fffdf8;--green:#3d6a3a;--green2:#2c4f2b;--olive:#6b8a24;--gold:#b8841c;--gold2:#e9c46a;--sky:#5f93b5;--ink:#1f2418;--mut:#6d6a5a;--line:#e9e0cb;--serif:"Bodoni Moda",Didot,Georgia,serif;--sans:"Jost",system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
@@ -119,6 +119,94 @@ input,textarea{font:inherit;color:inherit}
 .stop{transition:transform .16s var(--out)}.stop:active{transform:scale(.98)}
 .v.enter .tour>*{animation:up .5s var(--out) both}.v.enter .tour>*:nth-child(2){animation-delay:60ms}.v.enter .tour>*:nth-child(3){animation-delay:110ms}
 .meet .sig{height:34px;filter:brightness(0) invert(1);opacity:.9;display:block;margin-bottom:6px}
+
+/* v4 : d'après la maquette ChatGPT */
+:root{--bg:#f7f1e4;--paper:#fffcf5;--green:#2a4d2e;--green2:#1f3d24;--gold:#b98a2c;--gold2:#e2bf68;--hand:"Caveat",cursive}
+.S{font-weight:600}
+.hl{position:absolute;right:-6px;width:150px;height:56px}
+.v.enter .hl{animation:up .8s var(--out) both .2s}
+.hd2{position:relative;text-align:center;padding:calc(env(safe-area-inset-top) + 12px) 16px 0}
+.hd2 img{height:104px}
+.hd2 .hl{top:calc(env(safe-area-inset-top) + 96px)}
+.wel{padding:4px 22px 0}
+.wel h1{font-size:33px;line-height:1.08;color:var(--green2)}
+.wel p{font-family:var(--serif);font-style:italic;font-weight:500;font-size:19px;color:var(--ink);margin-top:4px}
+.hero2{position:relative;display:block;width:calc(100% - 32px);margin:16px 16px 0;height:290px;border-radius:18px;overflow:hidden;text-align:left;background:url(img/cof_green.jpg) center 62%/cover;color:#fff}
+.hero2:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,20,10,.72) 0%,rgba(25,20,10,.25) 45%,rgba(25,20,10,0) 70%)}
+.hero2 .in{position:absolute;left:18px;right:18px;top:18px}
+.hero2 h2{font-size:31px;line-height:1.05;font-weight:600}
+.hero2 .pill{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:var(--gold2);color:#2c2108;font-family:var(--serif);font-weight:600;font-size:15.5px;border-radius:10px;padding:10px 14px}
+.inf{display:flex;gap:12px;align-items:center;margin:12px 16px 0;padding:10px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.inf .ph{flex:none;width:118px;height:76px;border-radius:10px;background:url(img/front_t.jpg) center 60%/cover}
+.inf b{display:flex;gap:6px;align-items:center;font-family:var(--serif);font-weight:600;font-size:15.5px}
+.inf p{font-family:var(--serif);font-style:italic;font-size:15px;color:#4e4c40;margin-top:4px;line-height:1.3}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 16px 0}
+.duo button{position:relative;min-height:104px;border-radius:14px;padding:14px;text-align:left;overflow:hidden;font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.15}
+.duo .g{background:var(--green);color:#fff}
+.duo .g:after{content:"";position:absolute;right:-18px;bottom:-18px;width:66px;height:66px;border-radius:50%;background:url(img/caviar_t.jpg) center/cover;border:3px solid rgba(255,255,255,.25)}
+.duo .c{background:#efe6cf;color:var(--green2)}
+.duo .c svg{position:absolute;right:10px;bottom:8px;width:46px;height:46px;opacity:.55}
+.duo span{position:relative;z-index:1;display:block;max-width:76%}
+.duo button{transition:transform .16s var(--out)}.duo button:active,.hero2:active{transform:scale(.98)}
+.hero2{transition:transform .16s var(--out)}
+.v.enter .duo>*{animation:up .5s var(--out) both}.v.enter .duo>*:nth-child(2){animation-delay:70ms}
+/* coffret */
+.top2{position:relative;padding:calc(env(safe-area-inset-top) + 56px) 22px 6px}
+.top2 h1{font-size:33px;line-height:1.08;color:var(--green2)}
+.top2 p{font-family:var(--serif);font-style:italic;font-size:17.5px;color:#3e3c33;margin-top:6px;max-width:26ch}
+.top2 .hl{top:calc(env(safe-area-inset-top) + 50px)}
+.st2{margin:20px 16px 0}
+.st2 h3{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:600;font-size:21px;margin-bottom:10px;color:var(--ink)}
+.st2 h3 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#fff;font-family:var(--sans);font-size:14px;font-weight:700;display:grid;place-items:center}
+.who{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.who button{min-height:78px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-family:var(--serif);font-size:13.5px;font-weight:500;line-height:1.1;text-align:center;padding:4px}
+.who button svg{width:24px;height:24px}
+.who button.on{background:var(--green);border-color:var(--green);color:#fff}
+.bud{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bud button{min-height:46px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);font-family:var(--serif);font-weight:600;font-size:17px}
+.bud button.on{background:var(--green);border-color:var(--green);color:#fff}
+.prf{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.prf button{position:relative;min-height:62px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--serif);font-weight:600;font-size:17px;overflow:hidden}
+.prf button svg{width:26px;height:26px}
+.prf button.on{background:var(--green);border-color:var(--green);color:#fff}
+.who button,.bud button,.prf button{transition:transform .16s var(--out),background-color .2s ease,border-color .2s ease,color .2s ease}
+.who button:active,.bud button:active,.prf button:active{transform:scale(.95)}
+.mot{position:relative;margin-top:2px;background:#fbf3e0;border-radius:6px;padding:16px 18px 14px;box-shadow:0 1px 2px rgba(60,40,10,.08),0 10px 24px rgba(60,40,10,.1);transform:rotate(-1.5deg)}
+.mot textarea{width:100%;border:0;background:transparent;resize:none;font-family:var(--hand);font-weight:600;font-size:25px;line-height:1.25;color:#2b2a22;min-height:94px}
+.mot textarea::placeholder{color:#8f8670}
+.mot textarea:focus{outline:none}
+.mot .sg{display:flex;justify-content:space-between;align-items:center;margin-top:2px;font-size:12.5px;color:var(--mut)}
+.mot .sg img{height:28px;opacity:.85}
+.mot:after{content:"";position:absolute;right:-6px;bottom:-14px;width:70px;height:46px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 46'%3E%3Cpath d='M4 40C24 30 44 18 66 4' stroke='%236f8f3a' stroke-width='2' fill='none'/%3E%3Cpath d='M20 32c-6-8-2-14 6-14 2 8-2 12-6 14zM34 24c-4-8 0-14 8-12 0 8-4 12-8 12zM48 15c-2-8 3-12 10-10-1 7-5 10-10 10zM28 30c8-4 14 0 12 7-8 1-11-3-12-7zM42 21c8-3 13 1 11 8-7 0-10-4-11-8z' fill='%239fb45e'/%3E%3C/svg%3E") center/contain no-repeat}
+.sugg{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px}.sugg::-webkit-scrollbar{display:none}
+.sg2{flex:none;width:74px;text-align:center;font-family:var(--serif);font-size:13px;line-height:1.15;position:relative}
+.sg2 .ph{width:74px;height:74px;border-radius:50%;background:#efe6cf center/cover;margin-bottom:6px;border:2px solid transparent;transition:transform .16s var(--out),border-color .2s}
+.sg2.in .ph{border-color:var(--green)}
+.sg2 .ck{position:absolute;top:0;right:0;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:13px;animation:pop .35s var(--out)}
+.sg2:active .ph{transform:scale(.94)}
+.stick{position:sticky;bottom:0;margin-top:14px;z-index:4;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(247,241,228,0),var(--bg) 30%)}
+.btn.pr{background:var(--green);border-radius:14px;justify-content:center;gap:12px;font-family:var(--serif);font-weight:600;font-size:18px}
+/* rendez-vous */
+.ast2{margin:14px 16px 0;height:220px;border-radius:16px;background:url(img/astrid.jpg) 25% 25%/cover;position:relative;overflow:hidden}
+.ast2 .sig{position:absolute;left:14px;bottom:12px;height:34px;filter:brightness(0) invert(1)}
+.ast2:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(0,0,0,.45))}
+.ast2 .sig{z-index:1}
+.fmt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fmt button{position:relative;display:flex;gap:10px;align-items:center;text-align:left;min-height:68px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);padding:10px 30px 10px 12px;transition:transform .16s var(--out),background-color .2s ease,border-color .2s ease,color .2s ease}
+.fmt button svg{flex:none;width:26px;height:26px}
+.fmt b{display:block;font-family:var(--serif);font-weight:600;font-size:17px}.fmt small{display:block;font-size:12px;opacity:.85}
+.fmt button:after{content:"";position:absolute;right:10px;top:10px;width:16px;height:16px;border-radius:50%;border:2px solid currentColor;opacity:.6}
+.fmt button.on{background:var(--green);border-color:var(--green);color:#fff}
+.fmt button.on:after{opacity:1;background:#fff;box-shadow:inset 0 0 0 3px var(--green)}
+.fmt button:active{transform:scale(.97)}
+.lab{display:flex;gap:8px;align-items:center;font-family:var(--serif);font-weight:600;font-size:17px;margin:16px 0 8px}
+.lab svg{width:20px;height:20px}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.chips button{min-height:54px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);font-family:var(--serif);font-size:15px;line-height:1.15;transition:transform .16s var(--out),background-color .2s ease,border-color .2s ease,color .2s ease}
+.chips button.on{background:var(--green);border-color:var(--green);color:#fff}
+.chips button:active{transform:scale(.95)}
+.adr2{display:flex;gap:12px;align-items:flex-start;margin:16px 16px 0;padding:14px;background:#efe6cf;border-radius:12px}
+.adr2 b{font-family:var(--serif);font-weight:600}.adr2 p{font-family:var(--serif);font-style:italic;font-size:14.5px;color:#4e4c40;margin-top:2px}
 .lead{padding:22px 22px 0}
 .lead h1{font-size:36px;line-height:1.04}
 .lead p{color:#4e4c40;margin-top:10px;font-size:16.5px;max-width:33ch}
@@ -297,10 +385,10 @@ input,textarea{font:inherit;color:inherit}
  <section class="v on" id="v-home"></section><section class="v" id="v-cof"></section><section class="v" id="v-bot"></section><section class="v" id="v-ast"></section><section class="v" id="v-sel"></section>
  <button class="fab" id="fab" data-go="sel"><span id="fabt">Ma sélection</span><span>Réserver →</span></button>
  <nav class="bar" id="cnav">
-  <button data-go="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3"/><path d="M3 18c3-4 6-5 9-5s6 1 9 5"/><path d="M2 21c3-1.5 6-1.5 10 0s7 1.5 10 0"/></svg>Allegra<span class="dot" id="hdot" hidden></span></button>
+  <button data-go="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil<span class="dot" id="hdot" hidden></span></button>
+  <button data-go="bot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Produits</button>
   <button data-go="cof"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M2 9h20M12 9v12M12 9c-2-4-6-5-6-2s4 2 6 2c2 0 6 1 6-2s-4-2-6 2"/></svg>Coffrets</button>
-  <button data-go="bot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M9 3h6v4l2 3v10a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V10l2-3z"/><path d="M7 13h10"/></svg>La bottega</button>
-  <button data-go="ast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/></svg>Astrid</button>
+  <button data-go="ast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Rendez-vous</button>
  </nav>
 </div>
 <div class="side off" id="pro">
@@ -345,7 +433,7 @@ const CAT=[
  {id:"cad",n:"Pour offrir",s:"",items:[["tote","Tote bag Allegra","Le sac de la bottega","totes"]]}];
 const ALL={};CAT.forEach(s=>s.items.forEach(i=>ALL[i[0]]={id:i[0],n:i[1],d:i[2],img:i[3],sec:s.id}));
 const HOURS=[[],[],[[9.5,12.5],[14,18.5]],[[9.5,12.5],[14,18.5]],[[9.5,12.5],[14,18.5]],[[9.5,18.5]],[[9.5,18.5]]];
-const POUR=["Mes parents","Un ami gourmand","Un collègue","Pour moi"],BUD=[[30,"un petit mot"],[50,"le classique"],[80,"généreux"],[120,"le grand"]],GOUT=["Salé","Sucré","Les deux","Avec une bouteille"];
+const POUR=["Famille","Amis","Collègue","Hôte / Hôtesse","Pour moi"],BUD=[[30,"un petit mot"],[50,"le classique"],[80,"généreux"],[120,"le grand"]],GOUT=["Salé","Sucré","Les deux"];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const rid=n=>Array.from({length:n},()=>"0123456789"[Math.random()*10|0]).join("");
@@ -380,14 +468,17 @@ const mine=()=>R.orders.filter(o=>o.c===U.id&&o.st!=="done").sort((a,b)=>a.t-b.t
 const TY={cof:"Coffret de Noël",res:"Réservation",rdv:"Rendez-vous avec Astrid"};
 const STL=o=>o.ty==="rdv"?({new:["En attente de confirmation",""],ok:["Confirmé","ok"]})[o.st]:({new:["Reçue",""],prep:["En préparation",""],ready:["Prête en boutique","go"]})[o.st];
 /* HOME */
+const HILLS=`<svg class="hl" viewBox="0 0 160 60" aria-hidden="true"><path d="M40 34c18-20 46-26 70-16s40 10 50 6v22H40z" fill="#9fb45e"/><path d="M0 40c30-16 60-18 92-8s50 8 68 2v26H0z" fill="#6f8f3a"/><path d="M6 50c22-6 40-6 62 0s46 6 70 0 18-2 22-2" stroke="#7fa7c4" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M20 58c22-6 40-6 62 0s46 6 70 0" stroke="#a9c6da" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
 const TOUR=[["Dolomites","D'où vient Astrid","","astrid"],["Lombardie","Le caviar Ars Italica","caviar","caviar"],["Émilie-Romagne","Le vinaigre balsamique de Modène","balsa","balsared"],["Toscane","La truffe Savini Tartufi","truffe","truffe"],["Latium","L'huile d'olive DOP Tuscia","dop","dop"],["Sicile","Panettone, marmelades et limonade","confitures","confitures"]];
 const CIMG={noel:"cof_dg",lux:"caviar",oli:"balsared",cuc:"sauces",bev:"vins",cad:"totes"};
 function home(){const o=openNow(),M=mine();
- return`<div class="vit" role="img" aria-label="La façade d'Allegra"><div class="lg"><img src="img/logo.png" alt="Allegra Épicerie"></div>
-  <div class="tx"><span class="ciao">${new Date().getHours()<18?"Buongiorno,":"Buonasera,"}</span><div class="ov">Épicerie fine italienne · Albi</div><h1 class="S">L'Italie gourmande, au cœur d'Albi</h1><div class="st ${o[0]?"":"c"}"><i></i>${o[1]}</div></div></div>
- <div class="body">
- ${M.length?`<div class="mine" style="margin-top:0;margin-bottom:16px">${M.map(x=>{const s=STL(x);return`<button class="mi" data-track="${x.id}"><span class="c"><b>${TY[x.ty]}</b><small>${x.ty==="rdv"?dlong(x.slot)+" à "+hm(x.slot):"Retrait "+dlong(x.day)}</small></span><span class="chip ${s[1]}">${s[0]}</span></button>`}).join("")}</div>`:""}
- <button class="feat" data-go="cof"><span class="in"><span class="tagn">Noël</span><h2 class="S">Offrez un coffret composé par Astrid</h2><p>Votre budget, votre mot sur la carte. Prêt en boutique.</p><span class="go">Composer mon coffret ${IC.arr}</span></span></button>
+ return`<div class="hd2"><img src="img/logo.png" alt="Allegra Épicerie, produits italiens d'exception, est. 1874">${HILLS}</div>
+ <div class="wel"><h1 class="S">Benvenuti<br>chez Allegra Épicerie</h1><p>L'Italie gourmande au cœur d'Albi</p></div>
+ ${M.length?`<div class="mine">${M.map(x=>{const s=STL(x);return`<button class="mi" data-track="${x.id}"><span class="c"><b>${TY[x.ty]}</b><small>${x.ty==="rdv"?dlong(x.slot)+" à "+hm(x.slot):"Retrait "+dlong(x.day)}</small></span><span class="chip ${s[1]}">${s[0]}</span></button>`}).join("")}</div>`:""}
+ <button class="hero2" data-go="cof"><span class="in"><h2 class="S">Composer un<br>coffret de Noël</h2><span class="pill">Créer mon coffret ${IC.arr}</span></span></button>
+ <div class="inf"><div class="ph" role="img" aria-label="La façade d'Allegra"></div><div><b>${IC.pin}30 rue de l'Hôtel de Ville, Albi</b><p>Astrid, Italienne des Dolomites, famille d'épiciers depuis 1874.</p></div></div>
+ <div class="duo"><button class="g" data-go="bot"><span>Nos produits d'exception →</span></button><button class="c" data-go="ast"><span>Prendre conseil avec Astrid →</span><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M6 42C18 32 30 20 44 6" stroke="#6f8f3a" stroke-width="2"/><path d="M14 36c-5-6-2-11 4-11 2 6-1 9-4 11zM24 28c-3-7 1-11 7-9 0 6-3 9-7 9zM34 18c-2-6 2-10 8-8-1 6-4 8-8 8z" fill="#9fb45e"/></svg></button></div>
+ <div class="hd2" style="padding-top:20px;height:10px"></div>
  <div class="h2"><h2 class="S">Les rayons</h2><button data-go="bot">Tout voir</button></div>
  <div class="cats">${CAT.map(c=>`<button class="cat" data-cat="${c.id}" style="background-image:url(img/${CIMG[c.id]}_t.jpg)"><b>${c.n}</b></button>`).join("")}</div>
  <div class="h2"><h2 class="S">Le tour d'Italie d'Astrid</h2></div>
@@ -402,18 +493,17 @@ function home(){const o=openNow(),M=mine();
  <div>${IC.clock}<div>Mardi au jeudi 9h30–12h30, 14h–18h30<small>Vendredi et samedi 9h30–18h30 · horaires de décembre à confirmer</small></div></div></div>
  <p class="foot">Prix en boutique, vous réglez au retrait.</p></div>`}
 /* COFFRETS */
-function cof(){const c=U.cf,ds=openDays(10,NOEL);if(!ds.includes(c.day))c.day=ds[ds.length-1]||ds[0];
- return`<div class="top"><div class="ov">Noël 2026</div><h1 class="S">Le coffret <span class="I">d'Astrid</span></h1><p>Quatre questions, et je m'occupe du reste.</p></div>
- <div class="cof-h" role="img" aria-label="Panettones en boîtes décorées"></div>
- <div class="step"><h3 class="S"><i>1.</i> C'est pour qui ?</h3><div class="opts">${POUR.map((p,i)=>`<button class="${c.pour===i?"on":""}" data-cf="pour:${i}">${p}</button>`).join("")}</div></div>
- <div class="step"><h3 class="S"><i>2.</i> Votre budget</h3><div class="opts big">${BUD.map((b,i)=>`<button class="${c.bud===i?"on":""}" data-cf="bud:${i}"><b>${b[0]} €</b><small>${b[1]}</small></button>`).join("")}</div></div>
- <div class="step"><h3 class="S"><i>3.</i> Plutôt…</h3><div class="opts">${GOUT.map((p,i)=>`<button class="${c.gout===i?"on":""}" data-cf="gout:${i}">${p}</button>`).join("")}</div>
-  ${cartN()?`<p class="note">Les ${cartN()} produits de votre sélection seront glissés dans le coffret.</p>`:`<p class="note">Vous pouvez aussi choisir des produits dans la bottega : je les mettrai dedans.</p>`}</div>
- <div class="step"><h3 class="S"><i>4.</i> Le mot sur la carte</h3><textarea class="fld" id="cmsg" rows="2" maxlength="140" placeholder="Joyeux Noël Maman, buon appetito !">${esc(c.msg)}</textarea>
-  <div class="carte" aria-hidden="true"><div class="I" id="cprev">${esc(c.msg)||"Votre mot apparaîtra ici, écrit sur la carte."}</div><div class="sg"><small>Glissé dans le coffret</small><img src="img/signature.png" alt=""></div></div></div>
- <div class="step"><h3 class="S">Je passe le chercher le…</h3><div class="days">${ds.map(d=>{const l=dl(d);return`<button class="${d===c.day?"on":""} ${d===NOEL?"x":""}" data-cday="${d}">${l[0]}<b>${l[1]}</b>${l[2]}</button>`}).join("")}</div></div>
- <div class="step"><div class="two"><input class="fld" id="cnm" placeholder="Votre prénom" maxlength="20" value="${esc(U.name)}" autocomplete="given-name"><input class="fld" id="ctel" placeholder="Téléphone" inputmode="tel" maxlength="14" value="${esc(U.tel)}" autocomplete="tel"></div><p class="note">Pour vous prévenir quand il est prêt.</p></div>
- <div class="pad mt"><button class="btn pr" data-sendcof="1"><span>Commander mon coffret · ${BUD[c.bud][0]} €</span>${IC.arr}</button><p class="note" style="text-align:center">Vous réglez en boutique, au retrait.</p></div>`}
+const IC_WHO=[`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M14 20c0-2.4 1.4-4.3 3.6-4.3S21 17.6 21 20"/></svg>`,`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h5l-1 7a3 3 0 0 1-3 0zM13 3h5l-1 7a3 3 0 0 1-3 0zM8.5 10.5V20M15.5 10.5V20M6 20h5M13 20h5"/></svg>`,`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/></svg>`,`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 11 12 4l9 7M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>`,`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg>`],IC_G=[`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 17 21 9v8z"/><path d="M3 17l2-6 16-2"/><circle cx="12" cy="14" r="1.2"/><circle cx="16" cy="13" r="1"/></svg>`,`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="14" cy="9" r="1" fill="currentColor"/><circle cx="13" cy="14" r="1" fill="currentColor"/><circle cx="9" cy="15" r="1" fill="currentColor"/></svg>`,`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/></svg>`],SUGG=["panettone","caviar","truffe","balsa","dop","confitures"];
+function cof(){const c=U.cf,ds=openDays(10,NOEL);if(!ds.includes(c.day))c.day=ds[ds.length-1]||ds[0];if(c.pour>4)c.pour=0;if(c.gout>2)c.gout=2;
+ return`<div class="top2"><h1 class="S">Votre coffret<br>de Noël</h1><p>Composé sur mesure par Astrid, avec le meilleur de l'Italie.</p>${HILLS}</div>
+ <div class="st2"><h3><i>1</i>Pour qui ?</h3><div class="who">${POUR.map((p,i)=>`<button class="${c.pour===i?"on":""}" data-cf="pour:${i}">${IC_WHO[i]}${p}</button>`).join("")}</div></div>
+ <div class="st2"><h3><i>2</i>Budget</h3><div class="bud">${BUD.map((b,i)=>`<button class="${c.bud===i?"on":""}" data-cf="bud:${i}">${b[0]} €</button>`).join("")}</div></div>
+ <div class="st2"><h3><i>3</i>Préférence</h3><div class="prf">${GOUT.map((p,i)=>`<button class="${c.gout===i?"on":""}" data-cf="gout:${i}">${IC_G[i]}${p}</button>`).join("")}</div></div>
+ <div class="st2"><h3><i>4</i>Petit mot</h3><div class="mot"><textarea id="cmsg" rows="3" maxlength="140" placeholder="Joyeux Noël ! Un petit voyage gourmand en Italie, rien que pour vous.">${esc(c.msg)}</textarea><div class="sg"><span>Écrit à la main et glissé dans le coffret</span><img src="img/signature.png" alt=""></div></div></div>
+ <div class="st2"><h3 style="font-size:18px">Suggestions pour votre coffret</h3><div class="sugg">${SUGG.map(id=>{const i=ALL[id],q=U.cart[id]||0;return`<button class="sg2 ${q?"in":""}" data-sug="${id}"><div class="ph" style="background-image:url(img/${i.img}_t.jpg)"></div>${q?`<span class="ck">✓</span>`:""}${esc(i.n.replace(/ (en boîte|Oscietra|de Modène|DOP).*$/,""))}</button>`}).join("")}</div><p class="note">Touchez un produit pour qu'Astrid le glisse dedans.</p></div>
+ <div class="st2"><h3 style="font-size:18px">Je passe le chercher le…</h3><div class="days">${ds.map(d=>{const l=dl(d);return`<button class="${d===c.day?"on":""} ${d===NOEL?"x":""}" data-cday="${d}">${l[0]}<b>${l[1]}</b>${l[2]}</button>`}).join("")}</div></div>
+ <div class="st2"><div class="two"><input class="fld" id="cnm" placeholder="Votre prénom" maxlength="20" value="${esc(U.name)}" autocomplete="given-name"><input class="fld" id="ctel" placeholder="Téléphone" inputmode="tel" maxlength="14" value="${esc(U.tel)}" autocomplete="tel"></div><p class="note">Pour vous prévenir quand il est prêt. Vous réglez en boutique.</p></div>
+ <div class="stick"><button class="btn pr" data-sendcof="1"><span>Commander mon coffret · ${BUD[c.bud][0]} €</span>${IC.arr}</button></div>`}
 /* BOTTEGA */
 function bot(){return`<div class="top"><div class="ov">La bottega</div><h1 class="S">Choisissez, <span class="I">je réserve</span></h1><p>Touchez + pour mettre un produit de côté. Vous le récupérez en boutique.</p></div>
  <div class="tabs" id="bt">${CAT.map((s,i)=>`<button class="${i?"":"on"}" data-sec="${s.id}">${s.n}</button>`).join("")}</div>
@@ -431,19 +521,20 @@ function sel(){const ids=Object.keys(U.cart).filter(k=>U.cart[k]>0),ds=openDays(
  <div class="pad mt"><button class="btn pr" data-sendres="1"><span>Réserver ma sélection</span>${IC.arr}</button>
  <button class="btn ln mt" data-go="cof"><span>Plutôt en faire un coffret</span>${IC.arr}</button><p class="note" style="text-align:center">Vous réglez en boutique, au retrait.</p></div>`}
 /* ASTRID */
-const FMT=["En boutique","En visio","Par téléphone"],OBJ=["Trouver un cadeau","Une recette, un repas","Découvrir la bottega"];
-function ast(){const r=U.rdv,ds=openDays(6);if(!ds.includes(r.day))r.day=ds[0];const ts=times(r.day);if(!ts.includes(r.t))r.t=ts[0]||null;const ex=mine().find(o=>o.ty==="rdv");
- return`<div class="top"><div class="ov">Astrid Kinigadner</div><h1 class="S">Prenons <span class="I">un moment</span></h1></div>
- <div class="ast-h" role="img" aria-label="Astrid devant sa boutique"></div>
- <div class="quote"><div class="I">« Je viens des Dolomites, d'une famille d'épiciers depuis six générations. Dites-moi ce que vous cherchez, je vous guide. »</div><img src="img/signature.png" alt="Astrid K."></div>
- ${ex?`<div class="trk" style="margin-top:20px">${track(ex)}</div>`:""}
- <div class="step"><h3 class="S">Comment ?</h3><div class="opts">${FMT.map((p,i)=>`<button class="${r.fmt===i?"on":""}" data-rd="fmt:${i}">${p}</button>`).join("")}</div></div>
- <div class="step"><h3 class="S">Pour…</h3><div class="opts">${OBJ.map((p,i)=>`<button class="${r.obj===i?"on":""}" data-rd="obj:${i}">${p}</button>`).join("")}</div></div>
- <div class="step"><h3 class="S">Quel jour ?</h3><div class="days">${ds.map(d=>{const l=dl(d);return`<button class="${d===r.day?"on":""}" data-rday="${d}">${l[0]}<b>${l[1]}</b>${l[2]}</button>`}).join("")}</div>
-  <div class="times" style="margin-top:10px">${ts.map(t=>`<button class="${t===r.t?"on":""}" data-rt="${t}">${hm(t)}</button>`).join("")||`<p class="note">Plus de créneau ce jour-là.</p>`}</div></div>
- <div class="step"><h3 class="S">En deux mots</h3><textarea class="fld" id="rnote" rows="2" maxlength="160" placeholder="Un cadeau pour mon beau-père qui adore cuisiner, autour de 60 €…">${esc(r.note)}</textarea>
+const FMT=["En boutique","En visio"],OBJ=["Trouver un cadeau","Une recette, un repas","Découvrir la bottega"];
+function ast(){const r=U.rdv,ds=openDays(4);if(r.fmt>1)r.fmt=0;if(!ds.includes(r.day))r.day=ds[0];const ts=times(r.day).filter((t,i,a)=>i%Math.max(1,Math.floor(a.length/8))===0).slice(0,8);if(!ts.includes(r.t))r.t=ts[0]||null;const ex=mine().find(o=>o.ty==="rdv");
+ return`<div class="top2"><h1 class="S">Prendre<br>rendez-vous</h1><p>Un conseil personnalisé avec Astrid pour vos cadeaux et vos envies d'Italie.</p>${HILLS}</div>
+ <div class="ast2" role="img" aria-label="Astrid devant sa boutique"><img class="sig" src="img/signature.png" alt="Astrid K."></div>
+ ${ex?`<div class="trk" style="margin-top:16px">${track(ex)}</div>`:""}
+ <div class="st2"><div class="fmt"><button class="${r.fmt===0?"on":""}" data-rd="fmt:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 9l2-5h14l2 5M4 9h16v11H4zM9 20v-6h6v6"/></svg><span><b>En boutique</b><small>À Albi, dans l'épicerie</small></span></button><button class="${r.fmt===1?"on":""}" data-rd="fmt:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="12" rx="1.5"/><path d="M8 20h8"/></svg><span><b>En visio</b><small>Depuis chez vous</small></span></button></div>
+  <div class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Choisissez une date</div>
+  <div class="chips">${ds.map(d=>{const l=dl(d);return`<button class="${d===r.day?"on":""}" data-rday="${d}">${l[0][0].toUpperCase()+l[0].slice(1)}.<br>${l[1]} ${l[2]}.</button>`}).join("")}</div>
+  <div class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Choisissez un créneau</div>
+  <div class="chips">${ts.map(t=>`<button class="${t===r.t?"on":""}" data-rt="${t}">${hm(t)}</button>`).join("")||`<p class="note">Plus de créneau ce jour-là.</p>`}</div></div>
+ <div class="st2"><textarea class="fld" id="rnote" rows="2" maxlength="160" placeholder="En deux mots : un cadeau pour mon beau-père qui adore cuisiner…">${esc(r.note)}</textarea>
   <div class="two mt"><input class="fld" id="rnm" placeholder="Votre prénom" maxlength="20" value="${esc(U.name)}" autocomplete="given-name"><input class="fld" id="rtel" placeholder="Téléphone" inputmode="tel" maxlength="14" value="${esc(U.tel)}" autocomplete="tel"></div></div>
- <div class="pad mt"><button class="btn pr" data-sendrdv="1" ${r.t?"":"disabled"}><span>Demander ce rendez-vous</span>${IC.arr}</button><p class="note" style="text-align:center">Astrid confirme dans l'app.</p></div>`}
+ <div class="adr2">${IC.pin}<div><b>Allegra Épicerie, 30 rue de l'Hôtel de Ville, Albi</b><p>Conseil personnalisé autour de vos cadeaux et produits italiens.</p></div></div>
+ <div class="stick"><button class="btn pr" data-sendrdv="1" ${r.t?"":"disabled"}><span>Réserver avec Astrid</span>${IC.arr}</button></div>`}
 function track(o){const s=STL(o),rdv=o.ty==="rdv",k=["new","prep","ready"].indexOf(o.st),rd=o.st==="ready"||o.st==="ok";
  return`<div class="hd ${rd?"rd":""}"><small>${TY[o.ty]} · ${esc(o.num)}</small><div class="S">${rdv?(o.st==="ok"?"C'est noté, à "+hm(o.slot)+" !":"Demande envoyée"):(o.st==="ready"?"C'est prêt !":o.st==="prep"?"Astrid le prépare":"Bien reçu")}</div>
   ${rdv?"":`<div class="prog">${["Reçue","En préparation","Prête"].map((x,i)=>`<span class="${i<=k?"on":""}">${x}</span>`).join("")}</div>`}</div>
@@ -494,7 +585,7 @@ function pgo(t){U.ptab=t;saveU();$$("#pro .v").forEach(v=>v.classList.toggle("on
 function render(){if(U.mode==="c"){const el=$("#v-"+U.tab),sc=el.scrollTop;el.innerHTML=V[U.tab]();el.scrollTop=sc;if(U.tab==="bot")bindBot()}else{const el=$("#p-"+U.ptab),sc=el.scrollTop;el.innerHTML=PV[U.ptab]();el.scrollTop=sc}badges()}
 function mode(m){U.mode=m;saveU();$("#client").classList.toggle("off",m!=="c");$("#pro").classList.toggle("off",m==="c");$("#swl").textContent=m==="c"?"Côté boutique":"Côté client";if(m==="c")go(U.tab);else pgo(U.ptab)}
 function dayScroll(){$$(".days .on").forEach(b=>{b.parentElement.scrollLeft=b.offsetLeft-b.parentElement.offsetLeft-24})}
-function badges(){dayScroll();const n=cartN(),fo=U.mode==="c"&&n>0&&!["sel","cof"].includes(U.tab);$("#fab").classList.toggle("on",fo);$("#client").classList.toggle("hf",fo);$("#fabt").textContent=`Ma sélection · ${n} produit${n>1?"s":""}`;
+function badges(){dayScroll();const n=cartN(),fo=U.mode==="c"&&n>0&&!["sel","cof","ast"].includes(U.tab);$("#fab").classList.toggle("on",fo);$("#client").classList.toggle("hf",fo);$("#fabt").textContent=`Ma sélection · ${n} produit${n>1?"s":""}`;
  const r=mine().filter(o=>o.st==="ready"||o.st==="ok").length,hd=$("#hdot");hd.hidden=!r;hd.textContent=r;const p=R.orders.filter(o=>o.st==="new").length,pd=$("#pdot");pd.hidden=!p;pd.textContent=p}
 const lastSt={};
 subs.push(()=>{mine().forEach(o=>{const was=lastSt[o.id];if(was&&was!==o.st&&U.mode==="c"){buzz([60,40,60]);if(o.st==="ok")toast("Rendez-vous confirmé",dlong(o.slot)+" à "+hm(o.slot));if(o.st==="prep")toast("Astrid prépare votre "+(o.ty==="cof"?"coffret":"sélection"),"");if(o.st==="ready")toast("C'est prêt !","Votre "+(o.ty==="cof"?"coffret":"sélection")+" vous attend en boutique")}lastSt[o.id]=o.st});
@@ -502,13 +593,14 @@ subs.push(()=>{mine().forEach(o=>{const was=lastSt[o.id];if(was&&was!==o.st&&U.m
  if(U.mode==="c"&&/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName)){badges();return}
  if(U.mode==="c"&&["cof","sel"].includes(U.tab)){badges();return}
  render()});
-document.addEventListener("input",e=>{if(e.target.id==="cmsg"){U.cf.msg=e.target.value;$("#cprev").textContent=e.target.value||"Votre mot apparaîtra ici, écrit sur la carte.";const k=$(".carte");k.classList.add("w");clearTimeout(k._t);k._t=setTimeout(()=>k.classList.remove("w"),300);saveU()}if(e.target.id==="rnote"){U.rdv.note=e.target.value;saveU()}});
+document.addEventListener("input",e=>{if(e.target.id==="cmsg"){U.cf.msg=e.target.value;saveU()}if(e.target.id==="rnote"){U.rdv.note=e.target.value;saveU()}});
 document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const d=t.dataset;
  if(t.id==="sw"){mode(U.mode==="c"?"p":"c");return}
  if(d.add){const q=(U.cart[d.add]||0)+1;U.cart[d.add]=q;saveU();buzz(20);toast(ALL[d.add].n,"Mis de côté dans votre sélection");if(d.close)closeS();bot.nw=d.add;if(U.tab==="bot"||U.tab==="home")render();bot.nw=null;badges();const f=$("#fab");f.classList.remove("bump");void f.offsetWidth;f.classList.add("bump");return}
  if(d.cat){go("bot");const h=$("#sec-"+d.cat);bindBot.l=1;$("#v-bot").scrollTop=h.offsetTop-60;$$("#bt button").forEach(b=>{const on=b.dataset.sec===d.cat;b.classList.toggle("on",on);if(on)$("#bt").scrollLeft=b.offsetLeft-16});setTimeout(()=>bindBot.l=0,400);return}
  if(d.go){go(d.go);return}if(d.pgo){pgo(d.pgo);return}
  if(d.open){openItem(d.open);return}if(d.track){openTrack(d.track);return}
+ if(d.sug){const k=d.sug;U.cart[k]=U.cart[k]?0:1;if(!U.cart[k])delete U.cart[k];saveU();buzz(20);const el=$("#v-cof"),sc=el.scrollTop;el.innerHTML=cof();el.scrollTop=sc;return}
  if(d.cf){const[k,v]=d.cf.split(":");U.cf[k]=+v;saveU();const el=$("#v-cof"),sc=el.scrollTop;el.innerHTML=cof();el.scrollTop=sc;return}
  if(d.cday){U.cf.day=+d.cday;saveU();$$("[data-cday]").forEach(b=>b.classList.toggle("on",b===t));return}
  if(d.sday){SD=+d.sday;$$("[data-sday]").forEach(b=>b.classList.toggle("on",b===t));return}
