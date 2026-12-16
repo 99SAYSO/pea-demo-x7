@@ -51,8 +51,12 @@ nav.tabs .dot{position:absolute;top:6px;right:10px;width:18px;height:18px;border
 .h{display:flex;align-items:baseline;justify-content:space-between;padding:34px 22px 12px}.h h3{font-size:30px}.h small{color:var(--ink2);font-size:13px}
 /* vitrine */
 .window{margin:0 0 0;padding:0 0 0;position:relative}
-.shelf{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding:6px 22px 0;scroll-snap-type:x mandatory;scroll-padding:0 22px}.shelf::-webkit-scrollbar{display:none}
-.bu{flex:none;width:210px;scroll-snap-align:start;text-align:left}
+.shelf{overflow:hidden;padding:6px 0 0}
+.track{display:flex;gap:14px;width:max-content;padding-left:14px;animation:shelf calc(var(--n)*7s) linear infinite;will-change:transform}
+.track.hold{animation-play-state:paused}
+@keyframes shelf{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.shelf{overflow-x:auto}.track{animation:none}}.shelf::-webkit-scrollbar{display:none}
+.bu{flex:none;width:210px;text-align:left}
 .bu .ph{height:262px;border-radius:2px;background:center/cover;box-shadow:0 18px 26px -14px rgba(60,40,20,.5);transition:transform 260ms var(--out)}
 .bu:active .ph{transform:translateY(-4px)}
 .bu b{display:block;font-family:Gloock;font-size:21px;font-weight:400;margin-top:12px;line-height:1.1}.bu small{display:block;color:var(--ink2);font-size:13.5px;margin-top:3px;line-height:1.35}
@@ -230,7 +234,7 @@ function home(){const c=cur(),h=new Date().getHours()+new Date().getMinutes()/60
  <div class="dl"><b>24 & 25 déc.</b><span>commander avant le 21</span><b>31 déc.</b><span>commander avant le 28</span></div></div>
  <button class="cpcard" data-coupe="poire"><img src="img/coupe.jpg" alt="Bûche poire chocolat coupée, couches nommées"><span class="nw">Nouveau</span><span class="tx"><div><b>La bûche en coupe</b><small>Fais tourner ta bûche en 3D, coupe une part et découvre chaque couche avant de la commander.</small></div>${IC.arr}</span></button>
  <div class="h"><h3 class="S">En vitrine</h3><small>touche pour réserver</small></div>
- <div class="shelfwrap"><div class="shelf">${sh.map(i=>`<button class="bu" data-open="${i[0]}"><div class="ph" style="background-image:url(img/${i[3]}_t.jpg)"></div><b>${esc(i[1])}</b><small>${i[5]?`<span class="H" style="font-size:20px">${i[5]}</span>`:esc(i[4]?"6 parts ou bûchette":"à l'unité")}</small></button>`).join("")}</div></div>
+ <div class="shelfwrap"><div class="shelf"><div class="track" style="--n:${sh.length}">${sh.map(i=>`<button class="bu" data-open="${i[0]}"><div class="ph" style="background-image:url(img/${i[3]}_t.jpg)"></div><b>${esc(i[1])}</b><small>${i[5]?`<span class="H" style="font-size:20px">${i[5]}</span>`:esc(i[4]?"6 parts ou bûchette":"à l'unité")}</small></button>`).join("")}${sh.map(i=>`<button class="bu" aria-hidden="true" tabindex="-1" data-open="${i[0]}"><div class="ph" style="background-image:url(img/${i[3]}_t.jpg)"></div><b>${esc(i[1])}</b><small>${i[5]?`<span class="H" style="font-size:20px">${i[5]}</span>`:esc(i[4]?"6 parts ou bûchette":"à l'unité")}</small></button>`).join("")}</div></div></div>
  <button class="cta pr" data-go="carte"><span>Toute la carte des fêtes</span>${IC.arr}</button>
  <div class="h"><h3 class="S">La boulangerie</h3></div>
  <div class="info"><a href="https://www.google.com/maps/search/?api=1&query=Pilou+Boulangerie+2+rue+Fran%C3%A7ois+Arago+Albi" target="_blank" rel="noopener">${IC.pin}<div>2 rue François Arago, Albi<small>Tous les jours, 6h30 – 19h30</small></div></a>
@@ -252,12 +256,10 @@ function drawS(){const i=ALL[S.id],cb=i.id in CB;$("#sheet").innerHTML=`${i.img?
 let CP=null;function openCoupe(id){CP={id,fromSheet:$("#sheet").classList.contains("on")};const el=$("#coupe");el.innerHTML=`<iframe title="La bûche en coupe" src="coupe.html?b=${CB[id]}"></iframe>`;el.setAttribute("aria-hidden","false");requestAnimationFrame(()=>el.classList.add("on"));buzz(12)}
 function closeCoupe(){const el=$("#coupe");el.classList.remove("on");el.setAttribute("aria-hidden","true");setTimeout(()=>{if(!el.classList.contains("on"))el.innerHTML=""},450)}
 addEventListener("message",e=>{const m=e.data;if(!m||m.type!=="pilou-coupe"||!CP)return;const c=CP;closeCoupe();if(m.pick&&!c.fromSheet)setTimeout(()=>openItem(c.id),200)});
-/* vitrine qui défile toute seule */
-let shelfHold=0;addEventListener("pointerdown",e=>{if(e.target.closest(".shelf"))shelfHold=Date.now()},{passive:true});addEventListener("touchstart",e=>{if(e.target.closest&&e.target.closest(".shelf"))shelfHold=Date.now()},{passive:true});
-setInterval(()=>{if(document.hidden||U.mode!=="c"||U.tab!=="home"||Date.now()-shelfHold<6000||matchMedia("(prefers-reduced-motion: reduce)").matches)return;if($("#sheet").classList.contains("on")||$("#coupe").classList.contains("on"))return;
- const sh=$("#v-home .shelf");if(!sh)return;const items=[...sh.children];if(items.length<2)return;const pad=22,x=sh.scrollLeft;
- let next=items.find(it=>it.offsetLeft-pad>x+8);if(!next||sh.scrollLeft+sh.clientWidth>=sh.scrollWidth-4)next=items[0];
- sh.scrollTo({left:next.offsetLeft-pad,behavior:"smooth"})},3200);
+/* vitrine : défilement lent et continu, pause pendant le toucher */
+addEventListener("pointerdown",e=>{const t=e.target.closest(".track");if(t){t.classList.add("hold");clearTimeout(t._h)}},{passive:true});
+addEventListener("pointerup",()=>{$$(".track.hold").forEach(t=>{clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("hold"),1500)})},{passive:true});
+addEventListener("pointercancel",()=>{$$(".track.hold").forEach(t=>{clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("hold"),1500)})},{passive:true});
 function closeS(){$("#sheet").classList.remove("on");$("#scrim").classList.remove("on")}$("#scrim").onclick=closeS;
 /* BON */
 const mine=()=>R.orders.filter(o=>o.c===U.id&&o.st!=="done").sort((a,b)=>a.t-b.t);
