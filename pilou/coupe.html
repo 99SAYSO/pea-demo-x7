@@ -191,6 +191,7 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
  */
 .embed .switch{display:none}
+.cpload{margin:auto;display:flex;flex-direction:column;align-items:center;gap:14px;color:#625b53;font-size:14px}.cpload i{width:30px;height:30px;border-radius:50%;border:2.5px solid #dedad4;border-top-color:#131210;animation:cpspin .8s linear infinite}@keyframes cpspin{to{transform:rotate(360deg)}}
 </style>
 <body><div id="app"><main><header></header><article></article><footer></footer></main><div id="modal"></div><div id="toast" role="status"></div></div>
 <script>
@@ -552,7 +553,8 @@ function showModel(){
  const el=$('#viewer'),hint=$('.hint'),dock=$('.dock'),i=draft.cake,c=cakes[i]
  el.innerHTML='';hint.innerHTML=''
  const pick=btn('pickup','Choisir le format','primary')
- if(!ready||failed){
+ if(!ready&&!failed){el.innerHTML='<div class="cpload"><i></i>Préparation de la bûche en 3D…</div>';dock.innerHTML=pick;return}
+ if(failed){
  el.style.touchAction='pan-y';el.className='fallback';el.style.flex='none'
  el.innerHTML=photo(i,'preview')+'<h2>La composition</h2><div class="box">'+[...c.layers].reverse().map(l=>'<div class="row"><i class="dot" style="background:'+l.color+'"></i>'+l.name+'</div>').join('')+'</div>'
  dock.innerHTML=pick;return
