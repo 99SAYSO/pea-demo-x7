@@ -164,8 +164,8 @@ nav.bar .dot{position:absolute;top:10px;right:calc(50% - 30px);min-width:18px;he
 .cbox{display:flex;gap:10px;justify-content:center;margin:20px 0 0}.cbox i{width:60px;height:74px;border:2.5px solid var(--k3);border-radius:4px;display:grid;place-items:center;font-style:normal;font-size:38px;font-weight:900;font-stretch:125%}.cbox i.f{border-color:var(--y)}
 .cbox.err{animation:sh 400ms}@keyframes sh{25%{transform:translateX(-8px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
 /* toast */
-#toast{position:absolute;z-index:120;left:12px;right:12px;top:calc(10px + var(--sat));padding:14px 16px;background:var(--y);color:var(--k);border-radius:4px;font-weight:800;display:flex;justify-content:space-between;gap:10px;transform:translateY(-140%);transition:transform 380ms var(--out);box-shadow:0 12px 30px rgba(0,0,0,.4)}
-#toast.on{transform:none}#toast small{font-weight:600;display:block}
+#toast{position:absolute;z-index:120;left:12px;right:12px;top:calc(10px + var(--sat));padding:14px 16px;background:var(--y);color:var(--k);border-radius:4px;font-weight:800;display:flex;justify-content:space-between;gap:10px;transform:translateY(calc(-100% - 30px - var(--sat)));visibility:hidden;transition:transform 380ms var(--out),visibility 0s 380ms;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+#toast.on{transform:none;visibility:visible;transition:transform 380ms var(--out)}#toast small{font-weight:600;display:block}
 #splash{position:absolute;inset:0;z-index:200;background:var(--y);display:grid;place-items:center;transition:opacity 400ms var(--out),visibility 400ms}#splash img{width:62%;animation:drop 700ms var(--out) both}#splash.out{opacity:0;visibility:hidden}
 </style>
 </head>
