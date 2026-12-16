@@ -21,6 +21,7 @@ Clément sells small web apps (PWA, opened from a link, installable) to independ
 - L'Atelier Gourmand: street-food poster — black and mustard, huge type, tacos built step by step like at the counter, order as a till ticket.
 - Pilou: pastry chef's notebook — cream paper, their script logo, bûches as a shop window, order form like a notebook.
 - Le Milano: Vieil Alby trattoria — Albi brick and terracotta, menu as the chalkboard on their façade, touches of green-white-red.
+- Amapola (16/12, refait sur mesure) : leur propre calendrier Instagram (rond plein = midi et soir, demi-rond haut = midi, bas = soir, trait = fermé) devient l'outil de réservation. Crème papier, encre, émeraude, coquelicot discret, logo manuscrit « amapola. ». Besoin vendu : plus d'appels pendant le service. Fonction spéciale (idée ChatGPT) : tables de fête 24/31/1er janv. avec alerte désistement.
 - Pizza d'Oc: handmade Occitan — hand-drawn line, anise green and charcoal, Occitan cross, size picker with three pizzas at real scale.
 
 ## Niveau exigé (demandé par Clément le 15/12)
