@@ -1,0 +1,91 @@
+/* Mid Night Snack · Liquid Glass
+   Verre clair (blur + saturation + reflets de bord) partout ;
+   réfraction réelle (le contenu derrière se courbe sur les bords) là où le navigateur sait le faire. */
+:root{--gl-fill:rgba(255,240,201,.055);--gl-rim:rgba(255,255,255,.42);--gl-rim2:rgba(255,255,255,.10);--gl-spring:cubic-bezier(.34,1.56,.64,1)}
+
+/* ---------- matière ---------- */
+.lg{isolation:isolate;background:var(--gl-fill)!important;border:0!important;
+ -webkit-backdrop-filter:blur(12px) saturate(190%) brightness(1.06);backdrop-filter:blur(12px) saturate(190%) brightness(1.06);
+ box-shadow:inset 0 1px 0 var(--gl-rim),inset 0 -1px 0 var(--gl-rim2),inset 0 0 0 1px rgba(255,255,255,.07),inset 0 0 18px rgba(255,255,255,.04),0 10px 30px rgba(0,0,0,.32)!important}
+.lg::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+ background:radial-gradient(120% 90% at var(--mx,30%) var(--my,0%),rgba(255,255,255,.16),rgba(255,255,255,0) 55%),
+ linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 40%,rgba(0,0,0,.06))}
+.lg::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1px;
+ background:linear-gradient(150deg,rgba(255,255,255,.55),rgba(255,255,255,.06) 30%,rgba(255,255,255,0) 55%,rgba(181,162,255,.25) 85%,rgba(255,255,255,.35));
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+/* verre teinté (boutons d'action) : la couleur reste, le verre par-dessus */
+.lg.tint{background:linear-gradient(180deg,rgba(255,120,95,.92),rgba(255,87,61,.88) 55%,rgba(226,60,36,.92))!important;color:#fff;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 6px rgba(120,20,0,.35),inset 0 0 0 1px rgba(255,255,255,.14),0 12px 28px rgba(255,87,61,.35)!important}
+.lg.tint::before{background:radial-gradient(90% 120% at var(--mx,25%) var(--my,0%),rgba(255,255,255,.35),rgba(255,255,255,0) 50%)}
+.lg.tint.lav{background:linear-gradient(180deg,rgba(204,190,255,.95),rgba(181,162,255,.9) 55%,rgba(150,128,240,.95))!important;color:var(--n);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 6px rgba(60,40,140,.3),0 12px 28px rgba(181,162,255,.3)!important}
+.lg.cream{background:rgba(255,240,201,.86)!important;color:var(--n)}
+
+/* pièces qui ne sont pas déjà positionnées */
+.cta.lg,.qty.lg,.sw.lg,.oc .go.lg{position:relative}
+
+/* ---------- « gonfle sous le doigt » ---------- */
+.sw8{transition:transform .5s var(--gl-spring)!important;will-change:transform}
+.sw8.down{transform:scale(1.055)!important;transition:transform .18s cubic-bezier(.2,.9,.3,1.2)!important}
+.sw8.down::before{background:radial-gradient(70% 90% at var(--mx,50%) var(--my,50%),rgba(255,255,255,.3),rgba(255,255,255,0) 60%)}
+
+/* ---------- barre d'onglets flottante ---------- */
+.nav{left:14px!important;right:14px!important;bottom:calc(10px + var(--sab))!important;padding:6px!important;border-radius:32px!important;border-top:0!important;
+ background:rgba(29,26,46,.42)!important;-webkit-backdrop-filter:blur(14px) saturate(200%);backdrop-filter:blur(14px) saturate(200%)}
+.nav button{z-index:1;padding:7px 0 6px!important;border-radius:26px;transition:color .3s,transform .45s var(--gl-spring)!important}
+.nav button svg,.nav button{transform-origin:50% 50%}
+.nav button.on{color:var(--c)!important}
+.nav button.mag svg{transform:scale(1.16);transition:transform .35s var(--gl-spring)}
+.nav button svg{transition:transform .35s var(--gl-spring)}
+.nav .dot{top:2px!important}
+.view{padding-bottom:calc(110px + var(--sab))!important}
+.cartbar{bottom:calc(86px + var(--sab))!important;border-radius:22px!important}
+
+/* la lentille qui voyage */
+.lens{position:absolute;top:6px;bottom:6px;left:0;width:60px;border-radius:26px;z-index:0;pointer-events:none;
+ background:rgba(255,240,201,.10);-webkit-backdrop-filter:blur(1.5px) saturate(220%) brightness(1.12);backdrop-filter:blur(1.5px) saturate(220%) brightness(1.12);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,255,255,.12),inset 0 0 14px rgba(255,255,255,.08),0 6px 16px rgba(0,0,0,.25);
+ transform-origin:50% 50%;will-change:transform,width}
+.lens::after{content:"";position:absolute;left:12%;right:12%;top:2px;height:38%;border-radius:999px;background:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,0))}
+.pnav .lens{background:rgba(181,162,255,.14)}
+
+/* ---------- catégories de la carte : rail de verre + lentille ---------- */
+.chips{background:none!important;padding:10px 14px!important}
+.chips .ctrk{position:relative;display:flex;gap:2px;padding:5px;border-radius:24px;flex:none}
+.chips .ctrk button{position:relative;z-index:1;border:0!important;background:none!important;color:var(--c2)!important;padding:9px 16px!important;border-radius:19px!important;transition:color .25s,transform .4s var(--gl-spring)!important}
+.chips .ctrk button.on{color:var(--c)!important}
+.chips .ctrk button.mag{transform:scale(1.08)}
+.chips .lens{top:5px;bottom:5px;border-radius:19px;background:rgba(255,87,61,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.15),inset 0 0 0 1px rgba(255,255,255,.12),0 6px 16px rgba(255,87,61,.3)}
+
+/* ---------- petites pièces ---------- */
+.x{border:0!important}
+.frame .x{background:none!important}
+.ph .b3d{border:0!important;border-radius:16px!important}
+.toast{border-radius:22px!important}
+.plus{box-shadow:none}
+.sheet{background:rgba(21,19,34,.86)!important;-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border-top:0!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.06),0 -20px 50px rgba(0,0,0,.4)}
+.grab{background:rgba(255,255,255,.35)!important}
+.cta{border-radius:18px!important}
+.qty{border:0!important}
+.addr,.gps,.set,.opt,.pay button,.tot,.card,.kpi div,.list,.pc,.oc,.ord,.can3d{box-shadow:inset 0 1px 0 rgba(255,255,255,.09),inset 0 0 0 1px rgba(255,255,255,.035)}
+.opt .ck{border-radius:50%!important;transition:transform .45s var(--gl-spring),background .2s,border-color .2s!important}
+.opt.on .ck{transform:scale(1.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 4px 10px rgba(255,87,61,.35)}
+.pay button.on{box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 0 1px var(--t)}
+.seg button.on,.chg button.on{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(0,0,0,.15)}
+
+/* interrupteur : la pastille devient une goutte de verre pendant qu'elle traverse */
+.tg{box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.tg::after{transition:transform .5s var(--gl-spring),width .25s,background .25s,box-shadow .25s!important;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.tg.move::after{width:32px;background:rgba(255,255,255,.25);-webkit-backdrop-filter:blur(2px) saturate(200%);backdrop-filter:blur(2px) saturate(200%);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 0 0 1px rgba(255,255,255,.3),0 4px 10px rgba(0,0,0,.3)}
+.tg.on.move::after{transform:translateX(12px)}
+
+/* réfraction (Chrome / Android) : le filtre est posé par glass.js */
+.refr .lg.rf{-webkit-backdrop-filter:var(--rf) saturate(190%) brightness(1.06);backdrop-filter:var(--rf) saturate(190%) brightness(1.06)}
+.refr .lens.rf{backdrop-filter:var(--rf) saturate(220%) brightness(1.12)}
+
+@media (prefers-reduced-motion:reduce){.sw8,.sw8.down,.lens{transition:none!important;transform:none!important}}
+.cartbar:not(.on){transform:translateY(calc(100% + 120px))!important;opacity:0}
+.cartbar{transition:transform .5s var(--gl-spring),opacity .25s!important}
+.chips .ctrk.lg{-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);background:rgba(29,26,46,.5)!important}
+.refr .chips .ctrk.lg.rf{backdrop-filter:var(--rf) saturate(140%) brightness(.95)}
+.x.lg,.ph .b3d.lg{background:rgba(21,19,34,.38)!important;-webkit-backdrop-filter:blur(10px) saturate(150%);backdrop-filter:blur(10px) saturate(150%)}

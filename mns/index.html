@@ -224,6 +224,7 @@ img[src*="can-"]{object-fit:contain!important;background:radial-gradient(circle 
 .ph img[src*="can-"]{padding:22px 0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="glass.css">
 </head>
 <body>
 <div class="splash" id="splash"><img src="img/logo.png" alt="Mid Night Snack"></div>
@@ -375,7 +376,7 @@ function homeV(){const O=offers(),live=O.filter(o=>o.src==="equipe"),rail=O.filt
  <img class="sky" src="img/skyline.png" alt="" onerror="this.remove()">`}
 function menuV(){const O=offers();
  return `<div class="ttl"><h1 class="h">La carte</h1>${swBtn()}</div>
- <div class="chips" id="chips">${CATS.map(([k,l],i)=>`<button data-sec="${k}" class="${i?"":"on"}">${l}</button>`).join("")}</div>
+ <div class="chips" id="chips"><div class="ctrk">${CATS.map(([k,l],i)=>`<button data-sec="${k}" class="${i?"":"on"}">${l}</button>`).join("")}</div></div>
  ${CATS.map(([k,l])=>`<h2 class="h cat" id="sec-${k}">${l}</h2>${k==="boissons"?`<button class="can3d press" data-go3d="cans"><span style="font-size:24px">🥫</span><div><b>Le frigo en 3D</b><small>Faites tourner les canettes, choisissez la vôtre</small></div><span class="ar">Ouvrir ›</span></button>`:""}<div class="list">${P.filter(p=>p.cat===k).map(p=>{const s=R.stock[p.id],pr=priceOf(p.id,O),c=canOffer(p.id,O);return `<button class="row press ${s<=0?"so":""}" data-p="${p.id}"><div class="tx"><b>${p.name}</b><small>${p.d}</small><div class="pr">${s<=0?"Épuisé pour ce soir":eur(pr.p)+(pr.p<p.p?` <s>${eur(p.p)}</s>`:"")}${s>0&&s<=2?`<span class="pill">Plus que ${s}</span>`:""}${c&&s>0?`<span class="pill c">+ canette offerte</span>`:""}</div></div><div class="im"><img src="${p.img}" alt=""><span class="plus" data-add="${p.id}">+</span></div></button>`}).join("")}</div>`).join("")}
  <div style="padding:18px 22px 0;font-size:12.5px;color:var(--c3)">Prix indicatifs pour la démo.</div>`}
 function cartV(){if(!U.cart.length)return `<div class="ttl"><h1 class="h">Panier</h1>${swBtn()}</div><div class="empty"><img src="img/logo-icon.png" alt="" onerror="this.remove()"><b>Rien pour l'instant</b><p>La nuit est encore longue. Un petit Pont-Vieux ?</p><button class="cta" style="margin:22px auto 0;max-width:240px;display:flex" data-go="menu">Voir la carte</button></div>`;
@@ -584,5 +585,6 @@ const fs=getFirestore(app);const ROOT="apps/mns/";
 window.__fbres({collection:p=>({doc:id=>{const r=doc(fs,ROOT+p,id);return{set:d=>setDoc(r,d),delete:()=>deleteDoc(r)}},onSnapshot:(cb,er)=>onSnapshot(collection(fs,ROOT+p),q=>cb({docs:q.docs.map(s=>({id:s.id,data:()=>s.data()}))}),er)})});window.__fbres=null}catch(e){window.__fbres&&window.__fbres(null)}
 </script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<script src="glass.js"></script>
 </body>
 </html>
