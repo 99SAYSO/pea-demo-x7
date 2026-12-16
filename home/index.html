@@ -318,7 +318,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <div class="rating card"><b class="display">4,8</b><div aria-label="étoiles">★★★★★</div><small>55 avis Google</small></div></div>
 <section class="house reveal"><h2>La maison</h2><div class="card">
 <div class="photo shop"><svg viewBox="0 0 150 100" aria-hidden="true"><path d="M19 93h112M28 92V42m94 0v50M22 33l8-21h90l8 21M30 12V6h90v6M22 33a9 9 0 0 0 18 0 9 9 0 0 0 17.5 0 9 9 0 0 0 17.5 0 9 9 0 0 0 17.5 0 9 9 0 0 0 17.5 0 9 9 0 0 0 18 0M40 33l5-21m13 21 2-21m15 21V12m17 21-2-21m20 21-5-21M38 52h36v28H38zm47 40V52h25v40m-20-20v6M43 69l10-11m-2 12 6-7m36-3h10v6H93z"/></svg></div>
-<div class="address">4 rue Timbal, Albi<p>Du lundi au samedi · 12h–14h30<br>Vendredi et samedi · 19h–22h<br>Fermé le dimanche</p></div>
+<div class="address">4 rue Timbal, Albi<p>Du lundi au samedi · 11h–14h30<br>Vendredi et samedi · 19h–21h30<br>Fermé le dimanche</p></div>
 <button class="links" data-to="itineraire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0"/><circle cx="12" cy="10" r="2.7"/></svg><span>Itinéraire<small>Centre-ville, à 2 min de la place du Vigan</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
 <button class="links" data-to="tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h4l2 5-3 3q2 4 6 6l3-3 5 2v4q0 2-4 1A17 17 0 0 1 3 7q-1-4 1-4Z"/></svg><span>05 63 54 82 43<small>Appeler le restaurant</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
 </div></section>
@@ -363,10 +363,10 @@ const paris=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',weekday:'sh
 function horaires(date=new Date()){
  const {weekday,hour,minute}=Object.fromEntries(paris.formatToParts(date).map(p=>[p.type,p.value]));
  const d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(weekday),m=60*Number(hour)+Number(minute);
- const midi=d>0&&m>=720&&m<870,soir=d>=5&&m>=1140&&m<1320;
- const next=d===0?'lundi à 12h':m<720?'à 12h':d>=5&&m<1140?'à 19h':d===6?'lundi à 12h':'demain à 12h';
+ const midi=d>0&&m>=660&&m<870,soir=d>=5&&m>=1140&&m<1290;
+ const next=d===0?'lundi à 11h':m<660?'à 11h':d>=5&&m<1140?'à 19h':d===6?'lundi à 11h':'demain à 11h';
  const chip=$('#hours');chip.classList.toggle('closed',!(midi||soir));
- const label=midi||soir?'Ouvert · ferme à '+(midi?'14h30':'22h'):'Fermé · '+next;
+ const label=midi||soir?'Ouvert · ferme à '+(midi?'14h30':'21h30'):'Fermé · '+next;
  if(chip.textContent!==label)chip.textContent=label;
 }
 function refresh(){horaires();setTimeout(refresh,60050-Date.now()%60000)}
