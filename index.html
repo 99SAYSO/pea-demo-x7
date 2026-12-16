@@ -1198,11 +1198,11 @@ function gptTab(tab,dir,data){const sc=$("#s-"+tab);let f=sc.querySelector("ifra
  else{data&&data(f);tabTop(f)}}
 function tabTop(f){setTimeout(()=>frameTop(f,$("#mode").getBoundingClientRect().bottom+4),30)}
 function menuData(f){if(!f||!f.contentWindow)return;const n=U.cart.reduce((a,l)=>a+l.q,0),t=U.cart.reduce((a,l)=>a+lineTotal(l),0);
- f.contentWindow.postMessage({type:"pea-menu",cats:CATS.map(c=>({id:c.id,nom:c.nom,sub:c.sub||""})),items:MENU.filter(x=>!so(x.id)).map(x=>({id:x.id,c:x.c,n:x.n,d:x.d||"",p:x.p,photo:x.img?ABS(im(x.img)):""})),cart:{count:n,total:t}},"*")}
+ f.contentWindow.postMessage({type:"pea-menu",cats:CATS.map(c=>({id:c.id,nom:c.nom,sub:(c.sub||"").replace(/€\s*·\s*/,"€ ")})),items:MENU.filter(x=>!so(x.id)).map(x=>({id:x.id,c:x.c,n:x.n,d:x.d||"",p:x.p,pop:!!x.pop,photo:x.img?ABS(im(x.img)):""})),cart:{count:n,total:t,q:U.cart.reduce((a,l)=>(a[l.id]=(a[l.id]||0)+l.q,a),{})}},"*")}
 var QRD=null;function qrData(){if(QRD)return QRD;try{const q=qrcode(0,"M");q.addData("AMORE-0128");q.make();QRD=q.createDataURL(8,2)}catch(e){QRD=""}return QRD}
 function fidData(f){if(!f||!f.contentWindow)return;f.contentWindow.postMessage({type:"pea-fid",stamps:Math.min(S.state.stamps,FID.n),n:FID.n,qr:qrData()},"*")}
 function revSheet(){const r=U.rv;const d=REV.dates.find(x=>x.id===r.date)||{};const tot=REV.prix*r.n;const ok=U.name.trim()&&U.tel.trim()&&validCh();
- openSheet(`<span class="grab d"></span><button class="x d" data-close="1">${IC.x}</button><div class="body" style="padding:26px 18px calc(20px + var(--sab))"><h2 class="serif" style="font-size:26px;margin:4px 0 6px">Votre réservation</h2>
+ openSheet(`<span class="grab d"></span><button class="x d" data-close="1">${IC.x}</button><div class="body" style="padding:26px 18px calc(20px + var(--sab))"><h2 style="font:700 24px/1.15 -apple-system,BlinkMacSystemFont,'SF Pro Display',system-ui,sans-serif;letter-spacing:-.03em;margin:4px 0 6px">Votre réservation</h2>
  <p style="color:var(--mut);margin:0 0 14px">${esc(d.l||"")} · ${esc(d.s||"")} · retrait à ${String(r.slot).replace(":","h")}</p>
  <div class="rc" style="margin-bottom:14px">${Object.entries(r.ch).filter(([,v])=>v>0).map(([k,v])=>`<div class="l"><span>${v} × ${esc(DN[k]||k)}</span></div>`).join("")}</div>
  <div class="lbl">À quel nom ?</div><input class="fld" data-f="name" placeholder="Nom" value="${esc(U.name)}" autocomplete="name"><input class="fld" data-f="tel" placeholder="Téléphone" inputmode="tel" value="${esc(U.tel)}" autocomplete="tel">
@@ -1211,6 +1211,7 @@ function revSheet(){const r=U.rv;const d=REV.dates.find(x=>x.id===r.date)||{};co
 addEventListener("message",e=>{const d=e.data;if(!d||typeof d!=="object")return;
  if(d.type==="pea-add"&&M[d.id]){addToCart(d.id,1,[],null);buzz(10)}
  else if(d.type==="pea-item"&&M[d.id])openItem(d.id);
+ else if(d.type==="pea-sub"&&M[d.id]){const i=U.cart.map(l=>l.id).lastIndexOf(d.id);if(i>=0){U.cart[i].q--;if(U.cart[i].q<=0)U.cart.splice(i,1);saveU();buzz(6);renderPill()}}
  else if(d.type==="pea-cart")openCart();
  else if(d.type==="pea-rev"&&d.ch&&REV.dates.some(x=>x.id===String(d.date))&&REV.slots.includes(d.slot)){
   const n=Math.max(1,Math.min(20,+d.menus||1));const ch={};REV.courses.forEach(c=>c.d.forEach(x=>{ch[x.id]=Math.max(0,Math.min(n,+d.ch[x.id]||0))}));
