@@ -746,7 +746,7 @@ function paintOnb(){const el=$("#onb");el.innerHTML=`<div class="ob ${OBD>0?"in"
  if(OBSTEPS[OBS]==="phone"){const chk=()=>{const ok=$("#obn").value.trim().length>0&&$("#obt").value.replace(/\D/g,"").length>=9;$("#obpgo").disabled=!ok};$("#obn").addEventListener("input",chk);$("#obt").addEventListener("input",e=>{let d=e.target.value.replace(/\D/g,"").slice(0,10);if(d[0]==="0")d=d.slice(1);e.target.value=d.replace(/(\d)(\d{0,2})?(\d{0,2})?(\d{0,2})?(\d{0,2})?/,(m,...g)=>g.slice(0,5).filter(Boolean).join(" "));chk()});chk()}
  if(OBSTEPS[OBS]==="done"&&$("#obmc")){let n=0;const t=setInterval(()=>{n++;$("#obmc").textContent=n;if(n>=10){clearInterval(t);moonRain(10)}},70)}}
 function obGo(d){OBD=d;OBS=Math.max(0,Math.min(OBSTEPS.length-1,OBS+d));paintOnb()}
-function obEnd(){U.onb=1;saveU();$("#app").classList.remove("onbon");$("#onb").classList.add("out");render()}
+function obEnd(){U.onb=1;saveU();try{document.activeElement&&document.activeElement.blur();window.scrollTo(0,0);$("#app").scrollTop=0;document.body.scrollTop=0}catch(e){}$("#app").classList.remove("onbon");$("#onb").classList.add("out");render()}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-acct],[data-mkacct],[data-rew],[data-rpick],[data-logout],[data-obnext],[data-obskip],[data-obback],[data-obphone],[data-obloc],[data-obnotif],[data-obend],[data-gosec]");if(!t)return;const d=t.dataset;
  if(d.gosec){closeSheet();go("menu");setTimeout(()=>{const h=$("#sec-"+d.gosec);if(h){$("#v-menu").scrollTo({top:h.offsetTop-64,behavior:"smooth"});$$("#chips button").forEach(b=>b.classList.toggle("on",b.dataset.sec===d.gosec))}},80);return}
  if(d.acct){closeSheet();showOnb();$("#onb").classList.remove("out");OBD=1;OBS=1;paintOnb();return}
