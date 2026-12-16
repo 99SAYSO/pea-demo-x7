@@ -195,23 +195,9 @@ nav.tabs .dot{position:absolute;top:6px;right:10px;width:18px;height:18px;border
 <div id="toast"><b id="tt"></b><small id="ts"></small></div>
 </div>
 <script>
-const F=[["6 parts","à partager"],["Bûchette","individuelle"]];
-const SECS=[
- {id:"f",n:"Les bûches",s:"En 6 parts ou en bûchettes individuelles.",items:[
-  ["vanille","Bûche vanille","Génoise nature, crème pâtissière vanille allégée chantilly, ganache montée vanille.","vanille",1],
-  ["chocolat","Bûche chocolat","Génoise chocolat, crème pâtissière chocolat allégée chantilly, ganache montée chocolat.","chocolat",1],
-  ["mangue","Mangue / passion","Génoise nature, crème pâtissière vanille allégée chantilly, compotée mangue passion, ganache montée vanille.",0,1]]},
- {id:"m",n:"Les bûches mousse",s:"En 6 parts ou en bûchettes individuelles.",items:[
-  ["poire","Poire / chocolat","Biscuit chocolat noir, croustillant caramel, compotée poire, mousse poire, ganache montée chocolat.","poire",1,"coup de cœur"],
-  ["banoffee","Banoffee","Biscuit spéculoos, croustillant caramel, compotée banane, mousse vanille, cœur caramel.",0,1],
-  ["myrtille","Myrtille / cassis","Biscuit amande, croustillant chocolat blanc, crémeux myrtille cassis, mousse vanille fève de Tonka.",0,1],
-  ["marron","Marron","Biscuit châtaigne, croustillant noisette, crémeux marron, mousse vanille fève de Tonka.",0,1]]},
- {id:"n",n:"Nouveautés des fêtes",s:"Quantités limitées.",items:[
-  ["pansale","Panettone salé","Chorizo, tomates séchées, graines de pavot.",0,0,"nouveau"],
-  ["pansucre","Panettone sucré","Orange et citrons confits, raisins.",0,0,"nouveau"],
-  ["vacherin","Vacherin glacé","Glace vanille, sorbet framboise, meringue, chantilly. En 6 parts uniquement.",0,0]]},
- {id:"p",n:"Les pains",items:[["tradition","Tradition","",0,0],["tradcer","Tradition céréales","",0,0],["chataigne","Pain châtaigne","",0,0,"nouveau"],["bledur","Baguette blé dur","",0,0,"nouveau"],["epeautre","Petit épeautre","",0,0,"nouveau"],["nordique","Nordique","",0,0],["seigle","Pain de seigle","",0,0],["complet","Pain complet","",0,0],["figues","Pain aux figues","",0,0],["mie","Pain de mie","",0,0],["meule","Meule","",0,0],["merlin","Merlin","",0,0],["arthur","Arthur","",0,0]]},
- {id:"v",n:"Viennoiseries & snacking",items:[["croissantcn","Croissant chocolat noisette","Croissant pur beurre, chocolat, éclats de noisette.","croissant",0],["sandwich","Sandwich jambon cru","Pain aux graines, jambon cru, mozzarella, poivrons, salade.","sandwich",0],["passion","Tarte passion","Crème vanille, nappage passion, couronne de chantilly.","passion",0]]}];
+const F=[["6 parts", "à partager"], ["Bûchette", "individuelle"]];
+const SECS=[{"id": "f", "n": "Bûches de Noël", "s": "En 6 parts ou en bûchette individuelle.", "items": [["buches", "Les bûches de fêtes", "Les bûches de Noël de Kan d'Or, en vitrine en ce moment.", "buches", 1]]}, {"id": "g", "n": "Pâtisseries", "items": [["exotique", "Entremets exotique", "Entremets mangue, physalis et noix de coco.", "exotique", 0], ["chantilly", "Gâteaux chocolat chantilly", "Gâteaux chocolat, chantilly et copeaux.", "chantilly", 0], ["macarons", "Macarons", "Macarons maison.", "macarons", 0], ["vitrine", "La vitrine du jour", "Éclairs, tartelettes et entremets du jour.", "vitrine", 0]]}, {"id": "s", "n": "Salés", "items": [["pizza", "Pizza", "2 €", 0, 0], ["croque", "Croque monsieur", "2,50 €", 0, 0], ["croijambon", "Croissant jambon", "2,50 €", 0, 0], ["tacos", "Tacos poulet / kebab", "4 €", 0, 0], ["kebab", "Kebab", "4 €", 0, 0], ["hotdog", "Hot dog", "3 €", 0, 0], ["hamburger", "Hamburger", "4 €", "hamburger", 0], ["tartine", "Tartine", "3 €", 0, 0], ["wrap", "Wrap", "4 €", 0, 0]]}, {"id": "w", "n": "Sandwichs", "items": [["jb", "Jambon beurre", "3 €", 0, 0], ["je", "Jambon emmental", "4 €", 0, 0], ["poulet", "Poulet rôti crudités", "4 €", 0, 0], ["mozza", "Tomates mozza", "4 €", 0, 0], ["thon", "Thon crudités", "4 €", 0, 0], ["chevre", "Chèvre tapenade", "4 €", 0, 0], ["boeuf", "Bœuf crudités", "4 €", 0, 0]]}, {"id": "m", "n": "Formules", "items": [["matin", "Menu du matin", "Avant 9h : café + mini viennoiserie, 1 €.", 0, 0], ["jour", "Menu du jour", "Café + viennoiserie, 1,60 €.", 0, 0], ["formule", "Formule midi", "Sandwich + canette + dessert, 5,80 €.", 0, 0]]}];
+const CBN={vanille:"Vanille",chocolat:"Chocolat",mangue:"Mangue",poire:"Poire choco",banoffee:"Banoffee",myrtille:"Myrtille",marron:"Marron"};
 const ALL={};SECS.forEach(s=>s.items.forEach(i=>ALL[i[0]]={id:i[0],n:i[1],d:i[2],img:i[3],fmt:i[4],tag:i[5],sec:s.id}));
 const DAYS=["2026-12-24","2026-12-25","2026-12-31"];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -264,7 +250,7 @@ function home(){const c=cur(),h=new Date().getHours()+new Date().getMinutes()/60
 /* CARTE */
 function carte(){const q=id=>U.cart.filter(c=>c.id===id).reduce((a,c)=>a+c.q,0);
  return`<div class="tabs2" id="t2">${SECS.map((s,i)=>`<button class="${i?"":"on"}" data-sec="${s.id}">${esc(s.n.replace("Les ","").replace(" & snacking",""))}</button>`).join("")}</div>
- ${SECS.map(s=>`<div class="sec" id="sec-${s.id}"><h3 class="S">${esc(s.n)}</h3>${s.s?`<p>${esc(s.s)}</p>`:""}${s.id==="f"?`<div class="c3d"><div class="c3h"><b>En coupe, en 3D</b><small>Touche une bûche pour voir l'intérieur</small></div><div class="c3r">${Object.keys(CB).map(k=>`<button data-coupe="${k}"><img src="img/r${CB[k]}.png" alt=""><span>${esc((t=>t[0].toUpperCase()+t.slice(1))(ALL[k].n.replace("Bûche ","")))}</span></button>`).join("")}</div></div>`:""}</div>
+ ${SECS.map(s=>`<div class="sec" id="sec-${s.id}"><h3 class="S">${esc(s.n)}</h3>${s.s?`<p>${esc(s.s)}</p>`:""}${s.id==="f"?`<div class="c3d"><div class="c3h"><b>En coupe, en 3D</b><small>Touche une bûche pour voir l'intérieur</small></div><div class="c3r">${Object.keys(CB).map(k=>`<button data-coupe="${k}"><img src="img/r${CB[k]}.png" alt=""><span>${esc(CBN[k])}</span></button>`).join("")}</div></div>`:""}</div>
  <div>${s.items.map(i=>{const n=q(i[0]),so=R.so.includes(i[0]);return`<button class="ent ${so?"so":""}" data-open="${i[0]}"><div class="t"><b>${esc(i[1])}${i[5]?`<span class="badge">${i[5]}</span>`:""}${so?`<span class="badge">épuisé</span>`:""}</b>${i[2]?`<small>${esc(i[2])}</small>`:""}</div>${n?`<span class="q">×${n}</span>`:""}<span class="plus">${IC.plus}</span></button>`}).join("")}</div>`).join("")}<div style="height:24px"></div>`}
 function bindCarte(){const el=$("#v-carte"),hs=[...el.querySelectorAll(".sec")];el.onscroll=()=>{if(bindCarte.l)return;let c=hs[0];hs.forEach(h=>{if(h.offsetTop-90<el.scrollTop)c=h});const id=c.id.slice(4);$$("#t2 button").forEach(b=>{const on=b.dataset.sec===id;if(on&&!b.classList.contains("on"))$("#t2").scrollTo({left:b.offsetLeft-22,behavior:"smooth"});b.classList.toggle("on",on)})}}
 let S=null;
@@ -275,7 +261,7 @@ function drawS(){const i=ALL[S.id],cb=i.id in CB;$("#sheet").innerHTML=`${i.img?
  <button class="cta pr" style="width:100%;margin:18px 0 0" data-add="1"><span>Ajouter à mon bon</span>${IC.arr}</button></div>`}
 let CP=null;function openCoupe(id){CP={id,fromSheet:$("#sheet").classList.contains("on")};const el=$("#coupe");el.innerHTML=`<iframe title="La bûche en coupe" src="coupe.html?b=${CB[id]}"></iframe>`;el.setAttribute("aria-hidden","false");requestAnimationFrame(()=>el.classList.add("on"));buzz(12)}
 function closeCoupe(){const el=$("#coupe");el.classList.remove("on");el.setAttribute("aria-hidden","true");setTimeout(()=>{if(!el.classList.contains("on"))el.innerHTML=""},450)}
-addEventListener("message",e=>{const m=e.data;if(!m||m.type!=="pilou-coupe"||!CP)return;const c=CP;closeCoupe();if(m.pick&&!c.fromSheet)setTimeout(()=>openItem(c.id),200)});
+addEventListener("message",e=>{const m=e.data;if(!m||m.type!=="pilou-coupe"||!CP)return;const c=CP;closeCoupe();if(m.pick&&!c.fromSheet&&ALL[c.id])setTimeout(()=>openItem(c.id),200)});
 $("#v-home").classList.add("first");setTimeout(()=>$("#v-home").classList.remove("first"),1600);
 /* vitrine : défilement lent et continu, pause pendant le toucher */
 addEventListener("pointerdown",e=>{const t=e.target.closest(".track");if(t){t.classList.add("hold");clearTimeout(t._h)}},{passive:true});
@@ -324,7 +310,7 @@ function prod(){const act=R.orders.filter(o=>o.st!=="done");const byDay={};act.f
   ${o.st==="new"?`<button class="bt pr" data-st="${o.id}:prep">Je la prépare</button>`:o.st==="prep"?`<button class="bt pr" data-st="${o.id}:ready">Elle est prête</button>`:`<button class="bt pr" data-st="${o.id}:done">Récupérée</button>`}</div>`).join("")}`}).join("")
  :`<p class="empty">Aucune commande. Passe côté client et remplis un bon : il apparaît ici aussitôt.</p>`}
  <button class="cta ghost pr" data-reset="1"><span>Remettre la démo à zéro</span>${IC.arr}</button><div style="height:24px"></div>`}
-function stock(){return`<div class="ttl"><h2 class="S">Épuisés</h2><p>Plus de bûches marron ? Barre-la, elle disparaît de l'app.</p></div><div style="margin-top:12px">${SECS.map(s=>s.items.map(i=>`<button class="tg ${R.so.includes(i[0])?"off":""}" data-so="${i[0]}"><b>${esc(i[1])}</b><span>${R.so.includes(i[0])?"épuisé":"en vitrine"}</span></button>`).join("")).join("")}</div><div style="height:24px"></div>`}
+function stock(){return`<div class="ttl"><h2 class="S">Épuisés</h2><p>Plus de stock ? Barre-le, il disparaît de l'app.</p></div><div style="margin-top:12px">${SECS.map(s=>s.items.map(i=>`<button class="tg ${R.so.includes(i[0])?"off":""}" data-so="${i[0]}"><b>${esc(i[1])}</b><span>${R.so.includes(i[0])?"épuisé":"en vitrine"}</span></button>`).join("")).join("")}</div><div style="height:24px"></div>`}
 let PC="";
 function pstamp(){return`<div class="ttl"><h2 class="S">Fidélité</h2><p>Tape le code que le client te dit. Démo : le tien est <b>${U.id}</b>.</p></div>
  <div class="cbox" id="cbx">${[0,1,2,3].map(i=>`<i class="${i===PC.length?"f":""}">${PC[i]||""}</i>`).join("")}</div>
