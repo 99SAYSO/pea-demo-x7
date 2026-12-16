@@ -223,7 +223,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 .rc div.l{display:flex;justify-content:space-between;font-size:14px;color:var(--ink2);padding:2px 0}
 
 /* REVEILLONS */
-#s-rev{background:#120c09;color:#f6ecd9}
+#s-rev{background:#fff;color:var(--ink)}
 .rh{position:relative;height:430px;overflow:hidden}
 .rh .img{position:absolute;inset:-40px 0 0;background:url(i/salle.jpg) center/cover;filter:saturate(.7) brightness(.7)}
 .rh:after{content:"";position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 30%,rgba(201,164,92,.25),transparent 70%),linear-gradient(180deg,rgba(18,12,9,.3),rgba(18,12,9,.2) 40%,#120c09)}
@@ -447,7 +447,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 .fliph{text-align:center;color:var(--mut);font-size:12.5px;margin-top:12px;display:flex;justify-content:center;gap:6px;align-items:center}
 .fliph i{font-style:normal;display:inline-block;animation:spin 2.4s var(--e1) infinite}@keyframes spin{0%,50%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}
 #s-cup{padding:0!important;overflow:hidden!important}#cupF{display:block;border:0;width:100%;height:calc(100% - 84px - var(--sab));background:#fcf3e5}
-#s-home{padding:0!important;overflow:hidden!important}#homeF{display:block;border:0;width:100%;height:calc(100% - 84px - var(--sab));background:#fcf3e5}#track.ifr{overflow:hidden;background:#fcf3e5}#trkF{display:block;border:0;width:100%;height:calc(100% - 74px - var(--sab))}#track .trkbar{position:absolute;left:0;right:0;bottom:0;padding:10px 16px calc(12px + var(--sab));background:#fcf3e5}#track .trkbar .cta{width:100%}#s-menu,#s-rev{padding:0!important;overflow:hidden!important}.gptF{display:block;border:0;width:100%;height:calc(100% - 84px - var(--sab));background:#fcf3e5}</style>
+#s-home{padding:0!important;overflow:hidden!important}#homeF{display:block;border:0;width:100%;height:calc(100% - 84px - var(--sab));background:#fcf3e5}#track.ifr{overflow:hidden;background:#fcf3e5}#trkF{display:block;border:0;width:100%;height:calc(100% - 74px - var(--sab))}#track .trkbar{position:absolute;left:0;right:0;bottom:0;padding:10px 16px calc(12px + var(--sab));background:#fcf3e5}#track .trkbar .cta{width:100%}#s-menu,#s-rev{padding:0!important;overflow:hidden!important}#s-menu,#s-rev{background:#fff}.gptF{display:block;border:0;width:100%;height:calc(100% - 84px - var(--sab));background:#fcf3e5}</style>
 <style id="v2">
 /* ===== v2 : leur monde — briques d'Albi, enseigne noire au logo manuscrit, coulure de sauce, ardoise, cup kraft ===== */
 :root{--bg:#f7f0e4;--ink:#16120f;--red:#c8231d;--red2:#a51b16;--green:#1f7a3e;--kraft:#c79a62;--brick:#b8664a;--slate:#22201d}
@@ -1136,7 +1136,7 @@ document.addEventListener("click",async e=>{const t=e.target.closest("button,[da
 document.addEventListener("input",e=>{const f=e.target.dataset.f;if(f){U[f]=e.target.value;saveU();updCart();const rg=$("#rgo");if(rg)rg.disabled=!(U.name.trim()&&U.tel.trim()&&validCh());}
  if(e.target.id==="q"){U.q=e.target.value;render("menu")}});
 
-function topbar(){const tb=$("#topbar");let y=0,dark=false;if(U.mode==="pro"){y=$("#proS").scrollTop;dark=true}else{const sc=$("#s-"+U.tab);y=sc?sc.scrollTop:0;dark=U.tab==="rev";if(U.tab==="home")y-=380;if(U.tab==="rev")y-=330;if(U.tab==="menu")y-=150;if(U.tab==="cup")y-=120}
+function topbar(){const tb=$("#topbar");let y=0,dark=false;if(U.mode==="pro"){y=$("#proS").scrollTop;dark=true}else{const sc=$("#s-"+U.tab);y=sc?sc.scrollTop:0;dark=false;if(U.tab==="home")y-=380;if(U.tab==="rev")y-=330;if(U.tab==="menu")y-=150;if(U.tab==="cup")y-=120}
  tb.classList.toggle("on",y>10&&!U.trackOpen);tb.classList.toggle("dark",dark)}
 $$(".scr").forEach(s=>s.addEventListener("scroll",topbar,{passive:true}));$("#proS").addEventListener("scroll",topbar,{passive:true});setInterval(topbar,400);
 
