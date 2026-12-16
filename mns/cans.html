@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#151322">
+<title>Le frigo de minuit · Mid Night Snack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--n:#151322;--t:#FF573D;--c:#FFF0C9;--c2:rgba(255,240,201,.62);--l:#B5A2FF;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:radial-gradient(120% 70% at 50% 62%,#2b2150 0%,#151322 62%);color:var(--c);font-family:"DM Sans",system-ui,sans-serif;font-weight:500;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hd{position:fixed;top:calc(18px + var(--sat));left:22px;right:70px;z-index:2;pointer-events:none}
+.hd small{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--l);text-transform:uppercase}
+.hd h1{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:30px;line-height:1;margin-top:6px}
+.x{position:fixed;top:calc(14px + var(--sat));right:14px;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,240,201,.12);background:rgba(21,19,34,.7);display:grid;place-items:center;cursor:pointer}
+body.embed .x{display:none}
+.ft{position:fixed;left:0;right:0;bottom:0;z-index:2;padding:0 20px calc(22px + var(--sab));text-align:center}
+.nm{font-family:"Archivo Black",sans-serif;font-size:27px;line-height:1.05;transition:opacity .25s,transform .35s cubic-bezier(.22,1,.36,1)}
+.ds{color:var(--c2);font-size:15px;margin-top:6px;min-height:20px}
+.dots{display:flex;gap:7px;justify-content:center;margin:14px 0 16px}.dots i{width:7px;height:7px;border-radius:4px;background:rgba(255,240,201,.22);transition:all .3s}.dots i.on{width:22px;background:var(--c)}
+.add{width:100%;height:56px;border:0;border-radius:16px;background:var(--t);color:#fff;font:700 17px "DM Sans",sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:transform .16s cubic-bezier(.22,1,.36,1)}
+.add:active{transform:scale(.97)}
+.hint{position:fixed;left:0;right:0;top:70%;text-align:center;font-size:13px;color:var(--c2);z-index:2;pointer-events:none;transition:opacity .6s}
+.pop{position:fixed;left:50%;top:40%;z-index:4;transform:translate(-50%,-50%) scale(.6);opacity:0;background:var(--c);color:var(--n);font-weight:700;padding:12px 18px;border-radius:14px;pointer-events:none;transition:all .35s cubic-bezier(.22,1,.36,1)}
+.pop.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+</style>
+</head>
+<body>
+<div class="hd"><small>Le frigo de minuit</small><h1>Choisis ta canette</h1></div>
+<button class="x" id="x" aria-label="Fermer"><svg width="16" height="16" viewBox="0 0 16 16" stroke="#FFF0C9" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+<div class="hint" id="hint">Glisse pour tourner le frigo</div>
+<div class="ft"><div class="nm" id="nm">Cola de minuit</div><div class="ds" id="ds">Canette 33 cl · 2,00 €</div><div class="dots" id="dots"><i class="on"></i><i></i><i></i></div><button class="add" id="add">Ajouter au panier</button></div>
+<div class="pop" id="pop">+1 dans le panier</div>
+<script type="module">
+import * as THREE from './lib/three.module.min.js';
+const Q=new URLSearchParams(location.search);if(Q.has('embed'))document.body.classList.add('embed');
+const CANS=[
+ {id:'ko',name:'Cola de minuit',desc:'Le classique, glacé',img:'img/label-ko.jpg',body:0x3a1f52},
+ {id:'or',name:'Orange pétillante',desc:'Bulles et orange',img:'img/label-or.jpg',body:0xe0472f},
+ {id:'th',name:'Thé glacé pêche',desc:'Doux et frais',img:'img/label-th.jpg',body:0xf3e2bd}
+];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));R.setSize(innerWidth,innerHeight);R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;document.body.prepend(R.domElement);
+const S=new THREE.Scene();
+const C=new THREE.PerspectiveCamera(32,innerWidth/innerHeight,.1,100);
+function frame(){const a=innerWidth/innerHeight;C.aspect=a;C.position.set(0,1.6,a<.7?10.6:8.6);C.lookAt(0,.95,0);C.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)}frame();addEventListener('resize',frame);
+
+/* environnement : dégradé simple pour les reflets métal */
+const pm=new THREE.PMREMGenerator(R);const es=new THREE.Scene();
+const eg=new THREE.SphereGeometry(10,32,16);const ec=document.createElement('canvas');ec.width=16;ec.height=256;const ex=ec.getContext('2d');const gr=ex.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#fff6e0');gr.addColorStop(.35,'#ff9a7a');gr.addColorStop(.55,'#3a2a62');gr.addColorStop(1,'#0c0a14');ex.fillStyle=gr;ex.fillRect(0,0,16,256);
+const et=new THREE.CanvasTexture(ec);et.colorSpace=THREE.SRGBColorSpace;es.add(new THREE.Mesh(eg,new THREE.MeshBasicMaterial({map:et,side:THREE.BackSide})));
+S.environment=pm.fromScene(es,.02).texture;
+
+S.add(new THREE.HemisphereLight(0xb5a2ff,0x151322,.55));
+const key=new THREE.DirectionalLight(0xffd7b0,2.4);key.position.set(3,5,4);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-4;key.shadow.camera.right=4;key.shadow.camera.top=4;key.shadow.camera.bottom=-4;key.shadow.radius=6;S.add(key);
+const rim=new THREE.DirectionalLight(0xb5a2ff,2.2);rim.position.set(-4,3,-4);S.add(rim);
+const warm=new THREE.PointLight(0xff8a6a,6,10);warm.position.set(0,2.6,3.2);S.add(warm);
+
+/* sol : étagère du frigo qui brille */
+const floor=new THREE.Mesh(new THREE.CircleGeometry(3.2,64),new THREE.ShadowMaterial({opacity:.45}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;S.add(floor);
+const ringC=document.createElement('canvas');ringC.width=ringC.height=256;const rx=ringC.getContext('2d');const rg=rx.createRadialGradient(128,128,40,128,128,128);rg.addColorStop(0,'rgba(181,162,255,.0)');rg.addColorStop(.72,'rgba(181,162,255,.22)');rg.addColorStop(.8,'rgba(255,240,201,.55)');rg.addColorStop(.86,'rgba(181,162,255,.15)');rg.addColorStop(1,'rgba(181,162,255,0)');rx.fillStyle=rg;rx.fillRect(0,0,256,256);
+const ring=new THREE.Mesh(new THREE.PlaneGeometry(5.6,5.6),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(ringC),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));ring.rotation.x=-Math.PI/2;ring.position.y=.005;S.add(ring);
+
+/* étoiles */
+{const n=220,p=new Float32Array(n*3);for(let i=0;i<n;i++){p[i*3]=(Math.random()-.5)*26;p[i*3+1]=Math.random()*12+1.5;p[i*3+2]=-6-Math.random()*8}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));var stars=new THREE.Points(g,new THREE.PointsMaterial({color:0xfff0c9,size:.05,transparent:true,opacity:.8}));S.add(stars)}
+
+/* canette : corps (étiquette) + fond et couvercle en alu */
+const H=2.05,Rr=.5;
+function labelTexture(img){/* étiquette déroulée de ChatGPT + gouttes de condensation */
+ const W=1024,Hh=512,c=document.createElement('canvas');c.width=W;c.height=Hh;const x=c.getContext('2d');
+ x.drawImage(img,0,0,W,Hh);
+ for(let i=0;i<1100;i++){const px=Math.random()*W,py=Math.random()*Hh,r=Math.random()*2.8+.5;const g=x.createRadialGradient(px-r*.35,py-r*.35,0,px,py,r);g.addColorStop(0,'rgba(255,255,255,.6)');g.addColorStop(.55,'rgba(255,255,255,.1)');g.addColorStop(1,'rgba(0,0,0,.16)');x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,Math.PI*2);x.fill()}
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;t.wrapS=THREE.RepeatWrapping;t.offset.x=.25;return t}
+const alu=new THREE.MeshStandardMaterial({color:0xd9d6e0,metalness:1,roughness:.28});
+function lathe(pts,seg=64){return new THREE.LatheGeometry(pts.map(([r,y])=>new THREE.Vector2(r,y)),seg)}
+function makeCan(def){const g=new THREE.Group();
+ const body=new THREE.Mesh(new THREE.CylinderGeometry(Rr,Rr,H*.82,96,1,true),new THREE.MeshStandardMaterial({color:0xffffff,metalness:.35,roughness:.38}));body.position.y=H*.5;body.castShadow=true;g.add(body);
+ const bottom=new THREE.Mesh(lathe([[0,.04],[.36,.02],[.44,0],[.48,.04],[Rr,.17]]),alu);bottom.castShadow=true;g.add(bottom);
+ const neck=new THREE.Mesh(lathe([[Rr,H*.91],[Rr*.97,H*.94],[Rr*.84,H*.99],[Rr*.86,H*1.0],[Rr*.84,H*1.01],[Rr*.8,H*.995],[0,H*.98]]),alu);neck.castShadow=true;g.add(neck);
+ /* languette */
+ const tab=new THREE.Mesh(new THREE.TorusGeometry(.1,.025,8,24),alu);tab.rotation.x=Math.PI/2;tab.scale.set(1,1.5,1);tab.position.set(0,H*.995,.12);g.add(tab);
+ const img=new Image();img.onload=()=>{body.material.map=labelTexture(img);body.material.needsUpdate=true};img.src=def.img;
+ g.userData.def=def;return g}
+const turn=new THREE.Group();S.add(turn);
+const RAD=1.35,cans=CANS.map((d,i)=>{const c=makeCan(d);const a=i/CANS.length*Math.PI*2;c.position.set(Math.sin(a)*RAD,0,Math.cos(a)*RAD);c.userData.a=a;turn.add(c);return c});
+
+/* interaction : glisser fait tourner le plateau, il se cale sur une canette */
+let rot=0,vel=0,target=0,drag=false,lx=0,last=performance.now(),idx=0,intro=reduce?1:0;
+const step=Math.PI*2/CANS.length;
+const el=R.domElement;
+el.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;vel=0;hint.style.opacity=0});
+addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lx;lx=e.clientX;rot+=dx*.008;vel=dx*.008});
+addEventListener('pointerup',()=>{if(!drag)return;drag=false;target=Math.round((rot+vel*8)/step)*step});
+function setIdx(i){i=((i%CANS.length)+CANS.length)%CANS.length;if(i===idx&&nm.dataset.s)return;idx=i;nm.dataset.s=1;const d=CANS[i];nm.style.opacity=0;nm.style.transform='translateY(6px)';setTimeout(()=>{nm.textContent=d.name;ds.textContent=d.desc+' · 33 cl · 2,00 €';nm.style.opacity=1;nm.style.transform='none'},160);[...dots.children].forEach((x,j)=>x.classList.toggle('on',j===i))}
+setIdx(0);
+add.onclick=()=>{const d=CANS[idx];parent!==window&&parent.postMessage({type:'mns-can',id:d.id},'*');pop.textContent=d.name+' +1';pop.classList.add('on');spin=Math.PI*2;setTimeout(()=>pop.classList.remove('on'),900);hop=1};
+x.onclick=()=>parent!==window?parent.postMessage({type:'mns-close'},'*'):history.back();
+let hop=0,spin=0;const PH=window.PHASE??4.712;const clock=new THREE.Clock();
+function loop(){const dt=Math.min(.05,clock.getDelta()),t=clock.elapsedTime;
+ if(!drag){rot+=(target-rot)*Math.min(1,dt*6)}
+ if(intro<1){intro=Math.min(1,intro+dt*.6)}
+ const e=1-Math.pow(1-intro,3);
+ turn.rotation.y=-rot+(1-e)*-2.4;
+ const front=Math.round(rot/step);setIdx(front);
+ cans.forEach((c,i)=>{const isF=((front%CANS.length)+CANS.length)%CANS.length===i;
+  const want=-turn.rotation.y+PH+(isF?Math.sin(t*.8)*.55:0)+(isF?spin:0);c.rotation.y+=(want-c.rotation.y)*Math.min(1,dt*5);
+  const fy=isF?Math.sin(t*1.6)*.06+.12:0;c.position.y+=(fy+(isF&&hop?Math.sin(hop*Math.PI)*.5:0)-c.position.y)*Math.min(1,dt*8);
+  const s=isF?1.06:.86;c.scale.setScalar(c.scale.x+(s-c.scale.x)*Math.min(1,dt*6));
+  c.position.y-=(1-e)*0; });
+ if(hop){hop=Math.max(0,hop-dt*2.2)}if(spin>0){spin=Math.max(0,spin-dt*7)}
+ stars.material.opacity=.55+Math.sin(t*2)*.2;
+ ring.material.opacity=.8+Math.sin(t*1.3)*.2;
+ R.render(S,C);requestAnimationFrame(loop)}
+loop();
+</script>
+</body>
+</html>
