@@ -419,7 +419,8 @@ img[src*="dr-"]{background:none!important}
 .nav svg{width:22px;height:22px}
 .nav button.on{color:var(--t)}
 .nav button[data-go="cart"]{flex:0 0 66px}
-.nav button[data-go="cart"] svg{width:54px;height:54px;padding:15px;border-radius:50%;background:var(--t);color:#fff;margin-top:-26px;box-shadow:0 8px 18px rgba(242,70,44,.4);border:4px solid var(--n)}
+.nav button[data-go="cart"] svg{width:54px;height:54px;padding:15px;border-radius:50%;background:none;color:#fff;margin-top:-26px;border:4px solid transparent;position:relative;z-index:1}
+.nav button[data-go="cart"]::before{content:"";position:absolute;top:-22px;left:50%;width:54px;height:54px;margin-left:-27px;border-radius:50%;background:var(--t);box-shadow:0 8px 18px rgba(242,70,44,.4);border:4px solid var(--n);box-sizing:border-box;pointer-events:none}
 .nav button[data-go="cart"] .dot{top:-24px;left:calc(50% + 10px);background:var(--ink);border:2px solid #fff}
 .cartbar{bottom:calc(84px + var(--sab));border-radius:14px;padding:12px 16px;font-size:14.5px}
 .toast{background:#fff;color:var(--c);box-shadow:0 10px 30px rgba(40,20,10,.18)}.toast small{color:var(--c2)}.toast .ic{background:var(--n3)}
@@ -452,12 +453,22 @@ body.nuit .rb,body.nuit .sw,body.nuit .addr,body.nuit .pc,body.nuit .cats button
 body.nuit .rb svg,body.nuit .addr>svg:last-child{stroke:var(--c)}body.nuit .rb svg *{stroke:var(--c)}
 body.nuit .chips{background:linear-gradient(var(--n) 82%,rgba(19,17,32,0))}
 body.nuit .fridge .sh{background:linear-gradient(180deg,#232036,#1b1829)}body.nuit .fridge .sh::after{background:#2f2a45}
-body.nuit .nav button[data-go="cart"] svg{border-color:var(--n)}
+body.nuit .nav button[data-go="cart"]::before{border-color:var(--n)}
 body.nuit .lp .lpi{background:#2a2033}body.nuit .agi img{border-color:var(--n2)}
 body.nuit .sheet{background:var(--n)}body.nuit .x{background:var(--n2)!important}body.nuit .x svg{stroke:var(--c)!important}
 body.nuit .sk::after{background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.08) 50%,transparent 80%),var(--n3);background-size:200% 100%,100% 100%}
 body.nuit .ly{color:#151322}
 body.nuit .splash{background:var(--n)}
+/* restes de l'ancienne DA sombre */
+.vip,.can3d,.ly.in,.lybal,.tier{background:#fff!important;border:0!important;box-shadow:var(--sh);color:var(--c)}
+.lybal{background:radial-gradient(120% 90% at 85% 0%,rgba(124,102,232,.16),rgba(124,102,232,0) 60%),#fff!important}
+.bar i{background:linear-gradient(90deg,#7C66E8,#a796f5);box-shadow:none}
+.bar em{border-color:#fff}.bar em.on{background:#7C66E8}
+.moonbig{background:radial-gradient(circle,rgba(245,184,61,.25),rgba(245,184,61,0) 68%)}
+.leaflet-control-attribution{background:rgba(255,255,255,.7)!important}
+.ph .b3d{background:rgba(255,255,255,.95);color:var(--ink)}
+body.nuit .vip,body.nuit .can3d,body.nuit .ly.in,body.nuit .lybal,body.nuit .tier{background:var(--n2)!important}
+body.nuit .bar em{border-color:var(--n2)}
 
 .frame{background:#FBF5EC}.frame .x{background:#fff;box-shadow:0 2px 10px rgba(40,20,10,.12)}.frame .x svg{stroke:#1a1726}
 /* onboarding + splash clairs */
@@ -683,7 +694,7 @@ function cartV(){if(!U.cart.length)return `<div class="ttl"><h1 class="h">Panier
  ${U.pay==="cash"?`<div class="chg">${[0,10,20,50].map(v=>`<button data-chg="${v}" class="${U.chg===v?"on":""}">${v?"Je paie avec "+v+" €":"Compte juste"}</button>`).join("")}</div>`:""}
  ${convoi()?`<div class="note" style="color:var(--c)"><span>🛵</span>Un livreur part vers ${esc(convoi().label.split(",")[0])} dans ${left(convoi().until)} : votre commande part avec lui, livraison offerte.</div>`:""}<div class="tot"><div><span>Sous-total</span><span>${eur(T.base)}</span></div>${T.base-T.sub>0.001?`<div class="s"><span>Offres de la nuit</span><span>−${eur(T.base-T.sub)}</span></div>`:""}${T.gift>0?`<div class="s"><span>Canette offerte</span><span>−${eur(T.gift)}</span></div>`:""}${T.duo>0?`<div class="s"><span>Duo de canettes</span><span>−${eur(T.duo)}</span></div>`:""}${T.half>0?`<div class="s"><span>2e burger −50 %</span><span>−${eur(T.half)}</span></div>`:""}${T.wheel>0?`<div class="s"><span>Roue de minuit</span><span>−${eur(T.wheel)}</span></div>`:""}<div class="${T.fee?"":"s"}"><span>Livraison${T.feeWhy?" · "+T.feeWhy:""}</span><span>${T.fee?eur(T.fee):"Offerte"}</span></div><div class="big"><span>À payer au livreur</span><span>${eur(T.total)}</span></div></div>
  ${A()?`<div class="note" style="color:var(--l)"><span>${moonSvg(16,"#B5A2FF")}</span>+${ptsFor(T.total)} lunes avec cette commande${U.rew?" · "+REW.find(r=>r.id===U.rew.id).pts+" lunes utilisées":""}</div>`:`<button class="lyc press" data-acct="1"><span>${moonSvg(18,"#151322")}</span>Créez un compte et gagnez ${ptsFor(T.total)+10} lunes avec cette commande ›</button>`}<div class="note"><span>🌙</span>Rien à payer maintenant. Vous réglez à la porte, ${U.pay==="cash"?"en espèces":"par carte"}.</div>
- <div class="send"><button class="cta" id="sendb" data-send="1">Envoyer la commande · ${eur(T.total)}</button></div>`}
+ ${U.cart.some(l=>!l.gift)?`<div class="send"><button class="cta" id="sendb" data-send="1">Envoyer la commande · ${eur(T.total)}</button></div>`:`<div class="note" style="color:var(--t)"><span>🎁</span>Les cadeaux sont offerts avec une commande : ajoute au moins un produit de la carte.</div><div class="send"><button class="cta" data-go="menu">Choisir un produit</button></div>`}`}
 const STEPS=[["new","Reçue"],["cook","En cuisine"],["road","En route"],["done","Livrée"]];
 function trackV(){const o=cur();
  if(!o)return `<div class="ttl"><h1 class="h">Suivi</h1>${swBtn()}</div><div class="empty">${bunny("run","sm")}<b>Aucune commande en cours</b><p>Commandez et suivez votre livreur en direct jusqu'à votre porte.</p><button class="cta" style="margin:22px auto 0;max-width:240px;display:flex" data-go="menu">Commander</button></div>`;
@@ -795,11 +806,11 @@ function fly(src,id){try{const from=src&&(src.tagName==="IMG"?src:(src.closest("
  const a=from.getBoundingClientRect(),b=cart.getBoundingClientRect(),app=$("#app").getBoundingClientRect();const sz=Math.min(a.width,a.height,120);
  const im=document.createElement("img");im.src=PX[id]?PX[id].img:from.src;im.style.cssText=`position:absolute;z-index:95;pointer-events:none;object-fit:contain;width:${sz}px;height:${sz}px;left:${a.left-app.left+(a.width-sz)/2}px;top:${a.top-app.top+(a.height-sz)/2}px;filter:drop-shadow(0 8px 10px rgba(80,20,0,.3))`;$("#app").appendChild(im);
  const dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2);
- im.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:`translate(${dx*.45}px,${dy*.45-90}px) scale(.7) rotate(-12deg)`,opacity:1,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.16) rotate(-30deg)`,opacity:.9}],{duration:620,easing:"cubic-bezier(.5,0,.6,1)"}).onfinish=()=>{im.remove();const c=$('#nav button[data-go="cart"] svg');c&&c.animate([{transform:"scale(1)"},{transform:"scale(1.22) rotate(-8deg)"},{transform:"scale(.94)"},{transform:"scale(1)"}],{duration:420,easing:"ease-out"});haptic()}}catch(e){}}
+ im.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:`translate(${dx*.45}px,${dy*.45-90}px) scale(.7) rotate(-12deg)`,opacity:1,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.16) rotate(-30deg)`,opacity:.9}],{duration:620,easing:"cubic-bezier(.5,0,.6,1)"}).onfinish=()=>{im.remove();const c=$('#nav button[data-go="cart"]');c&&c.animate([{transform:"scale(1)"},{transform:"scale(1.22) rotate(-8deg)"},{transform:"scale(.94)"},{transform:"scale(1)"}],{duration:420,easing:"ease-out"});haptic()}}catch(e){}}
 /* petites vibrations : Android (vibrate) et iPhone (astuce du switch, iOS 18+) */
 let HAPL;function haptic(){try{if(navigator.vibrate){navigator.vibrate(12);return}if(!HAPL){HAPL=document.createElement("label");HAPL.style.cssText="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden";HAPL.innerHTML='<input type="checkbox" switch>';document.body.appendChild(HAPL)}HAPL.click()}catch(e){}}
 function bump(){const b=$("#cartbar");b.animate([{transform:"scale(1)"},{transform:"scale(1.04)"},{transform:"scale(1)"}],{duration:300,easing:"ease-out"})}
-function send(){const nm=$("#nm").value.trim(),tl=$("#tl").value.trim();U.name=nm;U.tel=tl;U.door=$("#door").value.trim();saveU();
+function send(){if(!U.cart.some(l=>!l.gift)){toast("Ajoute un produit","Les cadeaux sont offerts avec une commande","🎁");return go("menu")}const nm=$("#nm").value.trim(),tl=$("#tl").value.trim();U.name=nm;U.tel=tl;U.door=$("#door").value.trim();saveU();
  if(!U.loc){locate();return}
  if(!nm){$("#nm").focus();return toast("Votre prénom","Pour que le livreur vous reconnaisse","🙂")}
  const T=totals();const id="o"+Date.now().toString(36);const n=Math.max(0,...R.orders.map(o=>o.n||0))+1||1;
@@ -910,7 +921,7 @@ function useRew(id){const r=REW.find(x=>x.id===id),a=A();if(!r||!a||a.pts<r.pts)
  if(r.pick){SH={t:"r",id};openSheet(`<button class="x" data-close="1" style="top:20px"><svg width="14" height="14" viewBox="0 0 16 16" stroke="#FFF0C9" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l10 10M13 3 3 13"/></svg></button><div class="acc"><div style="font-size:44px">${r.ic}</div><h2 class="h">${r.name}</h2><p>Choisissez, c'est offert.</p></div><div class="list" style="margin-top:14px">${P.filter(p=>p.cat===r.pick&&R.stock[p.id]>0).map(p=>`<button class="row press" data-rpick="${r.id}:${p.id}"><div class="tx"><b>${p.name}</b><small>${p.d}</small></div><div class="im" style="width:78px;height:64px"><img src="${p.img}" alt=""></div></button>`).join("")}</div><div style="height:16px"></div>`);return}
  setRew(r.id,[r.pid])}
 function setRew(rid,ids){const r=REW.find(x=>x.id===rid);if(r.vip){ids=[ids[0],"cc","ck"]}
- U.cart=U.cart.filter(l=>!l.gift||l.gift==="w");ids.forEach(id=>U.cart.push({id,q:1,gift:rid}));U.rew={id:rid};saveU();closeSheet();toast(r.name,"Ajouté au panier, offert avec vos lunes","🎁");render()}
+ U.cart=U.cart.filter(l=>!l.gift||l.gift==="w");ids.forEach(id=>U.cart.push({id,q:1,gift:rid}));U.rew={id:rid};saveU();closeSheet();toast(r.name,"Offert avec votre commande : ajoutez un produit","🎁");render()}
 function moonRain(n){const box=document.createElement("div");box.style.cssText="position:absolute;inset:0;z-index:90;pointer-events:none;overflow:hidden";for(let i=0;i<Math.min(n,24);i++){const m=document.createElement("div");m.innerHTML=moonSvg(18+Math.random()*16,Math.random()<.5?"#FFF0C9":"#B5A2FF");m.style.cssText=`position:absolute;left:${Math.random()*92}%;top:-40px`;box.appendChild(m);m.animate([{transform:"translateY(0) rotate(0)"},{transform:`translateY(${window.innerHeight+80}px) rotate(${Math.random()*360-180}deg)`}],{duration:1400+Math.random()*900,delay:Math.random()*500,easing:"cubic-bezier(.3,.1,.5,1)",fill:"both"})}$("#app").appendChild(box);setTimeout(()=>box.remove(),2900)}
 /* onboarding v3 */
 const BN={hello:"img/bn-hello",pin:"img/bn-pin",bell:"img/bn-bell",run:"img/bn-run",joy:"img/bn-joy",nap:"img/bn-nap"};
@@ -995,7 +1006,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-wheel],[da
 });
 function trkK(o){return o.st==="road"?Math.min(1,(Date.now()-(o.tRoad||Date.now()))/RIDE):o.st==="done"?1:0}
 setInterval(()=>{const o=cur();if(o&&$("#frame").classList.contains("on")&&/track\.html/.test($("#fif").src)){try{$("#fif").contentWindow.postMessage({type:"mns-k",k:trkK(o),st:o.st},"*")}catch(e){}}},700);
-addEventListener("message",e=>{const d=e.data||{};if(d.type==="mns-game"&&d.result==="win"&&A()){U.cart=U.cart.filter(l=>l.gift!=="w");U.cart.push({id:"ck",q:1,gift:"w"});const a=A();a.hist=a.hist||[];a.hist.push({t:Date.now(),txt:"Défi de minuit gagné : canette offerte",pts:0});saveU();setTimeout(()=>toast("Incroyable, vous avez gagné !","Une canette offerte est dans votre panier","🥤"),400);render()}if(d.type==="mns-wheel-ok"){close3d();toast(d.title,/^l\d/.test(d.prize)?"Ajouté à vos lunes":"Appliqué à votre prochaine commande","🎡");render()}});
+addEventListener("message",e=>{const d=e.data||{};if(d.type==="mns-game"&&d.result==="win"&&A()){U.cart=U.cart.filter(l=>l.gift!=="w");U.cart.push({id:"ck",q:1,gift:"w"});const a=A();a.hist=a.hist||[];a.hist.push({t:Date.now(),txt:"Défi de minuit gagné : canette offerte",pts:0});saveU();setTimeout(()=>toast("Incroyable, vous avez gagné !","Une canette offerte avec votre commande","🥤"),400);render()}if(d.type==="mns-wheel-ok"){close3d();toast(d.title,/^l\d/.test(d.prize)?"Ajouté à vos lunes":"Appliqué à votre prochaine commande","🎡");render()}});
 
 /* ---------- rendu ---------- */
 let lastSt=null,lastOff=null,lastN=null,lastCv=null;
