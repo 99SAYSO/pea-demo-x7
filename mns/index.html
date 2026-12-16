@@ -476,12 +476,12 @@ function locate(){toast("On vous localise…","Autorisez la position pour que le
   U.loc={lat,lng,label,acc:Math.round(p.coords.accuracy)};saveU();render();toast("Position trouvée",label,"📍")},demo,{enableHighAccuracy:true,timeout:9000,maximumAge:60000})}
 
 /* ---------- feuilles ---------- */
-let SH=null;
+let SH=null,HAS_BURGER=false;fetch("burger.html",{method:"HEAD",cache:"no-store"}).then(r=>HAS_BURGER=r.ok).catch(()=>{});
 function openSheet(html){$("#sheet").innerHTML='<div class="grab"></div>'+html;$("#sheet").scrollTop=0;$("#sheet").classList.add("on");$("#scrim").classList.add("on")}
 function closeSheet(){$("#sheet").classList.remove("on");$("#scrim").classList.remove("on");SH=null}
 let PQ=1;
 function prodSheet(id){const p=PX[id],O=offers(),pr=priceOf(id,O),c=canOffer(id,O),s=R.stock[id];PQ=1;SH={t:"p",id};
- openSheet(`<div class="ph"><img src="${p.img}" alt="">${p.can?`<button class="b3d" data-go3d="cans">🥫 Voir en 3D</button>`:p.cat==="burgers"?`<button class="b3d" data-go3d="burger:${id}">✦ Monter en 3D</button>`:""}</div><button class="x" data-close="1"><svg width="14" height="14" viewBox="0 0 16 16" stroke="#FFF0C9" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+ openSheet(`<div class="ph"><img src="${p.img}" alt="">${p.can?`<button class="b3d" data-go3d="cans">🥫 Voir en 3D</button>`:p.cat==="burgers"&&HAS_BURGER?`<button class="b3d" data-go3d="burger:${id}">✦ Monter en 3D</button>`:""}</div><button class="x" data-close="1"><svg width="14" height="14" viewBox="0 0 16 16" stroke="#FFF0C9" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
  <div class="pd">${s>0&&s<=2?`<span class="pill" style="margin-bottom:10px">Plus que ${s} ce soir</span>`:""}<h2 class="h">${p.name}</h2><p>${p.d}.</p><p style="color:var(--c3);font-size:14px">${p.h}</p><div class="pr">${eur(pr.p)}${pr.p<p.p?`<s>${eur(p.p)}</s><span class="pill">${esc(pr.by.src==="equipe"?"Offre flash":pr.by.src==="stock"?"Fin de stock":"Offre du soir")}</span>`:""}</div>${c?`<div class="pill c" style="margin-top:10px">+ une canette offerte</div>`:""}</div>
  ${p.cat==="burgers"?`<div class="lbl">Pour aller avec</div><div class="opts">${["ko","or","th"].map(k=>`<button class="opt" data-opt="${k}"><span class="ck"></span>${PX[k].name}<span>+ ${eur(priceOf(k,O).p)}</span></button>`).join("")}</div>`:""}
  <div class="foot"><div class="qty"><button data-pq="-1">−</button><b id="pq">1</b><button data-pq="1">+</button></div><button class="cta" data-addp="${id}" ${s<=0?"disabled":""}>${s<=0?"Épuisé":"Ajouter · <span id=\"pqt\">"+eur(pr.p)+"</span>"}</button></div>`)}
