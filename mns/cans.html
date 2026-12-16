@@ -9,7 +9,7 @@
 @font-face{font-family:Archivo Black;src:local("Archivo Black"),url("./fonts/ArchivoBlack-Regular.woff2") format("woff2");font-display:swap}
 @font-face{font-family:DM Sans;src:local("DM Sans"),url("./fonts/DMSans-Variable.woff2") format("woff2");font-weight:100 1000;font-display:swap}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--night:#151322;--red:#FF573D;--cream:#FFF0C9;--lav:#B5A2FF}
+:root{--night:#FBF5EC;--red:#F2462C;--cream:#1A1726;--lav:#7C66E8}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--night);color:var(--cream);font-family:"DM Sans",sans-serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
 body{display:flex;flex-direction:column;height:100dvh;background:radial-gradient(ellipse at 50% 40%,#28233e,#151322 72%)}
 button{font:inherit;color:inherit;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;touch-action:manipulation}
@@ -20,7 +20,7 @@ header{position:relative;text-align:center;padding:calc(18px + env(safe-area-ins
 .brand{font-size:10px;font-weight:800;letter-spacing:2.6px;color:var(--lav);display:flex;align-items:center;justify-content:center;gap:7px;text-transform:uppercase}
 h1,h2{font-family:"Archivo Black",sans-serif;font-weight:900;margin:0;letter-spacing:-1.2px}
 h1{font-size:clamp(23px,6.65vw,32px);line-height:1.15;margin-top:8px}
-#close{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;width:36px;height:36px;border-radius:50%;background:#ffffff0b;border:1px solid #ffffff20;color:#fff0c9cc;transition:transform .18s}
+#close{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;width:36px;height:36px;border-radius:50%;background:#1a17260b;border:1px solid #1a172620;color:#1a1726cc;transition:transform .18s}
 #close[hidden]{display:none}
 main{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;cursor:grab}
 main:active{cursor:grabbing}
@@ -39,7 +39,7 @@ footer{flex:none;padding:0 16px calc(17px + env(safe-area-inset-bottom));positio
 #dots button:before{content:"";height:6px;width:6px;background:#b5a2ff42;border-radius:9px;transition:all .3s}
 #dots button.on{width:31px}
 #dots button.on:before{width:23px;background:var(--lav);box-shadow:0 0 12px #b5a2ff88}
-.card{position:relative;border-radius:27px;padding:19px;background:linear-gradient(135deg,#ffffff12,#b5a2ff08 65%,#ff573d09),#211e32d9;border:1px solid #d5c9ff26;box-shadow:inset 0 1px 0 #ffffff0f,0 12px 35px #08061344;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);overflow:hidden}
+.card{position:relative;border-radius:27px;padding:19px;background:linear-gradient(135deg,#1a172612,#b5a2ff08 65%,#ff573d09),#211e32d9;border:1px solid #d5c9ff26;box-shadow:inset 0 1px 0 #1a17260f,0 12px 35px #08061344;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);overflow:hidden}
 .card:before{content:"";position:absolute;top:0;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,#e4d9ff70,transparent)}
 .info{display:flex;justify-content:space-between;align-items:center;min-height:57px;gap:8px}
 h2{font-size:clamp(20px,5.9vw,27px);line-height:1.12;letter-spacing:-.8px}
@@ -53,7 +53,18 @@ h2{font-size:clamp(20px,5.9vw,27px);line-height:1.12;letter-spacing:-.8px}
 @keyframes appear{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
 @media(max-height:710px){header{padding-top:calc(10px + env(safe-area-inset-top))}h1{margin-top:4px;font-size:23px}.card{padding:14px 16px;border-radius:23px}.nav{height:36px;margin-bottom:5px}.info{min-height:48px}#add{min-height:48px;margin-top:10px}footer{padding-bottom:calc(10px + env(safe-area-inset-bottom))}#hint{font-size:10px}}
 </style>
-</head>
+<style id="light">
+body{background:radial-gradient(ellipse at 50% 40%,#fff,#FBF5EC 72%)}
+#close{background:#fff;border:0;color:#1a1726;box-shadow:0 2px 10px rgba(40,20,10,.1)}
+#shade{background:linear-gradient(180deg,#FBF5EC 0%,transparent 10%,transparent 86%,#FBF5EC 100%)}
+#hint{color:rgba(26,23,38,.55)}
+.arrow{background:#fff;border:0;box-shadow:0 2px 8px rgba(40,20,10,.08)}
+#dots button:before{background:rgba(26,23,38,.15)}#dots button.on:before{background:var(--red);box-shadow:none}
+.card{background:#fff;border:0;box-shadow:0 1px 2px rgba(40,20,10,.05),0 8px 26px rgba(40,20,10,.1);backdrop-filter:none;-webkit-backdrop-filter:none}.card:before{display:none}
+#meta{color:rgba(26,23,38,.6)}
+.cold{background:#efeafd;border:0}
+#add{color:#fff;box-shadow:0 8px 20px rgba(242,70,44,.28)}
+</style></head>
 <body>
 <header>
 <div class="brand">
@@ -113,7 +124,7 @@ const mod=(v,n=N)=>((v%n)+n)%n;
 const smooth=t=>t*t*(3-2*t);
 const renderer=new THREE.WebGLRenderer({canvas:$('view'),antialias:true,alpha:false,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
-renderer.setClearColor(0x151322);
+renderer.setClearColor(0xF4EFE7);
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=1.12;
@@ -162,13 +173,13 @@ function environment(){
  scene.environment=t;scene.environmentIntensity=.85
 }
 environment();
-scene.add(new THREE.HemisphereLight(0xfffaff,0x8977b2,1.15));
+scene.add(new THREE.HemisphereLight(0xffffff,0xd9cfc2,1.25));
 function light(color,intensity,x,y,z){
  const l=new THREE.DirectionalLight(color,intensity);
  l.position.set(x,y,z);scene.add(l);return l
 }
 light(0xfff7f0,1.65,-3,5,5);
-light(0xb5a2ff,1.1,4,2,-3);
+light(0xffffff,.9,4,2,-3);
 light(0xff725e,.55,-4,.4,-2);
 function brushed(){
  const c=canvas(512,512),a=c.getContext('2d');
@@ -328,7 +339,7 @@ function box(x,y,z,w,h,d,m){
 }
 function glowMap(){
  const c=canvas(128,128),a=c.getContext('2d'),g=a.createRadialGradient(64,64,0,64,64,64);
- g.addColorStop(0,'#fff');g.addColorStop(.3,'#ffffff90');g.addColorStop(1,'#ffffff00');
+ g.addColorStop(0,'#fff');g.addColorStop(.3,'#ffffff90');g.addColorStop(1,'#1a172600');
  a.fillStyle=g;a.fillRect(0,0,128,128);return texture(c)
 }
 const soft=glowMap();
@@ -336,18 +347,18 @@ function halo(x,y,z,w,h,color,opacity){
  const m=basic({map:soft,color,transparent:true,opacity,depthWrite:false,blending:THREE.AdditiveBlending});
  const o=mesh(scene,planeGeo,m,x,y,z);o.scale.set(w,h,1);return o
 }
-const back=physical({color:0x28243c,metalness:.4,roughness:.48});
-const frame=physical({color:0x56516f,metalness:.84,roughness:.25});
+const back=physical({color:0xf1ece4,metalness:.05,roughness:.7});
+const frame=physical({color:0xdcd6cd,metalness:.3,roughness:.4});
 const glassMat=physical({color:0xb8c9ff,transparent:true,opacity:.2,metalness:.16,roughness:.12,clearcoat:1,depthWrite:false});
-const neon=basic({color:0xd9ceff,toneMapped:false});
-const red=basic({color:0xff725c,toneMapped:false});
+const neon=basic({color:0xffffff,toneMapped:false});
+const red=basic({color:0xF2462C,toneMapped:false});
 box(0,0,-3.3,18,12,.15,back);
-halo(0,.1,-3.18,7,7,0x9275ff,.42);
-halo(1.7,-1.7,-3.1,4,4,0xff573d,.36);
+halo(0,.1,-3.18,7,7,0xffffff,.5);
+halo(1.7,-1.7,-3.1,4,4,0xF2462C,.12);
 for(let s of [-1,1]){
  box(s*2.35,0,-2.62,.17,8,1.25,frame);
  box(s*2.21,0,-2.08,.044,7,.035,neon);
- halo(s*2.21,0,-2.04,1.18,9,0xb5a2ff,.68);
+ halo(s*2.21,0,-2.04,1.18,9,0xffffff,.5);
  for(let j=0;j<13;j++)
   box(s*1.77,2.8-j*.45,-3.19,.25,.022,.04,frame)
 }
@@ -357,14 +368,14 @@ for(let y of [-1.66,2.08]){
  box(0,y-.065,1.23,9,.065,.065,frame);
  box(0,y-.025,1.265,9,.017,.02,neon);
  box(0,y-.1,-3.04,9,.04,.05,y<0?red:neon);
- halo(0,y-.09,-2.96,9,.72,y<0?0xff573d:0xb5a2ff,.7);
- halo(0,y-.035,1.28,8,.21,0xb5a2ff,.22)
+ halo(0,y-.09,-2.96,9,.72,y<0?0xF2462C:0xffffff,.35);
+ halo(0,y-.035,1.28,8,.21,0xffffff,.2)
 }
 box(0,2.36,-1.65,4.6,.09,.16,neon);
-halo(0,2.31,-1.55,7,1.3,0xb5a2ff,.65);
+halo(0,2.31,-1.55,7,1.3,0xffffff,.5);
 const cars=[],dots=[];
 let pos=Math.max(0,drinks.findIndex(d=>d.id===params.get('id'))),target=pos,index=-1,drag=null,last=0,toast,loaded=0;
-const shadowMat=basic({map:soft,color:0x080612,transparent:true,opacity:.85,depthWrite:false});
+const shadowMat=basic({map:soft,color:0x5a3a20,transparent:true,opacity:.85,depthWrite:false});
 function build(d,i,data){
  const c=makeCan(d,i,data);
  c.shadow=mesh(scene,planeGeo,shadowMat);

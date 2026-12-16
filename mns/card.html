@@ -10,7 +10,7 @@
 </script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--bg:#151322;--red:#FF573D;--cream:#FFF0C9;--lav:#B5A2FF}
+:root{--bg:#FBF5EC;--red:#F2462C;--cream:#1A1726;--lav:#7C66E8}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--cream);font-family:"DM Sans",system-ui,sans-serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
 main{position:relative;height:100%;height:100dvh;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top) + 35px) 0 calc(env(safe-area-inset-bottom) + 22px);background:radial-gradient(ellipse at 50% 40%,#352950,#201a34 42%,#151322 76%);overflow:hidden}
 header,footer,#guide{position:relative;text-align:center;animation:enter .7s both}
@@ -31,17 +31,17 @@ header b{color:var(--cream)}
 #hint{border:0;background:none;color:#b8afcf;font:600 12px "DM Sans",system-ui,sans-serif;cursor:pointer}
 #hint span{color:var(--lav);font-size:19px;vertical-align:middle;margin-right:6px}
 footer{width:min(100%,500px);padding:24px 23px 0;text-align:left;animation-delay:.55s}
-.panel{padding:18px 19px;border:1px solid #ffffff15;background:linear-gradient(125deg,#ffffff0b,#ffffff03);border-radius:23px}
+.panel{padding:18px 19px;border:1px solid #1a172615;background:linear-gradient(125deg,#1a17260b,#1a172603);border-radius:23px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .label{font-size:10px;letter-spacing:1.55px;font-weight:850;color:var(--lav)}
 #reward{font-size:18px;font-weight:850;letter-spacing:-.5px;margin-top:6px}
-#remaining{font-size:12px;background:#fff0c912;padding:9px 11px;border-radius:12px;font-weight:750;white-space:nowrap}
-hr{border:0;height:1px;background:#ffffff13;margin:17px 0}
+#remaining{font-size:12px;background:#1a172612;padding:9px 11px;border-radius:12px;font-weight:750;white-space:nowrap}
+hr{border:0;height:1px;background:#1a172613;margin:17px 0}
 #vipName{font-size:14px;font-weight:800}
 #vipName:before{content:"♛";color:#ffcf77;font-size:19px;margin-right:7px}
 #count{font-size:12px;font-weight:800;color:var(--lav)}
 #segments{display:flex;gap:5px;margin:12px 0 9px}
-#segments i{height:6px;flex:1;border-radius:8px;background:#ffffff13}
+#segments i{height:6px;flex:1;border-radius:8px;background:#1a172613}
 #segments i.on{background:linear-gradient(90deg,#8970df,#c0afff);box-shadow:0 0 8px #b5a2ff30}
 #segments.vip i.on{background:linear-gradient(90deg,#ecaa51,#ffe2a1)}
 #vipText{font-size:12px;color:#b4aacb}
@@ -56,7 +56,17 @@ hr{border:0;height:1px;background:#ffffff13;margin:17px 0}
 @media(max-height:610px){.brand,#since{display:none}h1{font-size:25px}header p{font-size:12px}.panel{padding:11px 15px}#segments{margin:7px 0}hr{margin:8px 0}footer{padding-top:8px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-</head>
+<style id="light">
+main{background:radial-gradient(ellipse at 50% 38%,#fff,#FBF5EC 70%)}
+header p,#hint,#vipText{color:rgba(26,23,38,.58)}#since{color:rgba(26,23,38,.4)}
+#stage:before{background:rgba(124,102,232,.18)}
+#stage:after{background:rgba(60,30,10,.28)}
+#dots i{background:rgba(26,23,38,.15)}
+.panel{background:#fff;border:0;box-shadow:0 1px 2px rgba(40,20,10,.05),0 6px 20px rgba(40,20,10,.08)}
+#remaining{background:#f3eefc;color:#5b48c9}
+#segments i.on{background:linear-gradient(90deg,#7C66E8,#a796f5);box-shadow:none}
+#toast{background:#fff;color:#1a1726;border:0;box-shadow:0 10px 30px rgba(40,20,10,.18)}
+</style></head>
 <body>
 <main>
 <canvas id="stars"></canvas>
@@ -191,10 +201,10 @@ g.beginPath();g.ellipse(812,168,190+i*16,118+i*13,-.65,0,TAU);g.stroke();
 g.restore();
 for(let i=0;i<100;i++)oval(g,Math.random()*960,Math.random()*600,1,1,"#ffffff40");
 rr(g,8,8,944,584,40,null,"#ffffff45",2);
-rr(g,15,15,930,570,35,null,"#ffffff12");
+rr(g,15,15,930,570,35,null,"#1a172612");
 moon(g,63,62,23,C);txt(g,"MID NIGHT SNACK",102,63,27,C,900);
 if(!back){
-rr(g,733,35,180,54,27,vip?"#ffdb8d26":"#ffffff12",vip?"#ffde8a80":"#d6c6ff55",1.5);
+rr(g,733,35,180,54,27,vip?"#ffdb8d26":"#1a172612",vip?"#ffde8a80":"#d6c6ff55",1.5);
 txt(g,vip?"★ VIP":"MEMBRE",823,62,22,vip?"#ffe09c":L,850,158,"center");
 txt(g,name,51,162,52,C,900,520);
 txt(g,"MON SOLDE",54,224,21,L,800);
@@ -208,7 +218,7 @@ star(g,588,159,13,C);star(g,889,348,13,L);star(g,851,128,9,C);
 bunny(g,728,298);
 txt(g,next?next[1]:"Tous les paliers atteints",53,470,27,C,800,575);
 txt(g,`${num(pts)} / ${goal}`,907,470,25,L,800,260,"right");
-rr(g,53,508,854,21,11,"#09062180","#ffffff18");
+rr(g,53,508,854,21,11,"#09062180","#1a172618");
 let bar=g.createLinearGradient(53,0,907,0);
 bar.addColorStop(0,"#8d70ee");bar.addColorStop(.6,"#c4adff");bar.addColorStop(1,"#ffe1a1");
 let p=clamp(pts/goal);
@@ -223,7 +233,7 @@ txt(g,vip?"CLUB VIP":"ALBI • 81",907,557,20,"#c7bbdf",800,270,"right");
 txt(g,"MES RÉCOMPENSES",907,63,23,L,850,370,"right");
 rewards.forEach(([v,title,desc],i)=>{
 let y=111+i*107,ok=pts>=v,active=next&&v===next[0];
-rr(g,46,y,868,94,23,ok?"#b5a2ff22":"#14102760",active?"#b5a2ff88":ok?"#e1d7ff32":"#ffffff12",2);
+rr(g,46,y,868,94,23,ok?"#b5a2ff22":"#14102760",active?"#b5a2ff88":ok?"#e1d7ff32":"#1a172612",2);
 moon(g,89,y+46,21,ok?"#ffda83":L);
 txt(g,v,124,y+46,34,ok?C:L,900,96);
 txt(g,title,245,y+33,28,C,850,565);
