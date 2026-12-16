@@ -29,7 +29,7 @@ img{user-select:none;-webkit-user-drag:none}
 main{padding:0 var(--pad) calc(76px + var(--safe))}
 .hero{position:relative;margin:0 calc(-1 * var(--pad));border-radius:0 0 17px 17px;overflow:hidden}
 .hero img{display:block;width:100%}
-.hero h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.hero img{aspect-ratio:5/2;object-fit:cover;height:auto}.hero:after{content:'';position:absolute;inset:40% 0 0;background:linear-gradient(#0000,#000a)}.cap{position:absolute;left:var(--pad);right:var(--pad);bottom:14px;z-index:1;color:#fff}.cap h1{font-size:26px;font-weight:780;letter-spacing:-.04em;text-shadow:0 1px 12px #0006}.cap span{display:inline-block;margin-top:6px;padding:4px 10px;border-radius:20px;background:#ffffff26;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:13.5px;font-weight:600}
 #days{margin:14px 0 4px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #days button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px 13px;border-radius:16px;background:#f4f4f5;text-align:left;transition:background .25s cubic-bezier(.2,.8,.25,1),color .25s,transform .2s cubic-bezier(.2,.8,.25,1),box-shadow .25s}
 #days button small{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#7a7a80;transition:color .25s}
@@ -71,7 +71,7 @@ section{border-bottom:1px solid var(--line);padding-bottom:3px}
 </style></head><body>
 
 <main>
-<div class="hero"><img src="img/i01.webp" alt=""><h1>Menu des réveillons · 39 € / menu · à emporter</h1></div>
+<div class="hero"><img src="img/hero.webp" alt="" width="1600" height="640"><div class="cap"><h1>Menu des réveillons</h1><span>39 € / menu · à emporter</span></div></div>
 <div id="days" role="group" aria-label="Jour du réveillon"><button data-day="24" aria-pressed="true"><small>Jeudi</small><b>24<i>déc.</i></b><span>Réveillon de Noël</span></button><button data-day="31" aria-pressed="false"><small>Jeudi</small><b>31<i>déc.</i></b><span>Saint-Sylvestre</span></button></div>
 <div class="line">Nombre de menus<div id="amount"></div></div>
 <div id="groups"></div>
@@ -103,9 +103,9 @@ window.addEventListener('message',e=>{
 });
 
 const groups=[
- ['Antipasto',['fg','Foie gras maison','Chutney de figues, pain brioché','img/i02.webp'],['sj','Tartare de Saint-Jacques','Agrumes, huile d’olive vierge','img/i03.webp']],
- ['Secondo',['rv','Ris de veau','Sauce aux morilles, polenta crémeuse','img/i04.webp'],['lb','Loup de mer','Risotto au citron, beurre blanc','img/i05.webp']],
- ['Dolce',['tm','Tiramisù aux marrons','Mascarpone, crème de marrons','img/i06.webp'],['sf','Semifreddo','Pistache et coulis de fruits rouges','img/i07.webp']]
+ ['Antipasto',['fg','Foie gras maison','Chutney de figues, pain brioché','img/foie-gras.webp'],['sj','Tartare de Saint-Jacques','Agrumes, huile d’olive vierge','img/tartare-saint-jacques.webp']],
+ ['Secondo',['rv','Ris de veau','Sauce aux morilles, polenta crémeuse','img/ris-de-veau.webp'],['lb','Loup de mer','Risotto au citron, beurre blanc','img/loup-de-mer.webp']],
+ ['Dolce',['tm','Tiramisù aux marrons','Mascarpone, crème de marrons','img/tiramisu-marrons.webp'],['sf','Semifreddo','Pistache et coulis de fruits rouges','img/semifreddo-pistache.webp']]
 ];
 const ch={fg:1,sj:1,rv:1,lb:1,tm:1,sf:1};
 let menus=2,date='24',slot='17:00';
