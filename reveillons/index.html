@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0e0e0e">
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#ffffff">
 <title>Menu des réveillons · Pasta E Amore</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{color-scheme:light;--top:0px;--safe:env(safe-area-inset-bottom,0px);--muted:#626267;--line:#d5d5d7;--red:#cf2018;--pad:clamp(12px,3.8vw,20px);--bg:#fff;--limit:540px;font:16px -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;color:#101012;background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%;scrollbar-width:none}
 ::-webkit-scrollbar{display:none}
 body{margin:0 auto;max-width:var(--limit);padding-top:var(--top);letter-spacing:-.02em}
-body:before{content:'';position:fixed;inset:0 0 auto;height:var(--top);background:#0e0e0e;z-index:6;pointer-events:none}
+body:before{content:'';position:fixed;inset:0 0 auto;height:var(--top);background:var(--bg);z-index:6;pointer-events:none}
 header{height:41px;background:#0e0e0e;display:grid;place-items:center}
 header img{width:142px;display:block}
 h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.035em;line-height:1.12}
@@ -30,11 +30,18 @@ main{padding:0 var(--pad) calc(76px + var(--safe))}
 .hero{position:relative;margin:0 calc(-1 * var(--pad));border-radius:0 0 17px 17px;overflow:hidden}
 .hero img{display:block;width:100%}
 .hero h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-#days{margin:12px 0 3px;padding:2px;display:flex;background:#ededee;border-radius:9px;position:relative}
-#days:before{content:'';position:absolute;inset:2px auto 2px 2px;width:calc(50% - 2px);border-radius:7px;box-shadow:0 1px 3px #0002,0 0 0 1px #0000000c;background:white;transition:transform .23s cubic-bezier(.2,.8,.25,1)}
-#days.second:before{transform:translateX(100%)}
-#days button{position:relative;flex:1;font-size:clamp(11px,3.28vw,15px);height:28px;letter-spacing:-.025em;white-space:nowrap}
-#days button[aria-pressed=true]{font-weight:650}
+#days{margin:14px 0 4px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#days button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px 13px;border-radius:16px;background:#f4f4f5;text-align:left;transition:background .25s cubic-bezier(.2,.8,.25,1),color .25s,transform .2s cubic-bezier(.2,.8,.25,1),box-shadow .25s}
+#days button small{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#7a7a80;transition:color .25s}
+#days button b{display:flex;align-items:baseline;gap:5px;font-size:30px;font-weight:760;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+#days button b i{font-style:normal;font-size:15px;font-weight:600;letter-spacing:-.02em}
+#days button span{font-size:14px;font-weight:550;color:#3a3a3f;transition:color .25s}
+#days button:after{content:'';position:absolute;top:12px;right:12px;width:20px;height:20px;border-radius:50%;border:1.6px solid #c9c9ce;transition:all .25s cubic-bezier(.2,.8,.25,1)}
+#days button[aria-pressed=true]{background:#0b0b0c;color:#fff;box-shadow:0 8px 20px -10px #0009}
+#days button[aria-pressed=true] small{color:#ffffff99}
+#days button[aria-pressed=true] span{color:#ffffffd9}
+#days button[aria-pressed=true]:after{border-color:var(--red);background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.3l3 3 6-6.4' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+#days button:active{transform:scale(.97);opacity:1}
 .line,.head,.dish{display:flex;align-items:center;justify-content:space-between}
 .line{min-height:43px;border-bottom:1px solid var(--line);font-size:16px;font-weight:700}
 .step{border-radius:7px;background:#f0f0f2;border:1px solid #d5d5d7;width:88px;height:29px;font-size:14px;font-weight:500;letter-spacing:0}
@@ -62,11 +69,10 @@ section{border-bottom:1px solid var(--line);padding-bottom:3px}
 .cta{background:var(--red)}.cta:disabled{background:#e2e2e5;color:#717178}
 @media(max-width:365px){.dish{gap:6px}.dish img{width:35px;height:35px}.copy p{font-size:11.5px}.step{width:82px}.step button{width:29px}#slots{gap:3px}}
 </style></head><body>
-<header><img alt="Pasta E Amore" src="img/i00.webp"></header>
 
 <main>
 <div class="hero"><img src="img/i01.webp" alt=""><h1>Menu des réveillons · 39 € / menu · à emporter</h1></div>
-<div id="days" role="group" aria-label="Jour du réveillon"><button data-day="24" aria-pressed="true">Jeu. 24 déc. · Noël</button><button data-day="31" aria-pressed="false">Jeu. 31 déc. · Saint-Sylvestre</button></div>
+<div id="days" role="group" aria-label="Jour du réveillon"><button data-day="24" aria-pressed="true"><small>Jeudi</small><b>24<i>déc.</i></b><span>Réveillon de Noël</span></button><button data-day="31" aria-pressed="false"><small>Jeudi</small><b>31<i>déc.</i></b><span>Saint-Sylvestre</span></button></div>
 <div class="line">Nombre de menus<div id="amount"></div></div>
 <div id="groups"></div>
 <h2 class="withdraw">Heure de retrait</h2><div id="slots" role="group" aria-label="Heure de retrait"></div>
@@ -153,7 +159,7 @@ function sync(){
  $('#reserve').textContent='Réserver · '+menus+(menus===1?' menu':' menus')+' · '+(menus*39)+' €';
 }
 document.querySelectorAll('[data-day]').forEach(button=>button.onclick=()=>{
- date=button.dataset.day;$('#days').classList.toggle('second',date==='31');
+ date=button.dataset.day;pop(button);
  for(const b of $('#days').children)b.setAttribute('aria-pressed',String(b===button));
 });
 for(const time of ['16:00','16:30','17:00','17:30','18:00','18:30']){
