@@ -44,8 +44,8 @@ nav.bar button.on{color:var(--ink)}nav.bar button.on svg{transform:translateY(-1
 nav.bar button.on:before{content:"";position:absolute;top:7px;width:4px;height:4px;border-radius:50%;background:var(--pop);transform:translateX(17px)}
 nav.bar .dot{position:absolute;top:8px;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 5px;border-radius:9px;background:var(--pop);color:#fff;font-size:10.5px;font-weight:600;display:grid;place-items:center}
 /* buttons */
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:56px;border-radius:16px;background:var(--ink);color:var(--paper);font-weight:500;font-size:16.5px;letter-spacing:.01em;transition:transform 160ms var(--out),opacity 200ms}
-.btn:active{transform:scale(.97)}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.em{background:var(--em);color:#fff}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:56px;border-radius:16px;background:var(--em);color:#fff;font-weight:500;font-size:16.5px;letter-spacing:.01em;transition:transform 160ms var(--out),opacity 200ms}
+.btn:active{transform:scale(.97)}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.em{background:var(--em);color:#fff}.btn.ink{background:var(--ink);color:var(--paper)}
 .btn[disabled]{opacity:.3;pointer-events:none}
 .pr{transition:transform 160ms var(--out)}.pr:active{transform:scale(.97)}
 /* HOME */
@@ -158,12 +158,12 @@ nav.bar .dot{position:absolute;top:8px;left:calc(50% + 6px);min-width:17px;heigh
 /* my table */
 .mt{padding:0 20px 30px}
 .tk{margin-top:8px;border-radius:24px;background:var(--card);border:1px solid var(--line);overflow:hidden}
-.tk .top{padding:22px 20px 18px;display:flex;gap:16px;align-items:center}
+.tk .top{padding:22px 20px 18px;display:flex;gap:16px;align-items:center;background:var(--em);color:#fff}.tk .top span{color:rgba(255,255,255,.8)!important}.tk .top .bigd{background:var(--paper);color:var(--ink)}
 .tk .bigd{flex:none;width:74px;height:74px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;text-align:center;line-height:.9}
 .tk .bigd b{font-family:"Instrument Serif",serif;font-weight:400;font-size:34px;display:block}.tk .bigd small{font-size:10px;letter-spacing:.18em;text-transform:uppercase}
 .tk .bigd.m{border-radius:37px 37px 8px 8px}.tk .bigd.s{border-radius:8px 8px 37px 37px}
 .tk h2{font-size:28px;line-height:1.05}.tk .top span{color:var(--mute);font-size:14.5px}
-.tk .cut{height:1px;margin:0 20px;background-image:linear-gradient(90deg,var(--line) 50%,transparent 50%);background-size:10px 1px}
+.tk .cut{height:0;margin:0 20px;background-image:linear-gradient(90deg,var(--line) 50%,transparent 50%);background-size:10px 1px}
 .tl{padding:18px 20px 20px;display:grid;gap:0}
 .tl .st{display:flex;gap:14px;position:relative;padding-bottom:18px}
 .tl .st:last-child{padding-bottom:0}
@@ -199,6 +199,23 @@ nav.bar .dot{position:absolute;top:8px;left:calc(50% + 6px);min-width:17px;heigh
 .mi .vg{display:inline-block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--em);border:1px solid currentColor;border-radius:99px;padding:1px 7px;margin-top:6px}
 .mi.so{opacity:.42}.mi.so b{text-decoration:line-through}
 .mi .sot{display:inline-block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--pop);border-radius:99px;padding:2px 8px;margin-top:6px}
+/* fête */
+.fx{padding:0 20px 30px}
+.ftabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 16px}
+.ftabs button{padding:12px 6px 10px;border-radius:16px;border:1px solid var(--line);background:var(--card);display:grid;justify-items:center;gap:6px;transition:border-color 180ms,background 180ms}
+.ftabs button small{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.ftabs button span:last-child{font-size:13px;font-weight:500}
+.ftabs button.on{border:1.5px solid var(--em);background:var(--em2)}
+.fph{height:210px;border-radius:20px;background:#d9cfb2 center/cover;animation:settle 1.2s var(--out) both}
+.fhd{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.fhd .cap{color:var(--mute);font-size:11px}
+.pill{font-size:12px;padding:4px 10px;border-radius:99px;background:var(--em2);color:var(--em);font-weight:500}.pill.full{background:var(--pop2);color:var(--pop)}
+.fx h2{font-size:34px;line-height:1.02;margin-top:6px}
+.fx .lead{color:var(--mute);margin-top:8px}
+.wl{margin-top:18px;padding:16px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.wl b{display:flex;gap:8px;align-items:center;font-weight:500}.wl p{font-size:14px;color:var(--mute);margin-top:6px}
+.wl.on{border-color:var(--em);background:var(--em2)}
+.back{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:var(--card)}
 /* PRO */
 .pv{padding:0 16px 30px}
 .svc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 0}
@@ -269,6 +286,7 @@ nav.bar .dot{position:absolute;top:8px;left:calc(50% + 6px);min-width:17px;heigh
  <section class="v" id="v-book"></section>
  <section class="v" id="v-menu"></section>
  <section class="v" id="v-table"></section>
+ <section class="v" id="v-fete"></section>
  <nav class="bar" id="cnav">
   <button data-go="home" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg>Accueil</button>
   <button data-go="book"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="3.2" fill="currentColor"/><path d="M12.8 11.2a3.2 3.2 0 0 1 6.4 0z" fill="currentColor"/><path d="M4.8 16a3.2 3.2 0 0 0 6.4 0z" fill="currentColor"/><path d="M13.5 19.5l5-3" stroke-linecap="round"/></svg>Réserver</button>
@@ -387,8 +405,9 @@ V.home=()=>{const o=nowState(),r=myResa();const evs=Object.keys(SPECIAL).filter(
  <div class="hero"><img src="img/salle.jpg" alt="La salle d'Amapola"><span class="cap"><i class="${o[0]?"":"off"}"></i>${o[1]}${o[2]?" · "+o[2]:""}</span>
  <div class="txt"><h2 class="S">Au bout du Pont Vieux,<br><i>une table vous attend.</i></h2><p>Petites assiettes à partager, vins nature.</p></div></div>
  ${r&&r.st!=="cx"&&r.st!=="no"&&pd(r.d)>=today()?`<button class="live pr" data-go="table"><div><small>Votre table</small><b>${relD(r.d)} · ${hh(r.t)} · ${r.n} pers.</b></div><span style="margin-left:auto;font-size:13px;opacity:.85">${({new:"En attente",ok:"Confirmée",alt:"Nouvel horaire"})[r.st]||""}</span>${IC.arr}</button>`:""}
+ ${(()=>{const w=myWl();if(!w)return"";const fr=R.cap-covers(w.d,w.sv)>=w.n;return fr?`<button class="live pr" style="background:var(--pop)" data-fete="${w.d}"><div><small>Une table s'est libérée</small><b>${relD(w.d)}, ${SVN[w.sv].toLowerCase()} · ${w.n} pers.</b></div><span class="ar">${IC.arr}</span></button>`:`<button class="live pr" style="background:var(--card);color:var(--ink);border:1px solid var(--line)" data-fete="${w.d}"><div><small style="color:var(--mute)">Alerte désistement active</small><b>${relD(w.d)}, ${SVN[w.sv].toLowerCase()} · ${w.n} pers.</b></div><span class="ar">${IC.arr}</span></button>`})()}
  <div class="cta"><button class="btn pr" data-go="book">Réserver une table</button><a class="call pr" href="tel:0563776304" aria-label="Appeler">${IC.tel}</a></div>
- ${evs.length?`<div class="sec"><div class="hd"><h3 class="S">Décembre chez Amapola</h3></div><div class="rdv">${evs.map(k=>{const d=pd(k),a=SPECIAL[k];return`<button class="rv pr" data-ev="${k}"><div class="mk"><span class="d" style="height:auto"><span class="o ${a.m?"m":"s"}">${d.getDate()}</span></span><small>${["DIM","LUN","MAR","MER","JEU","VEN","SAM"][d.getDay()]}</small></div><div><b>${a.m?(k.endsWith("01-01")?"1er janvier, midi":"24 décembre, midi"):"31 décembre, soir"}</b><span>${a.ev}</span></div><span class="ar">${IC.arr}</span></button>`}).join("")}</div></div>`:""}
+ ${evs.length?`<div class="sec"><div class="hd"><h3 class="S">Les tables de fête</h3></div><div class="rdv">${evs.map(k=>{const d=pd(k),a=SPECIAL[k];return`<button class="rv pr" data-fete="${k}"><div class="mk"><span class="d" style="height:auto"><span class="o ${a.m?"m":"s"}">${d.getDate()}</span></span><small>${["DIM","LUN","MAR","MER","JEU","VEN","SAM"][d.getDay()]}</small></div><div><b>${a.m?(k.endsWith("01-01")?"1er janvier, midi":"24 décembre, midi"):"31 décembre, soir"}</b><span>${a.ev}</span></div><span class="ar">${IC.arr}</span></button>`}).join("")}</div></div>`:""}
  <div class="sec"><div class="hd"><h3 class="S">Dans l'assiette</h3><button data-go="menu">La carte</button></div>
  <div class="strip">${[["plat","La cuisine du moment","Herbes, légumes, fermentations"],["chou","Chou craquelin","Praliné, crème pâtissière au pain · 12 €"],["temaki","À partager","Des petites assiettes pour la table"],["burrata","Du marché","Au fil des saisons"],["pasteque","L'été dernier","La carte change souvent"]].map(x=>`<div class="dish"><div class="ph" style="background-image:url(img/${x[0]}.jpg)"></div><b>${x[1]}</b><small>${x[2]}</small></div>`).join("")}</div></div>
  <div class="quote"><p class="S"><i>« Ma cuisine est un terroir intime, une mémoire multiculturelle. »</i></p><small>Maëva Crotti, cheffe · Guide Michelin 2026</small></div>
@@ -440,6 +459,22 @@ V.table=()=>{const r=myResa();
  ${st!=="no"?`<button class="btn ghost" style="margin-top:8px;color:var(--pop)" data-cancel="1">Annuler ma réservation</button>`:`<button class="btn" style="margin-top:8px" data-go="book">Choisir un autre jour</button>`}
  <p class="fine" style="text-align:center">100 rue Porta, Albi · au bout du Pont Vieux</p></div>`};
 const hhAt=t=>t?new Date(t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}).replace(":","h"):"";
+/* tables de fête */
+let FT={d:null,n:2};
+const FETE={"2026-12-24":{t:"Menu festif et familial",img:"chou",k:"24 déc. · midi"},"2026-12-31":{t:"Menu gastronomique de fête",img:"salle",k:"31 déc. · soir"},"2027-01-01":{t:"Le grand brunch du Nouvel An",img:"plat",k:"1er janv. · midi"}};
+const myWl=()=>R.resa.find(r=>r.cid===U.id&&r.st==="wl"&&pd(r.d)>=today())||null;
+V.fete=()=>{const ks=Object.keys(FETE).filter(k=>pd(k)>=today());if(!FT.d||!ks.includes(FT.d))FT.d=ks[0];const k=FT.d,f=FETE[k],a=SPECIAL[k],sv=a.m?"m":"s",d=pd(k);
+ const free=R.cap-covers(k,sv),full=free<FT.n,w=R.resa.find(r=>r.cid===U.id&&r.st==="wl"&&r.d===k);
+ return`<div class="tb"><button class="back" data-go="home" aria-label="Retour">${IC.l}</button><h1 class="S" style="font-size:24px">Les tables de fête</h1><span style="width:40px"></span></div><div class="fx">
+ <div class="ftabs">${ks.map(x=>{const y=pd(x),b=SPECIAL[x];return`<button data-ft="${x}" class="${x===k?"on":""}"><small>${["dim.","lun.","mar.","mer.","jeu.","ven.","sam."][y.getDay()]} ${y.getDate()===1?"janv.":"déc."}</small><span class="d" style="height:26px"><span class="o ${b.m?"m":"s"}" style="${b.m?"margin-top:0":"margin-top:0"}">${y.getDate()}</span></span><span>${b.m?"Midi":"Soir"}</span></button>`}).join("")}</div>
+ <div class="fph" style="background-image:url(img/${f.img}.jpg)"></div>
+ <div class="fhd"><span class="cap">${f.k}</span><span class="pill ${full?"full":""}">${full?"Complet":free<10?"Dernières places":"Places disponibles"}</span></div>
+ <h2 class="S">${f.t}</h2><p class="lead">${a.ev} La composition du menu sera dévoilée par la cheffe.</p>
+ <div class="step"><div class="sl"><b>Couverts</b></div><div class="stp"><button data-fn="-1" aria-label="Moins">−</button><b class="num">${FT.n}</b><button data-fn="1" aria-label="Plus">+</button></div></div>
+ ${full?`<div class="wl ${w?"on":""}"><b>${w?IC.ok:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg>'} ${w?"Alerte activée":"Une table se libère ?"}</b><p>${w?`Vous serez prévenu dans l'app dès qu'une table pour ${w.n} se libère le ${d.getDate()}${d.getDate()===1?"er":""} au ${SVN[sv].toLowerCase()}. Rien n'est bloqué, il suffira de réserver.`:`Nous vous prévenons si une table pour ${FT.n} se libère. Vous pourrez alors la réserver en un geste.`}</p></div>
+ <div style="margin-top:14px">${w?`<button class="btn ghost" data-wl="off">Retirer mon alerte</button>`:`<button class="btn" data-wl="on">M'avertir d'un désistement</button>`}</div>`
+ :`<div style="margin-top:22px"><button class="btn" data-ev="${k}">Réserver pour ${FT.n} · ${relD(k).toLowerCase()}</button></div>`}
+ <p class="fine" style="text-align:center">Fermé du 25 au 28 décembre · réouverture le mardi 29 au soir</p></div>`};
 /* coordonnées */
 function openForm(){const a=avail(BK.d);
  sheet(`<div class="grab"></div><h2 class="S">Votre table</h2>
@@ -465,16 +500,17 @@ const PV={};let PS={d:null,sv:null,mo:null,day:null};
 function proDefault(){const d=new Date(),x=d.getHours()+d.getMinutes()/60;for(let i=0;i<14;i++){const n=new Date(d);n.setDate(d.getDate()+i);const s=ymd(n),a=avail(s);if(i===0){if(a.m&&x<14)return[s,"m"];if(a.s&&x<22.5)return[s,"s"]}else{if(a.m)return[s,"m"];if(a.s)return[s,"s"]}}return[ymd(d),"s"]}
 const ptop=t=>`<div class="tb"><h1 class="S">${t}</h1><button class="sw" id="sw"><i id="live" class="${DB?"on":""}"></i>Côté client</button></div>`;
 PV.svc=()=>{if(!PS.d){const p=proDefault();PS.d=p[0];PS.sv=p[1]}const a=avail(PS.d);
- const list=R.resa.filter(r=>r.d===PS.d&&r.sv===PS.sv&&r.st!=="cx").sort((x,y)=>(x.st==="new"?-1:0)-(y.st==="new"?-1:0)||x.t.localeCompare(y.t));
+ const wls=R.resa.filter(r=>r.d===PS.d&&r.sv===PS.sv&&r.st==="wl");const list=R.resa.filter(r=>r.d===PS.d&&r.sv===PS.sv&&r.st!=="cx"&&r.st!=="wl").sort((x,y)=>(x.st==="new"?-1:0)-(y.st==="new"?-1:0)||x.t.localeCompare(y.t));
  const cv=covers(PS.d,PS.sv),nw=list.filter(r=>r.st==="new").length;
- const days=[];for(let i=0;i<7;i++){const n=today();n.setDate(n.getDate()+i);const s=ymd(n),b=avail(s);if(b.m||b.s)days.push(s)}
+ const days=[];for(let i=0;i<17;i++){const n=today();n.setDate(n.getDate()+i);const s=ymd(n),b=avail(s);if(b.m||b.s)days.push(s)}
  return`${ptop("Le service")}<div class="pv">
  <div class="ppl" style="margin:0 -16px;padding:2px 16px 4px">${days.map(s=>{const d=pd(s),c=R.resa.filter(r=>r.d===s&&r.st==="new").length;return`<button data-pd="${s}" class="${PS.d===s?"on":""}" style="width:auto;padding:0 14px;border-radius:99px;font-family:Jost;font-size:14px;height:42px;position:relative">${s===ymd(today())?"Aujourd'hui":DOW[d.getDay()].slice(0,3)+". "+d.getDate()}${c?` <span style="color:var(--pop)">●</span>`:""}</button>`}).join("")}</div>
  <div class="svc" style="margin-top:10px"><div class="seg" style="grid-column:1/-1"><button data-psv="m" class="${PS.sv==="m"?"on":""}" ${a.m?"":"disabled"}><b>Midi</b><small>${covers(PS.d,"m")} couverts</small></button><button data-psv="s" class="${PS.sv==="s"?"on":""}" ${a.s?"":"disabled"}><b>Soir</b><small>${covers(PS.d,"s")} couverts</small></button></div></div>
  <div class="kp"><div class="r"><b class="num">${cv}<small> / ${R.cap}</small></b><span>couverts ${PS.sv==="m"?"ce midi":"ce soir"}<br>${relD(PS.d).toLowerCase()}</span></div><div class="gauge"><i style="transform:scaleX(${Math.min(1,cv/R.cap)})"></i></div><div class="cap2"><span>${list.filter(r=>r.st==="ok").length} tables confirmées</span><span>${nw?nw+" à confirmer":"Tout est à jour"}</span></div></div>
+ ${wls.length?`<div class="note em" style="margin-top:10px">${wls.length} client${wls.length>1?"s":""} en alerte désistement (${wls.reduce((a,r)=>a+r.n,0)} couverts). Si vous libérez une table, ils sont prévenus tout seuls.</div>`:""}
  ${list.length?list.map(r=>`<div class="rs ${r.st==="new"?"new":""}"><div class="r1"><div class="hh"><div><b>${hh(r.t)}</b></div></div><div class="who"><b>${esc(r.name)}</b><span>${r.tel?esc(r.tel):"Sans téléphone"}${r.demo?" · démo":""}</span></div><div class="pp"><b>${r.n}</b><small>pers.</small></div></div>
   ${r.note?`<div class="nt">« ${esc(r.note)} »</div>`:""}
-  ${r.st==="new"?`<div class="ra"><button class="ok" data-rs="${r.id}:ok">Confirmer</button><button data-ralt="${r.id}">Autre heure</button><button data-rs="${r.id}:no">Complet</button></div>`:`<span class="badge ${r.st}">${({ok:"Confirmée",alt:"Proposé : "+hh(r.alt||""),no:"Refusée"})[r.st]}</span>`}</div>`).join("")
+  ${r.st==="new"?`<div class="ra"><button class="ok" data-rs="${r.id}:ok">Confirmer</button><button data-ralt="${r.id}">Autre heure</button><button data-rs="${r.id}:no">Complet</button></div>`:`<div style="display:flex;justify-content:space-between;align-items:center"><span class="badge ${r.st}">${({ok:"Confirmée",alt:"Proposé : "+hh(r.alt||""),no:"Refusée"})[r.st]}</span>${r.st==="ok"?`<button style="font-size:13px;color:var(--mute);text-decoration:underline;margin-top:10px" data-rs="${r.id}:cx">Libérer la table</button>`:""}</div>`}</div>`).join("")
  :`<div class="empty" style="padding-top:30px"><div class="o"></div><h2 class="S" style="font-size:26px">Aucune table pour l'instant</h2><p>Les réservations arrivent ici en direct, sans un coup de fil.</p></div>`}
  <div class="h4">Réglage</div><div class="sorow"><b>Couverts par service<small>La jauge passe en « complet » côté client</small></b><div class="stp"><button data-cap="-2">−</button><b class="num">${R.cap}</b><button data-cap="2">+</button></div></div>
  <button class="btn ghost" style="margin-top:22px" data-reset="1">Remettre la démo à zéro</button></div>`};
@@ -494,17 +530,23 @@ function mode(m){U.mode=m;saveU();$("#client").classList.toggle("off",m!=="c");$
 function badges(){const r=myResa();const td=$("#tdot");if(r&&(r.st==="ok"||r.st==="alt")&&U.seen!==r.id+r.st&&U.tab!=="table"){td.hidden=false;td.textContent="1"}else td.hidden=true;if(r&&U.tab==="table"){U.seen=r.id+r.st;saveU()}
  const n=R.resa.filter(x=>x.st==="new"&&pd(x.d)>=today()).length;const pdot=$("#pdot");pdot.hidden=!n;pdot.textContent=n}
 function bindMenu(){const el=$("#v-menu"),hs=[...el.querySelectorAll(".ms")];el.onscroll=()=>{if(bindMenu.lock)return;let c=hs[0];hs.forEach(h=>{if(h.offsetTop-140<el.scrollTop)c=h});$$("#mtabs button").forEach(b=>b.classList.toggle("on",b.dataset.sec===c.id.slice(3)))}}
+let wasFree=null;subs.push(()=>{const w=myWl();const fr=w?R.cap-covers(w.d,w.sv)>=w.n:null;if(U.mode==="c"&&w&&fr&&wasFree===false){toast("Une table s'est libérée",relD(w.d)+", "+SVN[w.sv].toLowerCase()+" · réservez vite");buzz([40,30,80])}wasFree=fr});
 let lastSt=null;subs.push(()=>{const r=myResa();const k=r?r.id+r.st:null;if(U.mode==="c"&&r&&lastSt&&lastSt!==k&&lastSt.startsWith(r.id)){if(r.st==="ok"){toast("Votre table est confirmée","À "+relD(r.d).toLowerCase()+", "+hh(r.t));buzz([40,30,80])}if(r.st==="alt")toast("L'équipe vous propose "+hh(r.alt),"Le créneau demandé est complet");if(r.st==="no")toast("Complet ce service","Choisissez un autre jour")}lastSt=k;
  if(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if($("#sheet").classList.contains("on")&&U.mode==="c")return;render()});
 /* seed démo : quelques tables du prochain service, pour que la cuisine ne soit pas vide */
 function seed(){const p=proDefault();const mk=(name,t,n,st,note)=>put("resa","demo-"+name.toLowerCase().replace(/\W/g,""),{cid:"demo",name,tel:"",d:p[0],sv:p[1],t,n,note:note||"",st,at:Date.now()-36e5,demo:1});
- const T=SLOTS[p[1]];mk("Laure B.",T[1],2,"ok");mk("Famille Roques",T[3],5,"ok","Une chaise haute, merci");mk("Julien",T[5],2,"new","Première fois chez vous !");mk("Sofia & Tom",T[2],4,"ok")}
+ const T=SLOTS[p[1]];mk("Laure B.",T[1],2,"ok");mk("Famille Roques",T[3],5,"ok","Une chaise haute, merci");mk("Julien",T[5],2,"new","Première fois chez vous !");mk("Sofia & Tom",T[2],4,"ok");
+ [["Les Cabrol",6],["Inès P.",4],["Noé R.",4],["Alice B.",2],["Hugo L.",2],["Marion & co",6],["Paul G.",2],["Léa M.",2]].forEach((x,i)=>put("resa","demo-31-"+i,{cid:"demo",name:x[0],tel:"",d:"2026-12-31",sv:"s",t:SLOTS.s[i%6],n:x[1],note:"",st:"ok",at:Date.now()-864e5,demo:1}))}
 /* ---------- clics ---------- */
 document.addEventListener("click",e=>{const t=e.target.closest("button,[data-close]");if(!t)return;const d=t.dataset;
  if(t.id==="sw"){mode(U.mode==="c"?"p":"c");return}
  if(d.close){closeSheet();return}
  if(d.go){if(d.go==="book"&&U.tab!=="book")BK.mo=null;go(d.go);return}if(d.pgo){pgo(d.pgo);return}
- if(d.ev){bkReset(d.ev);go("book");return}
+ if(d.ev){const n=FT.n;bkReset(d.ev);if(U.tab==="fete")BK.n=n;go("book");return}
+ if(d.fete){FT.d=d.fete;go("fete");return}
+ if(d.ft){FT.d=d.ft;render();return}
+ if(d.fn){FT.n=Math.max(1,Math.min(8,FT.n+ +d.fn));render();return}
+ if(d.wl){const k=FT.d,sv=SPECIAL[k].m?"m":"s";if(d.wl==="on"){U.name=U.name||"";put("resa","w"+Date.now().toString(36)+rid(3),{cid:U.id,name:U.name||"Client de l'app",tel:U.tel||"",d:k,sv,t:SLOTS[sv][0],n:FT.n,st:"wl",at:Date.now()});toast("Alerte activée","Vous serez prévenu ici en cas de désistement")}else{const w=R.resa.find(r=>r.cid===U.id&&r.st==="wl"&&r.d===k);if(w)del(w.id)}return}
  if(d.mo){if(U.mode==="c"){BK.mo=new Date(BK.mo.getFullYear(),BK.mo.getMonth()+ +d.mo,1)}else{PS.mo=new Date(PS.mo.getFullYear(),PS.mo.getMonth()+ +d.mo,1)}render();return}
  if(d.day){const a=avail(d.day);BK.d=d.day;BK.sv=a.m&&a.s?(BK.sv&&a[BK.sv]?BK.sv:null):a.m?"m":"s";BK.t=null;buzz(8);render();return}
  if(d.sv){BK.sv=d.sv;BK.t=null;render();return}
@@ -522,7 +564,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,[data-clo
  /* pro */
  if(d.pd){PS.d=d.pd;const a=avail(PS.d);if(!a[PS.sv])PS.sv=a.m?"m":"s";render();return}
  if(d.psv){PS.sv=d.psv;render();return}
- if(d.rs){const[id,st]=d.rs.split(":");put("resa",id,{st,cat:Date.now()});buzz(15);if(st==="ok")toast("Table confirmée","Le client est prévenu dans son app");return}
+ if(d.rs){const[id,st]=d.rs.split(":");put("resa",id,{st,cat:Date.now()});buzz(15);if(st==="ok")toast("Table confirmée","Le client est prévenu dans son app");if(st==="cx")toast("Table libérée","Les clients en alerte sont prévenus");return}
  if(d.ralt){const r=R.resa.find(x=>x.id===d.ralt);const S=SLOTS[r.sv];sheet(`<div class="grab"></div><h2 class="S">Proposer une autre heure</h2><p class="fine">${esc(r.name)} · ${r.n} pers. · demandé à ${hh(r.t)}</p><div class="tms">${S.filter(x=>x!==r.t).map(x=>`<button data-palt="${r.id}:${x}">${hh(x)}</button>`).join("")}</div><div style="height:10px"></div>`);return}
  if(d.palt){const[id,x]=d.palt.split(":"+"");const tm=d.palt.slice(id.length+1);put("resa",id,{st:"alt",alt:tm});closeSheet();toast("Proposition envoyée","Le client répond en un geste");return}
  if(d.cap){R.cap=Math.max(6,Math.min(60,R.cap+ +d.cap));put("state","cal",{ov:R.ov,cap:R.cap});return}
