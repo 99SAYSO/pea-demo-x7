@@ -447,7 +447,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 .fliph{text-align:center;color:var(--mut);font-size:12.5px;margin-top:12px;display:flex;justify-content:center;gap:6px;align-items:center}
 .fliph i{font-style:normal;display:inline-block;animation:spin 2.4s var(--e1) infinite}@keyframes spin{0%,50%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}
 #s-cup{padding:0!important;overflow:hidden!important}#cupF{display:block;border:0;width:100%;height:calc(100% - 84px - var(--sab));background:#fcf3e5}
-#s-home{padding:0!important;overflow:hidden!important}#homeF{display:block;border:0;width:100%;height:calc(100% - 84px - var(--sab));background:#fcf3e5}#track.ifr{overflow:hidden;background:#fcf3e5}#trkF{display:block;border:0;width:100%;height:calc(100% - 74px - var(--sab))}#track .trkbar{position:absolute;left:0;right:0;bottom:0;padding:10px 16px calc(12px + var(--sab));background:#fcf3e5}#track .trkbar .cta{width:100%}#s-menu,#s-rev,#s-fid{padding:0!important;overflow:hidden!important}.gptF{display:block;border:0;width:100%;height:calc(100% - 84px - var(--sab));background:#fcf3e5}</style>
+#s-home{padding:0!important;overflow:hidden!important}#homeF{display:block;border:0;width:100%;height:calc(100% - 84px - var(--sab));background:#fcf3e5}#track.ifr{overflow:hidden;background:#fcf3e5}#trkF{display:block;border:0;width:100%;height:calc(100% - 74px - var(--sab))}#track .trkbar{position:absolute;left:0;right:0;bottom:0;padding:10px 16px calc(12px + var(--sab));background:#fcf3e5}#track .trkbar .cta{width:100%}#s-menu,#s-rev{padding:0!important;overflow:hidden!important}.gptF{display:block;border:0;width:100%;height:calc(100% - 84px - var(--sab));background:#fcf3e5}</style>
 <style id="v2">
 /* ===== v2 : leur monde — briques d'Albi, enseigne noire au logo manuscrit, coulure de sauce, ardoise, cup kraft ===== */
 :root{--bg:#f7f0e4;--ink:#16120f;--red:#c8231d;--red2:#a51b16;--green:#1f7a3e;--kraft:#c79a62;--brick:#b8664a;--slate:#22201d}
@@ -921,9 +921,7 @@ function FIDV(pop){const s=Math.min(S.state.stamps,FID.n);
   <div class="fc back"><div class="q" id="qr"></div><div><b>Votre code</b><small>Montrez-le en caisse : le tampon arrive tout seul sur la carte.</small><br><br><small style="font-weight:700;color:var(--ink)">AMORE-0128</small></div></div></div>
   <div class="fliph"><i>↻</i> Touchez la carte pour afficher votre code</div></div>
  <div class="prog rv"><b>${s>=FID.n?"Votre plat du jour est offert !":"Encore "+(FID.n-s)+" repas"}</b><div class="bar"><i style="width:${s/FID.n*100}%"></i></div><small style="color:var(--mut)">${s>=FID.n?"Montrez votre carte en caisse":"avant "+FID.cadeau}</small></div>
- <div class="rw rv"><div><div class="th" style="background-image:url(${th("tiramisu")})"></div><div><b>Tiramisù offert</b><small>À votre 5e visite</small></div><span class="tag ok">Obtenu</span></div>
-  <div><div class="th" style="background-image:url(${th("ai_saumon")})"></div><div><b>Plat du jour offert</b><small>À votre 10e visite</small></div><span class="tag">${s}/${FID.n}</span></div>
-  <div><div class="th" style="background-image:url(${th("salle")})"></div><div><b>Surprise d'anniversaire</b><small>Le mois de votre anniversaire</small></div><span class="tag">Bientôt</span></div></div>`}
+ <div class="rw rv"><div><div class="th" style="background-image:url(${th("ai_saumon")})"></div><div><b>Plat du jour offert</b><small>À votre 10e repas</small></div><span class="tag">${s}/${FID.n}</span></div></div>`}
 function drawQR(){const el=$("#qr");if(!el||el.firstChild)return;try{const q=qrcode(0,"M");q.addData("AMORE-0128");q.make();el.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true}).replace(/fill="#000000"/g,'fill="#16120f"')}catch(e){}}
 function tilt(){const c=$("#card3");if(!c)return;const set=(x,y)=>{c.style.transform=`rotateY(${x*14+(FLIP?180:0)}deg) rotateX(${-y*12}deg)`;c.style.setProperty("--hx",(x*40)+"%")};
  c.onpointermove=e=>{c._h=1;const r=c.getBoundingClientRect();set((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5)};c.onpointerleave=()=>{c._h=0};
@@ -938,7 +936,7 @@ function render(which){const all=!which;
  if(all||which==="cup"){const el=$("#s-cup"),y=el.scrollTop;cupRender();placeBar()}
  if(all||which==="menu"){gptTab("menu","carte",menuData)}
  if(all||which==="rev"){gptTab("rev","reveillons",null)}
- if(all||which==="fid"){gptTab("fid","fidelite",fidData);render.pop=false}
+ if(all||which==="fid"){$("#s-fid").innerHTML=FIDV(render.pop);render.pop=false;drawQR();tilt();reveal($("#s-fid"))}
  renderPill()}
 function renderPill(){const n=U.cart.reduce((a,l)=>a+l.q,0),t=U.cart.reduce((a,l)=>a+lineTotal(l),0);$("#pc").textContent=n;{const pp=$("#pp");if(+pp.dataset.v!==t)countUp(pp,t,eur,450)}
  $("#pill").classList.toggle("show",n>0&&U.mode==="client"&&U.tab==="home"&&!U.sheet);const mf=$("#menuF");if(mf)menuData(mf)}
@@ -1217,7 +1215,7 @@ addEventListener("message",e=>{const d=e.data;if(!d||typeof d!=="object")return;
  else if(d.type==="pea-rev"&&d.ch&&REV.dates.some(x=>x.id===String(d.date))&&REV.slots.includes(d.slot)){
   const n=Math.max(1,Math.min(20,+d.menus||1));const ch={};REV.courses.forEach(c=>c.d.forEach(x=>{ch[x.id]=Math.max(0,Math.min(n,+d.ch[x.id]||0))}));
   U.rv={date:String(d.date),n,slot:d.slot,ch};saveU();buzz(10);revSheet()}});
-subs.push(()=>{const m=$("#menuF");if(m)menuData(m);const fi=$("#fidF");if(fi)fidData(fi)});
+subs.push(()=>{const m=$("#menuF");if(m)menuData(m);});
 
 /* Cup : page ChatGPT V4 intégrée telle quelle (cup/index.html?embed) */
 function CUPV(){return '<iframe id="cupF" src="cup/?embed" title="Compose ta cup" allow="vibrate"></iframe>'}
