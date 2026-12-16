@@ -42,7 +42,7 @@ nav.bar .dot{position:absolute;top:10px;right:calc(50% - 30px);min-width:18px;he
 .sw i{width:8px;height:8px;border-radius:50%;background:var(--g)}.sw i.on{background:var(--ok)}
 /* HOME poster */
 .poster{background:var(--y);color:var(--k);padding:calc(58px + var(--sat)) 20px 0;position:relative;overflow:hidden}
-.poster .logo{width:56%;display:block;margin:0 0 18px -4px;animation:drop 700ms var(--out) both}
+.poster .logo,#splash img{filter:drop-shadow(0 0 1.5px rgba(0,0,0,.9)) drop-shadow(0 3px 6px rgba(0,0,0,.45))}.poster .logo{width:56%;display:block;margin:0 0 18px -4px;animation:drop 700ms var(--out) both}
 @keyframes drop{from{transform:translateY(-18px) rotate(-4deg);opacity:0}}
 .poster h1{font-size:64px}
 .poster h1 span{display:block;overflow:hidden}.poster h1 span b{display:block;font-weight:inherit;animation:rise 650ms var(--out) both;animation-delay:var(--d)}
