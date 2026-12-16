@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Suivi 3D · Mid Night Snack</title>
+<style>
+html,body{margin:0;height:100%;background:#151322;overflow:hidden;font-family:"DM Sans",system-ui,sans-serif;color:#FFF0C9;user-select:none}
+canvas{display:block;position:fixed;inset:0;touch-action:none}
+.tag{position:fixed;left:12px;bottom:12px;padding:7px 11px;border-radius:12px;font-size:12.5px;font-weight:700;background:rgba(21,19,34,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 0 0 1px rgba(255,255,255,.08)}
+</style></head><body>
+<div class="tag" id="tag">Albi, cette nuit</div>
+<script type="module">
+import * as THREE from './lib/three.module.min.js';
+const Q=new URLSearchParams(location.search);let K=+Q.get("k")||0,ST=Q.get("st")||"road";
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(2,devicePixelRatio));R.setSize(innerWidth,innerHeight);R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.15;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;document.body.prepend(R.domElement);
+const S=new THREE.Scene();S.background=new THREE.Color("#151322");S.fog=new THREE.Fog("#151322",14,30);
+const cam=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,.1,100);
+addEventListener("resize",()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)});
+S.add(new THREE.HemisphereLight("#8d7ed8","#0c0a16",.9));
+const moonL=new THREE.DirectionalLight("#cfc6ff",1.4);moonL.position.set(-6,10,4);moonL.castShadow=true;moonL.shadow.mapSize.set(1024,1024);moonL.shadow.bias=-.002;moonL.shadow.normalBias=.02;Object.assign(moonL.shadow.camera,{left:-9,right:9,top:9,bottom:-9});S.add(moonL);
+/* sol et rivière */
+const brick="#b4523a",brick2="#9c4330",roof="#6e2f25";
+const ground=new THREE.Mesh(new THREE.BoxGeometry(18,.4,14),new THREE.MeshStandardMaterial({color:"#231f33",roughness:1}));ground.position.y=-.2;ground.receiveShadow=true;S.add(ground);
+const riverW=2.2;
+const river=new THREE.Mesh(new THREE.PlaneGeometry(riverW,14.2,1,40),new THREE.MeshStandardMaterial({color:"#2c3f74",roughness:.15,metalness:.4,emissive:"#14204a",emissiveIntensity:.6}));river.rotation.x=-Math.PI/2;river.position.y=.01;S.add(river);
+const banks=new THREE.Mesh(new THREE.BoxGeometry(riverW+.3,.3,14.01),new THREE.MeshStandardMaterial({color:"#151322"}));banks.position.y=-.2;S.add(banks);
+/* reflets de lune sur l'eau */
+const glints=[];for(let i=0;i<40;i++){const g=new THREE.Mesh(new THREE.PlaneGeometry(.18+Math.random()*.25,.03),new THREE.MeshBasicMaterial({color:"#FFF0C9",transparent:true,opacity:.5}));g.rotation.x=-Math.PI/2;g.position.set((Math.random()-.5)*riverW*.8,.02,(Math.random()-.5)*13);S.add(g);glints.push(g)}
+/* le pont aux arches (stylisé) */
+const bridge=new THREE.Group();S.add(bridge);
+{const L=riverW+1.4,arches=5;const sh=new THREE.Shape();sh.moveTo(-L/2,-.25);sh.lineTo(-L/2,.55);sh.lineTo(L/2,.55);sh.lineTo(L/2,-.25);
+ for(let i=arches-1;i>=0;i--){const w=L/arches,cx=-L/2+w*(i+.5),r=w*.36;const h=new THREE.Path();h.moveTo(cx+r,-.25);h.lineTo(cx+r,.05);h.absarc(cx,.05,r,0,Math.PI,false);h.lineTo(cx-r,-.25);sh.holes.push(h)}
+ const g=new THREE.ExtrudeGeometry(sh,{depth:.7,bevelEnabled:false});g.translate(0,0,-.35);
+ const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:brick,roughness:.85}));m.castShadow=true;m.receiveShadow=true;bridge.add(m);
+ const deck=new THREE.Mesh(new THREE.BoxGeometry(L,.08,.8),new THREE.MeshStandardMaterial({color:"#3a2f40"}));deck.position.y=.59;bridge.add(deck);
+ for(let i=0;i<6;i++){const lp=new THREE.Mesh(new THREE.SphereGeometry(.05,10,8),new THREE.MeshBasicMaterial({color:"#ffd9a0"}));lp.position.set(-L/2+.3+i*(L-.6)/5,.75,.38*(i%2?1:-1));bridge.add(lp);const pl=new THREE.PointLight("#ffb36b",.6,1.6);pl.position.copy(lp.position);bridge.add(pl)}}
+bridge.position.set(0,0,0);
+/* la cathédrale de briques (forme simplifiée, maison) */
+const cath=new THREE.Group();cath.position.set(-4.2,0,-3.2);S.add(cath);
+{const mat=new THREE.MeshStandardMaterial({color:brick,roughness:.9}),mat2=new THREE.MeshStandardMaterial({color:brick2,roughness:.9});
+ const nave=new THREE.Mesh(new THREE.BoxGeometry(3.2,1.5,1.1),mat);nave.position.set(.4,.75,0);cath.add(nave);
+ for(let i=0;i<7;i++){const b=new THREE.Mesh(new THREE.CylinderGeometry(.1,.12,1.6,8),mat2);b.position.set(-1.1+i*.5,.8,.58);cath.add(b);const b2=b.clone();b2.position.z=-.58;cath.add(b2)}
+ const tower=new THREE.Mesh(new THREE.BoxGeometry(.95,3.4,.95),mat);tower.position.set(-1.6,1.7,0);cath.add(tower);
+ for(let i=0;i<4;i++){const c=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,3.5,10),mat2);c.position.set(-1.6+(i%2?.47:-.47),1.75,i<2?.47:-.47);cath.add(c)}
+ const top=new THREE.Mesh(new THREE.BoxGeometry(.7,.5,.7),mat2);top.position.set(-1.6,3.65,0);cath.add(top);
+ cath.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+ const glow=new THREE.PointLight("#ff9a5c",4,5);glow.position.set(-1,1,1.4);cath.add(glow)}
+/* maisons aux fenêtres allumées */
+const winTex=(()=>{const c=document.createElement("canvas");c.width=c.height=64;const g=c.getContext("2d");g.fillStyle="#3a2230";g.fillRect(0,0,64,64);for(let y=0;y<4;y++)for(let x=0;x<3;x++){g.fillStyle=Math.random()<.45?"#ffcf8a":"#2a1a26";g.fillRect(6+x*20,6+y*15,10,8)}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.magFilter=THREE.NearestFilter;return t})();
+const roads=[[-8,-1.4,-.4,.4],[1.4,8,-.4,.4],[3,3.8,-.4,6],[-4.8,-4,-1,6]];
+function onRoad(x,z){if(Math.abs(x)<riverW/2+.6)return true;return roads.some(r=>x>r[0]-.4&&x<r[1]+.4&&z>r[2]-.4&&z<r[3]+.4)||(x<-1.8&&x>-6.6&&z<-1.8&&z>-4.6)}
+const houseMat=[new THREE.MeshStandardMaterial({color:brick2,roughness:.9}),new THREE.MeshStandardMaterial({color:"#c9a27e",roughness:.9}),new THREE.MeshStandardMaterial({color:"#8f3f2f",roughness:.9})];
+const winMat=new THREE.MeshStandardMaterial({map:winTex,emissive:"#ffffff",emissiveMap:winTex,emissiveIntensity:.9});
+const roofMat=new THREE.MeshStandardMaterial({color:roof,roughness:.8});
+for(let x=-8.2;x<=8.2;x+=.9)for(let z=-6.2;z<=6.2;z+=.9){const jx=x+(Math.random()-.5)*.2,jz=z+(Math.random()-.5)*.2;if(onRoad(jx,jz)||Math.random()<.42)continue;
+ const h=.3+Math.random()*.55,w=.55+Math.random()*.2;const box=new THREE.Mesh(new THREE.BoxGeometry(w,h,w),[winMat,winMat,houseMat[(Math.random()*3)|0],houseMat[0],winMat,winMat]);box.position.set(jx,h/2,jz);box.castShadow=true;box.receiveShadow=true;S.add(box);
+ const rf=new THREE.Mesh(new THREE.ConeGeometry(w*.78,.3,4),roofMat);rf.rotation.y=Math.PI/4;rf.position.set(jx,h+.15,jz);rf.castShadow=true;S.add(rf)}
+/* routes */
+const roadMat=new THREE.MeshStandardMaterial({color:"#34304a",roughness:1});
+roads.forEach(r=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(r[1]-r[0],r[3]-r[2]),roadMat);m.rotation.x=-Math.PI/2;m.position.set((r[0]+r[1])/2,.005,(r[2]+r[3])/2);m.receiveShadow=true;S.add(m)});
+/* trajet : snack -> pont -> client */
+const SHOP=new THREE.Vector3(-4.4,0,4.5),CLIENT=new THREE.Vector3(3.4,0,4.6);
+const path=new THREE.CatmullRomCurve3([SHOP,new THREE.Vector3(-4.4,0,1.2),new THREE.Vector3(-4.2,0,0),new THREE.Vector3(-1.9,0,0),new THREE.Vector3(-1.3,.62,0),new THREE.Vector3(1.3,.62,0),new THREE.Vector3(1.9,0,0),new THREE.Vector3(3.4,0,0),new THREE.Vector3(3.4,0,1.4),CLIENT].map(v=>v.clone().setY(v.y+.03)),false,"catmullrom",.2);
+const tube=new THREE.Mesh(new THREE.TubeGeometry(path,200,.09,8,false),new THREE.MeshBasicMaterial({color:"#FF573D",transparent:true,opacity:.85}));S.add(tube);
+/* repères */
+function pin(col,label){const g=new THREE.Group();const p=new THREE.Mesh(new THREE.ConeGeometry(.22,.55,24),new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:.5}));p.rotation.x=Math.PI;p.position.y=.75;g.add(p);const b=new THREE.Mesh(new THREE.SphereGeometry(.25,24,16),p.material);b.position.y=1.08;g.add(b);
+ const c=document.createElement("canvas");c.width=256;c.height=96;const x=c.getContext("2d");x.fillStyle="rgba(21,19,34,.85)";x.beginPath();x.roundRect(8,8,240,80,40);x.fill();x.fillStyle="#FFF0C9";x.font="700 40px system-ui";x.textAlign="center";x.textBaseline="middle";x.fillText(label,128,50);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false}));sp.scale.set(1.2,.45,1);sp.position.y=1.75;g.add(sp);
+ const ring=new THREE.Mesh(new THREE.RingGeometry(.25,.32,40),new THREE.MeshBasicMaterial({color:col,transparent:true,side:2}));ring.rotation.x=-Math.PI/2;ring.position.y=.03;g.add(ring);g.userData.ring=ring;S.add(g);return g}
+const pShop=pin("#FF573D","Le snack");pShop.position.copy(SHOP);
+const pMe=pin("#B5A2FF","Vous");pMe.position.copy(CLIENT);
+/* le scooter */
+const scoot=new THREE.Group();S.add(scoot);
+{const red=new THREE.MeshStandardMaterial({color:"#FF573D",roughness:.4,metalness:.2}),dk=new THREE.MeshStandardMaterial({color:"#151322"}),cr=new THREE.MeshStandardMaterial({color:"#FFF0C9"});
+ const body=new THREE.Mesh(new THREE.BoxGeometry(.5,.18,.22),red);body.position.y=.2;scoot.add(body);
+ const front=new THREE.Mesh(new THREE.BoxGeometry(.08,.34,.2),red);front.position.set(.22,.36,0);scoot.add(front);
+ [-.18,.2].forEach(x=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.08,16),dk);w.rotation.x=Math.PI/2;w.position.set(x,.1,0);scoot.add(w)});
+ const box=new THREE.Mesh(new THREE.BoxGeometry(.26,.24,.26),new THREE.MeshStandardMaterial({color:"#B5A2FF"}));box.position.set(-.17,.45,0);scoot.add(box);
+ const rider=new THREE.Mesh(new THREE.CapsuleGeometry(.08,.16,6,12),cr);rider.position.set(.03,.45,0);scoot.add(rider);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.09,16,12),red);head.position.set(.05,.64,0);scoot.add(head);
+ const lamp=new THREE.SpotLight("#fff1c8",6,3,.5,.6);lamp.position.set(.28,.4,0);lamp.target.position.set(1.4,0,0);scoot.add(lamp);scoot.add(lamp.target);
+ scoot.traverse(o=>{if(o.isMesh)o.castShadow=true});scoot.scale.setScalar(1.15)}
+/* lune */
+const moon=new THREE.Mesh(new THREE.SphereGeometry(.9,32,24),new THREE.MeshBasicMaterial({color:"#FFF0C9"}));moon.position.set(-7,7.5,-9);S.add(moon);
+{const g=new THREE.BufferGeometry(),p=[];for(let i=0;i<220;i++)p.push((Math.random()-.5)*40,6+Math.random()*10,-12-Math.random()*6);g.setAttribute("position",new THREE.Float32BufferAttribute(p,3));S.add(new THREE.Points(g,new THREE.PointsMaterial({color:"#FFF0C9",size:.06})))}
+/* caméra : tourne doucement, glisser pour pivoter */
+let yaw=-.5,tyaw=-.5,drag=null,shownK=K,last=performance.now(),tt=0;
+R.domElement.addEventListener("pointerdown",e=>drag={x:e.clientX,y:yaw});
+addEventListener("pointermove",e=>{if(drag){tyaw=drag.y-(e.clientX-drag.x)*.008}});
+addEventListener("pointerup",()=>drag=null);
+addEventListener("message",e=>{const d=e.data||{};if(d.type==="mns-k"){K=+d.k||0;if(d.st)ST=d.st}});
+const tag=document.getElementById("tag");
+function loop(t){const dt=Math.min(.033,(t-last)/1000);last=t;tt+=dt;
+ if(!drag&&!RM)tyaw+=dt*.05;yaw+=(tyaw-yaw)*Math.min(1,dt*5);
+ const kk=ST==="road"?K:ST==="done"?1:0;shownK+=(kk-shownK)*Math.min(1,dt*2);
+ const p=path.getPointAt(Math.min(.999,shownK)),q=path.getPointAt(Math.min(1,shownK+.01));
+ scoot.position.copy(p);scoot.position.y+=Math.abs(Math.sin(tt*14))*.015;scoot.rotation.y=Math.atan2(-(q.z-p.z),q.x-p.x);
+ const focus=p.clone().lerp(new THREE.Vector3(-.4,0,2.4),.75);
+ const r=innerWidth/innerHeight<.8?10:9;cam.position.set(focus.x+Math.sin(yaw)*r,15,focus.z+Math.cos(yaw)*r);cam.lookAt(focus.x,.4,focus.z);
+ [pShop,pMe].forEach((g,i)=>{const s=1+((tt*.8+i*.5)%1)*2.2;g.userData.ring.scale.setScalar(s);g.userData.ring.material.opacity=1-((tt*.8+i*.5)%1)});
+ glints.forEach((g,i)=>g.material.opacity=.25+.35*Math.sin(tt*2+i));
+ tag.textContent=ST==="road"?"Le livreur traverse Albi":ST==="done"?"Livré, bon appétit !":ST==="cook"?"Ça grille au snack":"Commande reçue";
+ R.render(S,cam);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+</script></body></html>
