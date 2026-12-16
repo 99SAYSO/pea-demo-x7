@@ -374,6 +374,12 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 .scan .fr{width:220px;height:220px;margin:14px auto 18px;border-radius:28px;background:#000 url(i/salle.jpg) center/cover;position:relative;overflow:hidden}
 .scan .fr:before{content:"";position:absolute;inset:28px;border:3px solid rgba(255,255,255,.9);border-radius:18px;box-shadow:0 0 0 999px rgba(0,0,0,.45)}
 .scan .fr:after{content:"";position:absolute;left:28px;right:28px;top:36px;height:2px;background:#f0745f;box-shadow:0 0 16px #f0745f;animation:sl 1.6s ease-in-out infinite alternate}@keyframes sl{to{top:182px}}
+.capbar{margin:14px 0 4px;height:8px;border-radius:9px;background:#2f2a26;overflow:hidden}.capbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#c9a45c,#f1d9a2);transition:width .5s var(--e1)}.capbar i.full{background:var(--red)}
+.caph{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.caph small{color:#9c938a;display:block;margin-top:2px;line-height:1.35}
+.capr{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid #26221f;font-size:14px;color:#cfc6bb}
+.cst{display:flex;align-items:center;gap:4px;background:#0f0d0c;border-radius:12px;padding:3px}.cst button{width:36px;height:32px;border-radius:9px;color:#f3eee7;font-size:18px;font-weight:700}.cst button:active{background:#26221f}.cst b{min-width:34px;text-align:center;font-variant-numeric:tabular-nums}
+.shr{flex:none;padding:8px 13px;border-radius:99px;background:#f3eee7;color:#0f0d0c;font-weight:800;font-size:13px}
+.revb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:calc(100% - 36px);margin:4px 18px 12px;padding:13px 15px;border-radius:18px;background:linear-gradient(135deg,#c8231d,#8f1712);color:#fff;text-align:left}.revb span{font-size:13px;opacity:.9}
 .pbtn{width:100%;min-height:54px;border-radius:17px;background:#f3eee7;color:#0f0d0c;font-weight:800;font-size:16px}
 .pbtn.o{background:transparent;color:#f3eee7;border:1.5px solid #3a3430}
 .rl{font-size:14px}.rl div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #26221f}.rl small{color:#9c938a}
@@ -718,7 +724,7 @@ const REV={prix:39,dates:[{id:"24",l:"Jeu. 24 déc.",s:"Réveillon de Noël"},{i
   {id:"d",n:"Dolce",d:[{id:"tm",n:"Tiramisù aux marrons",s:"mascarpone, crème de marrons"},{id:"sf",n:"Semifreddo",s:"pistache et coulis de fruits rouges"}]}]};
 const DN={};REV.courses.forEach(c=>c.d.forEach(d=>DN[d.id]=d.n));
 const STORIES=[
- {id:"noel",n:"Noël",img:"salle",t:"Menu des Réveillons",p:"Les 24 et 31 décembre, à emporter. 39 € le menu, réservation sur l'app.",cta:["Réserver","rev"]},
+ {id:"noel",n:"Noël",img:"salle",t:"Menu des Réveillons",p:"Les 24 et 31 décembre, à emporter. 39 € le menu, à commander sur l'app.",cta:["Réserver","rev"]},
  {id:"jour",n:"Du jour",img:"ai_saumon",t:"Saumon en croûte de coriandre",p:"Le plat du jour, 9,90 €. Commandez, c'est prêt en 15 minutes.",cta:["Commander","menu"]},
  {id:"burger",n:"Burgers",img:"ai_burger",t:"Le Burger Italien",p:"Focaccia maison, pesto, parmesan. Le préféré des habitués.",cta:["Le commander","burger"]},
  {id:"dolci",n:"Dolci",img:"ai_cheesecake",t:"Cheesecake ricotta & poire",p:"Spéculoos, caramel, éclats de pistache.",cta:["Ajouter","cheesecake"]},
@@ -776,7 +782,7 @@ function cupAdd(){if(!cupDone())return;const o=CUP.steps.map(s=>CUP.sel[s.k]);bu
 
 
 /* ======================= STOCKAGE PARTAGÉ ======================= */
-const S={orders:[],state:{stamps:7,soldout:{}},remote:false};
+const S={orders:[],state:{stamps:7,soldout:{},cap:{"24":40,"31":40}},remote:false};
 let DB=null;const subs=[];const notify=()=>subs.forEach(f=>{try{f()}catch(e){console.error(e)}});
 const LK="pea3";
 function seed(){const t=Date.now(),h=36e5;return {orders:[
@@ -787,20 +793,20 @@ function seed(){const t=Date.now(),h=36e5;return {orders:[
  {id:"ex5",n:13,type:"rev",date:"24",menus:2,ch:{fg:2,rv:1,lb:1,tm:2},slot:"16:30",name:"Claire & Paul",status:0,st0:0,ts:t-20*h,ex:true},
  {id:"ex6",n:14,type:"rev",date:"31",menus:6,ch:{fg:3,sj:3,rv:4,lb:2,tm:3,sf:3},slot:"18:00",name:"Les Garcia",status:0,st0:0,ts:t-8*h,ex:true},
  {id:"ex7",n:15,type:"rev",date:"24",menus:3,ch:{sj:3,lb:3,sf:3},slot:"18:30",name:"Nadia B.",status:0,st0:0,ts:t-3*h,ex:true}],
- state:{stamps:7,soldout:{}}}}
+ state:{stamps:7,soldout:{},cap:{"24":40,"31":40}}}}
 let bc=null;try{bc=new BroadcastChannel(LK)}catch(e){}
-function loadLocal(){let d=null;try{d=JSON.parse(localStorage.getItem(LK))}catch(e){}d=d||seed();S.orders=d.orders;S.state=d.state;notify()}
+function loadLocal(){let d=null;try{d=JSON.parse(localStorage.getItem(LK))}catch(e){}d=d||seed();S.orders=d.orders;S.state=d.state;if(!S.state.cap)S.state.cap={"24":40,"31":40};notify()}
 function saveLocal(){try{localStorage.setItem(LK,JSON.stringify({orders:S.orders,state:S.state}))}catch(e){}try{bc&&bc.postMessage(1)}catch(e){}}
 if(bc)bc.onmessage=()=>{if(!S.remote){const n=S.orders.map(o=>o.id);loadLocal();onNew(n)}};
 const API={
  async add(o){if(DB)await DB.collection("orders").doc(o.id).set(o);else{S.orders.push(o);saveLocal();notify()}},
  async status(o,st){if(DB)await DB.collection("orders").doc(o.id).update({status:st});else{o.status=st;saveLocal();notify()}},
  async setState(p){const nx=Object.assign({},S.state,p);if(DB)await DB.doc("state/main").set(nx);else{S.state=nx;saveLocal();notify()}},
- async reset(){if(DB){for(const o of S.orders){if(!o.ex)await DB.collection("orders").doc(o.id).delete();else if((o.status||0)!==(o.st0||0))await DB.collection("orders").doc(o.id).update({status:o.st0||0})}await DB.doc("state/main").set({stamps:7,soldout:{}})}else{const d=seed();S.orders=d.orders;S.state=d.state;saveLocal();notify()}}};
+ async reset(){if(DB){for(const o of S.orders){if(!o.ex)await DB.collection("orders").doc(o.id).delete();else if((o.status||0)!==(o.st0||0))await DB.collection("orders").doc(o.id).update({status:o.st0||0})}await DB.doc("state/main").set({stamps:7,soldout:{},cap:{"24":40,"31":40}})}else{const d=seed();S.orders=d.orders;S.state=d.state;saveLocal();notify()}}};
 loadLocal();
 (async()=>{try{const db=await window.FBREADY;if(!db)return;DB=db;let got=false;const tm=setTimeout(()=>{if(!got)DB=null},10000);
  db.collection("orders").onSnapshot(snap=>{got=true;clearTimeout(tm);const before=S.remote?S.orders.map(o=>o.id):null;S.remote=true;S.orders=snap.docs.map(d=>Object.assign({},d.data(),{id:d.id}));notify();if(before)onNew(before)},()=>{});
- db.doc("state/main").onSnapshot(s=>{if(s.exists){const d=s.data();S.state={stamps:d.stamps??7,soldout:Object.assign({},d.soldout||{})};notify()}},()=>{});
+ db.doc("state/main").onSnapshot(s=>{if(s.exists){const d=s.data();S.state={stamps:d.stamps??7,soldout:Object.assign({},d.soldout||{}),cap:Object.assign({"24":40,"31":40},d.cap||{})};notify()}},()=>{});
 }catch(e){}})();
 
 /* ======================= OUTILS ======================= */
@@ -841,6 +847,12 @@ const U={mode:"client",tab:"home",cart:[],slot:"asap",name:"",tel:"",track:null,
 try{const p=JSON.parse(localStorage.getItem("pea3u")||"{}");U.name=p.name||"";U.tel=p.tel||"";U.seen=p.seen||{};U.track=p.track||null}catch(e){}
 const saveU=()=>{try{localStorage.setItem("pea3u",JSON.stringify({name:U.name,tel:U.tel,seen:U.seen,track:U.track}))}catch(e){}};
 const so=id=>!!S.state.soldout[id];
+function revTaken(dt){return S.orders.filter(o=>o.type==="rev"&&o.date===dt).reduce((a,o)=>a+(+o.menus||0),0)}
+function revCap(dt){return +((S.state.cap||{})[dt]??40)}
+function revLeft(dt){return Math.max(0,revCap(dt)-revTaken(dt))}
+function revRecapText(dt){const d=REV.dates.find(x=>x.id===dt)||{};const rev=S.orders.filter(o=>o.type==="rev"&&o.date===dt).sort((a,b)=>a.slot.localeCompare(b.slot));const tot={};rev.forEach(o=>Object.entries(o.ch||{}).forEach(([k,v])=>tot[k]=(tot[k]||0)+v));const nm=revTaken(dt);
+ return `Pasta e Amore · ${d.s||""} (${d.l||""})\n${nm} menu${nm>1?"s":""} · ${rev.length} commande${rev.length>1?"s":""} · ${eur0(nm*REV.prix)} à encaisser\n\nÀ préparer :\n${REV.courses.map(c=>c.d.map(x=>`- ${x.n} : ${tot[x.id]||0}`).join("\n")).join("\n")}\n\nRetraits :\n${rev.map(o=>`- ${o.slot.replace(":","h")} · ${o.name} · ${o.menus} menu${o.menus>1?"s":""}${o.tel?" · "+o.tel:""}`).join("\n")||"- aucun"}`}
+function revSoon(){const n=new Date();const md=(n.getMonth()+1)*100+n.getDate();return md===1223||md===1224?"24":md===1230||md===1231?"31":null}
 
 /* ======================= HOME ======================= */
 function HOME(){const o=openNow();const jour=MENU.filter(x=>x.c==="jour");const s=Math.min(S.state.stamps,FID.n);
@@ -935,7 +947,7 @@ function render(which){const all=!which;
  if(all||which==="home"){homeRender()}
  if(all||which==="cup"){const el=$("#s-cup"),y=el.scrollTop;cupRender();placeBar()}
  if(all||which==="menu"){gptTab("menu","carte",menuData)}
- if(all||which==="rev"){gptTab("rev","reveillons",null)}
+ if(all||which==="rev"){gptTab("rev","reveillons",revData)}
  if(all||which==="fid"){$("#s-fid").innerHTML=FIDV(render.pop);render.pop=false;drawQR();tilt();reveal($("#s-fid"))}
  renderPill()}
 function renderPill(){const n=U.cart.reduce((a,l)=>a+l.q,0),t=U.cart.reduce((a,l)=>a+lineTotal(l),0);$("#pc").textContent=n;{const pp=$("#pp");if(+pp.dataset.v!==t)countUp(pp,t,eur,450)}
@@ -999,13 +1011,13 @@ async function sendCmd(){const b=$("#cgo");b.disabled=true;b.innerHTML="Envoi…
  if(DB&&!S.orders.find(x=>x.id===o.id))S.orders.push(o);
  try{await API.add(o)}catch(e){toast("!","Envoi impossible","Vérifiez votre connexion");b.disabled=false;b.textContent="Réessayer";return}
  U.cart=[];U.track=o.id;saveU();closeSheet();render();setTimeout(()=>openTrack(),250)}
-async function sendRev(){const b=$("#rgo");b.disabled=true;b.textContent="Envoi…";const r=U.rv;
+async function sendRev(){const b=$("#rgo");const r=U.rv;if(r.n>revLeft(r.date)){toast("!","Complet",revLeft(r.date)?`Plus que ${revLeft(r.date)} menus ce soir-là`:"Plus de place ce soir-là");closeSheet(true);gptTab("rev","reveillons",revData);return}b.disabled=true;b.textContent="Envoi…";
  const o={id:nid(),n:nextN("rev"),type:"rev",date:r.date,menus:r.n,ch:Object.fromEntries(Object.entries(r.ch).filter(([,v])=>v>0)),slot:r.slot,name:U.name.trim().slice(0,30),tel:U.tel.trim().slice(0,20),status:0,st0:0,ts:Date.now()};
  if(DB&&!S.orders.find(x=>x.id===o.id))S.orders.push(o);
  try{await API.add(o)}catch(e){toast("!","Envoi impossible","Vérifiez votre connexion");render("rev");return}
  closeSheet(true);U.track=o.id;saveU();render();setTimeout(()=>openTrack(),150)}
 const ST={cmd:[["Reçue","🧾","Commande reçue","Le chef l'a sous les yeux."],["En préparation","👨‍🍳","En cuisine","On prépare votre commande, avec amore."],["Prête","🛍️","C'est prêt !","Votre commande vous attend au comptoir."],["Récupérée","♥","Buon appetito !","Merci et à très vite."]],
- rev:[["Réservée","🎄","Réservation confirmée","Vos menus des fêtes sont notés."],["En préparation","👨‍🍳","En cuisine","Le chef prépare vos menus."],["Prête","🎁","C'est prêt !","Vos menus vous attendent."],["Récupérée","♥","Buone feste !","Merci et joyeuses fêtes."]]};
+ rev:[["Commandée","🎄","Commande confirmée","Vos menus des fêtes sont notés."],["En préparation","👨‍🍳","En cuisine","Le chef prépare vos menus."],["Prête","🎁","C'est prêt !","Vos menus vous attendent."],["Récupérée","♥","Buone feste !","Merci et joyeuses fêtes."]]};
 let lastSt=null;
 function openTrack(){const o=S.orders.find(x=>x.id===U.track);if(!o)return;const el=$("#track");el.classList.toggle("ifr",o.type!=="rev");el.innerHTML=o.type==="rev"?TRACKV(o):TRACKF();el.classList.add("on");lastSt=o.status;U.trackOpen=true;
  setTimeout(()=>{const fg=$("#fg");if(fg)fg.style.strokeDashoffset=ringOff(o)},80);if(o.status===0){ding("ok");if(o.type==="rev")confetti()}}
@@ -1045,7 +1057,7 @@ function closeStory(){if(SV)cancelAnimationFrame(SV.raf);SV=null;$("#sv").classL
 const PST=["Nouvelle","En préparation","Prête","Récupérée"],PNEXT=["Lancer","Prête !","Remise"];
 function PRO(){const cmd=S.orders.filter(o=>o.type==="cmd"),rev=S.orders.filter(o=>o.type==="rev");
  const ca=cmd.reduce((a,o)=>a+(+o.total||0),0),revM=rev.reduce((a,o)=>a+(+o.menus||0),0);const nNew=cmd.filter(o=>!o.status).length;
- const body={live:PLIVE,rev:PREV,carte:PCARTE,fid:PFID}[U.ptab]();
+ const body=(U.ptab==="live"?REVBANNER():"")+{live:PLIVE,rev:PREV,carte:PCARTE,fid:PFID}[U.ptab]();
  return `<div class="ph"><div class="id"><img src="img/logo.png" alt=""><div><b>Pasta e Amore</b><small>Espace restaurant · ${S.remote?"synchronisé en direct":"démo sur cet appareil"}</small></div></div>
  <div class="kpi"><div class="k big"><small>Ventes à emporter aujourd'hui</small><b id="kca">${eur(ca)}</b><span class="delta">↑ sans commission</span>
   <svg viewBox="0 0 200 70" preserveAspectRatio="none"><defs><linearGradient id="kg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0745f" stop-opacity=".35"/><stop offset="1" stop-color="#f0745f" stop-opacity="0"/></linearGradient></defs><path d="M0 60 C20 58 30 50 45 52 S70 30 90 36 S120 20 140 24 S170 8 200 6 L200 70 L0 70Z" fill="url(#kg)"/><path class="l" d="M0 60 C20 58 30 50 45 52 S70 30 90 36 S120 20 140 24 S170 8 200 6"/></svg></div>
@@ -1055,15 +1067,20 @@ function PRO(){const cmd=S.orders.filter(o=>o.type==="cmd"),rev=S.orders.filter(
 function ocard(o){const st=o.status||0;return `<div class="oc ${o.id===U.fresh?"fresh":""}"><div class="h"><b>${esc(o.name)} <span style="color:#8f877d;font-weight:500">n° ${esc(o.n)}</span>${o.ex?'<span class="ex">exemple</span>':""}</b><span>${ago(o.ex&&o.age!=null?Date.now()-o.age*6e4:o.ts)}</span></div>
  <div class="s">⏱ ${esc(o.slot)}</div><ul>${(o.items||[]).map(l=>{const x=M[l.id]||{n:l.id,o:[]};return `<li><b>${l.q}×</b>${esc(x.n)}${l.o&&l.o.length?` <span style="color:#9c938a">+ ${l.o.map(z=>((x.o||[]).find(y=>y.id===z)||{n:z}).n).join(", ")}</span>`:""}</li>`}).join("")}</ul>
  <div class="f"><b>${eur(+o.total||0)}</b>${st<3?`<button class="adv s${st}" data-adv="${esc(o.id)}">${PNEXT[st]} →</button>`:'<span style="color:#9c938a;font-size:13px">Remise ✓</span>'}</div></div>`}
+function REVBANNER(){const dt=revSoon();if(!dt)return"";const d=REV.dates.find(x=>x.id===dt);const n=new Date();const today=(n.getDate()===+dt);const nm=revTaken(dt);
+ return `<button class="revb" data-ptab="rev" data-prd2="${dt}"><b>${today?"Ce soir":"Demain"} : ${esc(d.s)}</b><span>${nm} menu${nm>1?"s":""} à préparer · voir le récap →</span></button>`}
 function PLIVE(){const cmd=S.orders.filter(o=>o.type==="cmd").sort((a,b)=>b.ts-a.ts);
  return `<div class="kb">${[0,1,2].map(s=>{const l=cmd.filter(o=>(o.status||0)===s);return `<div class="col"><h4>${PST[s]}<span>${l.length}</span></h4>${l.map(ocard).join("")||'<div class="empty">Rien ici</div>'}</div>`}).join("")}
  <div class="col"><h4>Récupérées<span>${cmd.filter(o=>o.status>=3).length}</span></h4>${cmd.filter(o=>o.status>=3).map(ocard).join("")||'<div class="empty">Rien ici</div>'}</div></div>
  <p style="text-align:center;color:#7d756c;font-size:12.5px;padding:0 24px">Glissez pour voir les colonnes. Chaque bouton prévient le client en direct.</p>`}
-function PREV(){const rev=S.orders.filter(o=>o.type==="rev"&&o.date===U.rdate);const tot={};rev.forEach(o=>Object.entries(o.ch||{}).forEach(([k,v])=>tot[k]=(tot[k]||0)+v));const nm=rev.reduce((a,o)=>a+(+o.menus||0),0);
- return `<div class="pp"><div class="sg">${REV.dates.map(d=>`<button data-prd="${d.id}" class="${U.rdate===d.id?"on":""}">${d.l}</button>`).join("")}</div>
- <div class="prd"><h3>À préparer : ${nm} menu${nm>1?"s":""}</h3><small>${eur0(nm*REV.prix)} encaissés au retrait · ${rev.length} réservation${rev.length>1?"s":""}</small>
- <div class="br">${REV.courses.map(c=>c.d.map(d=>`<div><b>${esc(d.n)}</b><span>${tot[d.id]||0}</span></div><div class="bb"><i data-w="${nm?(tot[d.id]||0)/nm*100:0}"></i></div>`).join("")).join("")}</div></div>
- <div class="prd"><h3>Retraits</h3><div class="rl">${rev.sort((a,b)=>a.slot.localeCompare(b.slot)).map(o=>`<div><span><b>${o.slot.replace(":","h")}</b> · ${esc(o.name)}${o.ex?'<span class="ex">exemple</span>':""}</span><small>${o.menus} menus</small></div>`).join("")||'<div class="empty">Aucune réservation</div>'}</div></div></div>`}
+function PREV(){const rev=S.orders.filter(o=>o.type==="rev"&&o.date===U.rdate);const tot={};rev.forEach(o=>Object.entries(o.ch||{}).forEach(([k,v])=>tot[k]=(tot[k]||0)+v));const nm=revTaken(U.rdate),cap=revCap(U.rdate),left=revLeft(U.rdate);const d=REV.dates.find(x=>x.id===U.rdate)||{};
+ return `<div class="pp"><div class="sg">${REV.dates.map(x=>`<button data-prd="${x.id}" class="${U.rdate===x.id?"on":""}">${x.l}</button>`).join("")}</div>
+ <div class="prd capc"><div class="caph"><div><h3>${nm} / ${cap} menus commandés</h3><small>${left>0?`Les commandes arrivent toutes seules, rien à valider. Encore ${left} menu${left>1?"s":""} avant « complet ».`:"Complet : vos clients voient « Complet » et ne peuvent plus commander ce soir-là."}</small></div></div>
+  <div class="capbar"><i style="width:${cap?Math.min(100,nm/cap*100):0}%" class="${left<=0?"full":""}"></i></div>
+  <div class="capr"><span>Maximum ce soir-là</span><div class="cst"><button data-cap="-5" aria-label="Moins 5">−</button><b>${cap}</b><button data-cap="5" aria-label="Plus 5">+</button></div></div></div>
+ <div class="prd"><div class="caph"><div><h3>Récap du ${esc(d.l||"")}</h3><small>Il s'affiche tout seul en haut de vos commandes la veille et le jour même.</small></div><button class="shr" data-recap="${U.rdate}">Envoyer</button></div>
+ <div class="br">${REV.courses.map(c=>c.d.map(x=>`<div><b>${esc(x.n)}</b><span>${tot[x.id]||0}</span></div><div class="bb"><i data-w="${nm?(tot[x.id]||0)/nm*100:0}"></i></div>`).join("")).join("")}</div></div>
+ <div class="prd"><h3>Retraits</h3><div class="rl">${rev.sort((a,b)=>a.slot.localeCompare(b.slot)).map(o=>`<div><span><b>${o.slot.replace(":","h")}</b> · ${esc(o.name)}${o.ex?'<span class="ex">exemple</span>':""}</span><small>${o.menus} menu${o.menus>1?"s":""}</small></div>`).join("")||'<div class="empty">Aucune commande</div>'}</div></div></div>`}
 function PCARTE(){return `<div class="pp"><div class="prd"><h3>Disponible aujourd'hui</h3><small>Un plat est fini ? Coupez-le : il passe « épuisé » chez vos clients, tout de suite.</small>
  <div style="margin-top:8px">${MENU.filter(x=>x.c!=="bev").map(x=>`<div class="tg2"><div class="th" style="background-image:url(${th(x.img)})"></div><div class="t"><b>${esc(x.n)}</b><small>${eur(x.p)}</small></div><button class="sw ${so(x.id)?"off":""}" data-so="${x.id}" aria-label="Disponible"></button></div>`).join("")}</div></div></div>`}
 function PFID(){const s=Math.min(S.state.stamps,FID.n);return `<div class="pp"><div class="prd scan"><h3>Scanner une carte</h3><small>Visez le code du client avec le téléphone</small><div class="fr"></div>
@@ -1073,13 +1090,13 @@ function renderPro(){const sc=$("#proS"),y=sc.scrollTop;const kbx=$(".kb")?$(".k
  requestAnimationFrame(()=>$$(".bb i").forEach(i=>i.style.width=i.dataset.w+"%"))}
 function onNew(beforeIds){const set=new Set(beforeIds);const nw=S.orders.filter(o=>!set.has(o.id)).sort((a,b)=>b.ts-a.ts)[0];if(!nw||Date.now()-nw.ts>120000)return;
  if(U.mode==="pro"){U.fresh=nw.id;if(nw.type==="rev")U.ptab="rev",U.rdate=nw.date;else U.ptab="live";renderPro();ding();buzz([90,50,90]);
-  toast(nw.type==="rev"?"🎄":"🧾",nw.type==="rev"?"Nouvelle réservation Réveillon":"Nouvelle commande",nw.type==="rev"?`${nw.name} · ${nw.menus} menus · ${nw.date} déc.`:`${nw.name} · ${eur(+nw.total||0)} · ${nw.slot}`)}}
+  toast(nw.type==="rev"?"🎄":"🧾",nw.type==="rev"?"Nouvelle commande Réveillon":"Nouvelle commande",nw.type==="rev"?`${nw.name} · ${nw.menus} menus · ${nw.date} déc.`:`${nw.name} · ${eur(+nw.total||0)} · ${nw.slot}`)}}
 subs.push(()=>{if(U.mode==="pro")renderPro();else{render(U.tab==="fid"?"fid":U.tab);if(U.tab!=="home")render("home")}});
 
 function setMode(m){U.mode=m;$$("#mode button").forEach(b=>b.classList.toggle("on",b.dataset.mode===m));$("#pro").classList.toggle("on",m==="pro");$("#client").style.display=m==="pro"?"none":"";
  $("#mode").style.background=m==="pro"?"rgba(255,255,255,.12)":"";
  if(m==="pro"){$("#track").classList.remove("on");U.trackOpen=false;closeSheet(true);const last=[...S.orders].sort((a,b)=>b.ts-a.ts)[0];if(last&&Date.now()-last.ts<90000&&!last.ex){U.fresh=last.id;U.ptab=last.type==="rev"?"rev":"live";if(last.type==="rev")U.rdate=last.date;renderPro();
-   setTimeout(()=>{ding();buzz([90,50,90]);toast(last.type==="rev"?"🎄":"🧾",last.type==="rev"?"Nouvelle réservation Réveillon":"Nouvelle commande",`${last.name} · ${last.type==="rev"?last.menus+" menus":eur(+last.total||0)}`)},350)}else renderPro()}
+   setTimeout(()=>{ding();buzz([90,50,90]);toast(last.type==="rev"?"🎄":"🧾",last.type==="rev"?"Nouvelle commande Réveillon":"Nouvelle commande",`${last.name} · ${last.type==="rev"?last.menus+" menus":eur(+last.total||0)}`)},350)}else renderPro()}
  else{render();if(U.track&&S.orders.find(o=>o.id===U.track&&(o.status||0)<3)){setTimeout(openTrack,200)}}
  try{history.replaceState(null,"",m==="pro"?"#pro":"#")}catch(e){};renderPill()}
 
@@ -1126,8 +1143,10 @@ document.addEventListener("click",async e=>{const t=e.target.closest("button,[da
   if(v<0||v>r.n)return;r.ch[id]=v;r.ch[other]=r.n-v;render("rev");buzz(5);return}
  if(d.rslot){U.rv.slot=d.rslot;$$("[data-rslot]").forEach(b=>b.classList.toggle("on",b===t));return}
  if(t.id==="rgo"){sendRev();return}
- if(d.ptab){U.ptab=d.ptab;U.fresh=null;renderPro();return}
+ if(d.ptab){U.ptab=d.ptab;if(d.prd2)U.rdate=d.prd2;U.fresh=null;renderPro();return}
  if(d.prd){U.rdate=d.prd;renderPro();return}
+ if(d.cap){const c=Object.assign({"24":40,"31":40},S.state.cap||{});c[U.rdate]=Math.max(0,Math.min(400,revCap(U.rdate)+(+d.cap)));buzz(8);await API.setState({cap:c});return}
+ if(d.recap){const tx=revRecapText(d.recap);try{if(navigator.share){await navigator.share({title:"Récap réveillon",text:tx})}else{await navigator.clipboard.writeText(tx);toast("✓","Récap copié","Collez-le dans un SMS ou WhatsApp")}}catch(e){}return}
  if(d.adv){const o=S.orders.find(x=>x.id===d.adv);if(o){buzz(10);await API.status(o,Math.min(3,(o.status||0)+1))}return}
  if(d.so){const s=Object.assign({},S.state.soldout);s[d.so]=!s[d.so];if(!s[d.so])delete s[d.so];t.classList.toggle("off");buzz(8);await API.setState({soldout:s});return}
  if(d.stamp){const n=S.state.stamps>=FID.n?1:S.state.stamps+1;render.pop=true;await API.setState({stamps:n});ding("ok");toast("♥","Repas validé",`La carte passe à ${n}/${FID.n}${n===FID.n?" : plat offert !":""}`);return}
@@ -1196,17 +1215,18 @@ addEventListener("message",e=>{const d=e.data;if(!d||typeof d!=="object")return;
 function gptTab(tab,dir,data){const sc=$("#s-"+tab);let f=sc.querySelector("iframe");
  if(!f){sc.innerHTML=`<iframe class="gptF" id="${tab}F" src="${dir}/?embed" title="${dir}"></iframe>`;f=sc.querySelector("iframe");f.addEventListener("load",()=>{data&&data(f);tabTop(f)})}
  else{data&&data(f);tabTop(f)}}
+function revData(f){if(!f||!f.contentWindow)return;f.contentWindow.postMessage({type:"pea-revcap",left:Object.fromEntries(REV.dates.map(d=>[d.id,revLeft(d.id)]))},"*")}
 function tabTop(f){setTimeout(()=>frameTop(f,$("#mode").getBoundingClientRect().bottom+4),30)}
 function menuData(f){if(!f||!f.contentWindow)return;const n=U.cart.reduce((a,l)=>a+l.q,0),t=U.cart.reduce((a,l)=>a+lineTotal(l),0);
  f.contentWindow.postMessage({type:"pea-menu",cats:CATS.map(c=>({id:c.id,nom:c.nom,sub:(c.sub||"").replace(/€\s*·\s*/,"€ ")})),items:MENU.filter(x=>!so(x.id)).map(x=>({id:x.id,c:x.c,n:x.n,d:x.d||"",p:x.p,pop:!!x.pop,photo:x.img?ABS(im(x.img)):""})),cart:{count:n,total:t,q:U.cart.reduce((a,l)=>(a[l.id]=(a[l.id]||0)+l.q,a),{})}},"*")}
 var QRD=null;function qrData(){if(QRD)return QRD;try{const q=qrcode(0,"M");q.addData("AMORE-0128");q.make();QRD=q.createDataURL(8,2)}catch(e){QRD=""}return QRD}
 function fidData(f){if(!f||!f.contentWindow)return;f.contentWindow.postMessage({type:"pea-fid",stamps:Math.min(S.state.stamps,FID.n),n:FID.n,qr:qrData()},"*")}
 function revSheet(){const r=U.rv;const d=REV.dates.find(x=>x.id===r.date)||{};const tot=REV.prix*r.n;const ok=U.name.trim()&&U.tel.trim()&&validCh();
- openSheet(`<span class="grab d"></span><button class="x d" data-close="1">${IC.x}</button><div class="body" style="padding:26px 18px calc(20px + var(--sab))"><h2 style="font:700 24px/1.15 -apple-system,BlinkMacSystemFont,'SF Pro Display',system-ui,sans-serif;letter-spacing:-.03em;margin:4px 0 6px">Votre réservation</h2>
+ openSheet(`<span class="grab d"></span><button class="x d" data-close="1">${IC.x}</button><div class="body" style="padding:26px 18px calc(20px + var(--sab))"><h2 style="font:700 24px/1.15 -apple-system,BlinkMacSystemFont,'SF Pro Display',system-ui,sans-serif;letter-spacing:-.03em;margin:4px 0 6px">Votre commande des fêtes</h2>
  <p style="color:var(--mut);margin:0 0 14px">${esc(d.l||"")} · ${esc(d.s||"")} · retrait à ${String(r.slot).replace(":","h")}</p>
  <div class="rc" style="margin-bottom:14px">${Object.entries(r.ch).filter(([,v])=>v>0).map(([k,v])=>`<div class="l"><span>${v} × ${esc(DN[k]||k)}</span></div>`).join("")}</div>
  <div class="lbl">À quel nom ?</div><input class="fld" data-f="name" placeholder="Nom" value="${esc(U.name)}" autocomplete="name"><input class="fld" data-f="tel" placeholder="Téléphone" inputmode="tel" value="${esc(U.tel)}" autocomplete="tel">
- <button class="cta red" id="rgo" style="width:100%;margin-top:12px" ${ok?"":"disabled"}>Réserver · ${r.n} menu${r.n>1?"s":""} · ${eur0(tot)}</button>
+ <button class="cta red" id="rgo" style="width:100%;margin-top:12px" ${ok?"":"disabled"}>Commander · ${r.n} menu${r.n>1?"s":""} · ${eur0(tot)}</button>
  <p style="text-align:center;font-size:12.5px;color:var(--mut);margin-top:8px">Réglé au retrait · annulation gratuite jusqu'au 20 décembre</p></div>`)}
 addEventListener("message",e=>{const d=e.data;if(!d||typeof d!=="object")return;
  if(d.type==="pea-add"&&M[d.id]){addToCart(d.id,1,[],null);buzz(10)}
@@ -1215,8 +1235,9 @@ addEventListener("message",e=>{const d=e.data;if(!d||typeof d!=="object")return;
  else if(d.type==="pea-cart")openCart();
  else if(d.type==="pea-rev"&&d.ch&&REV.dates.some(x=>x.id===String(d.date))&&REV.slots.includes(d.slot)){
   const n=Math.max(1,Math.min(20,+d.menus||1));const ch={};REV.courses.forEach(c=>c.d.forEach(x=>{ch[x.id]=Math.max(0,Math.min(n,+d.ch[x.id]||0))}));
+  const lf=revLeft(String(d.date));if(n>lf){toast("!","Complet",lf?`Plus que ${lf} menus ce soir-là`:"Plus de place ce soir-là");const rf=$("#revF");if(rf)revData(rf);return}
   U.rv={date:String(d.date),n,slot:d.slot,ch};saveU();buzz(10);revSheet()}});
-subs.push(()=>{const m=$("#menuF");if(m)menuData(m);});
+subs.push(()=>{const m=$("#menuF");if(m)menuData(m);const rf=$("#revF");if(rf)revData(rf);});
 
 /* Cup : page ChatGPT V4 intégrée telle quelle (cup/index.html?embed) */
 function CUPV(){return '<iframe id="cupF" src="cup/?embed" title="Compose ta cup" allow="vibrate"></iframe>'}

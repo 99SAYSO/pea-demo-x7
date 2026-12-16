@@ -42,6 +42,8 @@ main{padding:0 var(--pad) calc(76px + var(--safe))}
 #days button[aria-pressed=true] span{color:#ffffffd9}
 #days button[aria-pressed=true]:after{border-color:var(--red);background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.3l3 3 6-6.4' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
 #days button:active{transform:scale(.97);opacity:1}
+#days button:disabled{opacity:.45}#days button:disabled:after{display:none}
+#days button span.low{color:var(--red);font-weight:650}#days button[aria-pressed=true] span.low{color:#ff8a80}
 .line,.head,.dish{display:flex;align-items:center;justify-content:space-between}
 .line{min-height:43px;border-bottom:1px solid var(--line);font-size:16px;font-weight:700}
 .step{border-radius:7px;background:#f0f0f2;border:1px solid #d5d5d7;width:88px;height:29px;font-size:14px;font-weight:500;letter-spacing:0}
@@ -72,13 +74,13 @@ section{border-bottom:1px solid var(--line);padding-bottom:3px}
 
 <main>
 <div class="hero"><img src="img/hero.webp" alt="" width="1600" height="640"><div class="cap"><h1>Menu des réveillons</h1><span>39 € / menu · à emporter</span></div></div>
-<div id="days" role="group" aria-label="Jour du réveillon"><button data-day="24" aria-pressed="true"><small>Jeudi</small><b>24<i>déc.</i></b><span>Réveillon de Noël</span></button><button data-day="31" aria-pressed="false"><small>Jeudi</small><b>31<i>déc.</i></b><span>Saint-Sylvestre</span></button></div>
+<div id="days" role="group" aria-label="Jour du réveillon"><button data-day="24" aria-pressed="true"><small>Jeudi</small><b>24<i>déc.</i></b><span data-sub="Réveillon de Noël">Réveillon de Noël</span></button><button data-day="31" aria-pressed="false"><small>Jeudi</small><b>31<i>déc.</i></b><span data-sub="Saint-Sylvestre">Saint-Sylvestre</span></button></div>
 <div class="line">Nombre de menus<div id="amount"></div></div>
 <div id="groups"></div>
 <h2 class="withdraw">Heure de retrait</h2><div id="slots" role="group" aria-label="Heure de retrait"></div>
 <p class="note">Réglé au retrait · annulation gratuite jusqu’au 20 décembre</p>
 </main>
-<footer class="dock"><button class="cta" id="reserve" disabled>Réserver</button></footer>
+<footer class="dock"><button class="cta" id="reserve" disabled>Commander</button></footer>
 
 <script>
 "use strict";
@@ -108,7 +110,8 @@ const groups=[
  ['Dolce',['tm','Tiramisù aux marrons','Mascarpone, crème de marrons','img/tiramisu-marrons.webp'],['sf','Semifreddo','Pistache et coulis de fruits rouges','img/semifreddo-pistache.webp']]
 ];
 const ch={fg:1,sj:1,rv:1,lb:1,tm:1,sf:1};
-let menus=2,date='24',slot='17:00';
+let menus=2,date='24',slot='17:00',left={'24':99,'31':99};
+const maxMenus=()=>Math.max(1,Math.min(20,left[date]));
 const controls={},labels=[];
 function stepper(key,label){
  const el=document.createElement('div');el.className='step';el.dataset.key=key;
@@ -118,7 +121,7 @@ function stepper(key,label){
   b.setAttribute('aria-label',(d>0?'Ajouter':'Retirer')+' · '+label);
   b.onclick=()=>{
    if(key==='menus'){
-    menus=Math.min(20,Math.max(1,menus+d));
+    menus=Math.min(maxMenus(),Math.max(1,menus+d));
     // À la baisse, enlever uniquement le surplus dans chaque groupe.
     for(const [,a,b] of groups){
      const x=a[0],y=b[0];
@@ -146,7 +149,7 @@ for(const [title,a,b] of groups){
  $('#groups').append(section);
 }
 function sync(){
- controls.menus(menus,1,20);
+ controls.menus(menus,1,maxMenus());
  let ready=true;
  groups.forEach(([,a,b],i)=>{
   const x=a[0],y=b[0],remaining=menus-ch[x]-ch[y];
@@ -155,13 +158,24 @@ function sync(){
   labels[i].textContent=remaining===0?'Complet ✓':remaining+' à répartir';
   labels[i].classList.toggle('complete',remaining===0);
  });
- $('#reserve').disabled=!ready;
- $('#reserve').textContent='Réserver · '+menus+(menus===1?' menu':' menus')+' · '+(menus*39)+' €';
+ const full=left[date]<=0;
+ $('#reserve').disabled=!ready||full;
+ $('#reserve').textContent=full?'Complet ce soir-là':'Commander · '+menus+(menus===1?' menu':' menus')+' · '+(menus*39)+' €';
 }
 document.querySelectorAll('[data-day]').forEach(button=>button.onclick=()=>{
- date=button.dataset.day;pop(button);
+ if(button.disabled)return;date=button.dataset.day;pop(button);fit();
  for(const b of $('#days').children)b.setAttribute('aria-pressed',String(b===button));
+ sync();
 });
+function shrink(){while(menus>maxMenus()){menus--;for(const [,a,b] of groups){const x=a[0],y=b[0];if(ch[x]+ch[y]>menus)ch[ch[x]>ch[y]?x:y]--}}}
+function fit(){shrink()}
+function days(){
+ for(const b of $('#days').children){const n=left[b.dataset.day],sp=b.querySelector('span');
+  b.disabled=n<=0;sp.classList.toggle('low',n>0&&n<=10);
+  sp.textContent=n<=0?'Complet':n<=10?'Plus que '+n+' menu'+(n>1?'s':''):sp.dataset.sub;}
+ if(left[date]<=0){const other=date==='24'?'31':'24';if(left[other]>0)$('[data-day="'+other+'"]').click()}
+}
+receive=data=>{if(data.type!=='pea-revcap'||!data.left)return;for(const k of ['24','31'])if(Number.isFinite(+data.left[k]))left[k]=Math.max(0,+data.left[k]);days();shrink();sync()};
 for(const time of ['16:00','16:30','17:00','17:30','18:00','18:30']){
  const b=document.createElement('button');b.textContent=time.replace(':','h');b.setAttribute('aria-pressed',String(time===slot));
  b.onclick=()=>{slot=time;for(const choice of $('#slots').children)choice.setAttribute('aria-pressed',String(choice===b));pop(b)};
