@@ -70,7 +70,7 @@ nav.bar .dot{position:absolute;top:8px;left:calc(50% + 6px);min-width:17px;heigh
 .rv .mk small{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 .rv b{display:block;font-weight:500;font-size:16px}.rv span{display:block;font-size:13.5px;color:var(--mute);margin-top:1px;line-height:1.3}
 .rv .ar{margin-left:auto;flex:none;color:var(--mute)}
-.strip{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px;scroll-snap-type:x mandatory}.strip::-webkit-scrollbar{display:none}
+.strip{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px;}.strip::-webkit-scrollbar{display:none}
 .dish{flex:none;width:200px;scroll-snap-align:start}
 .dish .ph{width:200px;height:200px;border-radius:18px;background:#d9cfb2 center/cover}
 .dish b{display:block;font-weight:500;font-size:15px;margin-top:10px;line-height:1.25}.dish small{color:var(--mute);font-size:13.5px}
@@ -409,7 +409,7 @@ V.home=()=>{const o=nowState(),r=myResa();const evs=Object.keys(SPECIAL).filter(
  <div class="cta"><button class="btn pr" data-go="book">Réserver une table</button><a class="call pr" href="tel:0563776304" aria-label="Appeler">${IC.tel}</a></div>
  ${evs.length?`<div class="sec"><div class="hd"><h3 class="S">Les tables de fête</h3></div><div class="rdv">${evs.map(k=>{const d=pd(k),a=SPECIAL[k];return`<button class="rv pr" data-fete="${k}"><div class="mk"><span class="d" style="height:auto"><span class="o ${a.m?"m":"s"}">${d.getDate()}</span></span><small>${["DIM","LUN","MAR","MER","JEU","VEN","SAM"][d.getDay()]}</small></div><div><b>${a.m?(k.endsWith("01-01")?"1er janvier, midi":"24 décembre, midi"):"31 décembre, soir"}</b><span>${a.ev}</span></div><span class="ar">${IC.arr}</span></button>`}).join("")}</div></div>`:""}
  <div class="sec"><div class="hd"><h3 class="S">Dans l'assiette</h3><button data-go="menu">La carte</button></div>
- <div class="strip">${[["plat","La cuisine du moment","Herbes, légumes, fermentations"],["chou","Chou craquelin","Praliné, crème pâtissière au pain · 12 €"],["temaki","À partager","Des petites assiettes pour la table"],["burrata","Du marché","Au fil des saisons"],["pasteque","L'été dernier","La carte change souvent"]].map(x=>`<div class="dish"><div class="ph" style="background-image:url(img/${x[0]}.jpg)"></div><b>${x[1]}</b><small>${x[2]}</small></div>`).join("")}</div></div>
+ <div class="strip" id="strip">${[["plat","La cuisine du moment","Herbes, légumes, fermentations"],["chou","Chou craquelin","Praliné, crème pâtissière au pain · 12 €"],["temaki","À partager","Des petites assiettes pour la table"],["burrata","Du marché","Au fil des saisons"],["pasteque","L'été dernier","La carte change souvent"]].map(x=>`<div class="dish"><div class="ph" style="background-image:url(img/${x[0]}.jpg)"></div><b>${x[1]}</b><small>${x[2]}</small></div>`).join("").repeat(2)}</div></div>
  <div class="quote"><p class="S"><i>« Ma cuisine est un terroir intime, une mémoire multiculturelle. »</i></p><small>Maëva Crotti, cheffe · Guide Michelin 2026</small></div>
  <div class="sec"><div class="hd"><h3 class="S">Nous trouver</h3></div>
  <div class="rows"><a class="row" href="https://www.google.com/maps/search/?api=1&query=Amapola+100+rue+Porta+Albi" target="_blank" rel="noopener">${IC.pin}<div><b>100 rue Porta, Albi</b><small>Rive droite, au bout du Pont Vieux · terrasse</small></div></a>
@@ -523,12 +523,22 @@ PV.carte=()=>`${ptop("La carte")}<div class="pv"><p class="lead" style="color:va
  ${MENU.map(s=>`<div class="h4">${s.n}</div>${s.items.map(i=>{const so=R.so.includes(i[0]);return`<button class="sorow" data-so="${i[0]}"><b>${esc(i[1])}<small>${so?"Épuisé pour ce service":i[3]+" €"}</small></b><span class="tg ${so?"off":""}"></span></button>`}).join("")}`).join("")}</div>`;
 /* ---------- navigation ---------- */
 function enter(el){if(!el)return;el.classList.remove("enter");void el.offsetWidth;el.classList.add("enter");clearTimeout(el._e);el._e=setTimeout(()=>el.classList.remove("enter"),1200)}
-function go(t){U.tab=t;saveU();$$("#client .v").forEach(v=>v.classList.toggle("on",v.id==="v-"+t));$$("#cnav button").forEach(b=>b.classList.toggle("on",b.dataset.go===t));const el=$("#v-"+t);el.innerHTML=V[t]();el.scrollTop=0;if(t==="menu")bindMenu();enter(el);badges()}
+function go(t){U.tab=t;saveU();$$("#client .v").forEach(v=>v.classList.toggle("on",v.id==="v-"+t));$$("#cnav button").forEach(b=>b.classList.toggle("on",b.dataset.go===t));const el=$("#v-"+t);el.innerHTML=V[t]();el.scrollTop=0;if(t==="menu")bindMenu();if(t==="home")autoStrip();enter(el);badges()}
 function pgo(t){U.ptab=t;saveU();$$("#pro .v").forEach(v=>v.classList.toggle("on",v.id==="p-"+t));$$("#pnav button").forEach(b=>b.classList.toggle("on",b.dataset.pgo===t));const el=$("#p-"+t);el.innerHTML=PV[t]();el.scrollTop=0;enter(el);badges()}
-function render(){const el=U.mode==="c"?$("#v-"+U.tab):$("#p-"+U.ptab);if(!el)return;const sc=el.scrollTop;el.innerHTML=(U.mode==="c"?V[U.tab]:PV[U.ptab])();el.scrollTop=sc;if(U.mode==="c"&&U.tab==="menu")bindMenu();badges()}
+function render(){const el=U.mode==="c"?$("#v-"+U.tab):$("#p-"+U.ptab);if(!el)return;const sc=el.scrollTop;el.innerHTML=(U.mode==="c"?V[U.tab]:PV[U.ptab])();el.scrollTop=sc;if(U.mode==="c"&&U.tab==="menu")bindMenu();if(U.mode==="c"&&U.tab==="home")autoStrip();badges()}
 function mode(m){U.mode=m;saveU();$("#client").classList.toggle("off",m!=="c");$("#pro").classList.toggle("off",m==="c");closeSheet();if(m==="c")go(U.tab);else{PS.d=null;pgo(U.ptab)}}
 function badges(){const r=myResa();const td=$("#tdot");if(r&&(r.st==="ok"||r.st==="alt")&&U.seen!==r.id+r.st&&U.tab!=="table"){td.hidden=false;td.textContent="1"}else td.hidden=true;if(r&&U.tab==="table"){U.seen=r.id+r.st;saveU()}
  const n=R.resa.filter(x=>x.st==="new"&&pd(x.d)>=today()).length;const pdot=$("#pdot");pdot.hidden=!n;pdot.textContent=n}
+/* défilement automatique de la rangée de photos : lent, en boucle, pause au toucher */
+let SPOS=0;
+function autoStrip(){const el=document.getElementById("strip");if(!el||el._auto)return;el._auto=1;
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ let hold=0,last=0;el.scrollLeft=SPOS;const pause=()=>{hold=performance.now()+3500};
+ ["pointerdown","touchstart","wheel"].forEach(ev=>el.addEventListener(ev,pause,{passive:true}));
+ el.addEventListener("scroll",()=>{if(performance.now()<hold)SPOS=el.scrollLeft});
+ const step=t=>{if(!el.isConnected)return;const dt=last?Math.min(64,t-last):16;last=t;
+  if(t>hold&&el.offsetParent){const half=el.scrollWidth/2;SPOS+=dt*.028;if(SPOS>=half)SPOS-=half;el.scrollLeft=SPOS}
+  requestAnimationFrame(step)};requestAnimationFrame(step)}
 function bindMenu(){const el=$("#v-menu"),hs=[...el.querySelectorAll(".ms")];el.onscroll=()=>{if(bindMenu.lock)return;let c=hs[0];hs.forEach(h=>{if(h.offsetTop-140<el.scrollTop)c=h});$$("#mtabs button").forEach(b=>b.classList.toggle("on",b.dataset.sec===c.id.slice(3)))}}
 let wasFree=null;subs.push(()=>{const w=myWl();const fr=w?R.cap-covers(w.d,w.sv)>=w.n:null;if(U.mode==="c"&&w&&fr&&wasFree===false){toast("Une table s'est libérée",relD(w.d)+", "+SVN[w.sv].toLowerCase()+" · réservez vite");buzz([40,30,80])}wasFree=fr});
 let lastSt=null;subs.push(()=>{const r=myResa();const k=r?r.id+r.st:null;if(U.mode==="c"&&r&&lastSt&&lastSt!==k&&lastSt.startsWith(r.id)){if(r.st==="ok"){toast("Votre table est confirmée","À "+relD(r.d).toLowerCase()+", "+hh(r.t));buzz([40,30,80])}if(r.st==="alt")toast("L'équipe vous propose "+hh(r.alt),"Le créneau demandé est complet");if(r.st==="no")toast("Complet ce service","Choisissez un autre jour")}lastSt=k;
