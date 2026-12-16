@@ -353,7 +353,10 @@ function menu(){const q=id=>U.cart.filter(c=>c.id===id).reduce((a,c)=>a+c.q,0);
 function bindMenu(){const el=$("#v-menu"),hs=[...el.querySelectorAll(".st")];el.onscroll=()=>{if(bindMenu.lock)return;let c=hs[0];hs.forEach(h=>{if(h.offsetTop-90<el.scrollTop)c=h});const id=c.id.slice(4);$$("#chips button").forEach(b=>{const on=b.dataset.sec===id;if(on&&!b.classList.contains("on"))$("#chips").scrollTo({left:b.offsetLeft-16,behavior:"smooth"});b.classList.toggle("on",on)})}}
 /* BUILDER */
 let B=null;
-function build(size){B={step:size?1:0,size:size?MENU.tacos.sizes.findIndex(s=>s[0]===size):1,meats:[],sauce:0,q:1,mode:"tacos"};drawB();$("#full").classList.add("on")}
+function build(size){B={mode:"3d"};$("#full").innerHTML=`<iframe src="tacos3d.html?embed${size?"&size="+size:""}" title="Compose ton tacos" style="flex:1;width:100%;border:0;background:#fbf6ec" allow="vibrate"></iframe><button class="x" data-bx="1" aria-label="Fermer" style="z-index:3;top:calc(76px + var(--sat))">${IC.x}</button>`;$("#full").classList.add("on")}
+addEventListener("message",e=>{const m=e.data||{};if(m.type==="wz-tacos-close"){$("#full").classList.remove("on");return}
+ if(m.type==="wz-tacos"){addCart({id:"tacos"+m.size,n:"Tacos "+m.size,o:[...(m.meats||[]),m.sauce?"sauce "+m.sauce:""].filter(Boolean),p:+m.price||0,q:1});$("#full").classList.remove("on");toast("Tacos "+m.size+" ajouté","Il est sur ton ticket");if(U.tab==="menu"||U.tab==="order")render()}});
+function build2D(size){B={step:size?1:0,size:size?MENU.tacos.sizes.findIndex(s=>s[0]===size):1,meats:[],sauce:0,q:1,mode:"tacos"};drawB();$("#full").classList.add("on")}
 function bPrice(){const s=MENU.tacos.sizes[B.size];return s[2]+B.meats.reduce((a,i)=>a+MENU.tacos.meats[i][1],0)}
 function drawB(){const S=MENU.tacos.sizes,s=S[B.size],max=s[3];
  let body="";
