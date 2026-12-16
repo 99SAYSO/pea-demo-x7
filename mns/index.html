@@ -58,9 +58,9 @@ img{display:block}
 .rail{display:flex;gap:12px;overflow-x:auto;padding:0 18px 4px;scroll-snap-type:x mandatory;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
 .rail.auto{scroll-snap-type:none}
 .oc{flex:none;width:86%;max-width:400px;scroll-snap-align:start;border-radius:22px;overflow:hidden;position:relative;min-height:210px;background:var(--n2);border:1px solid var(--ln);text-align:left;display:block}
-.oc .bg{position:absolute;top:0;right:0;bottom:0;left:34%;width:66%;height:100%;object-fit:cover}
-.oc .sh{position:absolute;inset:0;background:linear-gradient(90deg,#1d1a2e 0%,#1d1a2e 36%,rgba(29,26,46,.55) 50%,rgba(29,26,46,0) 66%)}
-.oc .in{position:relative;padding:18px;max-width:58%;display:flex;flex-direction:column;gap:8px;min-height:210px}
+.oc .bg{position:absolute;top:0;right:0;bottom:0;left:44%;width:56%;height:100%;object-fit:cover}
+.oc .sh{position:absolute;inset:0;background:linear-gradient(90deg,#1d1a2e 0%,#1d1a2e 44%,rgba(29,26,46,.5) 54%,rgba(29,26,46,0) 70%)}
+.oc .in{position:relative;padding:18px;max-width:56%;display:flex;flex-direction:column;gap:8px;min-height:210px}
 .pill{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:var(--l);color:var(--n);font-size:12.5px;font-weight:700}
 .pill.t{background:var(--t);color:#fff}.pill.c{background:var(--c);color:var(--n)}.pill.o{background:transparent;border:1px solid var(--ln);color:var(--c2)}
 .oc h3{font-size:22px}
@@ -347,7 +347,7 @@ const left=t=>{const m=Math.max(0,Math.round((t-Date.now())/60000));return m>=60
 const isOpen=()=>{const h=new Date().getHours();return h>=22||h<5};
 
 /* ---------- navigation ---------- */
-function go(t){U.tab=t;saveU();$$("#client .view").forEach(v=>v.classList.toggle("on",v.id==="v-"+t));$$("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===t));render();enter($("#v-"+t));$("#v-"+t).scrollTop=0}
+function go(t){if(t==="cart"&&!U.loc&&U.cart.length&&!go._asked){go._asked=1;setTimeout(locate,500)}U.tab=t;saveU();$$("#client .view").forEach(v=>v.classList.toggle("on",v.id==="v-"+t));$$("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===t));render();enter($("#v-"+t));$("#v-"+t).scrollTop=0}
 function pgo(t){U.ptab=t;saveU();$$("#pro .view").forEach(v=>v.classList.toggle("on",v.id==="p-"+t));$$("#pnav button").forEach(b=>b.classList.toggle("on",b.dataset.pgo===t));render();enter($("#p-"+t));$("#p-"+t).scrollTop=0}
 function enter(el){if(!el)return;el.classList.remove("enter");void el.offsetWidth;el.classList.add("enter");clearTimeout(el._e);el._e=setTimeout(()=>el.classList.remove("enter"),900)}
 function mode(m){U.mode=m;saveU();$("#client").classList.toggle("off",m!=="c");$("#pro").classList.toggle("off",m==="c");closeSheet();if(m==="c")go(U.tab);else pgo(U.ptab)}
@@ -383,7 +383,7 @@ function cartV(){if(!U.cart.length)return `<div class="ttl"><h1 class="h">Panier
  return `<div class="ttl"><h1 class="h">Panier</h1>${swBtn()}</div>
  <div class="list">${T.lines.map(l=>{const p=PX[l.id];return `<div class="ln"><img src="${p.img}" alt=""><div class="tx"><b>${p.name}</b><small>${eur(l.u)}${l.u<p.p?` <s style="color:var(--c3)">${eur(p.p)}</s>`:""}</small></div><div class="qty"><button data-q="${l.id}:-1">−</button><b>${l.q}</b><button data-q="${l.id}:1">+</button></div></div>`}).join("")}</div>
  <div class="lbl">Où on vous livre</div>
- <div class="map" id="cmap"></div>
+ ${U.loc?`<div class="map" id="cmap"></div>`:""}
  <div class="gps"><div class="tx"><b>${U.loc?esc(U.loc.label):"Position pas encore trouvée"}</b><small>${U.loc?(U.loc.demo?"Position de démonstration à Albi":"Position GPS · le livreur vous voit sur sa carte"):"On s'en sert pour que le livreur vous trouve"}</small></div><button data-loc="1">${U.loc?"Mettre à jour":"Me localiser"}</button></div>
  <label class="fld"><textarea id="door" placeholder="Bâtiment, étage, code, interphone…">${esc(U.door)}</textarea></label>
  <div class="two"><label class="fld"><input id="nm" placeholder="Prénom" value="${esc(U.name)}" autocomplete="given-name"></label><label class="fld"><input id="tl" placeholder="Téléphone" inputmode="tel" value="${esc(U.tel)}" autocomplete="tel"></label></div>
@@ -404,7 +404,7 @@ function trackV(){const o=cur();
  <div class="stl">${STEPS.map((s,j)=>`<span class="${j<=i?"on":""}">${s[1]}</span>`).join("")}</div>
  <div class="map big" id="tmap" style="margin-top:16px"></div>
  ${o.st==="road"?`<div class="card drv"><div class="av">Y</div><div><b>Yanis arrive en scooter</b><small>Il voit votre position sur sa carte</small></div><a href="tel:0000000000" aria-label="Appeler">📞</a></div>`:""}
- <div class="card">${o.lines.map(l=>`<div class="r"><span>${l.q} × ${PX[l.id].name}</span><span>${eur(l.u*l.q)}</span></div>`).join("")}<div class="r" style="border-top:1px solid var(--ln);margin-top:6px;padding-top:10px;font-weight:700"><span>À payer à la porte</span><span style="color:var(--c)">${eur(o.total)}</span></div><div class="r"><span>Paiement</span><span>${o.pay==="cash"?"Espèces"+(o.chg?" · monnaie sur "+o.chg+" €":""):"Carte au livreur"}</span></div></div>
+ <div class="card">${o.lines.map(l=>`<div class="r"><span>${l.q} × ${PX[l.id].name}</span><span>${eur(l.u*l.q)}</span></div>`).join("")}${o.disc?`<div class="r"><span>Offres de la nuit</span><span>−${eur(o.disc)}</span></div>`:""}<div class="r"><span>Livraison</span><span>${o.fee?eur(o.fee):"Offerte"}</span></div><div class="r" style="border-top:1px solid var(--ln);margin-top:6px;padding-top:10px;font-weight:700"><span>À payer à la porte</span><span style="color:var(--c)">${eur(o.total)}</span></div><div class="r"><span>Paiement</span><span>${o.pay==="cash"?"Espèces"+(o.chg?" · monnaie sur "+o.chg+" €":""):"Carte au livreur"}</span></div></div>
  ${o.st==="done"?`<div class="send"><button class="cta g" data-again="1">Commander à nouveau</button></div>`:""}`}
 
 /* ---------- rendu équipe ---------- */
@@ -490,7 +490,7 @@ function orderSheet(id){const o=R.orders.find(x=>x.id===id);if(!o)return;SH={t:"
  openSheet(`<div class="pd" style="padding-top:14px"><span class="pill o">Commande n° ${o.n} · ${new Date(o.t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}</span><h2 class="h" style="margin-top:10px">${esc(o.name||"Client")}</h2><p>${esc(o.addr)}${o.door?"<br>"+esc(o.door):""}</p></div>
  <div class="map" id="omap" style="margin-top:14px"></div>
  <div class="two" style="margin-top:10px"><a class="cta g" style="text-decoration:none;height:48px" href="https://www.google.com/maps/dir/?api=1&destination=${o.lat},${o.lng}" target="_blank" rel="noopener">🧭 Itinéraire</a><a class="cta g" style="text-decoration:none;height:48px" href="tel:${esc(o.tel||"")}">📞 Appeler</a></div>
- <div class="card">${o.lines.map(l=>`<div class="r"><span>${l.q} × ${PX[l.id].name}</span><span>${eur(l.u*l.q)}</span></div>`).join("")}<div class="r" style="border-top:1px solid var(--ln);margin-top:6px;padding-top:10px;font-weight:700"><span>À encaisser</span><span style="color:var(--c)">${eur(o.total)}</span></div><div class="r"><span>Paiement</span><span>${o.pay==="cash"?"Espèces"+(o.chg?" · rendre sur "+o.chg+" € ("+eur(o.chg-o.total)+")":" · compte juste"):"Carte · prendre le terminal"}</span></div></div>
+ <div class="card">${o.lines.map(l=>`<div class="r"><span>${l.q} × ${PX[l.id].name}</span><span>${eur(l.u*l.q)}</span></div>`).join("")}${o.disc?`<div class="r"><span>Offres de la nuit</span><span>−${eur(o.disc)}</span></div>`:""}<div class="r"><span>Livraison</span><span>${o.fee?eur(o.fee):"Offerte"}</span></div><div class="r" style="border-top:1px solid var(--ln);margin-top:6px;padding-top:10px;font-weight:700"><span>À encaisser</span><span style="color:var(--c)">${eur(o.total)}</span></div><div class="r"><span>Paiement</span><span>${o.pay==="cash"?"Espèces"+(o.chg?" · rendre sur "+o.chg+" € ("+eur(o.chg-o.total)+")":" · compte juste"):"Carte · prendre le terminal"}</span></div></div>
  ${b&&o.st!=="new"&&o.st!=="done"?`<div class="send" style="margin-top:10px"><button class="cta g" data-convoi="${o.id}">🛵 Convoi de nuit vers ce quartier (5 min)</button></div>`:""}${b?`<div class="send"><button class="cta ${b[0]==="road"?"l":""}" data-stt="${o.id}:${b[0]}">${b[1]}</button></div>`:`<div class="note" style="justify-content:center">✓ Livrée et encaissée</div>`}`);
  setTimeout(()=>{const m=mkMap("omap",[o.lat,o.lng],16);if(m){m._lay.clearLayers();L.marker([o.lat,o.lng],{icon:icon("pin",o.n)}).addTo(m._lay);L.marker(SHOP,{icon:icon("pin shop","🍔")}).addTo(m._lay);m.fitBounds(L.latLngBounds([SHOP,[o.lat,o.lng]]).pad(.3),{animate:false})}},450)}
 
@@ -501,7 +501,7 @@ function send(){const nm=$("#nm").value.trim(),tl=$("#tl").value.trim();U.name=n
  if(!U.loc){locate();return}
  if(!nm){$("#nm").focus();return toast("Votre prénom","Pour que le livreur vous reconnaisse","🙂")}
  const T=totals();const id="o"+Date.now().toString(36);const n=Math.max(0,...R.orders.map(o=>o.n||0))+1||1;
- const o={n,t:Date.now(),st:"new",name:nm,tel:tl,door:U.door,addr:U.loc.label,lat:U.loc.lat,lng:U.loc.lng,demo:!!U.loc.demo,pay:U.pay,chg:U.pay==="cash"?U.chg:0,lines:T.lines.map(l=>({id:l.id,q:l.q,u:l.u})),total:Math.round(T.total*100)/100};
+ const o={n,t:Date.now(),st:"new",name:nm,tel:tl,door:U.door,addr:U.loc.label,lat:U.loc.lat,lng:U.loc.lng,demo:!!U.loc.demo,pay:U.pay,chg:U.pay==="cash"?U.chg:0,fee:T.fee,disc:Math.round((T.gift+T.duo+T.half)*100)/100,lines:T.lines.map(l=>({id:l.id,q:l.q,u:l.u})),total:Math.round(T.total*100)/100};
  const st=Object.assign({},R.stock);o.lines.forEach(l=>st[l.id]=Math.max(0,(st[l.id]||0)-l.q));put("state","stock",st);
  put("orders",id,o);U.cur=id;U.cart=[];saveU();moonBurst();setTimeout(()=>go("track"),900)}
 function moonBurst(){const d=document.createElement("div");d.style.cssText="position:absolute;inset:0;z-index:80;display:grid;place-items:center;background:rgba(21,19,34,.92);pointer-events:none";d.innerHTML='<div style="text-align:center"><img src="img/logo-icon.png" style="width:120px;margin:0 auto;animation:sp .6s var(--ease) both" onerror="this.remove()"><div class="h" style="font-size:30px;margin-top:16px;animation:rise .5s .15s var(--ease) both">C\'est envoyé !</div><div style="color:var(--c2);margin-top:6px;animation:rise .5s .25s var(--ease) both">La cuisine a reçu votre commande</div></div>';$("#app").appendChild(d);d.animate([{opacity:0},{opacity:1}],{duration:250,fill:"forwards"});setTimeout(()=>{d.animate([{opacity:1},{opacity:0}],{duration:350,fill:"forwards"});setTimeout(()=>d.remove(),360)},1400)}
