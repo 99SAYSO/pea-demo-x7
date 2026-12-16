@@ -36,7 +36,24 @@ nav.tabs .dot{position:absolute;top:6px;right:10px;width:18px;height:18px;border
 .sw{position:absolute;z-index:50;top:calc(12px + var(--sat));right:14px;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:7px 12px;border-radius:99px;border:1px solid var(--ink);background:var(--paper)}
 .sw i{width:7px;height:7px;border-radius:50%;background:var(--ink2)}.sw i.on{background:var(--ok)}
 /* home */
-.mast{padding:calc(54px + var(--sat)) 22px 8px;text-align:center}
+.hero{position:relative;height:calc(230px + var(--sat));margin-bottom:62px}
+.hph{position:absolute;inset:0;overflow:hidden;border-radius:0 0 28px 28px;background:#3a2a20}
+.hph:before{content:"";position:absolute;inset:-4%;background:url(img/poire.jpg) center 62%/cover;animation:kb 18s ease-in-out infinite alternate}
+.hph:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(30,20,14,.35),rgba(30,20,14,0) 45%,rgba(30,20,14,.25))}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.1) translate(-2%,-2%)}}
+.hlogo{position:absolute;left:50%;bottom:-56px;width:124px;margin-left:-62px;filter:drop-shadow(0 10px 18px rgba(40,25,15,.35));animation:in 800ms var(--out) both}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.chip,.chips .open{display:inline-flex;align-items:center;gap:7px;margin:0;padding:7px 12px;border-radius:99px;background:#fffaf2;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink)}
+.chip{color:var(--ink2);font-weight:500}
+.cd{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 12px;border-radius:10px;background:#f6ecd9;font-size:14px;color:var(--ink)}
+.cd i{width:8px;height:8px;border-radius:50%;background:var(--red);flex:none;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.6);opacity:.45}}
+.cta.inote{width:100%;margin:14px 0 0}
+#v-home.first>*{animation:up 560ms var(--out) both}
+#v-home.first>*:nth-child(2){animation-delay:60ms}#v-home.first>*:nth-child(3){animation-delay:120ms}#v-home.first>*:nth-child(4){animation-delay:180ms}#v-home.first>*:nth-child(5){animation-delay:240ms}#v-home.first>*:nth-child(n+6){animation-delay:300ms}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){.hph:before,.cd i,#v-home.first>*{animation:none}}
+.mast{padding:0 22px 6px;text-align:center}
 .mast img{width:150px;display:block;margin:0 auto;animation:in 800ms var(--out) both}
 @keyframes in{from{opacity:0;transform:translateY(10px) scale(.96)}}
 .mast .addr{font-size:13px;color:var(--ink2);margin-top:10px;letter-spacing:.04em}
@@ -228,10 +245,13 @@ const dlab=x=>{const[Y,M,D]=x.split("-").map(Number);const d=new Date(Y,M-1,D);c
 const longd=x=>{const[Y,M,D]=x.split("-").map(Number);return new Date(Y,M-1,D).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})};
 /* HOME — vitrine */
 function home(){const c=cur(),h=new Date().getHours()+new Date().getMinutes()/60,open=h>=6.5&&h<19.5;const sh=SECS.flatMap(s=>s.items).filter(i=>i[3]);
- return`<div class="mast"><img src="img/logo-t.png" alt="Pilou, artisan boulanger pâtissier"><div class="addr">2 RUE FRANÇOIS ARAGO · ALBI</div><div class="open ${open?"":"c"}"><i></i>${open?"Ouvert jusqu'à 19h30":"Fermé · ouvre à 6h30"}</div></div>
+ const t0=new Date();t0.setHours(0,0,0,0);const dd=x=>Math.round((new Date(x)-t0)/864e5);const d21=dd("2026-12-21T00:00"),d28=dd("2026-12-28T00:00");
+ const cd=d21>=0?(d21===0?"Dernier jour pour commander ta bûche du 24 ou du 25":`Plus que <b>${d21} jour${d21>1?"s":""}</b> pour commander ta bûche du 24 ou du 25`):d28>=0?(d28===0?"Dernier jour pour commander ta bûche du 31":`Plus que <b>${d28} jour${d28>1?"s":""}</b> pour commander ta bûche du 31`):"";
+ return`<div class="hero"><div class="hph"></div><img class="hlogo" src="img/logo-d.png" alt="Pilou, artisan boulanger pâtissier"></div>
+ <div class="mast"><div class="chips"><span class="open ${open?"":"c"}"><i></i>${open?"Ouvert jusqu'à 19h30":"Fermé · ouvre à 6h30"}</span></div><div class="addr">2 RUE FRANÇOIS ARAGO · ALBI</div></div>
  ${c&&c.st!=="done"?`<button class="cta pr" data-go="bon"><span>Ta commande ${esc(c.num)} · ${({new:"reçue",prep:"en préparation",ready:"prête !"})[c.st]}</span>${IC.arr}</button>`:""}
  <div class="note"><h2 class="S">Noël se commande ici.</h2><p>Choisis ta bûche, le jour et l'heure. On te la met de côté.</p>
- <div class="dl"><b>24 & 25 déc.</b><span>commander avant le 21</span><b>31 déc.</b><span>commander avant le 28</span></div></div>
+ <div class="dl"><b>24 & 25 déc.</b><span>commander avant le 21</span><b>31 déc.</b><span>commander avant le 28</span></div>${cd?`<div class="cd"><i></i><span>${cd}</span></div>`:""}<button class="cta pr inote" data-go="carte"><span>Choisir ma bûche</span>${IC.arr}</button></div>
  <button class="cpcard" data-coupe="poire"><img src="img/coupe.jpg" alt="Bûche poire chocolat coupée, couches nommées"><span class="nw">Nouveau</span><span class="tx"><div><b>La bûche en coupe</b><small>Fais tourner ta bûche en 3D, coupe une part et découvre chaque couche avant de la commander.</small></div>${IC.arr}</span></button>
  <div class="h"><h3 class="S">En vitrine</h3><small>touche pour réserver</small></div>
  <div class="shelfwrap"><div class="shelf"><div class="track" style="--n:${sh.length}">${sh.map(i=>`<button class="bu" data-open="${i[0]}"><div class="ph" style="background-image:url(img/${i[3]}_t.jpg)"></div><b>${esc(i[1])}</b><small>${i[5]?`<span class="H" style="font-size:20px">${i[5]}</span>`:esc(i[4]?"6 parts ou bûchette":"à l'unité")}</small></button>`).join("")}${sh.map(i=>`<button class="bu" aria-hidden="true" tabindex="-1" data-open="${i[0]}"><div class="ph" style="background-image:url(img/${i[3]}_t.jpg)"></div><b>${esc(i[1])}</b><small>${i[5]?`<span class="H" style="font-size:20px">${i[5]}</span>`:esc(i[4]?"6 parts ou bûchette":"à l'unité")}</small></button>`).join("")}</div></div></div>
@@ -256,6 +276,7 @@ function drawS(){const i=ALL[S.id],cb=i.id in CB;$("#sheet").innerHTML=`${i.img?
 let CP=null;function openCoupe(id){CP={id,fromSheet:$("#sheet").classList.contains("on")};const el=$("#coupe");el.innerHTML=`<iframe title="La bûche en coupe" src="coupe.html?b=${CB[id]}"></iframe>`;el.setAttribute("aria-hidden","false");requestAnimationFrame(()=>el.classList.add("on"));buzz(12)}
 function closeCoupe(){const el=$("#coupe");el.classList.remove("on");el.setAttribute("aria-hidden","true");setTimeout(()=>{if(!el.classList.contains("on"))el.innerHTML=""},450)}
 addEventListener("message",e=>{const m=e.data;if(!m||m.type!=="pilou-coupe"||!CP)return;const c=CP;closeCoupe();if(m.pick&&!c.fromSheet)setTimeout(()=>openItem(c.id),200)});
+$("#v-home").classList.add("first");setTimeout(()=>$("#v-home").classList.remove("first"),1600);
 /* vitrine : défilement lent et continu, pause pendant le toucher */
 addEventListener("pointerdown",e=>{const t=e.target.closest(".track");if(t){t.classList.add("hold");clearTimeout(t._h)}},{passive:true});
 addEventListener("pointerup",()=>{$$(".track.hold").forEach(t=>{clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("hold"),1500)})},{passive:true});
