@@ -376,12 +376,12 @@ const P=[
  {id:"tn",cat:"burgers",name:"Le Tarn",d:"Poulet grillé, raclette fondue, pommes de terre, cornichons",p:10,img:"img/tn.jpg",h:"Le réconfort de minuit, coulant comme la rivière."},
  {id:"cn",cat:"naans",name:"Cheese naan poulet",d:"Naan cuit minute, poulet tandoori, fromage fondant",p:8,img:"img/cn.jpg",h:"Le naan qui file. Coupé en deux, à partager (ou pas)."},
  {id:"cc",cat:"naans",name:"Cheese naan nature",d:"Naan cuit minute, cœur de fromage fondant",p:5.5,img:"img/cc.jpg",h:"Juste du pain chaud et du fromage. Parfait à 2 h du matin."},
- {id:"ck",cat:"boissons",name:"Coca-Cola",d:"Canette 33 cl bien fraîche",p:2,img:"img/dr-ck.jpg",can:1,h:"Le classique, glacé."},
- {id:"cz",cat:"boissons",name:"Coca-Cola Zero",d:"Canette 33 cl bien fraîche",p:2,img:"img/dr-cz.jpg",can:1,h:"Le goût, sans le sucre."},
- {id:"fa",cat:"boissons",name:"Fanta Orange",d:"Canette 33 cl bien fraîche",p:2,img:"img/dr-fa.jpg",can:1,h:"Bulles et orange, pour réveiller la nuit."},
- {id:"it",cat:"boissons",name:"Lipton Ice Tea pêche",d:"Canette 33 cl bien fraîche",p:2,img:"img/dr-it.jpg",can:1,h:"Doux et frais, pour finir en douceur."},
- {id:"oa",cat:"boissons",name:"Oasis Tropical",d:"Canette 33 cl bien fraîche",p:2,img:"img/dr-oa.jpg",can:1,h:"Fruité, sans bulles."},
- {id:"og",cat:"boissons",name:"Orangina",d:"Canette 33 cl bien fraîche",p:2,img:"img/dr-og.jpg",can:1,h:"Secouée, évidemment."}
+ {id:"ck",cat:"boissons",name:"Coca-Cola",d:"Canette 33 cl bien fraîche",p:2,img:"img/dr-ck.webp",can:1,h:"Le classique, glacé."},
+ {id:"cz",cat:"boissons",name:"Coca-Cola Zero",d:"Canette 33 cl bien fraîche",p:2,img:"img/dr-cz.webp",can:1,h:"Le goût, sans le sucre."},
+ {id:"fa",cat:"boissons",name:"Fanta Orange",d:"Canette 33 cl bien fraîche",p:2,img:"img/dr-fa.webp",can:1,h:"Bulles et orange, pour réveiller la nuit."},
+ {id:"it",cat:"boissons",name:"Lipton Ice Tea pêche",d:"Canette 33 cl bien fraîche",p:2,img:"img/dr-it.webp",can:1,h:"Doux et frais, pour finir en douceur."},
+ {id:"oa",cat:"boissons",name:"Oasis Tropical",d:"Canette 33 cl bien fraîche",p:2,img:"img/dr-oa.webp",can:1,h:"Fruité, sans bulles."},
+ {id:"og",cat:"boissons",name:"Orangina",d:"Canette 33 cl bien fraîche",p:2,img:"img/dr-og.webp",can:1,h:"Secouée, évidemment."}
 ];
 const PX=Object.fromEntries(P.map(x=>[x.id,x]));
 const CATS=[["burgers","Burgers"],["naans","Cheese naans"],["boissons","Boissons"]];
@@ -471,7 +471,7 @@ function homeV(){const O=offers(),live=O.filter(o=>o.src==="equipe"),rail=O.filt
  ${live.map(o=>`<button class="live press" data-offer="${o.id}" style="width:calc(100% - 36px);text-align:left"><img src="${offerImg(o)}" alt=""><div><span class="tag"><i></i>En direct · offre de l'équipe</span><b>${esc(o.title)}</b><small>${esc(o.sub)}</small><div class="ct">Encore ${left(o.until)}</div></div></button>`).join("")}
  <div class="sec"><h2 class="h">Offres de la nuit <em>✦</em></h2></div>
  <div class="rail" id="orail">${rail.map(o=>`<button class="oc press" data-offer="${o.id}"><img class="bg" src="${o.img||(o.pid?PX[o.pid].img:"img/night-cans.jpg")}" alt=""><div class="sh"></div><div class="in"><span class="pill ${o.src==="stock"?"":"c"}">${o.src==="stock"?esc(o.title):(o.ic||"🌙")+" Ce "+DAYS[nightDay()]}</span><h3 class="h">${esc(o.src==="stock"?PX[o.pid].name:o.title)}</h3>${o.src==="stock"?offerPrice(o):`<div style="font-weight:700;color:var(--c2);font-size:15px">${esc(o.sub)}</div>`}<span class="go">Voir l'offre →</span></div></button>`).join("")}</div>
- <button class="duo press" data-gosec="boissons"><div class="tx"><h3 class="h">Le frigo de minuit</h3><small>Coca, Fanta, Oasis, Orangina… 2 €</small><small style="margin-top:2px"><b>Voir les boissons ›</b></small></div><img src="img/drinks-trio.png" alt=""></button>
+ <button class="duo press" data-go3d="cans"><div class="tx"><h3 class="h">Le frigo de minuit</h3><small>Coca, Fanta, Oasis, Orangina… 2 €</small><small style="margin-top:2px"><b>Ouvrir le frigo en 3D ›</b></small></div><img src="img/drinks-trio.png" alt=""></button>
  <div class="sec"><h2 class="h">Les favoris</h2><button class="lk" data-go="menu">Tout voir ›</button></div>
  <div class="rail auto" id="frail">${fav.concat(fav).map(id=>{const p=PX[id],pr=priceOf(id,O);return `<button class="pc press" style="flex:none;width:44%" data-p="${id}"><div class="im"><img src="${p.img}" alt="">${R.stock[id]>0&&R.stock[id]<=2?`<span class="pill">Plus que ${R.stock[id]}</span>`:""}</div><div class="tx"><b>${p.name}</b><span>${eur(pr.p)}${pr.p<p.p?`<s>${eur(p.p)}</s>`:""}</span></div><span class="plus" data-add="${id}">+</span></button>`}).join("")}</div>
  <div class="uber"><div class="ic">🌙</div><div><b>Avant 22 h, on est sur Uber Eats</b><small>Dès 22 h, la cuisine passe en mode nuit : on commande ici, on paie au livreur.</small></div></div>
@@ -587,7 +587,7 @@ function openSheet(html){$("#sheet").innerHTML='<div class="grab"></div>'+html;$
 function closeSheet(){$("#sheet").classList.remove("on");$("#scrim").classList.remove("on");SH=null}
 let PQ=1;
 function prodSheet(id){const p=PX[id],O=offers(),pr=priceOf(id,O),c=canOffer(id,O),s=R.stock[id];PQ=1;SH={t:"p",id};
- openSheet(`<div class="ph"><img src="${p.img}" alt="">${p.cat==="burgers"&&HAS_BURGER?`<button class="b3d" data-go3d="burger:${id}">✦ Monter en 3D</button>`:""}</div><button class="x" data-close="1"><svg width="14" height="14" viewBox="0 0 16 16" stroke="#FFF0C9" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+ openSheet(`<div class="ph"><img src="${p.img}" alt="">${p.cat==="burgers"&&HAS_BURGER?`<button class="b3d" data-go3d="burger:${id}">✦ Monter en 3D</button>`:p.can?`<button class="b3d" data-go3d="cans:${id}">✦ Voir en 3D</button>`:""}</div><button class="x" data-close="1"><svg width="14" height="14" viewBox="0 0 16 16" stroke="#FFF0C9" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
  <div class="pd">${s>0&&s<=2?`<span class="pill" style="margin-bottom:10px">Plus que ${s} ce soir</span>`:""}<h2 class="h">${p.name}</h2><p>${p.d}.</p><p style="color:var(--c3);font-size:14px">${p.h}</p><div class="pr">${eur(pr.p)}${pr.p<p.p?`<s>${eur(p.p)}</s><span class="pill">${esc(pr.by.src==="equipe"?"Offre flash":pr.by.src==="stock"?"Fin de stock":"Offre du soir")}</span>`:""}</div>${c?`<div class="pill c" style="margin-top:10px">+ une canette offerte</div>`:""}</div>
  ${p.cat==="burgers"?`<div class="lbl">Pour aller avec</div><div class="opts">${["ck","cz","fa","oa"].map(k=>`<button class="opt" data-opt="${k}"><span class="ck"></span>${PX[k].name}<span>+ ${eur(priceOf(k,O).p)}</span></button>`).join("")}</div>`:""}
  <div class="foot"><div class="qty"><button data-pq="-1">−</button><b id="pq">1</b><button data-pq="1">+</button></div><button class="cta" data-addp="${id}" ${s<=0?"disabled":""}>${s<=0?"Épuisé":"Ajouter · <span id=\"pqt\">"+eur(pr.p)+"</span>"}</button></div>`)}
@@ -612,7 +612,7 @@ function send(){const nm=$("#nm").value.trim(),tl=$("#tl").value.trim();U.name=n
  const st=Object.assign({},R.stock);o.lines.forEach(l=>st[l.id]=Math.max(0,(st[l.id]||0)-l.q));put("state","stock",st);
  put("orders",id,o);U.cur=id;U.cart=[];saveU();moonBurst();setTimeout(()=>{go("track");if(won){moonRain(won);toast("+"+won+" lunes","Vous en avez "+a.pts+" au total","🌙")}},900)}
 function moonBurst(){const d=document.createElement("div");d.style.cssText="position:absolute;inset:0;z-index:80;display:grid;place-items:center;background:rgba(21,19,34,.92);pointer-events:none";d.innerHTML='<div style="text-align:center"><img src="img/logo-icon.png" style="width:120px;margin:0 auto;animation:sp .6s var(--ease) both" onerror="this.remove()"><div class="h" style="font-size:30px;margin-top:16px;animation:rise .5s .15s var(--ease) both">C\'est envoyé !</div><div style="color:var(--c2);margin-top:6px;animation:rise .5s .25s var(--ease) both">La cuisine a reçu votre commande</div></div>';$("#app").appendChild(d);d.animate([{opacity:0},{opacity:1}],{duration:250,fill:"forwards"});setTimeout(()=>{d.animate([{opacity:1},{opacity:0}],{duration:350,fill:"forwards"});setTimeout(()=>d.remove(),360)},1400)}
-function open3d(what){const [k,id]=what.split(":");$("#fif").src=k==="cans"?"cans.html?embed":"burger.html?embed&b="+(id||"pv");$("#fx").style.display=k==="cans"?"":"none";$("#frame").classList.add("on")}
+function open3d(what){const [k,id]=what.split(":");$("#fif").src=k==="cans"?"cans.html?embed"+(id?"&id="+id:""):"burger.html?embed&b="+(id||"pv");$("#fx").style.display=k==="cans"?"":"none";$("#frame").classList.add("on")}
 function close3d(){$("#frame").classList.remove("on");setTimeout(()=>$("#fif").src="about:blank",200)}
 $("#fx").onclick=close3d;
 addEventListener("message",e=>{const d=e.data||{};if(d.type==="mns-can"&&PX[d.id]){addCart(d.id,1);toast(PX[d.id].name+" ajoutée","Dans votre panier","🥫")}if(d.type==="mns-burger"&&PX[d.id]){addCart(d.id,1);close3d();toast(PX[d.id].name+" ajouté","Dans votre panier","🍔")}if(d.type==="mns-close")close3d()});
