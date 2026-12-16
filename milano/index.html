@@ -240,7 +240,7 @@ const SECS=[
  {id:"k",n:"Da bere",items:[["soft","Canette 33 cl","Coca, Coca zéro, Ice Tea, Limonade, Orangina, Fanta.",3],["biere","Bière","Heineken, 1664 ou Leffe.",3.5],["eau","Eau 1 L","San Pellegrino ou Vittel.",4],["chianti","Chianti 75 cl","Rouge.",19],["lambrusco","Lambrusco 75 cl","Rouge.",22],["prosecco","Prosecco 75 cl","Pétillant.",22]]}];
 const OPTS={soft:["Coca-Cola","Coca zéro","Ice Tea","Limonade","Orangina","Fanta"],biere:[["Heineken 25 cl",3.5],["1664 25 cl",4],["Leffe 33 cl",5]],eau:["San Pellegrino","Vittel"]};
 const ALL={};SECS.forEach(s=>s.items.forEach(i=>ALL[i[0]]={id:i[0],n:i[1],d:i[2],p:i[3],img:i[4],sec:s.id}));
-const HOURS=[[[12,14],[18,22]],[],[[12,14],[18,22]],[[12,14],[18,22]],[[12,14],[18,22]],[[12,14],[18,22]],[[12,14],[18,22]]];const PREP=20,N=10;
+const HOURS=[[[11,22]],[[11,15]],[[11,22]],[[11,22]],[[11,22]],[[11,22]],[[11,22]]];const PREP=20,N=10;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const eur=n=>(Math.round(n*100)/100).toFixed(2).replace(".",",")+" €";const eu=n=>(n%1?eur(n):n+" €");
@@ -289,7 +289,7 @@ function home(){const o=openNow(),c=cur(),m=ALL.milano;
  <div class="ging" style="margin-top:26px"></div>
  <div class="hsec"><h2 class="K">Nous trouver</h2></div>
  <div class="albi" role="img" aria-label="La cathédrale Sainte-Cécile et le Pont-Vieux d'Albi"></div>
- <div class="adr">${IC.pin}<div>25 rue de la Croix Blanche<small>81000 Albi · au pied de la cathédrale</small><small>12h–14h · 18h–22h · fermé le lundi (à confirmer)</small></div></div>
+ <div class="adr">${IC.pin}<div>25 rue de la Croix Blanche<small>81000 Albi · au pied de la cathédrale</small><small>Mardi au dimanche 11h–22h non-stop · lundi 11h–15h</small></div></div>
  <div class="pad"><a class="btn pr" href="https://www.google.com/maps/dir/?api=1&destination=Le+Milano+25+rue+de+la+Croix+Blanche+Albi" target="_blank" rel="noopener" style="text-decoration:none"><span>Itinéraire</span>${IC.arr}</a><a class="btn ol" href="tel:0954472849">${IC.tel}Appeler</a></div>
  <p class="foot">Carte et prix relevés sur Deliveroo, à confirmer avec le restaurant. Paiement sur place.</p>`}
 /* CARTE */
