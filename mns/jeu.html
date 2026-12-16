@@ -7,7 +7,7 @@
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-:root{--c:#FFF0C9;--r:#FF573D;--l:#B5A2FF;--n:#151322}
+:root{--c:#1A1726;--r:#F2462C;--l:#7C66E8;--n:#FBF5EC}
 body{margin:0;overflow:hidden;background:var(--n);color:var(--c);touch-action:none;font:600 16px "DM Sans",system-ui,sans-serif}
 main{position:fixed;inset:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);isolation:isolate;text-align:center;max-width:620px;margin:auto;container-type:size;background:radial-gradient(ellipse 75% 47% at 50% 52%,#50347b 0%,#2a2147 51%,transparent 100%)}
 [hidden]{display:none!important}
@@ -54,14 +54,23 @@ em{font-style:normal;color:var(--l)}
 .end #rule{font-size:min(5cqw,2.5cqh)}
 #oops{padding:25vh 10%}
 </style>
-</head>
+<style id="light">
+main{background:radial-gradient(ellipse 75% 47% at 50% 52%,rgba(242,70,44,.14) 0%,rgba(124,102,232,.08) 51%,transparent 100%)}
+h1{text-shadow:0 .065em rgba(26,23,38,.12)}h1 b{text-shadow:0 .065em #b8331f}
+#action{color:#fff;box-shadow:0 6px #b8331f}
+.pill{background:#fff;border:0;box-shadow:0 2px 8px rgba(40,20,10,.08)}
+#steps i,#clock{background:rgba(26,23,38,.12)}
+#flash{text-shadow:0 3px rgba(255,255,255,.8)}
+#zone{box-shadow:0 0 12px rgba(124,102,232,.5)}
+#needle{box-shadow:0 0 0 2px #1a1726;background:#fff}
+</style></head>
 <body><script>if(window.parent!==window)document.documentElement.classList.add("inapp")</script><style>.inapp #hud .row{padding-right:48px}</style>
 <main id="game">
 <svg id="sky" viewBox="0 0 390 844" preserveAspectRatio="none" aria-hidden="true"></svg>
 <svg id="city" viewBox="0 0 390 174" aria-hidden="true">
-<defs><pattern id="bridge" width="65" height="70" patternUnits="userSpaceOnUse" y="104"><path fill="#19162e" d="M0 0H65V70H59V41a26.5 26.5 0 0 0-53 0V70H0Z"/><path d="M0 2H65" stroke="#705494" stroke-width="2"/></pattern></defs>
-<path fill="#392c58" d="M0 42l22-12 21 12v18h12V25l8-6V6h6v13l7 6v30h10V43h43v19h61v10h105V41h29V27h20v36h17V46l16-9 13 9v100H0Z"/>
-<path fill="#221d3c" d="M0 58h12V26h5V13h5V2h3v11h7V2h3v11h4v13h4v38h6V51h5v5h12v-5h5v5h12v-5h6v36l20-11 20 11v9h140V79l18-9 16 9V65l14-10 15 10v17h12V47l8-11 8 11v27h30v42H0Z"/>
+<defs><pattern id="bridge" width="65" height="70" patternUnits="userSpaceOnUse" y="104"><path fill="#e9cdb8" d="M0 0H65V70H59V41a26.5 26.5 0 0 0-53 0V70H0Z"/><path d="M0 2H65" stroke="#d9b296" stroke-width="2"/></pattern></defs>
+<path fill="#f2dfd0" d="M0 42l22-12 21 12v18h12V25l8-6V6h6v13l7 6v30h10V43h43v19h61v10h105V41h29V27h20v36h17V46l16-9 13 9v100H0Z"/>
+<path fill="#e8c8b1" d="M0 58h12V26h5V13h5V2h3v11h7V2h3v11h4v13h4v38h6V51h5v5h12v-5h5v5h12v-5h6v36l20-11 20 11v9h140V79l18-9 16 9V65l14-10 15 10v17h12V47l8-11 8 11v27h30v42H0Z"/>
 <path stroke="#ffa478" stroke-width="3" d="M23 32v9m9-9v9m26 25v8m17-8v8m237-6v6m8-6v6m31-21v6m21 25v5"/>
 <path fill="url(#bridge)" d="M0 104H390V174H0Z"/>
 </svg>
@@ -92,7 +101,7 @@ light(0xffe6c8,2.05,-4,7,5);light(0xccbaff,2.75,4,3,-4);
 let seed=938;function rand(){seed=seed*16807%2147483647;return seed/2147483647}
 for(let i=0;i<64;i++){
 const x=rand()*390,y=rand()*650,s=rand()*1.3+.5;
-$('sky').insertAdjacentHTML('beforeend','<path transform="translate('+x+' '+y+') scale('+s+')" opacity="'+(.25+rand()*.65)+'" fill="'+(i%3?'#B5A2FF':'#FFF0C9')+'" d="'+(i%5?'M-1 0a1 1 0 1 0 2 0a1 1 0 1 0-2 0':'M0-5Q.5-.5 4 0Q.5.5 0 5Q-.5.5-4 0Q-.5-.5 0-5')+'"/>')
+$('sky').insertAdjacentHTML('beforeend','<path transform="translate('+x+' '+y+') scale('+s+')" opacity="'+(.25+rand()*.65)+'" fill="'+(i%3?'#7C66E8':'#F2462C')+'" d="'+(i%5?'M-1 0a1 1 0 1 0 2 0a1 1 0 1 0-2 0':'M0-5Q.5-.5 4 0Q.5.5 0 5Q-.5.5-4 0Q-.5-.5 0-5')+'"/>')
 }
 const pi=Math.PI,tau=2*pi,sin=Math.sin,cos=Math.cos,ink=0x21172c,cream=0xffefbf,red=0xf13221;
 function group(p,x=0,y=0,z=0){const g=new T.Group();p.add(g);g.position.set(x,y,z);return g}

@@ -320,7 +320,7 @@ img[src*="can-"]{object-fit:contain!important;background:radial-gradient(circle 
 
 /* ===================== THÈME CLAIR (refonte 16/12) ===================== */
 :root{--l:#7C66E8;--n:#FBF5EC;--n2:#FFFFFF;--n3:#F5EDE1;--ln:rgba(21,19,34,.07);--c:#1A1726;--c2:rgba(26,23,38,.58);--c3:rgba(26,23,38,.38);--ink:#151322;--cr:#FFF0C9;--t:#F2462C;--t2:#ff6a52;--sh:0 1px 2px rgba(40,20,10,.05),0 4px 14px rgba(40,20,10,.06)}
-.onb,.splash,.frame,.night{--l:#B5A2FF;--n:#151322;--n2:#1d1a2e;--n3:#262239;--ln:rgba(255,240,201,.09);--c:#FFF0C9;--c2:rgba(255,240,201,.62);--c3:rgba(255,240,201,.4);color:var(--c)}
+.night{--l:#B5A2FF;--n:#151322;--n2:#1d1a2e;--n3:#262239;--ln:rgba(255,240,201,.09);--c:#FFF0C9;--c2:rgba(255,240,201,.62);--c3:rgba(255,240,201,.4);color:var(--c)}
 html,body{font-size:14px}
 .h{font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:800;letter-spacing:-.02em}
 .hc{font-family:"Archivo",sans-serif;font-stretch:72%;font-weight:900;letter-spacing:-.01em;text-transform:uppercase;line-height:.92}
@@ -424,11 +424,33 @@ img[src*="dr-"]{background:none!important}
 .cartbar{bottom:calc(84px + var(--sab));border-radius:14px;padding:12px 16px;font-size:14.5px}
 .toast{background:#fff;color:var(--c);box-shadow:0 10px 30px rgba(40,20,10,.18)}.toast small{color:var(--c2)}.toast .ic{background:var(--n3)}
 .leaflet-container{background:#ece6dc!important}
+.frame{background:#FBF5EC}.frame .x{background:#fff;box-shadow:0 2px 10px rgba(40,20,10,.12)}.frame .x svg{stroke:#1a1726}
+/* onboarding + splash clairs */
+.splash{background:#FBF5EC}
+.onb{background:#FBF5EC;color:var(--c)}
+.obtop .lg{height:30px}
+.obtop .sk{color:var(--c2);font-size:14px}
+.obtop .bk{background:#fff;box-shadow:var(--sh)}
+.obprog i{background:rgba(26,23,38,.1)}.obprog i.on::after{background:var(--t)}
+.obstage::before{width:74%;background:radial-gradient(circle,rgba(242,70,44,.13),rgba(242,70,44,0) 66%)}
+.obstage .stz i{background:var(--t);opacity:.35}
+.obb2 h1,.obb2 h2,.obform h2{font-family:"Archivo",sans-serif;font-stretch:72%;font-weight:900;text-transform:uppercase;letter-spacing:-.005em;line-height:.95}
+.obb2 h1{font-size:40px}.obb2 h2,.obform h2{font-size:32px}
+.obb2 p,.obform>p{font-size:14.5px}
+.obgo{background:var(--t);color:#fff;height:52px;border-radius:14px;font-size:16px;box-shadow:0 8px 20px rgba(242,70,44,.28)}
+.obgo.t{background:var(--t)}
+.obgo:disabled{opacity:.4;box-shadow:none}
+.oblink{font-size:14px}.oblink b{color:var(--t)}
+.obf{background:#fff;border:1.5px solid transparent;box-shadow:var(--sh);height:54px}
+.obf:focus-within{border-color:var(--t)}
+.obf .cc{border-right-color:rgba(26,23,38,.1)}
+.obbn{background:#fff;box-shadow:var(--sh)}
+.obmoons{background:rgba(124,102,232,.12)}
 </style>
 
 </head>
 <body>
-<div class="splash" id="splash"><div class="spb"><video class="bn" src="img/bn-run.mp4" poster="img/bn-run.jpg" autoplay muted loop playsinline></video><img src="img/logo.png" alt="Mid Night Snack"></div></div>
+<div class="splash" id="splash"><div class="spb"><video class="bn" src="img/bn-run.mp4" poster="img/bn-run.jpg" autoplay muted loop playsinline></video><img src="img/logo-ink.png" alt="Mid Night Snack"></div></div>
 <div class="app" id="app">
 
 <!-- ===== CLIENT ===== -->
@@ -632,7 +654,7 @@ function stBtn(o){return o.st==="new"?["cook","Lancer en cuisine"]:o.st==="cook"
 function ordersV(){const act=R.orders.filter(o=>o.st!=="done").sort((a,b)=>a.t-b.t),done=R.orders.filter(o=>o.st==="done").sort((a,b)=>b.t-a.t);
  const ca=R.orders.reduce((a,o)=>a+o.total,0);
  const ord=o=>`<button class="ord press ${o.st==="new"?"new":""}" data-ord="${o.id}"><div class="r1"><div class="no ${o.st}">${o.n}</div><div><b>${esc(o.name||"Client")}</b><small>${esc(o.addr)}</small></div><div class="tt"><b>${eur(o.total)}</b><small>${new Date(o.t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}</small></div></div><div class="it">${o.lines.map(l=>l.q+" × "+PX[l.id].name).join(" · ")}</div><div class="tagr"><span class="pill ${o.st==="new"?"t":"o"}">${STEPS.find(s=>s[0]===o.st)[1]}</span>${o.acct?`<span class="pill">${o.acct.vip?"👑 VIP":"🌙 Fidèle"} · ${o.acct.n}e cmd</span>`:""}<span class="pill o">${o.pay==="cash"?"💶 Espèces"+(o.chg?" · sur "+o.chg+" €":""):"💳 Carte"}</span>${o.demo?"":`<span class="pill o">📍 GPS</span>`}</div></button>`;
- return `<div class="top"><img class="logo" src="img/logo.png" alt=""><div class="open"><i></i>Service de nuit</div>${swBtn()}</div>
+ return `<div class="top"><img class="logo" src="img/logo-ink.png" alt=""><div class="open"><i></i>Service de nuit</div>${swBtn()}</div>
  <div class="ph1"><h1 class="h">Ce soir</h1><small>${new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}</small></div>
  <div class="kpi"><div><b>${act.length}</b><small>en cours</small></div><div><b>${R.orders.length}</b><small>commandes</small></div><div><b>${Math.round(ca)} €</b><small>à encaisser</small></div></div>
  ${R.cfg.convoi&&R.cfg.convoi.until>Date.now()?`<div class="set" style="border-color:rgba(255,87,61,.5)"><div class="tx"><b>🛵 Convoi vers ${esc(R.cfg.convoi.label.split(",")[0])}</b><small>Les clients du quartier voient « livraison offerte » encore ${left(R.cfg.convoi.until)}.</small></div><button class="rm" style="padding:8px 11px;border-radius:10px;background:var(--n3);font-weight:700;font-size:13px" data-noconvoi="1">Arrêter</button></div>`:""}
@@ -796,7 +818,7 @@ function loyalCard(){const a=A();
  return `<button class="ly in press" data-go="loyal"><div class="tx"><small>Bonsoir ${esc(a.name)}</small><b>${a.pts} lunes ${moonSvg(16,"#B5A2FF")}</b><div class="bar"><i style="width:${pc}%"></i>${REW.map(r=>`<em style="left:${r.pts/MAXP*100}%" class="${a.pts>=r.pts?"on":""}"></em>`).join("")}</div><small>${n?"Encore "+(n.pts-a.pts)+" lunes pour "+n.name.toLowerCase():"Vous avez tout débloqué, nuit VIP !"}</small></div><span class="ar">›</span></button>`}
 function loyalV(){const a=A();
  if(!a)return `<div class="ttl"><h1 class="h">Lunes</h1>${swBtn()}</div>
- <div class="lyhero"><div class="moonbig">${moonSvg(88,"#FFF0C9")}</div><h2 class="h">Chaque euro<br>vous rapporte une lune</h2><p>Les lunes se transforment en boissons, cheese naans et burgers offerts. Rien à scanner : c'est automatique à chaque commande.</p></div>
+ <div class="lyhero"><div class="moonbig">${moonSvg(88,"#F5B83D")}</div><h2 class="h">Chaque euro<br>vous rapporte une lune</h2><p>Les lunes se transforment en boissons, cheese naans et burgers offerts. Rien à scanner : c'est automatique à chaque commande.</p></div>
  <div class="tiers">${REW.map(r=>`<div class="tier"><span class="pt">${r.pts}</span><span class="ic">${r.ic}</span><div><b>${r.name}</b><small>${r.d}</small></div></div>`).join("")}</div>
  <div style="padding:20px 18px 0"><button class="cta" data-acct="1">Créer mon compte · 10 lunes offertes</button></div>`;
  const n=nextRew(a.pts),pc=Math.min(100,a.pts/MAXP*100);
@@ -817,7 +839,7 @@ function loyalV(){const a=A();
  <div style="padding:14px 18px 0"><button class="cta g" data-logout="1">Se déconnecter</button></div>`}
 function acctSheet(){closeSheet();showOnb();$("#onb").classList.remove("out");OBD=1;OBS=1;paintOnb();return;
 SH={t:"a"};openSheet(`<button class="x" data-close="1" style="top:20px"><svg width="14" height="14" viewBox="0 0 16 16" stroke="#FFF0C9" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
- <div class="acc"><div class="moonbig sm">${moonSvg(56,"#FFF0C9")}</div><h2 class="h">Créer mon compte</h2><p>Votre prénom et votre numéro, c'est tout. Le livreur vous appelle si besoin, et vos lunes vous suivent.</p>
+ <div class="acc"><div class="moonbig sm">${moonSvg(56,"#F5B83D")}</div><h2 class="h">Créer mon compte</h2><p>Votre prénom et votre numéro, c'est tout. Le livreur vous appelle si besoin, et vos lunes vous suivent.</p>
  <label class="fld" style="margin:18px 0 0"><input id="an" placeholder="Prénom" autocomplete="given-name" value="${esc(U.name)}"></label>
  <label class="fld" style="margin:10px 0 0"><input id="at" placeholder="Téléphone" inputmode="tel" autocomplete="tel" value="${esc(U.tel)}"></label>
  <button class="cta" style="margin-top:16px" data-mkacct="1">Créer mon compte · +10 lunes</button>
@@ -838,9 +860,9 @@ function stars(){return `<div class="stz">${[[12,18],[84,14],[22,70],[90,62],[8,
 let OBS=0,OBD=1;
 const OBSTEPS=["welcome","phone","loc","notif","done"];
 function obProg(){return `<div class="obprog">${[1,2,3].map(i=>`<i class="${OBS>=i?"on":""}"></i>`).join("")}</div>`}
-const backBtn=`<button class="bk" data-obback="1" aria-label="Retour"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFF0C9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>`;
+const backBtn=`<button class="bk" data-obback="1" aria-label="Retour"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#151322" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>`;
 function obV(){const k=OBSTEPS[OBS];
- if(k==="welcome")return `<div class="obtop"><img class="lg" src="img/logo.png" alt="Mid Night Snack"><button class="sk" data-obskip="1">Plus tard</button></div>
+ if(k==="welcome")return `<div class="obtop"><img class="lg" src="img/logo-ink.png" alt="Mid Night Snack"><button class="sk" data-obskip="1">Plus tard</button></div>
   <div class="obstage">${stars()}${bunny("hello")}</div>
   <div class="obb2"><h1 class="h">Faim<br>à minuit ?</h1><p>Burgers, cheese naans et sodas bien frais, livrés partout dans Albi de 22 h à 4 h. Vous payez à la porte.</p>
   <button class="obgo" data-obnext="1">Commencer</button><button class="oblink" data-obskip="1">Juste regarder le menu</button></div>`;
