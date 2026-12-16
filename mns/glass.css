@@ -89,3 +89,5 @@
 .chips .ctrk.lg{-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);background:rgba(29,26,46,.5)!important}
 .refr .chips .ctrk.lg.rf{backdrop-filter:var(--rf) saturate(140%) brightness(.95)}
 .x.lg,.ph .b3d.lg{background:rgba(21,19,34,.38)!important;-webkit-backdrop-filter:blur(10px) saturate(150%);backdrop-filter:blur(10px) saturate(150%)}
+.duo img[src*="drinks-trio"]{height:112px;right:8px;bottom:3px;transform:none;border-radius:14px}
+.duo .tx{max-width:52%}

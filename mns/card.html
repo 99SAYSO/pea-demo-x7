@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Carte de fidélité · Mid Night Snack</title>
+<style>
+html,body{margin:0;height:100%;background:#151322;color:#FFF0C9;font-family:"DM Sans",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-tap-highlight-color:transparent}
+canvas{display:block;position:fixed;inset:0;touch-action:none}
+.top{position:fixed;left:0;right:0;top:calc(20px + env(safe-area-inset-top));text-align:center;pointer-events:none}
+.top b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:26px;display:block}.top small{color:rgba(255,240,201,.6);font-size:14px;font-weight:600}
+.bot{position:fixed;left:22px;right:22px;bottom:calc(26px + env(safe-area-inset-bottom));text-align:center;color:rgba(255,240,201,.62);font-size:14px;line-height:1.45;pointer-events:none}
+.bot b{color:#FFF0C9}
+.x{position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,240,201,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.08);color:#FFF0C9;font-size:18px;cursor:pointer}
+.embed .x{display:none}
+</style></head><body>
+<div class="top"><b>Ma carte de nuit</b><small>Penche-la, retourne-la au doigt</small></div>
+<button class="x" id="x">✕</button>
+<div class="bot" id="bot"></div>
+<script type="module">
+import * as THREE from './lib/three.module.min.js';
+const Q=new URLSearchParams(location.search);if(Q.has("embed"))document.body.classList.add("embed");
+const NAME=(Q.get("name")||"Invité").slice(0,18),PTS=Math.max(0,+Q.get("pts")||0),N=+Q.get("n")||0,SINCE=Q.get("since")||"";
+const SLOTS=12,PER=10,full=Math.min(SLOTS,Math.floor(PTS/PER));
+document.getElementById("bot").innerHTML=full>=SLOTS?"Carte pleine : <b>la nuit VIP</b> vous attend.":`Chaque lune pleine = <b>10 lunes</b> gagnées. Encore <b>${PER-(PTS%PER)} lunes</b> pour remplir la prochaine.`;
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(2,devicePixelRatio));R.setSize(innerWidth,innerHeight);R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;document.body.prepend(R.domElement);
+const S=new THREE.Scene();S.background=new THREE.Color("#151322");
+const cam=new THREE.PerspectiveCamera(32,innerWidth/innerHeight,.1,100);
+function fit(){const a=innerWidth/innerHeight;cam.aspect=a;cam.position.set(0,0,Math.max(9.5,2.3/(Math.tan(16*Math.PI/180)*a)));cam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)}fit();addEventListener("resize",fit);
+/* décor derrière la carte : c'est lui que le verre déforme */
+const bg=new THREE.Group();S.add(bg);
+function blob(col,x,y,r,z){const c=document.createElement("canvas");c.width=c.height=256;const g=c.getContext("2d");const gr=g.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,col);gr.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=gr;g.fillRect(0,0,256,256);const t=new THREE.CanvasTexture(c);const m=new THREE.Mesh(new THREE.PlaneGeometry(r,r),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}));m.position.set(x,y,z);bg.add(m);return m}
+const b1=blob("rgba(255,87,61,.9)",-1.6,1.2,6,-3),b2=blob("rgba(181,162,255,.9)",1.8,-1,7,-3.2),b3=blob("rgba(255,240,201,.55)",.4,2.2,4,-2.8);
+const moon=new THREE.Mesh(new THREE.SphereGeometry(.7,48,32),new THREE.MeshStandardMaterial({color:"#FFF0C9",emissive:"#FFF0C9",emissiveIntensity:.35,roughness:.8}));moon.position.set(2.3,4.3,-2.6);S.add(moon);
+{const g=new THREE.BufferGeometry(),p=[];for(let i=0;i<300;i++)p.push((Math.random()-.5)*20,(Math.random()-.5)*24,-5-Math.random()*4);g.setAttribute("position",new THREE.Float32BufferAttribute(p,3));S.add(new THREE.Points(g,new THREE.PointsMaterial({color:"#FFF0C9",size:.05})))}
+S.add(new THREE.HemisphereLight("#d8ccff","#1a1428",1.3));const kl=new THREE.DirectionalLight("#ffffff",2.2);kl.position.set(-3,4,6);S.add(kl);
+/* la carte */
+const W=3.4,H=5.2,RAD=.32;
+function rr(w,h,r){const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s}
+const card=new THREE.Group();S.add(card);
+const glass=new THREE.Mesh(new THREE.ExtrudeGeometry(rr(W,H,RAD),{depth:.12,bevelEnabled:true,bevelSize:.06,bevelThickness:.06,bevelSegments:6,curveSegments:24}),
+ new THREE.MeshPhysicalMaterial({color:"#ffffff",transmission:1,thickness:.6,roughness:.12,ior:1.45,iridescence:.6,iridescenceIOR:1.3,clearcoat:1,clearcoatRoughness:.05,specularIntensity:1,attenuationColor:"#e8e0ff",attenuationDistance:3}));
+glass.position.z=-.06;card.add(glass);
+/* face avant imprimée (canvas) */
+function face(back){const c=document.createElement("canvas");c.width=680;c.height=1040;const g=c.getContext("2d");const cr="#FFF0C9";
+ g.fillStyle=cr;g.textBaseline="top";
+ if(back){g.font="700 30px 'DM Sans',system-ui";g.globalAlpha=.75;g.fillText("MID NIGHT SNACK · ALBI",48,56);g.globalAlpha=1;g.font="400 56px 'Archivo Black',system-ui";g.fillText("Les lunes",48,120);
+  const rows=[["20","Une boisson offerte"],["45","Un cheese naan nature"],["70","Un burger au choix"],["120","La nuit VIP"]];
+  rows.forEach((r,i)=>{const y=260+i*130;g.globalAlpha=PTS>=+r[0]?1:.45;g.strokeStyle=cr;g.lineWidth=4;g.beginPath();g.roundRect(48,y,120,64,32);g.stroke();g.font="700 32px 'DM Sans',system-ui";g.textAlign="center";g.fillText(r[0],108,y+15);g.textAlign="left";g.font="700 34px 'DM Sans',system-ui";g.fillText(r[1],196,y+14)});
+  g.globalAlpha=.6;g.font="600 26px 'DM Sans',system-ui";g.fillText("Commandez dès 22 h · paiement au livreur",48,900);g.globalAlpha=1}
+ else{g.font="700 28px 'DM Sans',system-ui";g.globalAlpha=.75;g.fillText("CARTE DE NUIT",48,56);g.globalAlpha=1;
+  g.font="400 64px 'Archivo Black',system-ui";g.fillText(NAME,48,104);
+  g.font="700 30px 'DM Sans',system-ui";g.globalAlpha=.7;g.fillText((N?N+" commande"+(N>1?"s":"")+" · ":"")+(SINCE?"membre depuis le "+SINCE:"bienvenue"),48,190);g.globalAlpha=1;
+  /* 12 lunes */
+  for(let i=0;i<SLOTS;i++){const cx=110+(i%3)*230,cy=330+Math.floor(i/3)*135,r=44;g.save();
+   if(i<full){g.fillStyle=cr;g.beginPath();g.arc(cx,cy,r,0,7);g.fill();g.globalCompositeOperation="destination-out";g.beginPath();g.arc(cx+20,cy-14,r*.82,0,7);g.fill();g.globalCompositeOperation="source-over"}
+   else{g.strokeStyle="rgba(255,240,201,.35)";g.lineWidth=4;g.setLineDash([8,10]);g.beginPath();g.arc(cx,cy,r,0,7);g.stroke()}
+   g.restore()}
+  g.font="400 92px 'Archivo Black',system-ui";g.fillText(String(PTS),48,868);const w=g.measureText(String(PTS)).width;g.font="700 34px 'DM Sans',system-ui";g.fillText("lunes",64+w,912)}
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+const front=new THREE.Mesh(new THREE.PlaneGeometry(W*.98,H*.98),new THREE.MeshBasicMaterial({map:face(false),transparent:true,depthWrite:false}));front.position.z=.13;card.add(front);
+const back=new THREE.Mesh(new THREE.PlaneGeometry(W*.98,H*.98),new THREE.MeshBasicMaterial({map:face(true),transparent:true,depthWrite:false}));back.position.z=-.13;back.rotation.y=Math.PI;card.add(back);
+/* reflet qui glisse */
+const shine=new THREE.Mesh(new THREE.PlaneGeometry(1.2,H*1.6),new THREE.MeshBasicMaterial({color:"#ffffff",transparent:true,opacity:.05,depthWrite:false,blending:THREE.AdditiveBlending}));shine.rotation.z=.5;shine.position.z=.15;card.add(shine);
+/* geste : glisser pour pencher, lancer pour retourner */
+let rx=0,ry=0,vy=0,tx=0,ty=0,drag=null,last=performance.now(),tt=0;
+R.domElement.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,ry,rx,t:performance.now(),lx:e.clientX}});
+addEventListener("pointermove",e=>{if(!drag)return;ry=drag.ry+(e.clientX-drag.x)*.01;rx=drag.rx+(e.clientY-drag.y)*.006;vy=(e.clientX-drag.lx)*.6;drag.lx=e.clientX});
+addEventListener("pointerup",()=>{if(!drag)return;drag=null;const turn=Math.round((ry+vy*.04)/Math.PI);ty=turn*Math.PI;tx=0});
+addEventListener("deviceorientation",e=>{if(drag||e.gamma==null)return;tx=THREE.MathUtils.clamp((e.beta-50)*.01,-.35,.35);ty=Math.round(ry/Math.PI)*Math.PI+THREE.MathUtils.clamp(e.gamma*.012,-.4,.4)});
+document.getElementById("x").onclick=()=>parent.postMessage({type:"mns-close"},"*");
+/* entrée : la carte tombe en tournant */
+let intro=RM?1:0;
+function loop(t){const dt=Math.min(.033,(t-last)/1000);last=t;tt+=dt;
+ if(intro<1){intro=Math.min(1,intro+dt/1.4);const e=1-Math.pow(1-intro,3);card.position.y=(1-e)*6;card.rotation.z=(1-e)*.6;ry=(1-e)*Math.PI*2}
+ if(!drag&&intro>=1){ry+=(ty-ry)*Math.min(1,dt*6);rx+=(tx-rx)*Math.min(1,dt*6);if(!RM){rx+=Math.sin(tt*.9)*.0008;}}
+ card.rotation.y=ry+(drag||RM?0:Math.sin(tt*.7)*.12);card.rotation.x=rx+(drag||RM?0:Math.cos(tt*.5)*.06);
+ shine.position.x=Math.sin(card.rotation.y*1.6)*-2.2;
+ b1.position.x=-1.6+Math.sin(tt*.3)*.4;b2.position.y=-1+Math.cos(tt*.25)*.5;
+ R.render(S,cam);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+</script></body></html>
