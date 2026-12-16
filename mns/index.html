@@ -325,7 +325,7 @@ html,body{font-size:14px}
 .h{font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:800;letter-spacing:-.02em}
 .hc{font-family:"Archivo",sans-serif;font-stretch:72%;font-weight:900;letter-spacing:-.01em;text-transform:uppercase;line-height:.92}
 .view{padding-bottom:calc(104px + var(--sab))}
-.press:active{transform:scale(.97)}
+.press{transition:transform .18s cubic-bezier(.2,.8,.2,1)}.press:active{transform:scale(.97);transition-delay:.07s}
 /* haut */
 .top{padding:12px 16px 4px;gap:8px}
 .top .logo{height:38px}
@@ -578,11 +578,11 @@ function put(col,id,data){
  else{const i=R.orders.findIndex(o=>o.id===id);if(i>=0)R.orders[i]=Object.assign({},R.orders[i],data);else R.orders.push(Object.assign({id},data))}
  emit();if(DB)DB.collection(col).doc(id).set(col==="orders"||col==="offers"?(R[col].find(o=>o.id===id)||data):(id==="stock"?R.stock:R.cfg)).catch(()=>{})}
 function del(col,id){R[col]=R[col].filter(o=>o.id!==id);emit();if(DB)DB.collection(col).doc(id).delete().catch(()=>{})}
-addEventListener("storage",e=>{if(e.key==="mns_r"&&!DB&&e.newValue){try{Object.assign(R,JSON.parse(e.newValue));render()}catch(x){}}});
+addEventListener("storage",e=>{if(e.key==="mns_r"&&!DB&&e.newValue){try{Object.assign(R,JSON.parse(e.newValue));renderSoft()}catch(x){}}});
 window.FBREADY.then(db=>{if(!db)return;DB=db;
- db.collection("orders").onSnapshot(q=>{R.orders=q.docs.map(d=>Object.assign({id:d.id},d.data()));render();$("#live")&&$("#live").classList.add("on")},()=>{});
- db.collection("offers").onSnapshot(q=>{R.offers=q.docs.map(d=>Object.assign({id:d.id},d.data()));render()},()=>{});
- db.collection("state").onSnapshot(q=>{let has=0;q.docs.forEach(d=>{has=1;if(d.id==="stock")R.stock=d.data();if(d.id==="cfg")R.cfg=d.data()});if(!has){DB.collection("state").doc("stock").set(R.stock);DB.collection("state").doc("cfg").set(R.cfg)}render()},()=>{});
+ db.collection("orders").onSnapshot(q=>{R.orders=q.docs.map(d=>Object.assign({id:d.id},d.data()));renderSoft();$("#live")&&$("#live").classList.add("on")},()=>{});
+ db.collection("offers").onSnapshot(q=>{R.offers=q.docs.map(d=>Object.assign({id:d.id},d.data()));renderSoft()},()=>{});
+ db.collection("state").onSnapshot(q=>{let has=0;q.docs.forEach(d=>{has=1;if(d.id==="stock")R.stock=d.data();if(d.id==="cfg")R.cfg=d.data()});if(!has){DB.collection("state").doc("stock").set(R.stock);DB.collection("state").doc("cfg").set(R.cfg)}renderSoft()},()=>{});
 });
 
 /* ---------- offres actives ---------- */
@@ -999,6 +999,12 @@ addEventListener("message",e=>{const d=e.data||{};if(d.type==="mns-game"&&d.resu
 
 /* ---------- rendu ---------- */
 let lastSt=null,lastOff=null,lastN=null,lastCv=null;
+let SCRT=0,SOFTT=0;
+addEventListener("scroll",e=>{const t=e.target;if(t&&t.classList&&t.classList.contains("auto"))return;SCRT=Date.now()},{capture:true,passive:true});
+addEventListener("wheel",()=>{SCRT=Date.now()},{capture:true,passive:true});
+addEventListener("touchmove",()=>{SCRT=Date.now()},{capture:true,passive:true});
+function busy(){return Date.now()-SCRT<1400||(typeof TG!=="undefined"&&TG.down)}
+function renderSoft(){if(busy()){clearTimeout(SOFTT);SOFTT=setTimeout(renderSoft,700);return}render()}
 function render(){applyNight();
  if(U.mode==="c"){const v={home:homeV,menu:menuV,cart:cartV,track:trackV,loyal:loyalV}[U.tab];const el=$("#v-"+U.tab);
   if(U.tab==="cart"&&document.activeElement&&["nm","tl","door"].includes(document.activeElement.id)){/* ne pas casser la saisie */}
@@ -1021,8 +1027,8 @@ let railRAF=null;const RP={};
 function autoRail(){cancelAnimationFrame(railRAF);const rails=["#frail"].map(s=>$(s)).filter(Boolean);
  rails.forEach(r=>{const k=r.id;let hold=0,acc=RP[k]||0;r.scrollLeft=acc;r.onpointerdown=r.ontouchstart=()=>{hold=1};r.onpointerup=r.ontouchend=r.onpointercancel=()=>{setTimeout(()=>{hold=0;acc=r.scrollLeft},1600)};r._h=()=>hold;r._a=v=>acc=v;r._g=()=>acc});
  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
- let lt=performance.now();const step=t=>{const dt=Math.min(50,t-lt);lt=t;rails.forEach(r=>{if(!document.body.contains(r)||r._h())return;let a=r._g()+dt*(r.id==="frail"?.028:.018);const half=r.id==="frail"?r.scrollWidth/2:r.scrollWidth-r.clientWidth;if(r.id==="frail"&&a>=half)a-=half;if(r.id==="orail"&&a>=half+40)a=0;r._a(a);r.scrollLeft=a;RP[r.id]=a});railRAF=requestAnimationFrame(step)};railRAF=requestAnimationFrame(step)}
-setInterval(()=>{if(Date.now()-LASTTOUCH<8000)return;if(U.mode==="p"&&U.ptab==="offers"&&document.activeElement&&document.activeElement.id==="nft")return;if((U.mode==="c"&&U.tab==="home")||(U.mode==="p"&&U.ptab==="offers"))render()},30000);
+ let lt=performance.now();const step=t=>{const dt=Math.min(50,t-lt);lt=t;if(typeof busy==="function"&&busy()){railRAF=requestAnimationFrame(step);return}rails.forEach(r=>{if(!document.body.contains(r)||r._h())return;let a=r._g()+dt*(r.id==="frail"?.028:.018);const half=r.id==="frail"?r.scrollWidth/2:r.scrollWidth-r.clientWidth;if(r.id==="frail"&&a>=half)a-=half;if(r.id==="orail"&&a>=half+40)a=0;r._a(a);r.scrollLeft=a;RP[r.id]=a});railRAF=requestAnimationFrame(step)};railRAF=requestAnimationFrame(step)}
+setInterval(()=>{if(Date.now()-LASTTOUCH<8000)return;if(U.mode==="p"&&U.ptab==="offers"&&document.activeElement&&document.activeElement.id==="nft")return;if((U.mode==="c"&&U.tab==="home")||(U.mode==="p"&&U.ptab==="offers"))renderSoft()},30000);
 $$("#nav button").forEach(b=>b.dataset.go&&0);
 mode(U.mode);if(U.mode==="c"&&!U.onb)showOnb();setTimeout(()=>$("#splash").classList.add("out"),1500);
 </script>
