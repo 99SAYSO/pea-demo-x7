@@ -510,10 +510,14 @@ body.nuit .bar em{border-color:var(--n2)}
 .obf .cc{border-right-color:rgba(26,23,38,.1)}
 .obbn{background:#fff;box-shadow:var(--sh)}
 .obmoons{background:rgba(124,102,232,.12)}
+.obopen{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 24px 30px}.obopen .h{margin-top:22px}.obopen p{margin-top:10px;max-width:300px}
+.obico{display:flex;flex-direction:column;align-items:center;gap:8px;animation:obic 1.6s ease-in-out infinite}.obico img{width:84px;height:84px;border-radius:20px;box-shadow:0 10px 30px rgba(40,20,10,.22)}.obico b{font-size:13px;font-weight:600}
+@keyframes obic{50%{transform:translateY(-6px) scale(1.04)}}
+.obpt2{width:150px;margin:18px auto 6px}.obpt2 img{width:150px}
 .obhome{flex:1;min-height:0;overflow-y:auto;padding:2px 20px 0;-webkit-overflow-scrolling:touch}
 .obhome>p{margin-top:6px}
 .obls{margin-top:10px;border-radius:16px;padding:9px 10px 8px;background:radial-gradient(120% 120% at 80% 0%,#7C66E8,#2a2150 55%,#151322);color:#fff;text-align:center;overflow:hidden}
-.obls>small{font-size:11px;opacity:.85;font-weight:600}.obls>b{display:block;font-family:"Archivo";font-stretch:80%;font-weight:800;font-size:30px;line-height:1;margin:1px 0 8px;letter-spacing:-.01em}
+.obls>small{font-size:11px;opacity:.85;font-weight:600}.obls>b{display:block;font-family:"Archivo";font-stretch:80%;font-weight:800;font-size:24px;line-height:1;margin:0 0 7px;letter-spacing:-.01em}
 .obnt{display:flex;gap:9px;align-items:center;text-align:left;background:rgba(255,255,255,.88);color:#1a1726;border-radius:14px;padding:8px 10px;animation:obnt 4s var(--ease) infinite}
 .obnt img{width:30px;height:30px;border-radius:8px;flex:none}.obnt em{display:flex;justify-content:space-between;font-style:normal;font-weight:800;font-size:12.5px}.obnt em i{font-style:normal;font-weight:500;opacity:.55;font-size:11px}.obnt span{display:block;font-size:12.5px}
 @keyframes obnt{0%{transform:translateY(-130%);opacity:0}10%,82%{transform:none;opacity:1}92%,100%{transform:translateY(-130%);opacity:0}}
@@ -867,6 +871,9 @@ function fly(src,id){try{const from=src&&(src.tagName==="IMG"?src:(src.closest("
 /* petites vibrations : Android (vibrate) et iPhone (astuce du switch, iOS 18+) */
 let HAPL;function haptic(){try{if(navigator.vibrate){navigator.vibrate(12);return}if(!HAPL){HAPL=document.createElement("label");HAPL.style.cssText="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden";HAPL.innerHTML='<input type="checkbox" switch>';document.body.appendChild(HAPL)}HAPL.click()}catch(e){}}
 function bump(){const b=$("#cartbar");b.animate([{transform:"scale(1)"},{transform:"scale(1.04)"},{transform:"scale(1)"}],{duration:300,easing:"ease-out"})}
+const PUSHURL="https://mns-push.WORKERS_SUB.workers.dev",PUSHKEY="";
+function pushSub(id){try{if(!PUSHKEY||!("serviceWorker" in navigator)||!window.PushManager||!window.Notification||Notification.permission!=="granted")return;const k=Uint8Array.from(atob(PUSHKEY.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));navigator.serviceWorker.ready.then(r=>{r.active&&r.active.postMessage({cur:id});return r}).then(r=>r.pushManager.getSubscription().then(x=>x||r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k}))).then(sub=>fetch(PUSHURL+"/sub",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({order:id,sub:sub.toJSON()})})).catch(()=>{})}catch(e){}}
+function pushNotify(id){try{if(!PUSHKEY)return;fetch(PUSHURL+"/notify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({order:id})}).catch(()=>{})}catch(e){}}
 function send(){if(!U.cart.some(l=>!l.gift)){toast("Ajoute un produit","Les cadeaux sont offerts avec une commande","🎁");return go("menu")}const nm=$("#nm").value.trim(),tl=$("#tl").value.trim();U.name=nm;U.tel=tl;U.door=$("#door").value.trim();saveU();
  if(!U.loc){locate();return}
  if(!nm){$("#nm").focus();return toast("Votre prénom","Pour que le livreur vous reconnaisse","🙂")}
@@ -874,7 +881,7 @@ function send(){if(!U.cart.some(l=>!l.gift)){toast("Ajoute un produit","Les cade
  const o={n,t:Date.now(),st:"new",name:nm,tel:tl,door:U.door,addr:U.loc.label,lat:U.loc.lat,lng:U.loc.lng,demo:!!U.loc.demo,pay:U.pay,chg:U.pay==="cash"?U.chg:0,fee:T.fee,disc:Math.round((T.gift+T.duo+T.half)*100)/100,lines:T.lines.map(l=>Object.assign({id:l.id,q:l.q,u:l.u},l.gift?{gift:1}:{})),total:Math.round(T.total*100)/100};
  let won=0;const a=A();if(a){won=ptsFor(o.total);a.n=(a.n||0)+1;a.hist=a.hist||[];if(U.rew){const r=REW.find(x=>x.id===U.rew.id);a.pts-=r.pts;a.hist.push({t:Date.now(),txt:r.name,pts:-r.pts})}a.pts+=won;a.hist.push({t:Date.now(),txt:"Commande n° "+n,pts:won});o.acct={n:a.n,vip:a.n>=10};U.rew=null}if(T.wheel||(wpActive()&&wpActive().id==="liv"&&!T.fee))U.wp=null;if(T.wheel)o.disc=Math.round((o.disc+T.wheel)*100)/100;
  const st=Object.assign({},R.stock);o.lines.forEach(l=>st[l.id]=Math.max(0,(st[l.id]||0)-l.q));put("state","stock",st);
- put("orders",id,o);U.cur=id;U.last={t:Date.now(),lines:o.lines.filter(l=>!l.gift).map(l=>({id:l.id,q:l.q}))};U.cart=[];saveU();moonBurst();setTimeout(()=>{go("track");if(won){moonRain(won);toast("+"+won+" lunes","Vous en avez "+a.pts+" au total","🌙")}},900)}
+ put("orders",id,o);U.cur=id;pushSub(id);U.last={t:Date.now(),lines:o.lines.filter(l=>!l.gift).map(l=>({id:l.id,q:l.q}))};U.cart=[];saveU();moonBurst();setTimeout(()=>{go("track");if(won){moonRain(won);toast("+"+won+" lunes","Vous en avez "+a.pts+" au total","🌙")}},900)}
 function moonBurst(){const d=document.createElement("div");d.style.cssText="position:absolute;inset:0;z-index:80;display:grid;place-items:center;background:rgba(21,19,34,.92);pointer-events:none";d.innerHTML='<div style="text-align:center"><img src="img/logo-icon.png" style="width:120px;margin:0 auto;animation:sp .6s var(--ease) both" onerror="this.remove()"><div class="h" style="font-size:30px;margin-top:16px;animation:rise .5s .15s var(--ease) both">C\'est envoyé !</div><div style="color:var(--c2);margin-top:6px;animation:rise .5s .25s var(--ease) both">La cuisine a reçu votre commande</div></div>';$("#app").appendChild(d);d.animate([{opacity:0},{opacity:1}],{duration:250,fill:"forwards"});setTimeout(()=>{d.animate([{opacity:1},{opacity:0}],{duration:350,fill:"forwards"});setTimeout(()=>d.remove(),360)},1400)}
 function open3d(what){const [k,id]=what.split(":");$("#fif").src=k==="cans"?"cans.html?embed"+(id?"&id="+id:""):"burger.html?embed&b="+(id||"pv");$("#fx").style.display=k==="cans"?"":"none";$("#frame").classList.add("on")}
 function close3d(){$("#frame").classList.remove("on");setTimeout(()=>$("#fif").src="about:blank",200)}
@@ -906,7 +913,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-go],[data-
  if(d.opt){t.classList.toggle("on");const id=SH.id;const extra=$$(".opt.on").reduce((a,b)=>a+priceOf(b.dataset.opt).p,0);$("#pqt")&&($("#pqt").textContent=eur((priceOf(id).p+extra)*PQ));return}
  if(d.addp){const opts=$$(".opt.on").map(b=>b.dataset.opt);addCart(d.addp,PQ,$("#sheet .ph img"));opts.forEach(k=>addCart(k,PQ));closeSheet();toast(PX[d.addp].name+" ajouté"+(PX[d.addp].name.startsWith("La ")?"e":""),opts.length?"Avec "+opts.map(k=>PX[k].name.toLowerCase()).join(", "):"Dans votre panier","🍔");return}
  if(d.ord){orderSheet(d.ord);return}
- if(d.stt){const[id,st]=d.stt.split(":");const x={st};if(st==="road")x.tRoad=Date.now();if(st==="done")x.tDone=Date.now();put("orders",id,x);closeSheet();toast(st==="cook"?"En cuisine":st==="road"?"Le livreur est parti":"Livrée","Le client le voit en direct","✓");return}
+ if(d.stt){const[id,st]=d.stt.split(":");const x={st};if(st==="road")x.tRoad=Date.now();if(st==="done")x.tDone=Date.now();put("orders",id,x);setTimeout(()=>pushNotify(id),800);closeSheet();toast(st==="cook"?"En cuisine":st==="road"?"Le livreur est parti":"Livrée","Le client le voit en direct","✓");return}
  if(d.st){const[id,v]=d.st.split(":");const st=Object.assign({},R.stock);st[id]=Math.max(0,(st[id]||0)+ +v);put("state","stock",st);return}
  if(d.auto){put("state","cfg",{auto:!R.cfg.auto});return}
  if(d.cut){put("state","cfg",{cut:+d.cut});return}
@@ -986,14 +993,16 @@ function bunny(k,cl=""){return `<video class="bn ${cl}" src="${BN[k]}.mp4" poste
 function stars(){return `<div class="stz">${[[12,18],[84,14],[22,70],[90,62],[8,44],[70,86]].map((p,i)=>`<i style="left:${p[0]}%;top:${p[1]}%;animation-delay:${i*.4}s"></i>`).join("")}</div>`}
 let OBS=0,OBD=1;
 const ISSTD=!!(navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches));let BIP=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();BIP=e});
-const OBSTEPS=ISSTD?["welcome","phone","loc","notif","done"]:["welcome","phone","loc","notif","home","done"];
+const MOB=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform||""));
+const GATE=!ISSTD&&MOB&&!/[?&]web=1/.test(location.search);
+const OBSTEPS=GATE?["welcome","home","open"]:["welcome","phone","loc","notif","done"];
 function obProg(){return `<div class="obprog">${OBSTEPS.slice(1,-1).map((_,j)=>j+1).map(i=>`<i class="${OBS>=i?"on":""}"></i>`).join("")}</div>`}
 const backBtn=`<button class="bk" data-obback="1" aria-label="Retour"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#151322" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>`;
 function obV(){const k=OBSTEPS[OBS];
- if(k==="welcome")return `<div class="obtop"><img class="lg" src="img/logo-ink.png" alt="Mid Night Snack"><button class="sk" data-obskip="1">Plus tard</button></div>
+ if(k==="welcome")return `<div class="obtop"><img class="lg" src="img/logo-ink.png" alt="Mid Night Snack">${GATE?"":`<button class="sk" data-obskip="1">Plus tard</button>`}</div>
   <div class="obstage">${stars()}${bunny("hello")}</div>
   <div class="obb2"><h1 class="h">Faim<br>à minuit ?</h1><p>Burgers, cheese naans et sodas bien frais, livrés partout dans Albi de 22 h à 4 h. Vous payez à la porte.</p>
-  <button class="obgo" data-obnext="1">Commencer</button><button class="oblink" data-obskip="1">Juste regarder le menu</button></div>`;
+  <button class="obgo" data-obnext="1">Commencer</button>${GATE?"":`<button class="oblink" data-obskip="1">Juste regarder le menu</button>`}</div>`;
  if(k==="phone")return `<div class="obtop">${backBtn}${obProg()}<span style="width:40px"></span></div>
   <div class="obform"><h2 class="h">On vous appelle<br>comment ?</h2><p>Votre prénom et votre numéro. Le livreur s'en sert seulement s'il ne trouve pas votre porte.</p>
   <label class="obf"><input id="obn" placeholder="Prénom" autocomplete="given-name" value="${esc(U.name||"")}" maxlength="24"></label>
@@ -1012,15 +1021,20 @@ function obV(){const k=OBSTEPS[OBS];
  if(k==="home")return `<div class="obtop">${backBtn}${obProg()}<span style="width:40px"></span></div>
   <div class="obhome">
   <h2 class="h">Mettez l'app sur<br>votre écran d'accueil</h2><p>Elle s'ouvre en plein écran comme une vraie app, et vous suivez le livreur sur l'écran verrouillé.</p>
-  <div class="obls"><small>jeudi 17 décembre</small><b>00:42</b><div class="obnt"><img src="img/icon-180.png" alt=""><div><em>Mid Night Snack <i>maintenant</i></em><span>Le livreur est parti · arrivée dans 8 min</span></div></div></div>
+  <div class="obls"><b>00:42</b><div class="obnt"><img src="img/icon-180.png" alt=""><div><em>Mid Night Snack <i>maintenant</i></em><span>Le livreur est parti · arrivée dans 8 min</span></div></div></div>
   ${BIP?`<button class="obgo" data-obinst="1">Installer l'app</button>`:`<ol class="obst">
-   <li><span>1</span><div><b>Touchez « Partager » dans Safari</b><div class="sfb"><i>‹</i><i>›</i><i class="hl"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"/></svg></i><i>▢</i><i>⧉</i></div><small>Sur iOS 26 : touchez d'abord <b>•••</b> en bas à droite.</small></div></li>
-   <li><span>2</span><div><b>Touchez « Sur l'écran d'accueil »</b><div class="sfr"><i>⊞</i>Sur l'écran d'accueil</div></div></li>
-   <li><span>3</span><div><b>Confirmez avec « Ajouter »</b><div class="sfa"><i>Annuler</i><b>Sur l'écran d'accueil</b><em>Ajouter</em></div></div></li>
+   <li><span>1</span><div><b>Touchez le bouton « Partager »</b><div class="sfb"><i>‹</i><i>›</i><i class="hl"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"/></svg></i><i>▢</i><i>⧉</i></div><small>${/Instagram|FBAN|FBAV|Snapchat|TikTok/i.test(navigator.userAgent)?"Ouvrez d'abord ce lien dans votre navigateur (menu <b>•••</b> en haut).":/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent)?"Il est en haut, dans la barre d'adresse.":"Pas de bouton Partager ? Touchez d'abord <b>•••</b> en bas à droite."}</small></div></li>
+   <li><span>2</span><div><b>« Voir plus », puis « Sur l'écran d'accueil »</b><div class="sfr"><i>⊞</i>Sur l'écran d'accueil</div></div></li>
+   <li><span>3</span><div><b>Touchez « Ajouter » en haut à droite</b><div class="sfa"><i>✕</i><b>Sur l'écran d'accueil</b><em>Ajouter</em></div></div></li>
   </ol>`}
   </div>
   <div class="obhb"><div class="obpt"><img src="${BN.point}" alt=""><svg class="obar" viewBox="0 0 60 60" fill="none" stroke="#F2462C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10c22 2 34 14 38 34"/><path d="M34 38l12 8 6-14"/></svg></div>
-  <div class="obhbb"><button class="obgo" data-obnext="1">C'est fait</button><button class="oblink" data-obnext="1">Plus tard</button></div></div>`;
+  <div class="obhbb"><button class="obgo" data-obnext="1">C'est fait</button>${GATE?"":`<button class="oblink" data-obnext="1">Plus tard</button>`}</div></div>`;
+ if(k==="open")return `<div class="obtop">${backBtn}<span></span><span style="width:40px"></span></div>
+  <div class="obopen"><div class="obico"><img src="img/icon-180.png" alt=""><b>Mid Night</b></div>
+  <h2 class="h">Ouvrez maintenant<br>Mid Night</h2><p>L'app est sur votre écran d'accueil, avec cette icône. Ouvrez-la pour commander : tout se passe là-bas.</p>
+  <div class="obpt obpt2"><img src="${BN.point}" alt=""></div>
+  <button class="oblink" data-obback="1">Revoir les étapes</button></div>`;
  const nm=A()?A().name:"";
  return `<div class="obtop"><span></span><span></span></div>
   <div class="obstage">${stars()}${bunny("joy")}</div>
@@ -1032,7 +1046,7 @@ function paintOnb(){const el=$("#onb");el.innerHTML=`<div class="ob ${OBD>0?"in"
  if(OBSTEPS[OBS]==="phone"){const chk=()=>{const ok=$("#obn").value.trim().length>0&&$("#obt").value.replace(/\D/g,"").length>=9;$("#obpgo").disabled=!ok};$("#obn").addEventListener("input",chk);$("#obt").addEventListener("input",e=>{let d=e.target.value.replace(/\D/g,"").slice(0,10);if(d[0]==="0")d=d.slice(1);e.target.value=d.replace(/(\d)(\d{0,2})?(\d{0,2})?(\d{0,2})?(\d{0,2})?/,(m,...g)=>g.slice(0,5).filter(Boolean).join(" "));chk()});chk()}
  if(OBSTEPS[OBS]==="done"&&$("#obmc")){let n=0;const t=setInterval(()=>{n++;$("#obmc").textContent=n;if(n>=10){clearInterval(t);moonRain(10)}},70)}}
 function obGo(d){OBD=d;OBS=Math.max(0,Math.min(OBSTEPS.length-1,OBS+d));paintOnb()}
-function obEnd(){U.onb=1;saveU();try{document.activeElement&&document.activeElement.blur();window.scrollTo(0,0);$("#app").scrollTop=0;document.body.scrollTop=0}catch(e){}$("#app").classList.remove("onbon");$("#onb").classList.add("out");render()}
+function obEnd(){if(GATE)return;U.onb=1;saveU();try{document.activeElement&&document.activeElement.blur();window.scrollTo(0,0);$("#app").scrollTop=0;document.body.scrollTop=0}catch(e){}$("#app").classList.remove("onbon");$("#onb").classList.add("out");render()}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-acct],[data-mkacct],[data-rew],[data-rpick],[data-logout],[data-obnext],[data-obskip],[data-obback],[data-obphone],[data-obloc],[data-obnotif],[data-obinst],[data-obend],[data-gosec]");if(!t)return;const d=t.dataset;
  if(d.gosec){closeSheet();go("menu");setTimeout(()=>{const h=$("#sec-"+d.gosec);if(h){$("#v-menu").scrollTo({top:h.offsetTop-64,behavior:"smooth"});$$("#chips button").forEach(b=>b.classList.toggle("on",b.dataset.sec===d.gosec))}},80);return}
  if(d.acct){closeSheet();showOnb();$("#onb").classList.remove("out");OBD=1;OBS=1;paintOnb();return}
@@ -1112,7 +1126,7 @@ function autoRail(){cancelAnimationFrame(railRAF);const rails=["#frail"].map(s=>
  let lt=performance.now();const step=t=>{const dt=Math.min(50,t-lt);lt=t;rails.forEach(r=>{if(!document.body.contains(r)||r._h())return;let a=r._g()+dt*(r.id==="frail"?.028:.018);const half=r.id==="frail"?r.scrollWidth/2:r.scrollWidth-r.clientWidth;if(r.id==="frail"&&a>=half)a-=half;if(r.id==="orail"&&a>=half+40)a=0;r._a(a);r.scrollLeft=a;RP[r.id]=a});railRAF=requestAnimationFrame(step)};railRAF=requestAnimationFrame(step)}
 setInterval(()=>{if(Date.now()-LASTTOUCH<8000)return;if(U.mode==="p"&&U.ptab==="offers"&&document.activeElement&&document.activeElement.id==="nft")return;if((U.mode==="c"&&U.tab==="home")||(U.mode==="p"&&U.ptab==="offers"))renderSoft()},30000);
 $$("#nav button").forEach(b=>b.dataset.go&&0);
-mode(U.mode);if(U.mode==="c"&&!U.onb)showOnb();setTimeout(()=>$("#splash").classList.add("out"),1500);
+mode(U.mode);if(U.mode==="c"&&(!U.onb||GATE))showOnb();setTimeout(()=>$("#splash").classList.add("out"),1500);
 </script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
