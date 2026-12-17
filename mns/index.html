@@ -339,8 +339,19 @@ html,body{font-size:14px}
 .addr>div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* bannière offre de la nuit */
 .hero{margin:12px 16px 0;position:relative}
-.htrk{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:10px;margin:0 -16px;padding:0 16px}
-.htrk::-webkit-scrollbar{display:none}
+.htrk{display:grid;position:relative;padding-bottom:18px;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.htrk>.hb{grid-area:1/1;transform-origin:50% 100%;transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .35s,filter .35s;will-change:transform}
+.htrk>.hb[data-hp="0"]{z-index:5}
+.htrk>.hb[data-hp="1"]{z-index:4;transform:translateY(10px) scale(.94);filter:brightness(.82) saturate(.9);pointer-events:none}
+.htrk>.hb[data-hp="2"]{z-index:3;transform:translateY(19px) scale(.88);filter:brightness(.68) saturate(.8);pointer-events:none}
+.htrk>.hb[data-hp="x"]{z-index:1;transform:translateY(15px) scale(.88);opacity:0;pointer-events:none}
+.htrk>.hb[data-hp="1"] .im,.htrk>.hb[data-hp="2"] .im,.htrk>.hb[data-hp="x"] .im,.htrk>.hb[data-hp="1"] .cdn,.htrk>.hb[data-hp="2"] .cdn{opacity:0}
+.htrk>.hb .im{transition:opacity .3s .15s}
+.htrk>.hb.out{z-index:6;transition:transform .42s cubic-bezier(.4,0,.6,1),opacity .42s;opacity:0}
+.htrk>.hb.drag{transition:none}
+.htrk>.hb.snap{transition:none!important}
+.dots i{position:relative;overflow:hidden}.dots i.on.run::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.55);transform-origin:0 50%;animation:hfill 5s linear forwards}
+@keyframes hfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .hb{flex:none;width:100%;scroll-snap-align:center;position:relative;border-radius:20px;background:var(--t);color:#fff;text-align:left;min-height:150px;overflow:visible;display:block}
 .hb::before{content:"";position:absolute;inset:0;border-radius:20px;background:radial-gradient(circle at 85% 40%,rgba(255,255,255,.18),transparent 55%);pointer-events:none}
 .hb .in{position:relative;padding:14px 0 14px 16px;width:58%;display:flex;flex-direction:column;gap:3px;min-height:150px}
@@ -651,7 +662,20 @@ function heroCard(o){const p=o.pid&&PX[o.pid],cans=heroImg(o).includes("drinks")
  const u=o.src==="equipe"?o.until:o.src==="nuit"&&isOpen()?nightEnd():0;
  return `<button class="hb press ${cans?"cans":""}" data-offer="${o.id}">${u?`<span class="cdn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>Fin dans <b data-cd="${u}">${cdTxt(u)}</b></span>`:o.src==="nuit"?`<span class="cdn">Dès 22 h ce soir</span>`:""}<div class="in"><span class="ey">${ey}</span><h2 class="hc">${esc(ttl)}</h2>${pr}${sub?`<span class="sub">${sub}</span>`:""}<span class="go">J'en profite<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><img class="im" src="${heroImg(o)}" alt=""></button>`}
 function skel(root){if(!root)return;root.querySelectorAll(".pc .im img,.row .im img,.cats img,.fridge img,.agi img,.hb .im").forEach(im=>{if(im.complete&&im.naturalWidth)return;const box=im.closest(".im,.cats button,.fridge .sh,.agi,.hb")||im.parentNode;box.classList.add("skl");im.classList.add("skf");const done=()=>{im.classList.remove("skf");if(!box.querySelector(".skf"))box.classList.remove("skl")};im.addEventListener("load",done,{once:true});im.addEventListener("error",done,{once:true})})}
-function heroBind(){const t=$("#htrk"),d=$$("#hdots i");if(!t||!d.length)return;const up=()=>{const i=Math.round(t.scrollLeft/(t.clientWidth-22));d.forEach((x,j)=>x.classList.toggle("on",j===i))};t.onscroll=up;up()}
+let HI=0,HAT=0,HDRAG=0,HNOTAP=0;
+function heroPos(){const t=$("#htrk");if(!t)return;const c=[...t.children],n=c.length;HI=((HI%n)+n)%n;c.forEach((x,i)=>{const k=(i-HI+n)%n;x.dataset.hp=n<2?"0":k<3?String(k):"x"});$$("#hdots i").forEach((x,j)=>{x.classList.toggle("on",j===HI);x.classList.remove("run")});const d=$$("#hdots i")[HI];if(d&&n>1){d.style.animationDelay=-(Date.now()-(HAT||Date.now()))+"ms";void d.offsetWidth;d.classList.add("run")}}
+function heroNext(dir=-1){const t=$("#htrk");if(!t||t.children.length<2)return;const top=t.querySelector('.hb[data-hp="0"]');if(!top)return;top.classList.remove("drag");top.classList.add("out");top.style.transform=`translateX(${dir*120}%) rotate(${dir*9}deg)`;HAT=Date.now();setTimeout(()=>{top.classList.add("snap");top.classList.remove("out");top.style.transform="";HI++;heroPos();requestAnimationFrame(()=>requestAnimationFrame(()=>top.classList.remove("snap")))},380)}
+function heroBind(){const t=$("#htrk");if(!t)return;heroPos();if(t.children.length<2)return;HAT=HAT||Date.now();
+ let x0=0,y0=0,dx=0,on=0,top=null;
+ t.addEventListener("click",e=>{if(Date.now()-HNOTAP<450){e.stopPropagation();e.preventDefault()}},true);
+ t.addEventListener("touchstart",e=>{const p=e.touches[0];x0=p.clientX;y0=p.clientY;dx=0;on=0;top=t.querySelector('.hb[data-hp="0"]')},{passive:true});
+ t.addEventListener("touchmove",e=>{if(!top)return;const p=e.touches[0],ddx=p.clientX-x0,ddy=p.clientY-y0;if(!on){if(Math.abs(ddx)>8&&Math.abs(ddx)>Math.abs(ddy)){on=1;HDRAG=1;top.classList.add("drag")}else if(Math.abs(ddy)>8){top=null;return}}if(on){e.preventDefault();dx=ddx;top.style.transform=`translateX(${dx}px) rotate(${dx/30}deg)`}},{passive:false});
+ const end=()=>{if(on&&top){HNOTAP=Date.now();if(Math.abs(dx)>60)heroNext(dx<0?-1:1);else{top.classList.remove("drag");top.style.transform=""}}on=0;HDRAG=0;top=null};
+ t.addEventListener("touchend",end);t.addEventListener("touchcancel",end);
+ t.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;x0=e.clientX;y0=e.clientY;dx=0;on=0;top=t.querySelector('.hb[data-hp="0"]');try{t.setPointerCapture(e.pointerId)}catch(_){}});
+ t.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"||!top||!(e.buttons&1))return;dx=e.clientX-x0;if(!on&&Math.abs(dx)>8){on=1;HDRAG=1;top.classList.add("drag")}if(on)top.style.transform=`translateX(${dx}px) rotate(${dx/30}deg)`});
+ t.addEventListener("pointerup",e=>{if(e.pointerType==="mouse")end()})}
+setInterval(()=>{if(document.hidden||HDRAG||U.tab!=="home"||Date.now()-HAT<5000)return;if(typeof busy==="function"&&busy())return;heroNext(-1)},500);
 function livePill(){const o=cur();if(!o||o.st==="done")return "";const k=o.st==="road"?Math.min(1,(Date.now()-(o.tRoad||Date.now()))/RIDE):o.st==="cook"?.5:.15;
  const t=o.st==="new"?"Commande reçue":o.st==="cook"?"En cuisine":"Yanis arrive";const s=o.st==="new"?"La cuisine va la lancer":o.st==="cook"?"Ça grille, patience":"Dans "+Math.max(1,Math.ceil((RIDE-(Date.now()-o.tRoad))/60000*8))+" min environ";
  return `<button class="lp press" data-go="track"><span class="lpi"><img src="img/bn-run.jpg" alt=""></span><span class="lpt"><small><i></i>En direct · n° ${o.n}</small><b>${t}</b><em>${s}</em></span><span class="lpb"><i style="width:${Math.round(k*100)}%"></i></span><span class="ar">›</span></button>`}
