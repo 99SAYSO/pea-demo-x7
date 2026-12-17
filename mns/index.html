@@ -25,12 +25,12 @@ img{display:block}
 .app{position:fixed;inset:0;max-width:520px;margin:0 auto;overflow:hidden}
 html.std{--sab:max(0px,calc(env(safe-area-inset-bottom,0px) - var(--lost,0px)))}
 .off{display:none!important}
-.view{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:calc(var(--sat) + 0px) 0 calc(96px + var(--sab));display:none;overscroll-behavior:contain}
+.view{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:calc(var(--sat) + 0px) 0 calc(96px + var(--sab));display:none;overscroll-behavior:contain}
 .view.on{display:block}
 .enter>*{animation:rise .5s var(--ease) both}
 .enter>*:nth-child(2){animation-delay:.04s}.enter>*:nth-child(3){animation-delay:.08s}.enter>*:nth-child(4){animation-delay:.12s}.enter>*:nth-child(5){animation-delay:.16s}.enter>*:nth-child(6){animation-delay:.2s}.enter>*:nth-child(n+7){animation-delay:.24s}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.press{transition:transform .16s var(--ease)}.press:active{transform:scale(.96)}
+.press{transition:transform .16s var(--ease)}
 /* top */
 .top{display:flex;align-items:center;gap:10px;padding:14px 18px 6px}
 .top .logo{height:46px;width:auto}
@@ -326,7 +326,7 @@ html,body{font-size:14px}
 .h{font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:800;letter-spacing:-.02em}
 .hc{font-family:"Archivo",sans-serif;font-stretch:72%;font-weight:900;letter-spacing:-.01em;text-transform:uppercase;line-height:.92}
 .view{padding-bottom:calc(104px + var(--sab))}
-.press{transition:transform .18s cubic-bezier(.2,.8,.2,1)}.press:active{transform:scale(.97);transition-delay:.07s}
+.press{transition:transform .18s cubic-bezier(.2,.8,.2,1)}.press.tapfx{transform:scale(.97)}
 /* haut */
 .top{padding:12px 16px 4px;gap:8px}
 .top .logo{height:38px}
@@ -911,7 +911,12 @@ document.addEventListener("pointerdown",e=>{TG={x:e.clientX,y:e.clientY,t:Date.n
 document.addEventListener("pointermove",e=>{if(!TG.down)return;if(Math.abs(e.clientX-TG.x)>8||Math.abs(e.clientY-TG.y)>8)TG.moved=1;LASTTOUCH=Date.now()},{capture:true,passive:true});
 document.addEventListener("scroll",e=>{if(e.target&&e.target.classList&&e.target.classList.contains("auto"))return;if(TG.down){const t=e.target===document?document.documentElement:e.target;if(TG.el&&t&&t.contains&&!t.contains(TG.el))return;TG.moved=1;LASTTOUCH=Date.now()}},{capture:true,passive:true});
 ["pointerup","pointercancel"].forEach(t=>document.addEventListener(t,()=>{TG.down=0},{capture:true,passive:true}));
-document.addEventListener("click",e=>{if(TG.moved&&Date.now()-TG.t<1500){e.stopImmediatePropagation();e.preventDefault()}},{capture:true});
+document.addEventListener("click",e=>{if(TG.moved&&Date.now()-TG.t<1500){e.stopImmediatePropagation();e.preventDefault();SD.blk++;return}const pr=e.target.closest&&e.target.closest(".press");if(pr){pr.classList.add("tapfx");setTimeout(()=>pr.classList.remove("tapfx"),140)}SD.clk++},{capture:true});
+/* diagnostic scroll (installée) : chaque geste, doigt vs défilement réel */
+const SD={g:[],clk:0,blk:0,cur:null};
+document.addEventListener("touchstart",e=>{const v=e.target.closest&&e.target.closest(".view");const p=e.touches[0];SD.cur={y:p.clientY,x:p.clientX,v:v?v.id:"-",st:v?v.scrollTop:0,el:(e.target.className&&String(e.target.className).slice(0,24))||e.target.tagName,t:Date.now(),my:0,c0:SD.clk,b0:SD.blk}},{capture:true,passive:true});
+document.addEventListener("touchmove",e=>{if(SD.cur){const p=e.touches[0];SD.cur.my=Math.max(SD.cur.my,Math.abs(p.clientY-SD.cur.y))}},{capture:true,passive:true});
+document.addEventListener("touchend",()=>{const c=SD.cur;if(!c)return;SD.cur=null;setTimeout(()=>{const v=document.getElementById(c.v);const d=v?Math.round(v.scrollTop-c.st):0;if(c.my<15&&Math.abs(d)<5)return;SD.g.push([c.v.replace("v-",""),c.el,Math.round(c.my),d,SD.clk-c.c0,SD.blk-c.b0,Date.now()-c.t,v?Math.round(c.st)+"/"+(v.scrollHeight-v.clientHeight):""].join(" "));if(SD.g.length>40)SD.g.shift();clearTimeout(SD.w);SD.w=setTimeout(()=>{try{if(DB&&ISSTD)DB.collection("state").doc("scrolllog").set({t:new Date().toISOString(),g:SD.g.join("\n"),ua:navigator.userAgent.slice(0,120)}).catch(()=>{})}catch(e){}},2500)},350)},{capture:true,passive:true});
 document.addEventListener("click",e=>{const t=e.target.closest("[data-go],[data-pgo],[data-sw],[data-p],[data-add],[data-q],[data-loc],[data-pay],[data-chg],[data-send],[data-close],[data-pq],[data-addp],[data-opt],[data-offer],[data-ord],[data-stt],[data-st],[data-auto],[data-cut],[data-nf],[data-dur],[data-pub],[data-unpub],[data-reset],[data-sec],[data-go3d],[data-again],[data-convoi],[data-noconvoi],[data-again2],[data-nuit]");if(!t)return;const d=t.dataset;
  if(d.add){e.stopPropagation();addCart(d.add,1,t);return}
  if(d.go3d){open3d(d.go3d);return}
@@ -1141,7 +1146,7 @@ let railRAF=null;const RP={};
 function autoRail(){cancelAnimationFrame(railRAF);const rails=["#frail"].map(s=>$(s)).filter(Boolean);
  rails.forEach(r=>{const k=r.id;let hold=0,acc=RP[k]||0;r.scrollLeft=acc;r.onpointerdown=r.ontouchstart=()=>{hold=1};r.onpointerup=r.ontouchend=r.onpointercancel=()=>{setTimeout(()=>{hold=0;acc=r.scrollLeft},1600)};r._h=()=>hold;r._a=v=>acc=v;r._g=()=>acc});
  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
- let lt=performance.now();const step=t=>{const dt=Math.min(50,t-lt);lt=t;rails.forEach(r=>{if(!document.body.contains(r)||r._h())return;let a=r._g()+dt*(r.id==="frail"?.028:.018);const half=r.id==="frail"?r.scrollWidth/2:r.scrollWidth-r.clientWidth;if(r.id==="frail"&&a>=half)a-=half;if(r.id==="orail"&&a>=half+40)a=0;r._a(a);r.scrollLeft=a;RP[r.id]=a});railRAF=requestAnimationFrame(step)};railRAF=requestAnimationFrame(step)}
+ let lt=performance.now();const step=t=>{const dt=Math.min(50,t-lt);lt=t;const bz=busy();rails.forEach(r=>{if(bz||!r.offsetParent||r._h())return;if(!r._w||r._wt<t-2000){r._w=r.id==="frail"?r.scrollWidth/2:r.scrollWidth-r.clientWidth;r._wt=t}let a=r._g()+dt*(r.id==="frail"?.028:.018);const half=r._w;if(r.id==="frail"&&a>=half)a-=half;if(r.id==="orail"&&a>=half+40)a=0;r._a(a);r.scrollLeft=a;RP[r.id]=a});railRAF=requestAnimationFrame(step)};railRAF=requestAnimationFrame(step)}
 setInterval(()=>{if(Date.now()-LASTTOUCH<8000)return;if(U.mode==="p"&&U.ptab==="offers"&&document.activeElement&&document.activeElement.id==="nft")return;if((U.mode==="c"&&U.tab==="home")||(U.mode==="p"&&U.ptab==="offers"))renderSoft()},30000);
 $$("#nav button").forEach(b=>b.dataset.go&&0);
 mode(U.mode);if(U.mode==="c"&&(!U.onb||GATE))showOnb();setTimeout(()=>$("#splash").classList.add("out"),1500);
