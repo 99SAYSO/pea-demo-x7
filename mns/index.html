@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="lib/leaflet.css">
-<script>(function(){function f(){var sa=navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);var h=sa?Math.max(innerHeight,Math.max(screen.height,screen.width)>innerHeight&&innerHeight>innerWidth?screen.height:innerHeight):innerHeight;document.documentElement.style.setProperty("--apph",h+"px")}f();addEventListener("resize",f);addEventListener("orientationchange",function(){setTimeout(f,300)})})();window.FBREADY=new Promise(r=>window.__fbres=r);setTimeout(()=>window.__fbres&&window.__fbres(null),12000);</script>
+<script>(function(){function f(){var sa=navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);var d=document.documentElement;if(!sa){d.classList.remove("std");return}d.classList.add("std");var l=innerHeight>innerWidth?Math.max(0,screen.height-innerHeight):0;d.style.setProperty("--lost",l+"px")}f();addEventListener("resize",f);addEventListener("orientationchange",function(){setTimeout(f,300)})})();window.FBREADY=new Promise(r=>window.__fbres=r);setTimeout(()=>window.__fbres&&window.__fbres(null),12000);</script>
 <style>
 :root{--n:#151322;--n2:#1d1a2e;--n3:#262239;--ln:rgba(255,240,201,.09);--t:#FF573D;--t2:#ff7a63;--c:#FFF0C9;--c2:rgba(255,240,201,.62);--c3:rgba(255,240,201,.4);--l:#B5A2FF;--g:#5fd38d;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -22,7 +22,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 input,select,textarea{font:inherit;color:var(--c)}
 img{display:block}
 .h{font-family:"Archivo Black",sans-serif;font-weight:400;letter-spacing:-.01em;line-height:1.02}
-.app{position:fixed;inset:0;height:var(--apph,auto);bottom:auto;max-width:520px;margin:0 auto;overflow:hidden}
+.app{position:fixed;inset:0;max-width:520px;margin:0 auto;overflow:hidden}
+html.std{--sab:max(0px,calc(env(safe-area-inset-bottom,0px) - var(--lost,0px)))}
 .off{display:none!important}
 .view{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:calc(var(--sat) + 0px) 0 calc(96px + var(--sab));display:none;overscroll-behavior:contain}
 .view.on{display:block}
