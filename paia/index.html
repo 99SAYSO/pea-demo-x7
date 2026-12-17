@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>PAIA BOWL Albi · La carte en 3D</title>
+<meta name="theme-color" content="#10846F">
+<link rel="icon" href="img/icon-192.png"><link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/addons/"}}</script>
+<style>
+:root{--g:#10846F;--gd:#156153;--gdd:#0d4a3f;--y:#F5C13B;--o:#F28C28;--c:#FFF9EF;--ink:#173d35;--mut:#5d7a72;--line:#e7dfcf;--out:cubic-bezier(.23,1,.32,1);--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--c)}
+body{background:var(--c);color:var(--ink);font:400 16px/1.45 Jost,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.wrap{max-width:520px;margin:0 auto;position:relative}
+.T{font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.D{font-family:'Dancing Script',cursive;font-weight:700}
+.num{font-variant-numeric:tabular-nums}
+
+/* barre du haut */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,249,239,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:calc(10px + var(--sat)) 16px 10px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(16,132,111,.12)}
+.top img{height:30px;display:block}
+.top .loc{margin-left:auto;text-align:right;font-size:12px;line-height:1.2;color:var(--mut)}
+.top .loc b{display:block;color:var(--g);font-weight:700;font-size:12.5px}
+
+/* scène 3D */
+.stage{position:sticky;top:calc(51px + var(--sat));z-index:12;height:min(56vh,520px);min-height:340px;overflow:hidden;transition:height .35s var(--out),box-shadow .35s;background:
+  radial-gradient(60% 45% at 8% 8%,rgba(245,193,59,.55),transparent 70%),
+  radial-gradient(45% 35% at 0% 30%,rgba(242,140,40,.4),transparent 70%),
+  radial-gradient(70% 60% at 50% 62%,#fffdf8,rgba(255,249,239,0) 70%),
+  linear-gradient(#fff6e6,#fff9ef)}
+.stage.mini{height:min(40vh,380px);min-height:280px;box-shadow:0 10px 24px rgba(23,61,53,.12)}
+.stage.mini .title .D{font-size:34px}.stage.mini .title{bottom:6px}.stage.mini .hint{opacity:0}
+.splash{position:absolute;left:-30px;top:-20px;width:190px;opacity:.9;pointer-events:none}
+.palm{position:absolute;right:-24px;bottom:-6px;width:150px;pointer-events:none;opacity:.95}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hint{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:7px;padding:7px 12px 7px 9px;border-radius:99px;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);font-size:12.5px;font-weight:600;color:var(--gd);box-shadow:0 4px 14px rgba(21,97,83,.12);transition:opacity .5s}
+.hint i{width:20px;height:20px;border-radius:50%;background:var(--g);display:grid;place-items:center;font-style:normal;color:#fff;font-size:11px;font-weight:800}
+.badge3d{position:absolute;right:14px;top:14px;background:var(--gd);color:var(--y);font-weight:800;font-size:12px;letter-spacing:.08em;padding:7px 11px;border-radius:10px}
+.nav{position:absolute;top:50%;width:42px;height:42px;margin-top:-21px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 6px 18px rgba(21,97,83,.18);display:grid;place-items:center;color:var(--g);transition:transform .16s var(--out)}
+.nav:active{transform:scale(.92)}.nav.l{left:10px}.nav.r{right:10px}
+.nav svg{width:18px;height:18px}
+.title{position:absolute;left:0;right:0;bottom:12px;text-align:center;pointer-events:none}
+.title .D{font-size:44px;line-height:1;color:var(--g);text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.9)}
+.title .em{font-size:28px}
+.title small{display:block;margin-top:3px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--o)}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--g);font-weight:600}
+
+/* onglets */
+.tabs{position:relative;background:var(--c);display:flex;gap:8px;padding:12px 14px 10px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:9px 15px;border-radius:99px;border:1.5px solid rgba(16,132,111,.25);font-weight:600;font-size:14px;color:var(--gd);transition:background .2s,color .2s,transform .15s var(--out)}
+.tab:active{transform:scale(.96)}
+.tab.on{background:var(--g);border-color:var(--g);color:#fff}
+.tab.cmp{border-style:dashed}
+.tab.cmp.on{border-style:solid;background:var(--o);border-color:var(--o)}
+
+/* rail de plats */
+.rail{display:flex;gap:12px;overflow-x:auto;padding:14px 14px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.dish{flex:none;width:96px;scroll-snap-align:start;text-align:center;transition:transform .16s var(--out)}
+.dish:active{transform:scale(.95)}
+.dish .ph{width:96px;height:96px;border-radius:50%;background:#efe6d6 center/cover;border:3px solid transparent;box-shadow:0 6px 16px rgba(23,61,53,.12);transition:border-color .2s,transform .3s var(--out)}
+.dish.on .ph{border-color:var(--g);transform:translateY(-3px)}
+.dish b{display:block;margin-top:7px;font-size:14px;font-weight:600;line-height:1.15}
+.dish span{display:block;font-size:12.5px;color:var(--mut)}
+
+/* fiche du plat */
+.card{margin:12px 14px 0;background:#fff;border-radius:22px;padding:18px 16px 16px;box-shadow:0 10px 30px rgba(23,61,53,.08);border:1px solid #f0e8da}
+.card .row{display:flex;align-items:flex-start;gap:12px}
+.card h2{font-size:30px;line-height:1;color:var(--g)}
+.card .kind{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--o);margin-bottom:4px}
+.price{margin-left:auto;text-align:right;white-space:nowrap}
+.price b{font-size:24px;font-weight:800;color:var(--gd)}
+.price small{display:block;font-size:12px;color:var(--mut)}
+.desc{margin-top:10px;color:#3e5b54;font-size:15px}
+.lbl{margin:16px 0 8px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:8px}
+.lbl em{font-style:normal;text-transform:none;letter-spacing:0;font-weight:500;color:#9aa9a4}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{padding:7px 12px;border-radius:99px;background:#f4efe4;font-size:14px;font-weight:500;color:#2c4a43;transition:transform .15s var(--out),background .2s,color .2s;display:inline-flex;align-items:center;gap:6px}
+.chip:active{transform:scale(.95)}
+.chip .dot{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.chip.on{background:var(--g);color:#fff}
+.chip.sel{background:var(--gd);color:#fff}
+.chip.add{background:#fff;border:1.5px dashed #cfc4ae;color:#7b7262}
+.chip.add.on{background:var(--o);border-color:var(--o);color:#fff;border-style:solid}
+.seg{display:flex;background:#f4efe4;border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;padding:10px 8px;border-radius:11px;font-weight:600;font-size:14.5px;color:var(--mut);transition:background .2s,color .2s}
+.seg button.on{background:#fff;color:var(--gd);box-shadow:0 2px 8px rgba(23,61,53,.1)}
+.seg button small{display:block;font-weight:500;font-size:12px}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;width:100%;padding:16px;border-radius:16px;background:var(--g);color:#fff;font-weight:700;font-size:16px;text-decoration:none;letter-spacing:.02em;box-shadow:0 10px 24px rgba(16,132,111,.3);transition:transform .15s var(--out)}
+.cta:active{transform:scale(.98)}
+.note{margin-top:10px;font-size:12.5px;color:#93a29d;text-align:center}
+
+/* bandeau « vos plats en 3D » */
+.pitch{margin:22px 14px 0;border-radius:22px;background:var(--gd);color:#fff;padding:20px 18px;position:relative;overflow:hidden}
+.pitch:after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(245,193,59,.45),transparent 70%)}
+.pitch .T{font-size:13px;color:var(--y)}
+.pitch h3{font-size:24px;line-height:1.15;margin-top:6px;font-weight:700}
+.pitch p{margin-top:8px;color:#d4ebe5;font-size:14.5px}
+
+/* carte complète */
+.menu{padding:26px 14px 10px}
+.menu > h2{font-size:15px;color:var(--g);display:flex;align-items:center;gap:10px}
+.menu > h2:after{content:"";flex:1;height:1px;background:var(--line)}
+.sec{margin-top:22px}
+.sec h3{font-size:26px;color:var(--g);line-height:1.1}
+.sec .sub{font-size:13.5px;color:var(--mut);margin-top:2px}
+.it{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid #f0e8da;align-items:flex-start;width:100%;text-align:left}
+.it:last-child{border-bottom:0}
+.it .tx{flex:1;min-width:0}
+.it b{font-weight:600;font-size:16px}
+.it p{font-size:13.5px;color:var(--mut);margin-top:2px}
+.it .pr{font-weight:700;color:var(--gd);white-space:nowrap;text-align:right;font-size:15px}
+.it .pr small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
+.it .b3{display:inline-flex;align-items:center;margin-left:6px;padding:2px 7px;border-radius:6px;background:var(--y);color:var(--gdd);font-size:11px;font-weight:800;letter-spacing:.05em;vertical-align:2px}
+.it.has3d{cursor:pointer}
+.tags{display:flex;gap:5px;margin-top:5px;flex-wrap:wrap}
+.tags span{font-size:11px;padding:2px 7px;border-radius:6px;background:#eef6f2;color:var(--g);font-weight:600}
+footer{margin-top:20px;background:var(--gd);color:#d4ebe5;padding:26px 18px calc(30px + var(--sab));text-align:center}
+footer img{height:34px;margin:0 auto 14px;display:block}
+footer b{color:#fff}
+footer a{color:var(--y);font-weight:700;text-decoration:none}
+footer .D{font-size:26px;color:var(--y);display:block;margin-bottom:6px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <img src="img/logo.png" alt="PAIA BOWL">
+    <div class="loc"><b>Albi</b>17 rue Sainte-Cécile</div>
+  </div>
+
+  <div class="stage" id="stage">
+    <svg class="splash" viewBox="0 0 200 200" aria-hidden="true"><g fill="#F5C13B"><circle cx="60" cy="60" r="46" opacity=".55"/><circle cx="118" cy="38" r="9"/><circle cx="132" cy="64" r="5"/><circle cx="104" cy="104" r="7"/><circle cx="40" cy="128" r="10" opacity=".8"/><circle cx="150" cy="30" r="4"/></g><g fill="#F28C28"><circle cx="30" cy="40" r="22" opacity=".55"/><circle cx="90" cy="20" r="6"/><circle cx="70" cy="118" r="4"/></g></svg>
+    <svg class="palm" viewBox="0 0 160 200" aria-hidden="true">
+      <path d="M96 200c-2-40 2-80 14-118" stroke="#3e8a3a" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M134 200c-6-36-8-70 0-104" stroke="#2f7a32" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <g fill="#3aa04a"><path d="M110 82c-20-18-48-22-70-10 24-2 44 6 60 18z"/><path d="M110 82c-6-24-24-40-48-44 18 10 32 26 38 46z"/><path d="M110 82c10-22 32-32 54-28-22 2-38 14-48 32z"/><path d="M110 82c22-6 42 4 50 22-14-12-32-16-48-12z"/><path d="M110 82c-16 2-34 16-40 34 12-14 26-22 42-24z"/></g>
+      <g fill="#2d8a3e"><path d="M134 96c-12-16-32-22-50-16 18 0 34 8 46 20z"/><path d="M134 96c6-20 22-30 40-28-16 4-28 14-36 30z"/><path d="M134 96c16 0 30 10 34 24-10-10-22-16-34-18z"/></g>
+    </svg>
+    <canvas id="c3d"></canvas>
+    <div class="loading" id="loading">Préparation du bowl…</div>
+    <div class="hint" id="hint"><i>↻</i>Fais tourner le bowl avec ton doigt</div>
+    <div class="badge3d">3D</div>
+    <button class="nav l" id="prev" aria-label="Plat précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="nav r" id="next" aria-label="Plat suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="title"><div class="D" id="tName">Hawaï</div><small id="tKind">Poke bowl signature</small></div>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+  <div class="rail" id="rail"></div>
+  <div class="card" id="card"></div>
+
+  <div class="pitch">
+    <div class="T">Eʻai maikaʻi · Mangez mieux</div>
+    <h3>Vos clients voient leur bowl avant de commander.</h3>
+    <p>Chaque bowl de la carte se compose sous leurs yeux, ingrédient par ingrédient. Ils le font tourner, choisissent leur protéine et la taille, puis commandent.</p>
+  </div>
+
+  <div class="menu" id="menu"></div>
+
+  <footer>
+    <img src="img/logo-w.png" alt="PAIA BOWL">
+    <span class="D">Nos petites Îles</span>
+    <b>17 rue Sainte-Cécile, 81000 Albi</b><br>
+    Lundi au dimanche · 11h – 14h30 et 18h30 – 22h<br>
+    <a href="tel:0985101473">09 85 10 14 73</a> · <a href="https://www.paiabowl.fr" target="_blank" rel="noopener">paiabowl.fr</a>
+  </footer>
+</div>
+
+<script type="module">
+import { Bowl3D, ING, PROTEINS } from './bowl3d.js';
+
+/* ======== la carte PAIA BOWL Albi (paiabowl.fr/menu) ======== */
+const POKE = [
+  { id:'hawai', n:'Hawaï', e:'🏄‍♀️', photo:'hawai', protein:'saumon', zones:['concombre','edamame','mangue'], singles:['citron'], sprinkles:['grenade'], d:'Concombre, edamame, mangue, grenade, citron vert, protéine au choix.', seed:3 },
+  { id:'maui', n:'Maui', e:'💦', photo:'maui', protein:'poulet', zones:['avocat','edamame','radis'], singles:['cream','citron'], sprinkles:['oignons','cebette'], d:'Avocat, edamame, radis, oignons frits, crème cheese, cébette, citron vert, protéine au choix.', seed:8 },
+  { id:'kahoolawe', n:'Kahoolawe', e:'🏄‍♀️', photo:'kahoolawe', protein:'crevettes', zones:['radis','mangue','chou','concombre','avocat'], singles:['citron'], sprinkles:['sesame'], d:'Radis, concombre, chou rouge, avocat, mangue, citron vert, graines de sésame, protéine au choix.', seed:21 },
+  { id:'oahu', n:'Oahu', e:'🍍', photo:'oahu', protein:'tofu', zones:['concombre','avocat','edamame','ananas','chou'], sprinkles:['grenade','sesame'], d:'Concombre, edamame, chou rouge, avocat, ananas, grenade, graines de sésame, protéine au choix.', seed:5 },
+  { id:'lanai', n:'Lanai', e:'💦', photo:'lanai', protein:'crevettes', zones:['edamame','tomate','radis','mangue'], singles:['citron'], sprinkles:['grenade','oignons'], d:'Edamame, radis, tomate cerise, grenade, mangue, oignons frits, citron vert, protéine au choix.', seed:12 },
+  { id:'pahoa', n:'Pahoa', e:'☘️', photo:'pahoa', protein:'saumon', zones:['mache','cajou','avocat'], singles:['cream'], sprinkles:['sesame','cebette'], d:'Crème cheese, avocat, mâche, noix de cajou, graines de sésame, cébette, protéine au choix.', seed:17 },
+  { id:'waikiki', n:'Waikiki', e:'🍀', photo:'waikiki', protein:'saumon', zones:['wakame','radis','mangue','courge'], sprinkles:['sesame'], d:'Riz vinaigré, mangue, algue wakamé, radis, graines de courge, graines de sésame, protéine au choix.', seed:9 },
+];
+const CHIRASHI = [
+  { id:'paiachirashi', n:'Paia Chirashi', e:'🥭', protein:'saumon', layout:'half', zones:['avocat','mangue'], sprinkles:['cebette','sesame','chia'], d:'Base riz vinaigré, saumon frais, avocat, mangue fraîche, cébette, graines de sésame, graines de chia.', price:[12.9,15.9], seed:4, fixed:true },
+  { id:'avocado', n:'Avocado Chirashi', e:'🥑', photo:'chirashi', protein:'saumon', layout:'half', zones:['avocat'], sprinkles:['cebette','sesame','chia'], d:'Base riz vinaigré, saumon frais, avocat, cébette, graines de sésame, graines de chia.', price:[12.9,15.9], seed:6, fixed:true },
+  { id:'green', n:'Green Chirashi', e:'💚', protein:'saumon', layout:'half', zones:['avocat','edamame'], sprinkles:['sesame','cebette','chia'], d:'Base riz vinaigré, saumon frais mariné, avocat, edamame, graines de sésame, cébette, graines de chia.', price:[12.9,15.9], seed:14, fixed:true },
+];
+const SMOOTHIE = [
+  { id:'kaui', n:'Kaui', e:'🥭', photo:'kaui', smoothie:'#ffbe3b', zones:['granola','framboise','banane'], sprinkles:['grenade'], base:'Mangue, fruit de la passion', d:'Base smoothie : mangue, fruit de la passion. Toppings : granola, framboise, banane, grenade.', seed:2 },
+  { id:'loana', n:'Loana', e:'🥑', smoothie:'#6f5a36', zones:['granola','chocolat'], sprinkles:['coco'], base:'Avocat, cacao, banane', d:'Base smoothie : avocat, cacao, banane. Toppings : chocolat, granola, noix de coco râpée.', seed:7 },
+  { id:'akala', n:'Akala', e:'🍓', smoothie:'#e2457f', zones:['courge','granola'], sprinkles:['grenade'], base:'Banane, fraise, pitaya', d:'Base smoothie : banane, fraise, pitaya. Toppings : graines de courge, grenade, granola.', seed:13 },
+  { id:'uliuli', n:'UliUli', e:'🍌', photo:'uliuli', smoothie:'#4fb2bd', zones:['myrtille','granola'], sprinkles:['coco','chia'], base:'Banane, mangue, spiruline', d:'Base smoothie : banane, mangue, spiruline. Toppings : myrtille, granola, coco râpée, graines de chia.', seed:19 },
+];
+POKE.forEach(p => { p.kind = 'Poke bowl'; p.layout = 'ring'; p.price = [10.9, 13.9]; p.vessel = 'kraft'; });
+CHIRASHI.forEach(p => { p.kind = 'Chirashi'; p.vessel = 'kraft'; });
+SMOOTHIE.forEach(p => { p.kind = 'Smoothie bowl'; p.layout = 'bands'; p.vessel = 'ceramic'; p.price = [6.9]; p.fixed = true; });
+const NIHAU = { id:'nihau', n:'Nihau', e:'💥', kind:'Ton poke perso', layout:'ring', vessel:'kraft', price:[11.9,14.9], protein:'saumon', zones:['avocat','mangue','edamame','concombre'], sprinkles:['sesame'], d:'À toi de jouer : compose ton propre poké bowl. Tu choisis la protéine, la sauce et tes garnitures, il se remplit sous tes yeux.', seed:23 };
+const CATS = [
+  { k:'poke', t:'Poke bowls', list:POKE },
+  { k:'chirashi', t:'Chirashis', list:CHIRASHI },
+  { k:'smoothie', t:'Smoothie bowls', list:SMOOTHIE },
+  { k:'nihau', t:'✦ Compose ton bowl', list:[NIHAU] },
+];
+const ALL = [...POKE, ...CHIRASHI, ...SMOOTHIE, NIHAU];
+const SAUCES = ['Soja salé','Soja sucré','Spicy mayo','Sauce tropical','Ponzu lime'];
+const PROT_ICON = { saumon:'#f26b3a', thon:'#9e1f2c', poulet:'#a8561f', crevettes:'#f49a6c', tofu:'#f1e3c4' };
+const ING_DOT = { concombre:'#6aa84f', edamame:'#7fb93a', mangue:'#ffb21c', avocat:'#b3c95a', radis:'#e14b72', chou:'#7a2f7a', ananas:'#f7d65a', tomate:'#e1291d', mache:'#2f6f2a', cajou:'#e8cf9a', wakame:'#3f7f1b', courge:'#4c6b33', tournesol:'#b8ae95', grenade:'#a50f2a', sesame:'#e8d6ad', oignons:'#b2702a', cebette:'#64b33a', citron:'#8cc63f', cream:'#fbf7ee', chia:'#2b2b2b', coco:'#f3f0e6', granola:'#b98446', framboise:'#c3203c', banane:'#f2e6bf', myrtille:'#2b3358', chocolat:'#3a2214' };
+const COMPOSE_OPTS = ['avocat','mangue','ananas','edamame','concombre','radis','chou','tomate','wakame','mache','cajou','courge','cream','citron','grenade','oignons','cebette','sesame'];
+const COMPOSE_EXTRA = { avocat:1.5, mangue:1.5, wakame:1.5, cream:1.5, cajou:1 };
+
+const eur = v => v.toFixed(2).replace('.', ',') + ' €';
+const $ = s => document.querySelector(s);
+
+/* ======== état ======== */
+const S = { cat:'poke', i:0, large:false, protein:{}, sauce:{}, compose:{ zones:['avocat','mangue','edamame','concombre'], extra:['sesame'], singles:[] } };
+const cur = () => CATS.find(c => c.k === S.cat).list[S.i];
+
+/* ======== 3D ======== */
+const canvas = $('#c3d');
+let B;
+try { B = new Bowl3D(canvas); window.__B = B; } catch (e) { $('#loading').textContent = 'La 3D n’est pas disponible sur ce téléphone.'; }
+function fit() { const r = $('#stage').getBoundingClientRect(); B && B.resize(r.width, r.height); }
+addEventListener('resize', fit);
+new ResizeObserver(fit).observe($('#stage'));
+let mini = false; addEventListener('scroll', () => { const m = scrollY > 60; if (m !== mini) { mini = m; $('#stage').classList.toggle('mini', m); } }, { passive:true });
+
+function dishFor(d) {
+  const o = { ...d };
+  if (!d.fixed && d.layout === 'ring') o.protein = S.protein[d.id] || d.protein;
+  if (d.id === 'nihau') {
+    const z = S.compose.zones.filter(id => ING[id].kind !== 'single' && ING[id].kind !== 'sprinkle');
+    o.zones = z.length ? z : ['avocat'];
+    o.singles = S.compose.zones.filter(id => ING[id].kind === 'single');
+    o.sprinkles = S.compose.zones.filter(id => ING[id].kind === 'sprinkle');
+  }
+  o.sauce = S.sauce[d.id] || null;
+  return o;
+}
+function show(animate = true) {
+  const d = cur();
+  if (B) { B.build(dishFor(d), { animate }); B.setSize(S.large && d.price.length > 1); $('#loading').style.display = 'none'; }
+  $('#tName').innerHTML = `${d.n} <span class="em">${d.e}</span>`;
+  $('#tKind').textContent = d.kind;
+  renderRail(); renderCard();
+}
+
+/* ======== interface ======== */
+function renderTabs() {
+  $('#tabs').innerHTML = CATS.map(c => `<button class="tab ${c.k === 'nihau' ? 'cmp' : ''} ${c.k === S.cat ? 'on' : ''}" data-k="${c.k}">${c.t}</button>`).join('');
+}
+$('#tabs').onclick = e => { const b = e.target.closest('.tab'); if (!b) return; S.cat = b.dataset.k; S.i = 0; renderTabs(); show(); };
+
+const THUMB = {};
+function thumbOf(d) { return d.photo ? `img/${d.photo}.jpg` : (THUMB[d.id] || ''); }
+function renderRail() {
+  const list = CATS.find(c => c.k === S.cat).list;
+  $('#rail').innerHTML = list.map((d, i) => `<button class="dish ${i === S.i ? 'on' : ''}" data-i="${i}"><div class="ph" style="background-image:url('${thumbOf(d)}')"></div><b>${d.n} ${d.e}</b><span class="num">${eur(d.price[0])}</span></button>`).join('');
+  const on = $('#rail .dish.on'); on && on.scrollIntoView({ block:'nearest', inline:'center', behavior:'smooth' });
+}
+$('#rail').onclick = e => { const b = e.target.closest('.dish'); if (!b) return; S.i = +b.dataset.i; show(); };
+function step(k) { const list = CATS.find(c => c.k === S.cat).list; if (list.length < 2) { const ci = CATS.findIndex(c => c.k === S.cat); S.cat = CATS[(ci + k + CATS.length) % CATS.length].k; S.i = k > 0 ? 0 : CATS.find(c => c.k === S.cat).list.length - 1; renderTabs(); } else S.i = (S.i + k + list.length) % list.length; show(); }
+$('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1);
+
+function renderCard() {
+  const d = cur(); const isPoke = d.layout === 'ring'; const nihau = d.id === 'nihau';
+  const two = d.price.length > 1;
+  const price = two ? d.price[S.large ? 1 : 0] : d.price[0];
+  let extra = 0;
+  if (nihau) S.compose.zones.forEach(id => extra += COMPOSE_EXTRA[id] || 0);
+  const ings = nihau ? [] : [...(d.zones || []), ...(d.singles || []), ...(d.sprinkles || [])];
+  let h = `<div class="row"><div><div class="kind">${d.kind}</div><h2 class="D">${d.n} ${d.e}</h2></div><div class="price"><b class="num">${eur(price + extra)}</b><small>${two ? (S.large ? 'Large' : 'Medium') : (d.base ? 'Bowl sucré' : '')}</small></div></div>`;
+  h += `<p class="desc">${d.d}</p>`;
+  if (!nihau && ings.length) {
+    h += `<div class="lbl">Dans ce bowl <em>· touche pour le voir</em></div><div class="chips">` + ings.map(id => `<button class="chip" data-ing="${id}"><span class="dot" style="background:${ING_DOT[id] || '#ccc'}"></span>${ING[id].label}</button>`).join('') + `</div>`;
+  }
+  if (isPoke) {
+    const p = S.protein[d.id] || d.protein;
+    h += `<div class="lbl">Ta protéine</div><div class="chips">` + PROTEINS.map(id => `<button class="chip ${id === p ? 'sel' : ''}" data-prot="${id}"><span class="dot" style="background:${PROT_ICON[id]}"></span>${ING[id].label}</button>`).join('') + `</div>`;
+  }
+  if (nihau) {
+    h += `<div class="lbl">Tes garnitures <em>· touche pour ajouter ou retirer</em></div><div class="chips">` + COMPOSE_OPTS.map(id => `<button class="chip add ${S.compose.zones.includes(id) ? 'on' : ''}" data-cmp="${id}">${S.compose.zones.includes(id) ? '✓' : '+'} ${ING[id].label}${COMPOSE_EXTRA[id] ? ` <small>+${eur(COMPOSE_EXTRA[id])}</small>` : ''}</button>`).join('') + `</div>`;
+  }
+  if (isPoke) {
+    const sc = S.sauce[d.id];
+    h += `<div class="lbl">Ta sauce</div><div class="chips">` + SAUCES.map(s => `<button class="chip ${s === sc ? 'sel' : ''}" data-sauce="${s}">${s}</button>`).join('') + `</div>`;
+  }
+  if (two) h += `<div class="lbl">Taille</div><div class="seg"><button class="${S.large ? '' : 'on'}" data-size="0">Medium<small class="num">${eur(d.price[0] + extra)}</small></button><button class="${S.large ? 'on' : ''}" data-size="1">Large<small class="num">${eur(d.price[1] + extra)}</small></button></div>`;
+  h += `<a class="cta" href="https://www.paiabowl.fr" target="_blank" rel="noopener">Commander sur Albi · ${eur(price + extra)}</a>`;
+  if (nihau) h += `<p class="note">Suppléments comme sur la commande en ligne (avocat, mangue, wakamé, cream cheese +1,50 €, cajou +1 €).</p>`;
+  $('#card').innerHTML = h;
+}
+$('#card').onclick = e => {
+  const t = e.target.closest('button'); if (!t) return; const d = cur();
+  if (t.dataset.ing) { B && B.bump(t.dataset.ing); t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 700); }
+  else if (t.dataset.prot) { S.protein[d.id] = t.dataset.prot; show(); }
+  else if (t.dataset.sauce) { S.sauce[d.id] = S.sauce[d.id] === t.dataset.sauce ? null : t.dataset.sauce; show(); }
+  else if (t.dataset.size) { S.large = t.dataset.size === '1'; B && B.setSize(S.large); renderCard(); }
+  else if (t.dataset.cmp) { const id = t.dataset.cmp, z = S.compose.zones; const k = z.indexOf(id); if (k >= 0) z.splice(k, 1); else z.push(id); show(); }
+};
+
+/* ======== la carte complète ======== */
+const MENU = [
+  { t:'Formules 💥', items:[
+    ['Formule Poke + boisson 🌴','Poké bowl signature avec protéine & sauce au choix, accompagné d’une boisson.',[['Medium',12.9],['Large',15.9]]],
+    ['Formule Poke + boisson + dessert 🌴','Poké bowl signature avec protéine & sauce au choix, une boisson & un dessert.',[['Medium',15.9],['Large',18.9]]],
+    ['Formule Paia Box (enfant) 🌴','Poké enfant (ananas, tomate cerise, avocat, poulet, sésame) + boisson + dessert, pour les -12 ans.',9.9],
+    ['Formule Onigirazu + boisson 🌴','Un onigirazu au choix avec boisson.',9.9],
+    ['Formule Onigirazu + boisson + dessert 🌴','Un onigirazu, une boisson et un dessert au choix.',11.9]]},
+  { t:'Poke bowls 🍚🐠', sub:'Plat typique hawaïen californien', d3:'poke', items:POKE.map(p => [p.n + ' ' + p.e, p.d, [['Medium',10.9],['Large',13.9]], p.id]).concat([['Nihau Personnalisé 💥','À toi de jouer, compose ton propre poké bowl.',[['Medium',11.9],['Large',14.9]],'nihau']]) },
+  { t:'Chirashis 🌈', sub:'Nouveau ! Pour encore plus de protéines', items:CHIRASHI.map(p => [p.n + ' ' + p.e, p.d, [['Medium',12.9],['Large',15.9]], p.id]) },
+  { t:'Onigirazu 🥙', sub:'Sandwich 100 % healthy : riz et feuille d’algue nori', items:[
+    ['Tuna 🐟','Feuille d’algue nori, riz, concombre, thon & oignons cébette.',6.9],
+    ['Salmon 🐠','Feuille d’algue nori, riz, saumon, avocat, oignons cébette & concombre.',6.9],
+    ['Moa 🐓','Feuille d’algue nori, riz, poulet, concombre, salade mâche & chou rouge.',6.9]]},
+  { t:'Smoothie bowls 🤩', sub:'Bowl sucré : base smoothie de fruits frais, toppings par-dessus', items:SMOOTHIE.map(p => [p.n + ' ' + p.e, p.d, 6.9, p.id, ['Végétarien']]) },
+  { t:'Sides 🍢', items:[
+    ['Salade edamame 🥢','Édamames, graines de sésame noir & grenade.',3.9,null,['Végétalien']],
+    ['Salade d’algues wakamé 🥢','Salade d’algues japonaise, sésame noir & grenade.',3.9,null,['Végétarien']],
+    ['Wasabi bills','Cacahuètes au wasabi, légèrement piquant.',3.9],
+    ['Protein ball coco + macadamia','45 g, sans gluten, sans sucres ajoutés.',2.5],
+    ['Protein ball beurre de cacahuète','45 g, sans gluten, sans sucres ajoutés.',2.5],
+    ['Protein ball citron + pistache','45 g, sans gluten, vegan.',2.5]]},
+  { t:'Desserts 🧁', sub:'Faits maison', items:[
+    ['Salade de mangue 🥭','Mangue fraîche, graines de chia & grenade.',3.9],
+    ['Salade d’ananas 🍍','Ananas frais, graines de chia & grenade.',3.9],
+    ['Salade mangue & ananas 🥭🍍','Mangue & ananas frais, chia & grenade.',3.9],
+    ['Granola Bowl','Fromage blanc, granola croustillant, fraises & bananes fraîches.',4.9],
+    ['2 Mochis glacés au choix','Dessert givré à cœur tendre, en bouchées.',4.6]]},
+  { t:'Smoothies 🥤', sub:'Fruits et légumes frais mixés', items:[
+    ['Ananas, banane, mangue 🥭','',[['30 cl',4.9],['50 cl',5.9]]],
+    ['Fraise, myrtille, framboise 🍓','',[['30 cl',4.9],['50 cl',5.9]]],
+    ['Avocat, mâche, banane 🥑','',[['30 cl',4.9],['50 cl',5.9]]],
+    ['Concombre, ananas, citron vert 🥒','',[['30 cl',4.9],['50 cl',5.9]]]]},
+  { t:'Bubble tea 🥭🥥🍋', sub:'Au thé vert, avec de vrais morceaux de fruits · 40 cl', items:[
+    ['Manapua 🥭','Mangue passion.',5.9],['Niu Nani 🥥','Passion coco, nata de coco.',5.9],['Kauwila 🍋','Citron & litchi.',5.9]]},
+  { t:'Boissons', items:[
+    ['Coca-Cola / Coca-Cola zéro 33 cl','',2.2],['Vittel / San Pellegrino 50 cl','',2],['Mogu Mogu fraise, litchi, melon 32 cl','',2.5],['Sqweez pétillant 25 cl','Pêche blanche, citron gingembre, fruits rouges.',2.5],['Jane 25 cl','Love, Energy, Beauty, et thés au CBD (vente interdite aux mineurs).',3.9],['Charitea 33 cl','Red rooibos, miel gingembre. Bio.',3.9],['Lemonaid 33 cl','Orange sanguine, citron vert, fruit de la passion. Bio.',3.9]]},
+];
+function renderMenu() {
+  $('#menu').innerHTML = `<h2 class="T">Toute la carte</h2>` + MENU.map(s => `<div class="sec"><h3 class="D">${s.t}</h3>${s.sub ? `<div class="sub">${s.sub}</div>` : ''}${s.items.map(([n, d, p, id, tags]) => `<div class="it ${id ? 'has3d' : ''}" ${id ? `data-go="${id}"` : ''}><div class="tx"><b>${n}</b>${id ? '<span class="b3">3D</span>' : ''}${d ? `<p>${d}</p>` : ''}${tags ? `<div class="tags">${tags.map(t => `<span>${t}</span>`).join('')}</div>` : ''}</div><div class="pr num">${Array.isArray(p) ? p.map(([k, v]) => `${eur(v)}<small>${k}</small>`).join('') : eur(p)}</div></div>`).join('')}</div>`).join('');
+}
+$('#menu').onclick = e => { const it = e.target.closest('[data-go]'); if (!it) return; const id = it.dataset.go; const c = CATS.find(c => c.list.some(d => d.id === id)); S.cat = c.k; S.i = c.list.findIndex(d => d.id === id); renderTabs(); show(); scrollTo({ top:0, behavior:'smooth' }); };
+
+/* glisser la scène = l'indice disparaît */
+canvas.addEventListener('pointerdown', () => { $('#hint').style.opacity = 0; }, { once:true });
+
+renderTabs(); renderMenu(); fit(); show();
+
+/* miniatures 3D pour les plats sans photo (calculées une fois, gardées en mémoire du téléphone) */
+async function thumbs() {
+  const need = ALL.filter(d => !d.photo);
+  const cache = JSON.parse(localStorage.getItem('paia3d_thumbs_v1') || '{}');
+  if (need.every(d => cache[d.id])) { Object.assign(THUMB, cache); renderRail(); return; }
+  await new Promise(r => setTimeout(r, 1800));
+  const cv = document.createElement('canvas');
+  let T; try { T = new Bowl3D(cv, { snapshot:true }); } catch { return; }
+  for (const d of need) { const o = { ...d }; THUMB[d.id] = cache[d.id] = T.snapshot(o, 240); await new Promise(r => setTimeout(r, 30)); }
+  T.renderer.forceContextLoss(); T.dispose();
+  try { localStorage.setItem('paia3d_thumbs_v1', JSON.stringify(cache)); } catch {}
+  renderRail();
+}
+thumbs();
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
