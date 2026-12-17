@@ -412,6 +412,11 @@ html,body{font-size:14px}
 .chips{padding:10px 16px;background:linear-gradient(var(--n) 82%,rgba(251,245,236,0))}
 .chips button{padding:8px 15px;border-radius:999px;border:0;background:#fff;box-shadow:var(--sh);font-size:13px}
 .chips button.on{background:var(--t);color:#fff}
+.chips{box-shadow:0 -120px 0 0 var(--n)}
+.ncard{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:calc(100% - 32px);margin:14px 16px 0;padding:14px 16px;border-radius:18px;background:#fff;box-shadow:var(--sh);text-align:left;position:relative}.ncard b{font-size:14.5px}.ncard small{font-size:12.5px;color:var(--c2);line-height:1.35;padding-right:74px}.ncard span{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:var(--t);color:#fff;font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px}div.ncard small{padding-right:0}
+body.nuit .ncard{background:var(--n2)}
+.leaflet-container.still{touch-action:pan-y!important}
+img{-webkit-user-drag:none;-webkit-touch-callout:none}.pc,.row,.cl,.hb{-webkit-user-select:none;user-select:none}
 .cat{font-size:17px;padding:14px 16px 2px}
 .list{margin:6px 16px 0;background:none;border:0;border-radius:0;overflow:visible;display:flex;flex-direction:column;gap:9px}
 .row{background:#fff;border:0!important;border-radius:16px;box-shadow:var(--sh);padding:10px 10px 10px 12px;gap:10px}
@@ -765,7 +770,7 @@ function trackV(){const o=cur();
  return `<div class="ttl"><h1 class="h">Suivi</h1>${swBtn()}</div>
  <div class="trk"><span class="pill o">Commande n° ${o.n}</span><h2 class="h st">${T[i]}</h2><div class="eta">${eta}</div></div>
  <div class="steps">${STEPS.map((s,j)=>`<i class="${j<=i?"on":""} ${j===i&&o.st!=="done"?"now":""}"></i>`).join("")}</div>
- <div class="stl">${STEPS.map((s,j)=>`<span class="${j<=i?"on":""}">${s[1]}</span>`).join("")}</div>
+ <div class="stl">${STEPS.map((s,j)=>`<span class="${j<=i?"on":""}">${s[1]}</span>`).join("")}</div>${notifCard(o)}
  <div style="position:relative;margin-top:16px"><div class="map big" id="tmap"></div><button class="t3d" data-trk3d="1">✦ Suivre en 3D</button></div>
  ${o.st==="road"?`<div class="card drv"><div class="av">Y</div><div><b>Yanis arrive en scooter</b><small>Il voit votre position sur sa carte</small></div><a href="tel:0000000000" aria-label="Appeler">📞</a></div>`:""}
  <div class="card">${o.lines.map(l=>`<div class="r"><span>${l.q} × ${PX[l.id].name}</span><span>${l.gift?"Offert 🎁":eur(l.u*l.q)}</span></div>`).join("")}${o.disc?`<div class="r"><span>Offres de la nuit</span><span>−${eur(o.disc)}</span></div>`:""}<div class="r"><span>Livraison</span><span>${o.fee?eur(o.fee):"Offerte"}</span></div><div class="r" style="border-top:1px solid var(--ln);margin-top:6px;padding-top:10px;font-weight:700"><span>À payer à la porte</span><span style="color:var(--c)">${eur(o.total)}</span></div><div class="r"><span>Paiement</span><span>${o.pay==="cash"?"Espèces"+(o.chg?" · monnaie sur "+o.chg+" €":""):"Carte au livreur"}</span></div></div>
@@ -810,12 +815,14 @@ function offersV(){const now=Date.now(),act=R.offers.filter(o=>o.until>now).sort
  ${[["ins","Abonnement Insta"],["snap","Ajout sur Snap"],["rev","Avis Google"]].map(([k,l])=>`<div class="set"><div class="tx"><b>${l}</b><small>Le client gagne 1 essai au défi, une seule fois</small></div><button class="tg ${R.cfg["b_"+k]!==false?"on":""}" data-bset="${k}"></button></div>`).join("")}
  <div class="note">Google n'autorise pas de récompense en échange d'un avis. Pour ne prendre aucun risque sur la fiche, coupez « Avis Google » : les clients peuvent toujours laisser un avis, sans essai en échange.</div>`}
 
+/* surbrillance de la catégorie visible dans la carte */
+document.addEventListener("scroll",e=>{const v=e.target;if(!v||v.id!=="v-menu")return;if(v._spy)return;v._spy=requestAnimationFrame(()=>{v._spy=0;let k=null;$$("#v-menu h2.cat").forEach(h=>{if(h.offsetTop-90<=v.scrollTop)k=h.id.slice(4)});if(v.scrollTop+v.clientHeight>=v.scrollHeight-4){const hs=$$("#v-menu h2.cat");if(hs.length)k=hs[hs.length-1].id.slice(4)}if(!k)return;$$("#chips button").forEach(b=>b.classList.toggle("on",b.dataset.sec===k))})},{capture:true,passive:true});
 /* ---------- cartes (Leaflet) ---------- */
 const MAPS={};
 function icon(cls,txt){return L.divIcon({className:"",html:`<div class="${cls}"><span>${txt}</span></div>`,iconSize:[38,38],iconAnchor:[19,38]})}
 function mkMap(id,center,z){const el=document.getElementById(id);if(!el||!window.L)return null;
  if(MAPS[id]&&MAPS[id]._container===el)return MAPS[id];
- const m=L.map(el,{zoomControl:false,attributionControl:true,dragging:true,scrollWheelZoom:false}).setView(center,z||15);
+ const still=U.mode!=="p";const m=L.map(el,{zoomControl:false,attributionControl:true,dragging:!still,touchZoom:!still,doubleClickZoom:!still,boxZoom:!still,keyboard:!still,tap:false,scrollWheelZoom:false}).setView(center,z||15);if(still)el.classList.add("still");
  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{subdomains:"abcd",maxZoom:19,attribution:"© OpenStreetMap © CARTO"}).addTo(m);
  m._lay=L.layerGroup().addTo(m);MAPS[id]=m;setTimeout(()=>{if(document.body.contains(el))m.invalidateSize()},60);return m}
 const RIDE=150000; /* démo : le trajet du livreur dure 2 min 30 */
@@ -873,7 +880,16 @@ function fly(src,id){try{const from=src&&(src.tagName==="IMG"?src:(src.closest("
 let HAPL;function haptic(){try{if(navigator.vibrate){navigator.vibrate(12);return}if(!HAPL){HAPL=document.createElement("label");HAPL.style.cssText="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden";HAPL.innerHTML='<input type="checkbox" switch>';document.body.appendChild(HAPL)}HAPL.click()}catch(e){}}
 function bump(){const b=$("#cartbar");b.animate([{transform:"scale(1)"},{transform:"scale(1.04)"},{transform:"scale(1)"}],{duration:300,easing:"ease-out"})}
 const PUSHURL="https://mns-push.soundslikesayso.workers.dev",PUSHKEY="BAgHpb3xrP3S-ebdv00hjdnX-qdLfZW5313k3vch1d38xguQRyMDda4xGqn0zlDPmvNUZTp2Jv7It0M1APhwKCw";
-function pushSub(id){try{if(!PUSHKEY||!("serviceWorker" in navigator)||!window.PushManager||!window.Notification||Notification.permission!=="granted")return;const k=Uint8Array.from(atob(PUSHKEY.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));navigator.serviceWorker.ready.then(r=>{r.active&&r.active.postMessage({cur:id});return r}).then(r=>r.pushManager.getSubscription().then(x=>x||r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k}))).then(sub=>fetch(PUSHURL+"/sub",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({order:id,sub:sub.toJSON()})})).catch(()=>{})}catch(e){}}
+function pushLog(st,id){try{if(DB)DB.collection("state").doc("pushlog").set({st:String(st).slice(0,300),order:id||"",t:new Date().toISOString(),perm:window.Notification?Notification.permission:"none",std:ISSTD?1:0,ua:navigator.userAgent.slice(0,160)}).catch(()=>{})}catch(e){}}
+function pushOK(){return !!(PUSHKEY&&("serviceWorker" in navigator)&&window.PushManager&&window.Notification)}
+function pushSub(id){try{if(!pushOK())return pushLog("unsupported",id);
+ if(Notification.permission==="default"){return Notification.requestPermission().then(()=>{if(Notification.permission==="granted")pushSub(id);else pushLog("perm "+Notification.permission,id);renderSoft()}).catch(e=>pushLog("ask err "+e,id))}
+ if(Notification.permission!=="granted")return pushLog("perm "+Notification.permission,id);
+ const b=PUSHKEY.replace(/-/g,"+").replace(/_/g,"/");const k=Uint8Array.from(atob(b+"===".slice((b.length+3)%4)),c=>c.charCodeAt(0));
+ navigator.serviceWorker.ready.then(r=>{r.active&&r.active.postMessage({cur:id});return r}).then(r=>r.pushManager.getSubscription().then(x=>x||r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k}))).then(sub=>fetch(PUSHURL+"/sub",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({order:id,sub:sub.toJSON()})})).then(r=>r.text()).then(t=>pushLog("sub "+t,id)).catch(e=>pushLog("err "+(e&&e.message||e),id))}catch(e){pushLog("ex "+e.message,id)}}
+function notifCard(o){if(!pushOK()||o.st==="done")return "";const p=Notification.permission;if(p==="granted")return "";
+ return p==="denied"?`<div class="ncard"><b>🔕 Notifications bloquées</b><small>Pour être prévenu à chaque étape : Réglages › Notifications › Mid Night, puis activez « Autoriser ».</small></div>`
+ :`<button class="ncard press" data-pushon="1"><b>🔔 Être prévenu à chaque étape</b><small>Même écran verrouillé, quand ça grille et quand le livreur part.</small><span>Activer</span></button>`}
 function pushNotify(id){try{if(!PUSHKEY)return;fetch(PUSHURL+"/notify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({order:id})}).catch(()=>{})}catch(e){}}
 function send(){if(!U.cart.some(l=>!l.gift)){toast("Ajoute un produit","Les cadeaux sont offerts avec une commande","🎁");return go("menu")}const nm=$("#nm").value.trim(),tl=$("#tl").value.trim();U.name=nm;U.tel=tl;U.door=$("#door").value.trim();saveU();
  if(!U.loc){locate();return}
@@ -1063,6 +1079,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-acct],[dat
   if(!A())U.acct={name:nm,tel:tl,since:Date.now(),pts:10,n:0,hist:[{t:Date.now(),txt:"Bienvenue chez Mid Night Snack",pts:10}]};else{U.acct.name=nm;U.acct.tel=tl}
   U.name=nm;U.tel=tl;saveU();obGo(1);return}
  if(d.obloc){locate();obGo(1);return}
+ if(d.pushon){const o=cur();if(o)pushSub(o.id);else if(window.Notification)Notification.requestPermission().then(()=>renderSoft());return}
  if(d.obnotif){try{window.Notification&&Notification.requestPermission&&Notification.requestPermission().catch(()=>{})}catch(e){}U.notif=1;saveU();obGo(1);return}
 });
 
