@@ -510,6 +510,30 @@ body.nuit .bar em{border-color:var(--n2)}
 .obf .cc{border-right-color:rgba(26,23,38,.1)}
 .obbn{background:#fff;box-shadow:var(--sh)}
 .obmoons{background:rgba(124,102,232,.12)}
+.obhome{flex:1;min-height:0;overflow-y:auto;padding:2px 20px 0;-webkit-overflow-scrolling:touch}
+.obhome>p{margin-top:6px}
+.obls{margin-top:10px;border-radius:16px;padding:9px 10px 8px;background:radial-gradient(120% 120% at 80% 0%,#7C66E8,#2a2150 55%,#151322);color:#fff;text-align:center;overflow:hidden}
+.obls>small{font-size:11px;opacity:.85;font-weight:600}.obls>b{display:block;font-family:"Archivo";font-stretch:80%;font-weight:800;font-size:30px;line-height:1;margin:1px 0 8px;letter-spacing:-.01em}
+.obnt{display:flex;gap:9px;align-items:center;text-align:left;background:rgba(255,255,255,.88);color:#1a1726;border-radius:14px;padding:8px 10px;animation:obnt 4s var(--ease) infinite}
+.obnt img{width:30px;height:30px;border-radius:8px;flex:none}.obnt em{display:flex;justify-content:space-between;font-style:normal;font-weight:800;font-size:12.5px}.obnt em i{font-style:normal;font-weight:500;opacity:.55;font-size:11px}.obnt span{display:block;font-size:12.5px}
+@keyframes obnt{0%{transform:translateY(-130%);opacity:0}10%,82%{transform:none;opacity:1}92%,100%{transform:translateY(-130%);opacity:0}}
+.obst{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.obst li{display:flex;gap:10px;background:#fff;border-radius:14px;padding:8px 11px;box-shadow:var(--sh)}
+.obst li>span{flex:none;width:20px;height:20px;border-radius:50%;background:var(--t);color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center;margin-top:1px}
+.obst li>div{flex:1;min-width:0}.obst b{font-size:13.5px}.obst small{display:block;font-size:11.5px;color:var(--c2);margin-top:6px}.obst small b{font-size:11.5px;color:var(--c)}
+.sfb{display:flex;justify-content:space-around;align-items:center;margin-top:5px;height:28px;border-radius:10px;background:#F4F1EC;color:#2F7BF6;font-style:normal}.sfb i{font-style:normal;font-size:16px;width:30px;height:26px;display:grid;place-items:center;border-radius:8px}
+.sfb i.hl{box-shadow:0 0 0 2px var(--t);animation:sfh 1.4s ease-in-out infinite}
+@keyframes sfh{50%{box-shadow:0 0 0 5px rgba(242,70,44,.25),0 0 0 2px var(--t)}}
+.sfr{display:flex;align-items:center;gap:8px;margin-top:5px;height:28px;padding:0 10px;border-radius:10px;background:#F4F1EC;font-size:12.5px;box-shadow:inset 0 0 0 2px var(--t)}.sfr i{font-style:normal;font-size:15px}
+.sfa{display:flex;justify-content:space-between;align-items:center;margin-top:5px;height:28px;padding:0 10px;border-radius:10px;background:#F4F1EC;font-size:12px}.sfa i{font-style:normal;color:#2F7BF6}.sfa b{font-size:12px}.sfa em{font-style:normal;color:#2F7BF6;font-weight:800;padding:3px 7px;border-radius:7px;box-shadow:0 0 0 2px var(--t)}
+.obhb{display:flex;align-items:flex-end;gap:6px;padding:6px 20px 0;flex:none}
+.obpt{position:relative;width:92px;flex:none;align-self:flex-end}
+.obpt img{width:92px;display:block}
+@keyframes obpb{50%{transform:translateY(-4px) rotate(-2deg)}}
+.obhbb{flex:1;min-width:0}.obhbb .obgo{margin-top:0}
+.obar{position:absolute;right:-30px;top:6px;width:34px;height:34px;transform:rotate(90deg);animation:obar 1.2s ease-in-out infinite;display:none}
+@keyframes obar{50%{transform:rotate(90deg) translate(3px,3px)}}
+
 </style>
 
 </head>
@@ -956,12 +980,13 @@ function setRew(rid,ids){const r=REW.find(x=>x.id===rid);if(r.vip){ids=[ids[0],"
  U.cart=U.cart.filter(l=>!l.gift||l.gift==="w");ids.forEach(id=>U.cart.push({id,q:1,gift:rid}));U.rew={id:rid};saveU();closeSheet();toast(r.name,"Offert avec votre commande : ajoutez un produit","🎁");render()}
 function moonRain(n){const box=document.createElement("div");box.style.cssText="position:absolute;inset:0;z-index:90;pointer-events:none;overflow:hidden";for(let i=0;i<Math.min(n,24);i++){const m=document.createElement("div");m.innerHTML=moonSvg(18+Math.random()*16,Math.random()<.5?"#FFF0C9":"#B5A2FF");m.style.cssText=`position:absolute;left:${Math.random()*92}%;top:-40px`;box.appendChild(m);m.animate([{transform:"translateY(0) rotate(0)"},{transform:`translateY(${window.innerHeight+80}px) rotate(${Math.random()*360-180}deg)`}],{duration:1400+Math.random()*900,delay:Math.random()*500,easing:"cubic-bezier(.3,.1,.5,1)",fill:"both"})}$("#app").appendChild(box);setTimeout(()=>box.remove(),2900)}
 /* onboarding v3 */
-const BN={hello:"img/bn-hello",pin:"img/bn-pin",bell:"img/bn-bell",run:"img/bn-run",joy:"img/bn-joy",nap:"img/bn-nap"};
+const BN={point:"img/bn-point.webp",hello:"img/bn-hello",pin:"img/bn-pin",bell:"img/bn-bell",run:"img/bn-run",joy:"img/bn-joy",nap:"img/bn-nap"};
 function bunny(k,cl=""){return `<video class="bn ${cl}" src="${BN[k]}.mp4" poster="${BN[k]}.jpg" autoplay muted loop playsinline preload="auto"></video>`}
 function stars(){return `<div class="stz">${[[12,18],[84,14],[22,70],[90,62],[8,44],[70,86]].map((p,i)=>`<i style="left:${p[0]}%;top:${p[1]}%;animation-delay:${i*.4}s"></i>`).join("")}</div>`}
 let OBS=0,OBD=1;
-const OBSTEPS=["welcome","phone","loc","notif","done"];
-function obProg(){return `<div class="obprog">${[1,2,3].map(i=>`<i class="${OBS>=i?"on":""}"></i>`).join("")}</div>`}
+const ISSTD=!!(navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches));let BIP=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();BIP=e});
+const OBSTEPS=ISSTD?["welcome","phone","loc","notif","done"]:["welcome","phone","loc","notif","home","done"];
+function obProg(){return `<div class="obprog">${OBSTEPS.slice(1,-1).map((_,j)=>j+1).map(i=>`<i class="${OBS>=i?"on":""}"></i>`).join("")}</div>`}
 const backBtn=`<button class="bk" data-obback="1" aria-label="Retour"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#151322" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>`;
 function obV(){const k=OBSTEPS[OBS];
  if(k==="welcome")return `<div class="obtop"><img class="lg" src="img/logo-ink.png" alt="Mid Night Snack"><button class="sk" data-obskip="1">Plus tard</button></div>
@@ -983,6 +1008,18 @@ function obV(){const k=OBSTEPS[OBS];
   <div class="obstage">${stars()}${bunny("bell")}</div>
   <div class="obb2"><h2 class="h">Les bonnes offres<br>tombent la nuit</h2><p>Quand il ne reste que 2 Pont-Vieux, l'équipe lance une offre flash. Soyez prévenu avant tout le monde.</p>
   <button class="obgo" data-obnotif="1">Me prévenir</button><button class="oblink" data-obnext="1">Pas maintenant</button></div>`;
+ if(k==="home")return `<div class="obtop">${backBtn}${obProg()}<span style="width:40px"></span></div>
+  <div class="obhome">
+  <h2 class="h">Mettez l'app sur<br>votre écran d'accueil</h2><p>Elle s'ouvre en plein écran comme une vraie app, et vous suivez le livreur sur l'écran verrouillé.</p>
+  <div class="obls"><small>jeudi 17 décembre</small><b>00:42</b><div class="obnt"><img src="img/icon-180.png" alt=""><div><em>Mid Night Snack <i>maintenant</i></em><span>Le livreur est parti · arrivée dans 8 min</span></div></div></div>
+  ${BIP?`<button class="obgo" data-obinst="1">Installer l'app</button>`:`<ol class="obst">
+   <li><span>1</span><div><b>Touchez « Partager » dans Safari</b><div class="sfb"><i>‹</i><i>›</i><i class="hl"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"/></svg></i><i>▢</i><i>⧉</i></div><small>Sur iOS 26 : touchez d'abord <b>•••</b> en bas à droite.</small></div></li>
+   <li><span>2</span><div><b>Touchez « Sur l'écran d'accueil »</b><div class="sfr"><i>⊞</i>Sur l'écran d'accueil</div></div></li>
+   <li><span>3</span><div><b>Confirmez avec « Ajouter »</b><div class="sfa"><i>Annuler</i><b>Sur l'écran d'accueil</b><em>Ajouter</em></div></div></li>
+  </ol>`}
+  </div>
+  <div class="obhb"><div class="obpt"><img src="${BN.point}" alt=""><svg class="obar" viewBox="0 0 60 60" fill="none" stroke="#F2462C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10c22 2 34 14 38 34"/><path d="M34 38l12 8 6-14"/></svg></div>
+  <div class="obhbb"><button class="obgo" data-obnext="1">C'est fait</button><button class="oblink" data-obnext="1">Plus tard</button></div></div>`;
  const nm=A()?A().name:"";
  return `<div class="obtop"><span></span><span></span></div>
   <div class="obstage">${stars()}${bunny("joy")}</div>
@@ -995,7 +1032,7 @@ function paintOnb(){const el=$("#onb");el.innerHTML=`<div class="ob ${OBD>0?"in"
  if(OBSTEPS[OBS]==="done"&&$("#obmc")){let n=0;const t=setInterval(()=>{n++;$("#obmc").textContent=n;if(n>=10){clearInterval(t);moonRain(10)}},70)}}
 function obGo(d){OBD=d;OBS=Math.max(0,Math.min(OBSTEPS.length-1,OBS+d));paintOnb()}
 function obEnd(){U.onb=1;saveU();try{document.activeElement&&document.activeElement.blur();window.scrollTo(0,0);$("#app").scrollTop=0;document.body.scrollTop=0}catch(e){}$("#app").classList.remove("onbon");$("#onb").classList.add("out");render()}
-document.addEventListener("click",e=>{const t=e.target.closest("[data-acct],[data-mkacct],[data-rew],[data-rpick],[data-logout],[data-obnext],[data-obskip],[data-obback],[data-obphone],[data-obloc],[data-obnotif],[data-obend],[data-gosec]");if(!t)return;const d=t.dataset;
+document.addEventListener("click",e=>{const t=e.target.closest("[data-acct],[data-mkacct],[data-rew],[data-rpick],[data-logout],[data-obnext],[data-obskip],[data-obback],[data-obphone],[data-obloc],[data-obnotif],[data-obinst],[data-obend],[data-gosec]");if(!t)return;const d=t.dataset;
  if(d.gosec){closeSheet();go("menu");setTimeout(()=>{const h=$("#sec-"+d.gosec);if(h){$("#v-menu").scrollTo({top:h.offsetTop-64,behavior:"smooth"});$$("#chips button").forEach(b=>b.classList.toggle("on",b.dataset.sec===d.gosec))}},80);return}
  if(d.acct){closeSheet();showOnb();$("#onb").classList.remove("out");OBD=1;OBS=1;paintOnb();return}
  if(d.mkacct){mkAcct();return}
@@ -1003,6 +1040,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-acct],[dat
  if(d.rpick){const[r,p]=d.rpick.split(":");setRew(r,[p]);return}
  if(d.logout){U.acct=null;U.rew=null;U.cart=U.cart.filter(l=>!l.gift);saveU();render();toast("À bientôt","Vos lunes vous attendent","🌙");return}
  if(d.obnext){obGo(1);return}
+ if(d.obinst){if(BIP){BIP.prompt();BIP.userChoice.finally(()=>{BIP=null;obGo(1)})}else obGo(1);return}
  if(d.obback){obGo(-1);return}
  if(d.obskip||d.obend){obEnd();return}
  if(d.obphone){const nm=$("#obn").value.trim(),tl="+33 "+$("#obt").value.trim();if(!nm)return;
