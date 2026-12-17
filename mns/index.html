@@ -545,6 +545,7 @@ body.nuit .bar em{border-color:var(--n2)}
 @keyframes obar{50%{transform:rotate(90deg) translate(3px,3px)}}
 
 </style>
+<link rel="stylesheet" href="equipe.css">
 
 </head>
 <body>
@@ -570,14 +571,15 @@ body.nuit .bar em{border-color:var(--n2)}
 
 <!-- ===== ÉQUIPE ===== -->
 <div id="pro" class="off">
- <section class="view" id="p-orders"></section>
- <section class="view" id="p-stock"></section>
- <section class="view" id="p-offers"></section>
- <nav class="nav pnav" id="pnav">
-  <button data-pgo="orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6" stroke-linecap="round"/></svg>Commandes<span class="dot" id="pdot" hidden></span></button>
-  <button data-pgo="stock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8l8-4 8 4-8 4z"/><path d="M4 8v8l8 4 8-4V8M12 12v8"/></svg>Stock</button>
-  <button data-pgo="offers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L12 15.4 7 18.2l1.2-5.6L4 8.8l5.6-.6z"/></svg>Offres</button>
- </nav>
+ <section class="view" id="p-login"></section>
+ <section class="view" id="p-cmd"></section>
+ <section class="view" id="p-stk"></section>
+ <section class="view" id="p-ann"></section>
+ <section class="view" id="p-liv"></section>
+ <section class="view" id="p-nuit"></section>
+ <section class="view" id="p-crs"></section>
+ <section class="view" id="p-cai"></section>
+ <nav class="nav pnav" id="pnav"><span id="pdot" hidden></span></nav>
 </div>
 
 <div class="scrim" id="scrim"></div>
@@ -588,6 +590,7 @@ body.nuit .bar em{border-color:var(--n2)}
 
 <script src="img/soc.js"></script>
 <script src="lib/leaflet.js"></script>
+<script src="equipe.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const eur=n=>(Math.round(n*100)/100).toFixed(2).replace(".",",")+" €";
@@ -630,7 +633,7 @@ const nightDay=()=>new Date(Date.now()-6*3600e3).getDay(); /* la nuit de mardi d
 const DAYS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
 
 /* ---------- état ---------- */
-const U=ld("mns_u",{mode:"c",tab:"home",ptab:"orders",cart:[],name:"",tel:"",door:"",pay:"cash",chg:0,loc:null,cur:null,seen:[]});
+const U=ld("mns_u",{mode:"c",tab:"home",ptab:"login",cart:[],name:"",tel:"",door:"",pay:"cash",chg:0,loc:null,cur:null,seen:[]});
 const R=ld("mns_r",{orders:[],stock:{pv:2,sc:7,cv:9,br:6,tl:5,tn:8,cn:10,cc:12,ck:24,cz:12,fa:18,it:3,oa:10,og:9},cfg:{auto:true,cut:2},offers:[]});
 if(!("ck" in R.stock))R.stock={pv:2,sc:7,cv:9,br:6,tl:5,tn:8,cn:10,cc:12,ck:24,cz:12,fa:18,it:3,oa:10,og:9};
 let DB=null;const saveU=()=>sv("mns_u",U);
@@ -681,7 +684,7 @@ const isOpen=()=>{const h=new Date().getHours();return h>=22||h<5};
 
 /* ---------- navigation ---------- */
 function go(t){if(t==="cart"&&!U.loc&&U.cart.length&&!go._asked){go._asked=1;setTimeout(locate,500)}U.tab=t;saveU();$$("#client .view").forEach(v=>v.classList.toggle("on",v.id==="v-"+t));$$("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===t));render();enter($("#v-"+t));$("#v-"+t).scrollTop=0}
-function pgo(t){U.ptab=t;saveU();$$("#pro .view").forEach(v=>v.classList.toggle("on",v.id==="p-"+t));$$("#pnav button").forEach(b=>b.classList.toggle("on",b.dataset.pgo===t));render();enter($("#p-"+t));$("#p-"+t).scrollTop=0}
+function pgo(t){U.ptab=t;saveU();$$("#pro .view").forEach(v=>v.classList.toggle("on",v.id==="p-"+t));$$("#pnav button").forEach(b=>b.classList.toggle("on",b.dataset.pgo===t));render();const pv=$("#p-"+U.ptab);if(pv){enter(pv);pv.scrollTop=0}}
 function enter(el){if(!el)return;el.classList.remove("enter");void el.offsetWidth;el.classList.add("enter");clearTimeout(el._e);el._e=setTimeout(()=>el.classList.remove("enter"),900)}
 function mode(m){U.mode=m;saveU();$("#client").classList.toggle("off",m!=="c");$("#pro").classList.toggle("off",m==="c");closeSheet();if(m==="c")go(U.tab);else pgo(U.ptab)}
 let tT;function toast(t,s,ic="🌙"){$("#tt").textContent=t;$("#ts").textContent=s||"";$("#tic").textContent=ic;$("#toast").classList.add("on");clearTimeout(tT);tT=setTimeout(()=>$("#toast").classList.remove("on"),3400);try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}}
@@ -719,18 +722,19 @@ function heroBind(){const t=$("#htrk");if(!t)return;heroPos();if(t.children.leng
  t.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"||!top||!(e.buttons&1))return;dx=e.clientX-x0;if(!on&&Math.abs(dx)>8){on=1;HDRAG=1;top.classList.add("drag")}if(on)top.style.transform=`translateX(${dx}px) rotate(${dx/30}deg)`});
  t.addEventListener("pointerup",e=>{if(e.pointerType==="mouse")end()})}
 setInterval(()=>{if(document.hidden||HDRAG||U.tab!=="home"||Date.now()-HAT<5000)return;if(typeof busy==="function"&&busy())return;heroNext(-1)},500);
-function livePill(){const o=cur();if(!o||o.st==="done")return "";const k=o.st==="road"?Math.min(1,(Date.now()-(o.tRoad||Date.now()))/RIDE):o.st==="cook"?.5:.15;
- const t=o.st==="new"?"Commande reçue":o.st==="cook"?"En cuisine":"Yanis arrive";const s=o.st==="new"?"La cuisine va la lancer":o.st==="cook"?"Ça grille, patience":"Dans "+Math.max(1,Math.ceil((RIDE-(Date.now()-o.tRoad))/60000*8))+" min environ";
+function livePill(){const o=cur();if(!o||o.st==="done"||o.st==="x")return "";const k=o.st==="road"?Math.min(1,(Date.now()-(o.tRoad||Date.now()))/RIDE):o.st==="cook"?.5:.15;
+ const t=o.st==="new"?"Commande reçue":o.st==="cook"?(o.ready?"C'est prêt, départ imminent":"En cuisine"):(o.drvName||"Le livreur")+" arrive";const s=o.st==="new"?"La cuisine va la lancer":o.st==="cook"?"Ça grille, patience":"Dans "+Math.max(1,Math.ceil((RIDE-(Date.now()-o.tRoad))/60000*8))+" min environ";
  return `<button class="lp press" data-go="track"><span class="lpi"><img src="img/bn-run.jpg" alt=""></span><span class="lpt"><small><i></i>En direct · n° ${o.n}</small><b>${t}</b><em>${s}</em></span><span class="lpb"><i style="width:${Math.round(k*100)}%"></i></span><span class="ar">›</span></button>`}
-function againV(){const L=U.last;if(!L||!L.lines||!L.lines.length||cur()&&cur().st!=="done")return "";const ok=L.lines.filter(l=>PX[l.id]&&(R.stock[l.id]||0)>0);if(!ok.length)return "";const tot=ok.reduce((a,l)=>a+priceOf(l.id).p*l.q,0);
+function againV(){const L=U.last;if(!L||!L.lines||!L.lines.length||cur()&&cur().st!=="done"&&cur().st!=="x")return "";const ok=L.lines.filter(l=>PX[l.id]&&(R.stock[l.id]||0)>0);if(!ok.length)return "";const tot=ok.reduce((a,l)=>a+priceOf(l.id).p*l.q,0);
  return `<div class="ag"><div class="agi">${ok.slice(0,3).map(l=>`<img src="${PX[l.id].img}" alt="">`).join("")}</div><div class="agt"><b>Comme la dernière fois ?</b><small>${ok.map(l=>(l.q>1?l.q+" ":"")+PX[l.id].name).join(", ")}</small></div><button class="agb press" data-again2="1">${eur(tot)}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>`}
+function shutV(){if(R.cfg.closed)return `<div class="shut"><span>🔒</span><div><b>Service fermé pour le moment</b><small>Vous pouvez regarder la carte, les commandes reprennent bientôt.</small></div></div>`;if(R.cfg.pause>Date.now())return `<div class="shut"><span>⏸</span><div><b>On revient dans ${left(R.cfg.pause)}</b><small>Trop de commandes en même temps, on rattrape le rythme.</small></div></div>`;return ""}
 function homeV(){const O=offers(),hero=O.filter(o=>o.src==="equipe").concat(O.filter(o=>o.src==="nuit"),O.filter(o=>o.src==="stock"));
  const fav=["pv","cv","sc","cn"];
  const addr=U.loc?U.loc.label:"Touchez pour vous localiser";
  const nCan=P.filter(p=>p.can);
  return `<div class="top"><img class="logo" src="img/${nightOn()?"logo":"logo-ink"}.png" alt="Mid Night Snack"><button class="open ${isOpen()?"":"cl"}" data-nuit="1"><i></i>${isOpen()?"Ouvert":"Dès 22 h"}${nightOn()?"<span class=\"nm\">☾</span>":""}</button>${swBtn()}<button class="rb press" data-${A()?"go=\"loyal\"":"acct=\"1\""} aria-label="Mon compte"><svg viewBox="0 0 24 24" fill="none" stroke="#151322" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.3-3.6 4.2-5.3 7.5-5.3s6.2 1.7 7.5 5.3"/></svg></button></div>
  <button class="addr press" data-loc="1">${pinSvg}<div><small>Livrer à</small><b>${esc(addr)}</b></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#151322" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
- ${convoiV()}
+ ${shutV()}${convoiV()}
  ${livePill()}${againV()}
  <div class="hero"><div class="htrk" id="htrk">${hero.map(heroCard).join("")}</div>${hero.length>1?`<div class="dots" id="hdots">${hero.map((o,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>`:""}</div>
  <div class="cats"><button class="press" data-gosec="burgers"><img src="img/p-pv.webp" alt="">Burgers</button><button class="press" data-gosec="naans"><img src="img/p-cn.webp" alt="">Cheese naans</button><button class="press" data-gosec="boissons"><img src="img/dr-ck.webp" alt="">Boissons</button><button class="press" data-go="loyal"><span class="em">${moonSvg(26,"#e39b60")}</span>Lunes</button></div>
@@ -765,14 +769,15 @@ function cartV(){if(!U.cart.length)return `<div class="ttl"><h1 class="h">Panier
 const STEPS=[["new","Reçue"],["cook","En cuisine"],["road","En route"],["done","Livrée"]];
 function trackV(){const o=cur();
  if(!o)return `<div class="ttl"><h1 class="h">Suivi</h1>${swBtn()}</div><div class="empty">${bunny("run","sm")}<b>Aucune commande en cours</b><p>Commandez et suivez votre livreur en direct jusqu'à votre porte.</p><button class="cta" style="margin:22px auto 0;max-width:240px;display:flex" data-go="menu">Commander</button></div>`;
+ if(o.st==="x")return `<div class="ttl"><h1 class="h">Suivi</h1>${swBtn()}</div><div class="trk ko"><span class="pill o">Commande n° ${o.n}</span><h2 class="h st">Commande annulée</h2><div class="eta">${esc(o.why||"Le resto n'a pas pu la prendre")}. Rien à payer.</div></div><div class="empty" style="padding-top:10px">${bunny("nap","sm")}<p>Désolé ! Réessayez un peu plus tard ou appelez-nous.</p><button class="cta" style="margin:18px auto 0;max-width:240px;display:flex" data-go="menu">Voir la carte</button></div>`;
  const i=STEPS.findIndex(s=>s[0]===o.st),T=["On a bien reçu votre commande","Ça grille en cuisine","Le livreur arrive","Bon appétit !"];
- const eta=o.st==="done"?"Livrée à "+new Date(o.tDone||Date.now()).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}):o.st==="road"?"Arrivée dans "+Math.max(1,Math.ceil((RIDE-(Date.now()-o.tRoad))/60000*8))+" min environ":"Arrivée vers "+new Date(o.t+30*60000).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+ const eta=o.st==="done"?"Livrée à "+new Date(o.tDone||Date.now()).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}):o.st==="road"?"Arrivée dans "+Math.max(1,Math.ceil((RIDE-(Date.now()-o.tRoad))/60000*8))+" min environ":"Arrivée vers "+new Date((o.tAcc||o.t)+((o.eta||25)+8)*60000).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
  return `<div class="ttl"><h1 class="h">Suivi</h1>${swBtn()}</div>
  <div class="trk"><span class="pill o">Commande n° ${o.n}</span><h2 class="h st">${T[i]}</h2><div class="eta">${eta}</div></div>
  <div class="steps">${STEPS.map((s,j)=>`<i class="${j<=i?"on":""} ${j===i&&o.st!=="done"?"now":""}"></i>`).join("")}</div>
  <div class="stl">${STEPS.map((s,j)=>`<span class="${j<=i?"on":""}">${s[1]}</span>`).join("")}</div>${notifCard(o)}
  <div style="position:relative;margin-top:16px"><div class="map big" id="tmap"></div><button class="t3d" data-trk3d="1">✦ Suivre en 3D</button></div>
- ${o.st==="road"?`<div class="card drv"><div class="av">Y</div><div><b>Yanis arrive en scooter</b><small>Il voit votre position sur sa carte</small></div><a href="tel:0000000000" aria-label="Appeler">📞</a></div>`:""}
+ ${o.st==="road"?`<div class="card drv"><div class="av">${esc((o.drvName||"L")[0])}</div><div><b>${esc(o.drvName||"Le livreur")} arrive en scooter</b><small>Il voit votre position sur sa carte</small></div><a href="tel:0000000000" aria-label="Appeler">📞</a></div>`:""}
  <div class="card">${o.lines.map(l=>`<div class="r"><span>${l.q} × ${PX[l.id].name}</span><span>${l.gift?"Offert 🎁":eur(l.u*l.q)}</span></div>`).join("")}${o.disc?`<div class="r"><span>Offres de la nuit</span><span>−${eur(o.disc)}</span></div>`:""}<div class="r"><span>Livraison</span><span>${o.fee?eur(o.fee):"Offerte"}</span></div><div class="r" style="border-top:1px solid var(--ln);margin-top:6px;padding-top:10px;font-weight:700"><span>À payer à la porte</span><span style="color:var(--c)">${eur(o.total)}</span></div><div class="r"><span>Paiement</span><span>${o.pay==="cash"?"Espèces"+(o.chg?" · monnaie sur "+o.chg+" €":""):"Carte au livreur"}</span></div></div>
  ${o.st==="done"?`<div class="send"><button class="cta g" data-again="1">Commander à nouveau</button></div>`:""}`}
 
@@ -826,7 +831,7 @@ function mkMap(id,center,z){const el=document.getElementById(id);if(!el||!window
  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{subdomains:"abcd",maxZoom:19,attribution:"© OpenStreetMap © CARTO"}).addTo(m);
  m._lay=L.layerGroup().addTo(m);MAPS[id]=m;setTimeout(()=>{if(document.body.contains(el))m.invalidateSize()},60);return m}
 const RIDE=150000; /* démo : le trajet du livreur dure 2 min 30 */
-function riderPos(o){const k=Math.min(1,(Date.now()-(o.tRoad||Date.now()))/RIDE),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+function riderPos(o){if(o.dl&&Date.now()-o.dl.t<90000)return [o.dl.lat,o.dl.lng];const k=Math.min(1,(Date.now()-(o.tRoad||Date.now()))/RIDE),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
  const mid=[(SHOP[0]+o.lat)/2+.0012,(SHOP[1]+o.lng)/2-.0008];
  const a=[SHOP[0]+(mid[0]-SHOP[0])*e*2,SHOP[1]+(mid[1]-SHOP[1])*e*2],b=[mid[0]+(o.lat-mid[0])*(e*2-1),mid[1]+(o.lng-mid[1])*(e*2-1)];return e<.5?a:b}
 function drawMaps(){
@@ -886,19 +891,21 @@ function pushSub(id){try{if(!pushOK())return pushLog("unsupported",id);
  if(Notification.permission==="default"){return Notification.requestPermission().then(()=>{if(Notification.permission==="granted")pushSub(id);else pushLog("perm "+Notification.permission,id);renderSoft()}).catch(e=>pushLog("ask err "+e,id))}
  if(Notification.permission!=="granted")return pushLog("perm "+Notification.permission,id);
  const b=PUSHKEY.replace(/-/g,"+").replace(/_/g,"/");const k=Uint8Array.from(atob(b+"===".slice((b.length+3)%4)),c=>c.charCodeAt(0));
- navigator.serviceWorker.ready.then(r=>{r.active&&r.active.postMessage({cur:id});return r}).then(r=>r.pushManager.getSubscription().then(x=>x||r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k}))).then(sub=>fetch(PUSHURL+"/sub",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({order:id,sub:sub.toJSON()})})).then(r=>r.text()).then(t=>pushLog("sub "+t,id)).catch(e=>pushLog("err "+(e&&e.message||e),id))}catch(e){pushLog("ex "+e.message,id)}}
+ navigator.serviceWorker.ready.then(r=>{r.active&&r.active.postMessage({cur:id});return r}).then(r=>r.pushManager.getSubscription().then(x=>x||r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k}))).then(sub=>fetch(PUSHURL+"/sub",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({order:id,sub:sub.toJSON()})})).then(r=>r.text()).then(t=>{pushLog("sub "+t,id);if(!U.allSub){U.allSub=Date.now();saveU();chSub("all")}}).catch(e=>pushLog("err "+(e&&e.message||e),id))}catch(e){pushLog("ex "+e.message,id)}}
 function notifCard(o){if(!pushOK()||o.st==="done")return "";const p=Notification.permission;if(p==="granted")return "";
  return p==="denied"?`<div class="ncard"><b>🔕 Notifications bloquées</b><small>Pour être prévenu à chaque étape : Réglages › Notifications › Mid Night, puis activez « Autoriser ».</small></div>`
  :`<button class="ncard press" data-pushon="1"><b>🔔 Être prévenu à chaque étape</b><small>Même écran verrouillé, quand ça grille et quand le livreur part.</small><span>Activer</span></button>`}
 function pushNotify(id){try{if(!PUSHKEY)return;fetch(PUSHURL+"/notify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({order:id})}).catch(()=>{})}catch(e){}}
 function send(){if(!U.cart.some(l=>!l.gift)){toast("Ajoute un produit","Les cadeaux sont offerts avec une commande","🎁");return go("menu")}const nm=$("#nm").value.trim(),tl=$("#tl").value.trim();U.name=nm;U.tel=tl;U.door=$("#door").value.trim();saveU();
+ if(R.cfg.closed)return toast("Le service est fermé","Revenez un peu plus tard","🔒");
+ if(R.cfg.pause>Date.now())return toast("On revient dans "+left(R.cfg.pause),"Trop de commandes en même temps","⏸");
  if(!U.loc){locate();return}
  if(!nm){$("#nm").focus();return toast("Votre prénom","Pour que le livreur vous reconnaisse","🙂")}
  const T=totals();const id="o"+Date.now().toString(36);const n=Math.max(0,...R.orders.map(o=>o.n||0))+1||1;
  const o={n,t:Date.now(),st:"new",name:nm,tel:tl,door:U.door,addr:U.loc.label,lat:U.loc.lat,lng:U.loc.lng,demo:!!U.loc.demo,pay:U.pay,chg:U.pay==="cash"?U.chg:0,fee:T.fee,disc:Math.round((T.gift+T.duo+T.half)*100)/100,lines:T.lines.map(l=>Object.assign({id:l.id,q:l.q,u:l.u},l.gift?{gift:1}:{})),total:Math.round(T.total*100)/100};
  let won=0;const a=A();if(a){won=ptsFor(o.total);a.n=(a.n||0)+1;a.hist=a.hist||[];if(U.rew){const r=REW.find(x=>x.id===U.rew.id);a.pts-=r.pts;a.hist.push({t:Date.now(),txt:r.name,pts:-r.pts})}a.pts+=won;a.hist.push({t:Date.now(),txt:"Commande n° "+n,pts:won});o.acct={n:a.n,vip:a.n>=10};U.rew=null}if(T.wheel||(wpActive()&&wpActive().id==="liv"&&!T.fee))U.wp=null;if(T.wheel)o.disc=Math.round((o.disc+T.wheel)*100)/100;
  const st=Object.assign({},R.stock);o.lines.forEach(l=>st[l.id]=Math.max(0,(st[l.id]||0)-l.q));put("state","stock",st);
- put("orders",id,o);U.cur=id;pushSub(id);U.last={t:Date.now(),lines:o.lines.filter(l=>!l.gift).map(l=>({id:l.id,q:l.q}))};U.cart=[];saveU();moonBurst();setTimeout(()=>{go("track");if(won){moonRain(won);toast("+"+won+" lunes","Vous en avez "+a.pts+" au total","🌙")}},900)}
+ put("orders",id,o);put("state","cfg",{tn:{t:Date.now(),title:"🔔 Nouvelle commande n° "+n,body:(o.addr||"").split(",")[0]+" · "+eur(o.total)+(o.pay==="cash"?" en espèces":" par carte")}});setTimeout(()=>xNotifyCh("team"),900);U.cur=id;pushSub(id);U.last={t:Date.now(),lines:o.lines.filter(l=>!l.gift).map(l=>({id:l.id,q:l.q}))};U.cart=[];saveU();moonBurst();setTimeout(()=>{go("track");if(won){moonRain(won);toast("+"+won+" lunes","Vous en avez "+a.pts+" au total","🌙")}},900)}
 function moonBurst(){const d=document.createElement("div");d.style.cssText="position:absolute;inset:0;z-index:80;display:grid;place-items:center;background:rgba(21,19,34,.92);pointer-events:none";d.innerHTML='<div style="text-align:center"><img src="img/logo-icon.png" style="width:120px;margin:0 auto;animation:sp .6s var(--ease) both" onerror="this.remove()"><div class="h" style="font-size:30px;margin-top:16px;animation:rise .5s .15s var(--ease) both">C\'est envoyé !</div><div style="color:var(--c2);margin-top:6px;animation:rise .5s .25s var(--ease) both">La cuisine a reçu votre commande</div></div>';$("#app").appendChild(d);d.animate([{opacity:0},{opacity:1}],{duration:250,fill:"forwards"});setTimeout(()=>{d.animate([{opacity:1},{opacity:0}],{duration:350,fill:"forwards"});setTimeout(()=>d.remove(),360)},1400)}
 function open3d(what){const [k,id]=what.split(":");$("#fif").src=k==="cans"?"cans.html?embed"+(id?"&id="+id:""):"burger.html?embed&b="+(id||"pv");$("#fx").style.display=k==="cans"?"":"none";$("#frame").classList.add("on")}
 function close3d(){$("#frame").classList.remove("on");setTimeout(()=>$("#fif").src="about:blank",200)}
@@ -1118,6 +1125,8 @@ addEventListener("message",e=>{const d=e.data||{};if(d.type==="mns-game"&&d.resu
 
 /* ---------- rendu ---------- */
 let lastSt=null,lastOff=null,lastN=null,lastCv=null;
+/* annonces de l'équipe : chaque téléphone qui a accepté les notifs s'abonne au canal « all » ; l'équipier connecté reçoit aussi ses messages */
+setTimeout(()=>{try{if(window.Notification&&Notification.permission==="granted"){if(!U.allSub||Date.now()-U.allSub>7*864e5){U.allSub=Date.now();saveU();chSub("all")}if(U.me){chSub("d-"+U.me);if(xrole()&&xrole()!=="drv")chSub("team");swMe(U.me)}}}catch(e){}},2500);
 let SCRT=0,SOFTT=0;
 addEventListener("scroll",e=>{const t=e.target;if(t&&t.classList&&t.classList.contains("auto"))return;SCRT=Date.now()},{capture:true,passive:true});
 addEventListener("wheel",()=>{SCRT=Date.now()},{capture:true,passive:true});
@@ -1129,17 +1138,17 @@ function render(){applyNight();
   if(U.tab==="cart"&&document.activeElement&&["nm","tl","door"].includes(document.activeElement.id)){/* ne pas casser la saisie */}
   else{const st=el.scrollTop,hs=$("#htrk")?$("#htrk").scrollLeft:0;el.innerHTML=v();el.scrollTop=st;if($("#htrk"))$("#htrk").scrollLeft=hs}
   if(U.tab==="home"){autoRail();heroBind()}skel(el)}
- else{const v={orders:ordersV,stock:stockV,offers:offersV}[U.ptab];const el=$("#p-"+U.ptab);if(!(U.ptab==="offers"&&document.activeElement&&document.activeElement.id==="nft")){const st=el.scrollTop;el.innerHTML=v();el.scrollTop=st}}
+ else proRender();
  for(const k in MAPS){if(!document.body.contains(MAPS[k]._container)){MAPS[k].remove();delete MAPS[k]}}
  drawMaps();
- const n=cartN(),c=cur();$("#cdot").hidden=!n;$("#cdot").textContent=n;$("#tdot").hidden=!(c&&c.st!=="done");$("#tdot").textContent="•";
+ const n=cartN(),c=cur();$("#cdot").hidden=!n;$("#cdot").textContent=n;$("#tdot").hidden=!(c&&c.st!=="done"&&c.st!=="x");$("#tdot").textContent="•";
  $("#cartbar").classList.toggle("on",U.mode==="c"&&n>0&&(U.tab==="menu"||U.tab==="home"));$("#cbn").textContent=n;$("#cbt").textContent=eur(totals().total);
- const pn=R.orders.filter(o=>o.st==="new").length;$("#pdot").hidden=!pn;$("#pdot").textContent=pn;
+ const pn=R.orders.filter(o=>o.st==="new").length;
  /* alertes */
- if(c&&lastSt&&c.st!==lastSt&&U.mode==="c"){const m={cook:["Ça grille en cuisine","Votre commande est lancée","🔥"],road:["Le livreur est parti","Suivez-le sur la carte","🛵"],done:["Livrée !","Bon appétit","🌙"]}[c.st];m&&toast(...m)}lastSt=c&&c.st;
+ if(c&&lastSt&&c.st!==lastSt&&U.mode==="c"){const m={cook:["Ça grille en cuisine","Votre commande est lancée","🔥"],road:["Le livreur est parti","Suivez-le sur la carte","🛵"],done:["Livrée !","Bon appétit","🌙"],x:["Commande annulée",c.why||"Le resto n'a pas pu la prendre","✕"]}[c.st];m&&toast(...m)}lastSt=c&&c.st;
  const team=R.offers.filter(o=>o.until>Date.now()).map(o=>o.id).sort().join();if(lastOff!==null&&team!==lastOff&&U.mode==="c"){const nw=R.offers.filter(o=>o.until>Date.now()).sort((a,b)=>b.t-a.t)[0];if(nw&&!lastOff.includes(nw.id))toast("Nouvelle offre de l'équipe",nw.title,"✦")}lastOff=team;
  const cvk=convoi()?convoi().until:0;if(lastCv!==null&&cvk&&cvk!==lastCv&&U.mode==="c")toast("Un livreur part vers votre quartier","Commandez maintenant : livraison offerte","🛵");lastCv=cvk;
- if(lastN!==null&&pn>lastN&&U.mode==="p")toast("Nouvelle commande !",R.orders.filter(o=>o.st==="new").sort((a,b)=>b.t-a.t)[0].addr,"🔔");lastN=pn;
+ if(lastN!==null&&pn>lastN&&U.mode==="p"&&xme()&&xrole()!=="drv")toast("Nouvelle commande !",R.orders.filter(o=>o.st==="new").sort((a,b)=>b.t-a.t)[0].addr,"🔔");lastN=pn;
 }
 /* rangées de l'accueil : défilement lent et continu, pause au toucher */
 let railRAF=null;const RP={};
@@ -1147,7 +1156,7 @@ function autoRail(){cancelAnimationFrame(railRAF);const rails=["#frail"].map(s=>
  rails.forEach(r=>{const k=r.id;let hold=0,acc=RP[k]||0;r.scrollLeft=acc;r.onpointerdown=r.ontouchstart=()=>{hold=1};r.onpointerup=r.ontouchend=r.onpointercancel=()=>{setTimeout(()=>{hold=0;acc=r.scrollLeft},1600)};r._h=()=>hold;r._a=v=>acc=v;r._g=()=>acc});
  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  let lt=performance.now();const step=t=>{const dt=Math.min(50,t-lt);lt=t;const bz=busy();rails.forEach(r=>{if(bz||!r.offsetParent||r._h())return;if(!r._w||r._wt<t-2000){r._w=r.id==="frail"?r.scrollWidth/2:r.scrollWidth-r.clientWidth;r._wt=t}let a=r._g()+dt*(r.id==="frail"?.028:.018);const half=r._w;if(r.id==="frail"&&a>=half)a-=half;if(r.id==="orail"&&a>=half+40)a=0;r._a(a);r.scrollLeft=a;RP[r.id]=a});railRAF=requestAnimationFrame(step)};railRAF=requestAnimationFrame(step)}
-setInterval(()=>{if(Date.now()-LASTTOUCH<8000)return;if(U.mode==="p"&&U.ptab==="offers"&&document.activeElement&&document.activeElement.id==="nft")return;if((U.mode==="c"&&U.tab==="home")||(U.mode==="p"&&U.ptab==="offers"))renderSoft()},30000);
+setInterval(()=>{if(Date.now()-LASTTOUCH<8000)return;if(U.mode==="p"&&U.ptab==="offers"&&document.activeElement&&document.activeElement.id==="nft")return;if((U.mode==="c"&&U.tab==="home")||(U.mode==="p"&&U.ptab!=="login"))renderSoft()},30000);
 $$("#nav button").forEach(b=>b.dataset.go&&0);
 mode(U.mode);if(U.mode==="c"&&(!U.onb||GATE))showOnb();setTimeout(()=>$("#splash").classList.add("out"),1500);
 </script>

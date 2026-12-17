@@ -1,6 +1,7 @@
 // Mid Night Snack · envoi des notifications de suivi (Cloudflare Worker)
 // POST /sub    {order, sub}  : le client s'abonne au suivi de sa commande
 // POST /notify {order}       : l'équipe a changé l'étape, on réveille les téléphones abonnés
+// « order » peut aussi être un canal : all (annonces), team, d-<équipier> (course prête)
 // Les pushs partent sans contenu : le service worker de l'app lit l'étape dans Firestore et affiche le texte.
 // Liaisons : KV « SUBS » ; secrets VAPID_PUBLIC (clé publique base64url) et VAPID_JWK (clé privée JWK).
 
@@ -51,18 +52,21 @@ export default {
     if (!order) return json({ error: "order" }, 400);
     const k = "o:" + order;
     const list = JSON.parse((await env.SUBS.get(k)) || "[]");
+    // canaux : « all » = tous les clients (annonces), « team » = l'équipe, « d-<id> » = un équipier ; sinon une commande
+    const chan = order === "all" || order === "team" || order.startsWith("d-");
+    const cap = order === "all" ? 3000 : chan ? 10 : 5, ttl = (chan ? 60 : 2) * 86400;
 
     if (url.pathname === "/sub") {
       const s = d.sub;
       if (!s || typeof s.endpoint !== "string" || !/^https:\/\//.test(s.endpoint)) return json({ error: "sub" }, 400);
       if (!list.some(x => x.endpoint === s.endpoint)) list.push({ endpoint: s.endpoint });
-      await env.SUBS.put(k, JSON.stringify(list.slice(-5)), { expirationTtl: 2 * 86400 });
+      await env.SUBS.put(k, JSON.stringify(list.slice(-cap)), { expirationTtl: ttl });
       return json({ ok: true, n: list.length });
     }
     if (url.pathname === "/notify") {
       const res = await Promise.all(list.map(s => sendPush(s, env).catch(() => 0)));
       const keep = list.filter((s, i) => res[i] !== 404 && res[i] !== 410);
-      if (keep.length !== list.length) await env.SUBS.put(k, JSON.stringify(keep), { expirationTtl: 2 * 86400 });
+      if (keep.length !== list.length) await env.SUBS.put(k, JSON.stringify(keep), { expirationTtl: ttl });
       return json({ ok: true, sent: res });
     }
     return json({ error: "path" }, 404);
