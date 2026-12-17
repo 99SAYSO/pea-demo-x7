@@ -62,6 +62,7 @@ nav.bar .dot{position:absolute;top:10px;right:calc(50% - 30px);min-width:18px;he
 .blk .ar{width:52px;height:52px;flex:none;border-radius:50%;background:var(--y);color:var(--k);display:grid;place-items:center;transition:transform 220ms var(--out)}
 .blk:active .ar{transform:translateX(6px)}
 .blk.alt{background:var(--k2)}
+.blk.m3d{text-decoration:none;color:inherit;background:linear-gradient(135deg,#1b1a17 0%,#2a2410 100%)}.new3d{display:inline-block;background:var(--y);color:var(--k);font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:6px;margin-bottom:8px}
 .live{margin:0;padding:18px 20px;background:var(--y);color:var(--k);display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%}
 .live b{font-size:22px}.live small{display:block;font-weight:600;font-size:14px}
 .h3{font-size:30px;padding:34px 20px 14px}
@@ -251,7 +252,8 @@ function home(){const o=openNow(),c=cur();
  <div class="plates"><img src="img/burger_t.jpg" alt=""><img src="img/tacos2_t.jpg" alt=""><img src="img/drink_t.jpg" alt=""></div></div>
  ${c&&c.st!=="done"?`<button class="live pr" data-go="ticket"><div><small>Ticket ${esc(c.num)}</small><b class="C">${({new:"Envoyé au comptoir",prep:"En cuisine",ready:"C'est prêt, viens !"})[c.st]}</b></div>${IC.arr}</button>`:""}
  <div class="blocks"><button class="blk pr" data-build="1"><div><h2 class="X">Compose<br>ton tacos</h2><small>Regarde-le se monter en 3D. Dès 8,50 €.</small></div><span class="ar">${IC.arr}</span></button>
- <button class="blk alt pr" data-go="menu"><div><h2 class="X">Burgers<br>&amp; menus</h2><small>Pain boulanger, steak frais, frites et boisson.</small></div><span class="ar">${IC.arr}</span></button></div>
+ <a class="blk m3d pr" href="ar/?app=1"><div><span class="new3d">Nouveau</span><h2 class="X">La carte<br>en 3D</h2><small>Pose ton plat sur ta table avec la caméra avant de commander.</small></div><span class="ar">${IC.arr}</span></a>
+<button class="blk alt pr" data-go="menu"><div><h2 class="X">Burgers<br>&amp; menus</h2><small>Pain boulanger, steak frais, frites et boisson.</small></div><span class="ar">${IC.arr}</span></button></div>
  <h3 class="h3 X">Le resto</h3>
  <div class="rows"><a class="row" href="https://www.google.com/maps/search/?api=1&query=L%27Atelier+Gourmand+8+avenue+G%C3%A9n%C3%A9ral+de+Gaulle+Albi" target="_blank" rel="noopener">${IC.pin}<div><b>8 av. Général de Gaulle, Albi</b><small>Itinéraire</small></div></a>
  <a class="row" href="tel:0563520403">${IC.tel}<div><b>05 63 52 04 03</b><small>Appeler</small></div></a>

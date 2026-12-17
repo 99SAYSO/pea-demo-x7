@@ -32,6 +32,7 @@ header p{font-weight:600;margin-top:10px;max-width:30ch}
 .badge{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:5px 10px;border-radius:999px;background:var(--y);color:var(--k);font-weight:900;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
 .it.soon{opacity:.55}.it.soon .badge{background:var(--k3);color:var(--p)}
 /* viewer */
+.back{display:inline-block;margin-bottom:14px;padding:9px 14px;border-radius:99px;background:var(--k);color:var(--y);font-weight:800;font-size:14px;text-decoration:none}
 .sheet{position:fixed;inset:0;z-index:10;background:radial-gradient(120% 70% at 50% 35%,#ffd96a 0%,#f2be2e 60%);color:var(--k);display:flex;flex-direction:column;transform:translateY(100%);transition:transform 420ms var(--out)}
 .sheet.on{transform:none}
 .sheet .top{display:flex;justify-content:space-between;align-items:center;padding:calc(14px + var(--sat)) 16px 0}
@@ -49,7 +50,7 @@ model-viewer{flex:1;width:100%;min-height:0;--poster-color:transparent;backgroun
 </head>
 <body>
 <div class="wrap">
-<header><img src="../img/logo-t.png" alt="L'Atelier Gourmand"><h1 class="X">Ta carte<br>en 3D</h1><p>Touche un plat, puis pose-le sur ta table avec la caméra. Tourne autour avant de commander.</p></header>
+<header><a class="back" id="back" href="../" hidden>← Retour à l'app</a><img src="../img/logo-t.png" alt="L'Atelier Gourmand"><h1 class="X">Ta carte<br>en 3D</h1><p>Touche un plat, puis pose-le sur ta table avec la caméra. Tourne autour avant de commander.</p></header>
 <div class="list" id="list"></div>
 </div>
 <div class="sheet" id="sheet">
@@ -66,15 +67,16 @@ model-viewer{flex:1;width:100%;min-height:0;--poster-color:transparent;backgroun
 <script>
 /* Chaque plat : photo + modèle 3D. Un scan (Polycam, Scaniverse, Object Capture) exporte un .glb et un .usdz : il suffit de les poser dans models/ et de remplir glb/usdz. */
 const PLATS=[
- {id:"tacos",n:"Tacos L",d:"Poulet, merguez, frites, sauce fromagère maison et samouraï. Pressé et grillé.",p:11.8,img:"../img/tacos2_t.jpg",glb:"models/scan-exemple.glb",usdz:"models/scan-exemple.usdz",scan:"Ceci est un vrai plat scanné (un kebab grillé), pas un dessin 3D. Ton tacos sera scanné ici, en boutique, de la même façon.",cr:"Scan 3D « Kebab » par Enlil Scan (sketchfab.com/enlil.scan), licence CC BY 4.0"},
+ {id:"scan",n:"Exemple : vrai plat scanné",d:"Un vrai kebab grillé, scanné en photo 3D. Chaque plat de la carte sera scanné comme ça, ici.",p:0,img:"../img/scan_t.jpg",glb:"models/scan-exemple.glb",usdz:"models/scan-exemple.usdz",ex:1,cr:"Scan 3D « Kebab » par Enlil Scan (sketchfab.com/enlil.scan), licence CC BY 4.0"},
+ {id:"tacos",n:"Tacos L",d:"Poulet, merguez, frites, sauce fromagère maison et samouraï. Pressé et grillé.",p:11.8,img:"../img/tacos2_t.jpg"},
  {id:"gourmand",n:"Burger Gourmand",d:"Steak frais, cheddar, stick mozzarella.",p:13.5,img:"../img/burger_t.jpg"},
  {id:"americain",n:"Burger Américain",d:"Steak frais, œuf, oignons caramélisés, bacon de bœuf.",p:14,img:"../img/burger2_t.jpg"},
  {id:"frites",n:"Frites fraîches",d:"Frites fraîches coupées sur place.",p:2.1,img:"../img/tacosfr_t.jpg"}];
 const eur=n=>n.toFixed(2).replace(".",",")+" €";
 const $=s=>document.querySelector(s);
-$("#list").innerHTML=PLATS.map(x=>`<button class="it ${x.glb?"":"soon"}" data-id="${x.id}"><span class="ph" style="background-image:url(${x.img})"></span><span><b>${x.n}</b><small>${x.d}</small><span class="pr num">${eur(x.p)}</span><br><span class="badge">${x.glb?"Voir en 3D":"Scan à venir"}</span></span></button>`).join("");
-const mv=$("#mv");
-function open(id){const x=PLATS.find(p=>p.id===id);if(!x||!x.glb)return;$("#sn").textContent=x.n;$("#sd").textContent=x.scan||x.d;$("#cr").textContent=x.cr||"";mv.src=x.glb;if(x.usdz)mv.setAttribute("ios-src",x.usdz);$("#sheet").classList.add("on");history.replaceState(null,"","#"+id)}
+$("#list").innerHTML=PLATS.map(x=>`<button class="it ${x.glb?"":"soon"}" data-id="${x.id}"><span class="ph" style="background-image:url(${x.img})"></span><span><b>${x.n}</b><small>${x.d}</small>${x.ex?"":`<span class="pr num">${eur(x.p)}</span>`}<br><span class="badge">${x.glb?(x.ex?"Voir le scan en 3D":"Voir en 3D"):"Scan à venir"}</span></span></button>`).join("");
+const mv=$("#mv");if(/app=1/.test(location.search))$("#back").hidden=false;
+function open(id){const x=PLATS.find(p=>p.id===id);if(!x||!x.glb)return;$("#sn").textContent=x.n;$("#sd").textContent=x.d;$("#cr").textContent=x.cr||"";mv.src=x.glb;if(x.usdz)mv.setAttribute("ios-src",x.usdz);$("#sheet").classList.add("on");history.replaceState(null,"","#"+id)}
 $("#list").onclick=e=>{const b=e.target.closest("[data-id]");if(b)open(b.dataset.id)};
 $("#close").onclick=()=>{$("#sheet").classList.remove("on");history.replaceState(null,"",location.pathname)};
 mv.addEventListener("load",()=>{if(!mv.canActivateAR)$("#noar").style.display="block"});
