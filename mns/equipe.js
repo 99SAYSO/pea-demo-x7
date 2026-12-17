@@ -54,11 +54,12 @@ function xMenu(){const m=xme();openSheet(`<div class="pd" style="padding-top:14p
  <button class="cta g" data-xout="1">👤 Changer de profil</button><button class="cta g" data-sw="1">📱 Voir l'app côté client</button></div>`)}
 
 /* ---------- rendu ---------- */
+function xSig(){const cf=Object.assign({},R.cfg);delete cf.tn;delete cf.dm;return JSON.stringify([U.ptab,U.me,XSEG,AN,XPIN,XWHO,R.orders.map(o=>{const c=Object.assign({},o);delete c.dl;return c}),R.stock,R.offers,cf,Math.floor(Date.now()/60000)])}
 function proRender(){if(!xme())U.ptab="login";else if(!XNAV[xrole()].includes(U.ptab))U.ptab=XNAV[xrole()][0];$("#pro").classList.toggle("drvm",xrole()==="drv");
  xNav();$$("#pro .view").forEach(v=>v.classList.toggle("on",v.id==="p-"+U.ptab));
  const el=$("#p-"+U.ptab);if(!el)return;if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#p-"+U.ptab)&&document.activeElement.tagName==="INPUT")return;
  const V={login:xLoginV,cmd:xCmdV,stk:xStkV,ann:xAnnV,liv:xLivV,nuit:xNuitV,crs:xCrsV,cai:xCaiV}[U.ptab]||xLoginV;
- const st=el.scrollTop;el.innerHTML=V();el.scrollTop=st;el.classList.toggle("night",U.ptab==="crs"||U.ptab==="cai");
+ const sg=xSig();if(el._sig!==sg){const st=el.scrollTop;el.innerHTML=V();el._sig=sg;el.scrollTop=st}el.classList.toggle("night",U.ptab==="crs"||U.ptab==="cai");
  const r=xrole();const pn=r==="drv"?xmine().filter(o=>o.ready&&o.st==="cook").length:R.orders.filter(o=>o.st==="new").length;const pd=$("#pdot");if(pd){pd.hidden=!pn;pd.textContent=pn}
  if(r==="drv"){const k=xmine().filter(o=>o.ready).map(o=>o.id).join();if(XLASTMINE!==null&&k&&k!==XLASTMINE&&!XLASTMINE.includes(k.split(",")[0]))toast("Course prête !","Passe la récupérer en cuisine","🛵");XLASTMINE=k;xGeo()}
  setTimeout(xMaps,60)}
@@ -84,19 +85,24 @@ function xOrdCard(o){const d=xmem(o.drv);let tag,cls="",act="";
  else if(o.st==="road"){tag=`En route depuis ${xmin(o.tRoad)} min · ${d?d.name:"livreur"}`}
  else if(o.st==="x"){tag="Refusée"+(o.why?" · "+o.why:"");cls="xx"}
  else tag=`Livrée à ${xhm(o.tDone||o.t)}${d?" · "+d.name:""}`;
- return `<div class="xord ${cls}"><button class="xordh press" data-xord="${o.id}"><span class="xno ${o.st}${o.ready?" rd":""}">#${o.n}</span><span class="xt"><b>${esc(o.name||"Client")} · ${esc((o.addr||"").split(",")[0])}</b><small>${tag}</small></span><span class="xtt">${eur(o.total)}</span></button>${o.prob?`<div class="xprob">⚠️ ${esc(o.prob)}</div>`:""}${xThumbs(o)}${act}</div>`}
+ const nr=o.st==="cook"&&!o.ready&&xNear(o);
+ return `<div class="xord ${cls}">${nr?`<div class="xgrp">📍 Même coin que la n° ${nr.n} · ${esc((xmem(nr.drv)||{}).name||"")} peut prendre les deux</div>`:""}<button class="xordh press" data-xord="${o.id}"><span class="xno ${o.st}${o.ready?" rd":""}">#${o.n}</span><span class="xt"><b>${esc(o.name||"Client")} · ${esc((o.addr||"").split(",")[0])}</b><small>${tag}</small></span><span class="xtt">${eur(o.total)}</span></button>${o.prob?`<div class="xprob">⚠️ ${esc(o.prob)}</div>`:""}${xThumbs(o)}${act}</div>`}
 function xOrdSheet(id){const o=R.orders.find(x=>x.id===id);if(!o)return;SH={t:"xo",id};const drs=xteam().filter(m=>m.role==="drv");const busy=m=>R.orders.filter(x=>x.drv===m.id&&(x.st==="cook"||x.st==="road")).length;
  const chk=o.chk||[];const stl={new:["Nouvelle","#FFE3DB","#C2321C"],cook:[o.ready?"Prête":"En cuisine · "+xmin(o.tAcc||o.t)+" min",o.ready?"#E3F6EA":"#FFF0D6",o.ready?"#1E8A50":"#B4610B"],road:["En route","#E3F6EA","#1E8A50"],done:["Livrée","var(--n3)","var(--c2)"],x:["Refusée","var(--n3)","var(--c2)"]}[o.st];
  openSheet(`<div class="xos"><span class="xpill" style="background:${stl[1]};color:${stl[2]}">${stl[0]}</span>
  <div class="xosh"><span class="hc">#${o.n}</span><div><b>${esc(o.name||"Client")}</b><small>${esc(o.addr)}${o.door?" · "+esc(o.door):""}</small></div></div>
  <div class="xcard">${o.lines.map((l,i)=>`<button class="xli" data-xchk="${o.id}:${i}"><span class="q">${l.q}×</span><img src="${PX[l.id].img}" alt=""><span class="n"><b>${PX[l.id].name}</b>${l.gift?"<small>🎁 Offert</small>":""}</span><span class="xck ${chk.includes(i)?"on":""}">${chk.includes(i)?"✓":""}</span></button>`).join("")}</div>
  <div class="xcard xmoney"><span>${o.pay==="cash"?"💶":"💳"}</span><div><b>${eur(o.total)} ${o.pay==="cash"?"en espèces":"par carte"}</b><small>${xpay(o)}</small></div></div>
- ${o.st!=="done"&&o.st!=="x"?`<div class="lbl">Qui livre ?</div><div class="xdrv">${drs.map(m=>`<button class="press ${o.drv===m.id?"on":""}" data-xas="${o.id}:${m.id}">${xav(m,40)}<b>${esc(m.name)}</b><small>${xduty(m.id)!=="on"?"Pas en service":busy(m)?busy(m)+" course"+(busy(m)>1?"s":""):"Libre"}</small></button>`).join("")}<button class="press" data-xas="${o.id}:auto">${xav(null,40)}<b>Auto</b><small>Le plus libre</small></button></div>`:""}
+ ${o.st!=="done"&&o.st!=="x"?`${(n=>n?`<button class="xgrp b" data-xas="${o.id}:${n.drv}">📍 Même coin que la n° ${n.n} : la donner aussi à ${esc((xmem(n.drv)||{}).name||"")} ›</button>`:"")(xNear(o))}<div class="lbl">Qui livre ?</div><div class="xdrv">${drs.map(m=>`<button class="press ${o.drv===m.id?"on":""}" data-xas="${o.id}:${m.id}">${xav(m,40)}<b>${esc(m.name)}</b><small>${xduty(m.id)!=="on"?"Pas en service":busy(m)?busy(m)+" course"+(busy(m)>1?"s":""):"Libre"}</small></button>`).join("")}<button class="press" data-xas="${o.id}:auto">${xav(null,40)}<b>Auto</b><small>Le plus libre</small></button></div>`:""}
  <div class="xsl2">${o.st==="new"?`<button class="cta" data-xacc="${o.id}">✓ Accepter · prête dans ${R.cfg.delay||25} min</button>`:o.st==="cook"&&!o.ready?`<button class="cta" data-xready="${o.id}">🔔 C'est prêt${o.drv?", prévenir "+esc((xmem(o.drv)||{}).name||""):""}</button>`:o.st==="cook"?`<button class="cta l" data-xgo="${o.id}">🛵 Le livreur part</button>`:o.st==="road"?`<button class="cta l" data-xdone="${o.id}">✓ Livrée et payée</button>`:""}</div>
  ${o.st!=="done"&&o.st!=="x"?`<div class="xmini"><a href="tel:${esc(o.tel||"")}">📞 Appeler</a>${o.st==="cook"||o.st==="new"?`<button data-xplus="${o.id}">⏱ +10 min</button>`:""}<button data-xref="${o.id}">✕ Annuler</button></div>`:""}</div>`)}
 function xAccept(id){const o=R.orders.find(x=>x.id===id);if(!o)return;put("orders",id,{st:"cook",tAcc:Date.now(),eta:R.cfg.delay||25});setTimeout(()=>pushNotify(id),800);haptic();toast("Commande acceptée","Le client est prévenu","✓")}
-function xAutoDrv(){const drs=xteam().filter(m=>m.role==="drv"&&xduty(m.id)==="on");if(!drs.length)return null;return drs.map(m=>[m,R.orders.filter(x=>x.drv===m.id&&(x.st==="cook"||x.st==="road")).length]).sort((a,b)=>a[1]-b[1])[0][0]}
-function xReady(id){const o=R.orders.find(x=>x.id===id);if(!o)return;let drv=o.drv&&xmem(o.drv);if(!drv)drv=xAutoDrv();put("orders",id,Object.assign({ready:Date.now()},drv?{drv:drv.id,drvName:drv.name}:{}));if(drv)xDm(drv.id,"Course prête · n° "+o.n,(o.addr||"").split(",")[0]+" · "+eur(o.total));haptic();toast("C'est prêt",drv?drv.name+" est prévenu":"Aucun livreur en service","🔔")}
+/* répartition : le livreur en service qui a le moins de courses ; à égalité, celui qui attend depuis le plus longtemps */
+function xIdle(m){const d=R.orders.filter(x=>x.drv===m.id&&x.st==="done").map(x=>x.tDone||x.t);return d.length?Math.max(...d):0}
+function xAutoDrv(){const drs=xteam().filter(m=>m.role==="drv"&&xduty(m.id)==="on");if(!drs.length)return null;return drs.map(m=>[m,R.orders.filter(x=>x.drv===m.id&&(x.st==="cook"||x.st==="road")).length,xIdle(m)]).sort((a,b)=>a[1]-b[1]||a[2]-b[2])[0][0]}
+/* même coin : une autre commande pas encore partie, déjà donnée à un livreur, à moins de 800 m */
+function xNear(o){if(o.drv)return null;return R.orders.filter(x=>x.id!==o.id&&x.drv&&x.st==="cook"&&xduty(x.drv)==="on"&&dist([x.lat,x.lng],[o.lat,o.lng])<.8).sort((a,b)=>dist([a.lat,a.lng],[o.lat,o.lng])-dist([b.lat,b.lng],[o.lat,o.lng]))[0]||null}
+function xReady(id){const o=R.orders.find(x=>x.id===id);if(!o)return;let drv=o.drv&&xmem(o.drv);const nr=!drv&&xNear(o);if(nr)drv=xmem(nr.drv);if(!drv)drv=xAutoDrv();put("orders",id,Object.assign({ready:Date.now()},drv?{drv:drv.id,drvName:drv.name}:{}));if(drv)xDm(drv.id,"Course prête · n° "+o.n,(o.addr||"").split(",")[0]+" · "+eur(o.total)+(nr?" · avec la n° "+nr.n+", même coin":""));haptic();toast("C'est prêt",drv?drv.name+" est prévenu"+(nr?" · groupée avec la n° "+nr.n:""):"Aucun livreur en service","🔔")}
 function xRefuse(id){const o=R.orders.find(x=>x.id===id);if(!o)return;openSheet(`<div class="pd" style="padding-top:14px"><h2 class="h">Refuser la n° ${o.n} ?</h2><p>Le client est prévenu tout de suite. Choisis la raison :</p></div><div class="xsl2">${["Trop de monde ce soir","Un produit est épuisé","Adresse trop loin","Le client ne répond pas"].map(w=>`<button class="cta g" data-xrefw="${id}|${w}">${w}</button>`).join("")}</div>`)}
 
 /* ---------- livreur ---------- */
@@ -199,7 +205,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-xwho],[dat
  if(d.xord){xOrdSheet(d.xord);return}
  if(d.xacc){closeSheet();xAccept(d.xacc);return}
  if(d.xref){xRefuse(d.xref);return}
- if(d.xrefw){const[id,w]=d.xrefw.split("|");const o=R.orders.find(x=>x.id===id);if(o){const st=Object.assign({},R.stock);o.lines.forEach(l=>st[l.id]=(st[l.id]||0)+l.q);put("state","stock",st);put("orders",id,{st:"x",why:w,tX:Date.now()});setTimeout(()=>pushNotify(id),800)}closeSheet();toast("Commande refusée","Le client est prévenu","✕");return}
+ if(d.xrefw){const[id,w]=d.xrefw.split("|");const o=R.orders.find(x=>x.id===id);if(o){const inc={};o.lines.forEach(l=>inc[l.id]=(inc[l.id]||0)+l.q);stockAdd(inc);put("orders",id,{st:"x",why:w,tX:Date.now()});setTimeout(()=>pushNotify(id),800)}closeSheet();toast("Commande refusée","Le client est prévenu","✕");return}
  if(d.xready){closeSheet();xReady(d.xready);return}
  if(d.xgo){closeSheet();xSlideDo("go",d.xgo);return}
  if(d.xdone){closeSheet();xSlideDo("done",d.xdone);return}
