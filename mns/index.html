@@ -351,6 +351,12 @@ html,body{font-size:14px}
 .htrk>.hb.drag{transition:none}
 .htrk>.hb.snap{transition:none!important}
 .dots i{position:relative;overflow:hidden}.dots i.on.run::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.55);transform-origin:0 50%;animation:hfill 5s linear forwards}
+.lft{background:linear-gradient(135deg,#FF6A3D,#E8261B)!important;color:#fff!important;font-weight:800!important;letter-spacing:.01em;gap:4px!important;box-shadow:0 4px 12px rgba(232,38,27,.38),inset 0 0 0 1.5px rgba(255,255,255,.35);transform-origin:20% 60%;animation:lftw 1.8s ease-in-out infinite}
+.lft i{font-style:normal;display:inline-block;transform-origin:50% 90%;animation:lftf .5s ease-in-out infinite alternate}
+.hb .ey .lft{background:#fff!important;color:#E8261B!important;font-size:11px;padding:3px 8px;box-shadow:0 3px 10px rgba(80,10,0,.25);text-transform:none;letter-spacing:0}
+@keyframes lftw{0%,55%,100%{transform:none}62%{transform:rotate(-7deg) scale(1.12)}69%{transform:rotate(6deg) scale(1.12)}76%{transform:rotate(-4deg) scale(1.08)}83%{transform:rotate(2deg) scale(1.04)}90%{transform:none}}
+@keyframes lftf{from{transform:scale(.88) rotate(-6deg)}to{transform:scale(1.12) rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){.lft,.lft i{animation:none}}
 @keyframes hfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .hb{flex:none;width:100%;scroll-snap-align:center;position:relative;border-radius:20px;background:var(--t);color:#fff;text-align:left;min-height:150px;overflow:visible;display:block}
 .hb::before{content:"";position:absolute;inset:0;border-radius:20px;background:radial-gradient(circle at 85% 40%,rgba(255,255,255,.18),transparent 55%);pointer-events:none}
@@ -610,7 +616,7 @@ window.FBREADY.then(db=>{if(!db)return;DB=db;
 /* ---------- offres actives ---------- */
 function offers(){const now=Date.now(),L=[];
  const n=NIGHT[nightDay()];L.push(Object.assign({id:"nuit",src:"nuit"},n));
- if(R.cfg.auto)P.forEach(p=>{const s=R.stock[p.id];if(p.cat!=="boissons"&&s>0&&s<=2)L.push({id:"st_"+p.id,src:"stock",pid:p.id,k:"off",v:R.cfg.cut||2,title:"Plus que "+s,sub:p.name+" à "+eur(p.p-(R.cfg.cut||2))})});
+ if(R.cfg.auto)P.forEach(p=>{const s=R.stock[p.id];if(p.cat!=="boissons"&&s>0&&s<=2)L.push({id:"st_"+p.id,src:"stock",pid:p.id,k:"off",v:R.cfg.cut||2,title:"Plus que "+s+" !",sub:p.name+" à "+eur(p.p-(R.cfg.cut||2))})});
  R.offers.filter(o=>o.until>now).sort((a,b)=>b.t-a.t).forEach(o=>L.push(Object.assign({src:"equipe"},o)));
  return L}
 function priceOf(pid,O=offers()){const p=PX[pid];let best=p.p,by=null;
@@ -654,8 +660,9 @@ function heroImg(o){if(o.pid)return PX[o.pid].img;if(/can|duo/.test(o.k||""))ret
 function nightEnd(){const d=new Date(),e=new Date(d);e.setHours(4,0,0,0);if(e<=d)e.setDate(e.getDate()+1);return +e}
 function cdTxt(u){let m=Math.max(0,Math.floor((u-Date.now())/1000));const h=Math.floor(m/3600),mi=Math.floor(m%3600/60),se=m%60,p=n=>String(n).padStart(2,"0");return (h?h+" h ":"")+p(mi)+" min "+(h?"":p(se)+" s")}
 setInterval(()=>{$$("[data-cd]").forEach(el=>{el.textContent=cdTxt(+el.dataset.cd)})},1000);
+function LFT(n,x="",st=""){return `<span class="pill lft"${st?` style="${st}"`:""}><i>🔥</i>Plus que ${n}${x} !</span>`}
 function heroCard(o){const p=o.pid&&PX[o.pid],cans=heroImg(o).includes("drinks");
- const ey=o.src==="equipe"?`<span class="lv"></span>En direct · encore ${left(o.until)}`:o.src==="stock"?`Fin de stock · ${esc(o.title.toLowerCase())}`:`L'offre de ce ${DAYS[nightDay()]} soir`;
+ const ey=o.src==="equipe"?`<span class="lv"></span>En direct · encore ${left(o.until)}`:o.src==="stock"?`Fin de stock ${LFT(R.stock[o.pid]||1)}`:`L'offre de ce ${DAYS[nightDay()]} soir`;
  const ttl=o.src==="stock"?p.name:o.title;
  let pr="";if(p&&(o.k==="off"||o.k==="pct")){const v=o.k==="off"?p.p-o.v:p.p*(1-o.v/100);pr=`<div class="pr"><b>${eur(v)}</b><s>${eur(p.p)}</s></div>`}
  const sub=pr&&o.src!=="equipe"?(o.src==="stock"?"Les derniers de la nuit":""):esc(o.sub||"");
@@ -692,7 +699,7 @@ function homeV(){const O=offers(),hero=O.filter(o=>o.src==="equipe").concat(O.fi
  <div class="hero"><div class="htrk" id="htrk">${hero.map(heroCard).join("")}</div>${hero.length>1?`<div class="dots" id="hdots">${hero.map((o,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>`:""}</div>
  <div class="cats"><button class="press" data-gosec="burgers"><img src="img/p-pv.webp" alt="">Burgers</button><button class="press" data-gosec="naans"><img src="img/p-cn.webp" alt="">Cheese naans</button><button class="press" data-gosec="boissons"><img src="img/dr-ck.webp" alt="">Boissons</button><button class="press" data-go="loyal"><span class="em">${moonSvg(26,"#7a63e0")}</span>Lunes</button></div>
  <div class="sec"><h2 class="h">Les favoris de la nuit</h2><button class="lk" data-go="menu">Tout voir</button></div>
- <div class="rail auto" id="frail">${fav.concat(fav).map(id=>{const p=PX[id],pr=priceOf(id,O);return `<button class="pc press" style="flex:none;width:40%" data-p="${id}"><div class="im"><img src="${p.img}" alt="">${R.stock[id]>0&&R.stock[id]<=2?`<span class="pill">Plus que ${R.stock[id]}</span>`:""}</div><div class="tx"><b>${p.name}</b><span>${eur(pr.p)}${pr.p<p.p?` <s>${eur(p.p)}</s>`:""}</span></div><span class="plus" data-add="${id}">+</span></button>`}).join("")}</div>
+ <div class="rail auto" id="frail">${fav.concat(fav).map(id=>{const p=PX[id],pr=priceOf(id,O);return `<button class="pc press" style="flex:none;width:40%" data-p="${id}"><div class="im"><img src="${p.img}" alt="">${R.stock[id]>0&&R.stock[id]<=2?`${LFT(R.stock[id])}`:""}</div><div class="tx"><b>${p.name}</b><span>${eur(pr.p)}${pr.p<p.p?` <s>${eur(p.p)}</s>`:""}</span></div><span class="plus" data-add="${id}">+</span></button>`}).join("")}</div>
  <button class="fridge press" data-go3d="cans"><div class="hd"><div><b>Le frigo de minuit</b><br><small>${nCan.length} canettes bien fraîches · 2 €</small></div><span class="go3">Ouvrir en 3D ›</span></div><div class="sh">${nCan.map(p=>`<img src="${p.img}" alt="${p.name}">`).join("")}</div></button>
  <div class="sec"><h2 class="h">Tes lunes</h2></div>
  ${loyalCard()}
@@ -702,7 +709,7 @@ function homeV(){const O=offers(),hero=O.filter(o=>o.src==="equipe").concat(O.fi
 function menuV(){const O=offers();
  return `<div class="ttl"><h1 class="h">La carte</h1>${swBtn()}</div>
  <div class="chips" id="chips"><div class="ctrk">${CATS.map(([k,l],i)=>`<button data-sec="${k}" class="${i?"":"on"}">${l}</button>`).join("")}</div></div>
- ${CATS.map(([k,l])=>`<h2 class="h cat" id="sec-${k}">${l}</h2><div class="list">${P.filter(p=>p.cat===k).map(p=>{const s=R.stock[p.id],pr=priceOf(p.id,O),c=canOffer(p.id,O);return `<button class="row press ${s<=0?"so":""}" data-p="${p.id}"><div class="tx"><b>${p.name}</b><small>${p.d}</small><div class="pr">${s<=0?"Épuisé pour ce soir":eur(pr.p)+(pr.p<p.p?` <s>${eur(p.p)}</s>`:"")}${s>0&&s<=2?`<span class="pill">Plus que ${s}</span>`:""}${c&&s>0?`<span class="pill c">+ canette offerte</span>`:""}</div></div><div class="im"><img src="${p.img}" alt=""><span class="plus" data-add="${p.id}">+</span></div></button>`}).join("")}</div>`).join("")}
+ ${CATS.map(([k,l])=>`<h2 class="h cat" id="sec-${k}">${l}</h2><div class="list">${P.filter(p=>p.cat===k).map(p=>{const s=R.stock[p.id],pr=priceOf(p.id,O),c=canOffer(p.id,O);return `<button class="row press ${s<=0?"so":""}" data-p="${p.id}"><div class="tx"><b>${p.name}</b><small>${p.d}</small><div class="pr">${s<=0?"Épuisé pour ce soir":eur(pr.p)+(pr.p<p.p?` <s>${eur(p.p)}</s>`:"")}${s>0&&s<=2?`${LFT(s)}`:""}${c&&s>0?`<span class="pill c">+ canette offerte</span>`:""}</div></div><div class="im"><img src="${p.img}" alt=""><span class="plus" data-add="${p.id}">+</span></div></button>`}).join("")}</div>`).join("")}
  <div style="padding:18px 22px 0;font-size:12.5px;color:var(--c3)">Prix indicatifs pour la démo.</div>`}
 function cartV(){if(!U.cart.length)return `<div class="ttl"><h1 class="h">Panier</h1>${swBtn()}</div><div class="empty">${bunny("nap","sm")}<b>Bunny s'est endormi</b><p>Votre panier est vide. Un petit Pont-Vieux pour le réveiller ?</p><button class="cta" style="margin:22px auto 0;max-width:240px;display:flex" data-go="menu">Voir la carte</button></div>`;
  const T=totals();
@@ -811,7 +818,7 @@ function closeSheet(){$("#sheet").classList.remove("on");$("#scrim").classList.r
 let PQ=1;
 function prodSheet(id){const p=PX[id],O=offers(),pr=priceOf(id,O),c=canOffer(id,O),s=R.stock[id];PQ=1;SH={t:"p",id};
  openSheet(`<div class="ph"><img src="${p.img}" alt="">${p.cat==="burgers"&&HAS_BURGER?`<button class="b3d" data-go3d="burger:${id}">✦ Monter en 3D</button>`:p.can?`<button class="b3d" data-go3d="cans:${id}">✦ Voir en 3D</button>`:""}</div><button class="x" data-close="1"><svg width="14" height="14" viewBox="0 0 16 16" stroke="#FFF0C9" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
- <div class="pd">${s>0&&s<=2?`<span class="pill" style="margin-bottom:10px">Plus que ${s} ce soir</span>`:""}<h2 class="h">${p.name}</h2><p>${p.d}.</p><p style="color:var(--c3);font-size:14px">${p.h}</p><div class="pr">${eur(pr.p)}${pr.p<p.p?`<s>${eur(p.p)}</s><span class="pill">${esc(pr.by.src==="equipe"?"Offre flash":pr.by.src==="stock"?"Fin de stock":"Offre du soir")}</span>`:""}</div>${c?`<div class="pill c" style="margin-top:10px">+ une canette offerte</div>`:""}</div>
+ <div class="pd">${s>0&&s<=2?`${LFT(s," ce soir","margin-bottom:10px")}`:""}<h2 class="h">${p.name}</h2><p>${p.d}.</p><p style="color:var(--c3);font-size:14px">${p.h}</p><div class="pr">${eur(pr.p)}${pr.p<p.p?`<s>${eur(p.p)}</s><span class="pill">${esc(pr.by.src==="equipe"?"Offre flash":pr.by.src==="stock"?"Fin de stock":"Offre du soir")}</span>`:""}</div>${c?`<div class="pill c" style="margin-top:10px">+ une canette offerte</div>`:""}</div>
  ${p.cat==="burgers"?`<div class="lbl">Pour aller avec</div><div class="opts">${["ck","cz","fa","oa"].map(k=>`<button class="opt" data-opt="${k}"><span class="ck"></span>${PX[k].name}<span>+ ${eur(priceOf(k,O).p)}</span></button>`).join("")}</div>`:""}
  <div class="foot"><div class="qty"><button data-pq="-1">−</button><b id="pq">1</b><button data-pq="1">+</button></div><button class="cta" data-addp="${id}" ${s<=0?"disabled":""}>${s<=0?"Épuisé":"Ajouter · <span id=\"pqt\">"+eur(pr.p)+"</span>"}</button></div>`)}
 function offerSheet(oid){const o=offers().find(x=>x.id===oid)||{};if(o.pid)return prodSheet(o.pid);const cta=o.k==="duo"?`<button class="cta" data-gosec="boissons">Choisir mes canettes</button>`:`<button class="cta" data-go="menu">Voir la carte</button>`;openSheet(`<div class="ph"><img src="${offerImg(o)}" alt=""></div><button class="x" data-close="1"><svg width="14" height="14" viewBox="0 0 16 16" stroke="#FFF0C9" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l10 10M13 3 3 13"/></svg></button><div class="pd"><span class="pill c">${o.ic||"🌙"} Ce ${DAYS[nightDay()]} soir</span><h2 class="h" style="margin-top:10px">${esc(o.title)}</h2><p>${esc(o.sub)}. La réduction se fait toute seule dans le panier, rien à faire.</p></div><div class="foot">${cta}</div>`)}
@@ -824,7 +831,7 @@ function orderSheet(id){const o=R.orders.find(x=>x.id===id);if(!o)return;SH={t:"
  setTimeout(()=>{const m=mkMap("omap",[o.lat,o.lng],16);if(m){m._lay.clearLayers();L.marker([o.lat,o.lng],{icon:icon("pin",o.n)}).addTo(m._lay);L.marker(SHOP,{icon:icon("pin shop","🍔")}).addTo(m._lay);m.fitBounds(L.latLngBounds([SHOP,[o.lat,o.lng]]).pad(.3),{animate:false})}},450)}
 
 /* ---------- actions ---------- */
-function addCart(id,q=1,src){if((R.stock[id]||0)<=0)return toast("Épuisé pour ce soir","Revenez demain soir","🌙");const l=U.cart.find(x=>x.id===id);const inCart=l?l.q:0;if(inCart+q>R.stock[id])return toast("Plus que "+R.stock[id]+" ce soir","On ne peut pas en ajouter plus","🌙");if(l)l.q+=q;else U.cart.push({id,q});saveU();fly(src,id);render();bump();haptic()}
+function addCart(id,q=1,src){if((R.stock[id]||0)<=0)return toast("Épuisé pour ce soir","Revenez demain soir","🌙");const l=U.cart.find(x=>x.id===id);const inCart=l?l.q:0;if(inCart+q>R.stock[id])return toast("Plus que "+R.stock[id]+" ce soir !","On ne peut pas en ajouter plus","🔥");if(l)l.q+=q;else U.cart.push({id,q});saveU();fly(src,id);render();bump();haptic()}
 /* le produit vole jusqu'au panier */
 function fly(src,id){try{const from=src&&(src.tagName==="IMG"?src:(src.closest(".pc,.row,.ph,.hb")||src).querySelector("img"));const cart=$('#nav button[data-go="cart"] svg');if(!from||!cart||!from.getBoundingClientRect().width)return;
  const a=from.getBoundingClientRect(),b=cart.getBoundingClientRect(),app=$("#app").getBoundingClientRect();const sz=Math.min(a.width,a.height,120);
@@ -863,7 +870,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-go],[data-
  if(d.sw){mode(U.mode==="c"?"p":"c");return}
  if(d.p){prodSheet(d.p);return}
  if(d.offer){offerSheet(d.offer);return}
- if(d.q){const[id,v]=d.q.split(":");const l=U.cart.find(x=>x.id===id);if(l){if(+v>0&&l.q>=R.stock[id])return toast("Plus que "+R.stock[id]+" ce soir","","🌙");l.q+=+v;if(l.q<=0)U.cart=U.cart.filter(x=>x!==l)}keepFields();saveU();render();return}
+ if(d.q){const[id,v]=d.q.split(":");const l=U.cart.find(x=>x.id===id);if(l){if(+v>0&&l.q>=R.stock[id])return toast("Plus que "+R.stock[id]+" ce soir !","","🔥");l.q+=+v;if(l.q<=0)U.cart=U.cart.filter(x=>x!==l)}keepFields();saveU();render();return}
  if(d.loc){keepFields();locate();return}
  if(d.pay){keepFields();U.pay=d.pay;saveU();render();return}
  if(d.chg!==undefined){keepFields();U.chg=+d.chg;saveU();render();return}
