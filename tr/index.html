@@ -197,7 +197,7 @@ const D=[
  verif:["Le prénom du gérant","Combien de menus des réveillons ils ont déjà","S'ils sont sur Uber Eats"],
  suivi:{etat:"Très intéressés",quand:"Vu le 16 déc. vers 14h30 · le patron et sa femme · à rappeler jeudi ou vendredi vers 14h30",
   dit:["Le patron et sa femme étaient là, tous les deux très intéressés","Tu leur as annoncé 500 € + 20 € par mois","Ils attendent ton appel jeudi ou vendredi vers 14h30"],
-  next:[["Jeudi 14h30","Appelle-les (05 63 54 82 43), après L'Atelier Gourmand et le barber. « Bonjour, c'est Clément, pour l'app des réveillons. Vous avez pu en reparler tous les deux ? »"],["S'ils disent oui","Propose de la mettre en ligne dès le lendemain : les réveillons du 24 et du 31 arrivent vite. Note le nom exact et l'e-mail pour le devis"],["Pas de réponse","Rappelle vendredi vers 14h30"]],
+  next:[["Jeudi 14h30","Appelle-les (05 63 54 82 43), après L'Atelier Gourmand et le snack. « Bonjour, c'est Clément, pour l'app des réveillons. Vous avez pu en reparler tous les deux ? »"],["S'ils disent oui","Propose de la mettre en ligne dès le lendemain : les réveillons du 24 et du 31 arrivent vite. Note le nom exact et l'e-mail pour le devis"],["Pas de réponse","Rappelle vendredi vers 14h30"]],
   nego:[["Le prix annoncé","500 € + 20 € par mois. Tiens ce prix : ne redescends pas."],["Si ça bloque","Une seule concession : le paiement en deux fois (moitié à la signature, moitié à la mise en ligne)."]],
   smsl:"Le SMS s'ils ne répondent pas",
   sms:"Bonjour, c'est Clément, pour l'app de Pasta e Amore. Merci pour votre accueil ! Le lien pour la revoir : https://99sayso.github.io/pea-demo-x7/ Si vous voulez, je la mets en ligne dès demain pour prendre les réservations des réveillons. Bonne journée !"}},
@@ -335,38 +335,37 @@ const D=[
   nego:[["Les deux offres","L'app complète 990 €, ou la commande à emporter seule à 290 € + 19 €/mois (les 290 € sont déduits s'il passe à l'app complète)."],["Ce que tu ne baisses pas","Les prix. Pas de remise."],["Si ça bloque sur 990 €","Propose de commencer par la commande à emporter seule. Une seule concession."]],
   sms:""}},
 
-{id:"bf",nom:"Barber Factory",heure:"Appel",mod:"Prise de RDV",col:"#16304f",tag:"Barber shop · ton rendez-vous coupe",
- adr:"5 av. Général de Gaulle, Albi",tel:"06 85 04 08 66",demo:BASE+"bf/",
- memo:["À rappeler","L'associé","Prise de RDV"],
- une:"Une app à leur nom qui fait revenir les clients toutes les 5 semaines, avec un jeu où on gagne une coupe.",
- avant:[["Tu viens en client","Fais ta coupe tranquille et discute avec ton barbier. Le pitch, c'est après avoir payé."],
-  ["À qui parler","Au patron. Pendant la coupe, demande simplement « c'est vous le patron ? » ou « c'est qui le gérant ? »."],
-  ["Le bon moment","Après le paiement, si personne n'attend. Si le salon est plein : laisse le lien et propose de repasser."],
-  ["Dans ta main","L'app ouverte sur l'accueil, côté Client. L'icône Barber Factory déjà sur ton écran d'accueil."],
-  ["Attention","Le bonus « un avis Google pour rejouer » : présente-le comme une option qu'il peut couper. Google interdit les cadeaux contre un avis, il peut perdre sa fiche."]],
- bref:[["Adresse","5 av. Général de Gaulle. L'Atelier Gourmand est au 8, juste à côté"],["L'équipe","Yanis, Morgan, Otmane, Hadj et François (vus sur Instagram). Le patron : à découvrir"],["Note Google","5,0 sur 517 avis. Ils sont déjà au top en avis"],["Rendez-vous","Sur Planity. Ne le critique pas, l'app vient en plus"],["Tarifs","Classique 15 à 30 €, prestige 25 à 45 €"],["Horaires","Lundi et samedi 10h–19h, mardi au vendredi 10h–20h, fermé le dimanche"]],
- probleme:"Planity remplit l'agenda, mais rien ne fait revenir un client qui n'a pas réservé depuis deux mois. Et s'ils ont une carte de fidélité, elle est en papier.",
- ecoute:"Les clients qui disparaissent, la carte papier oubliée, les creux en semaine.",
+{id:"bf",nom:"Mid Night Snack",heure:"13h50",mod:"App du snack de nuit",col:"#151322",tag:"Le snack de nuit du patron de Barber Factory · ouverture fin janvier",
+ adr:"5 av. Général de Gaulle, Albi",tel:"06 85 04 08 66",demo:BASE+"mns/",
+ memo:["Son snack","Commandes après 22h","Offres de la nuit"],
+ une:"L'app de son futur snack de nuit : les clients commandent après 22h, paient à la livraison, et l'équipe lance ses offres de la nuit en un geste.",
+ avant:[["Où le trouver","Au Barber Factory (5 av. Général de Gaulle), ouvert 10h–20h. Le snack n'est pas encore ouvert."],
+  ["À qui parler","Au patron. Il n'est intéressé que par l'app du SNACK, pas par une app pour le barber : ne parle pas du salon."],
+  ["Le bon moment","13h50, juste après L'Atelier Gourmand (au 8, à côté). S'il est en pleine coupe, attends ou propose de repasser."],
+  ["Dans ta main","L'app /mns/ ouverte sur l'accueil (la lune et le burger)."],
+  ["Attention","Le nom « Mid Night Snack » est provisoire, et les burgers et prix de l'app sont des exemples. Dis-le avant lui : « je mettrai votre nom et votre carte »."]],
+ bref:[["Le projet","Un snack de nuit qui ouvre fin janvier 2027. En début de soirée sur Uber, puis les commandes par l'app à partir de 22h"],["Ce qu'il a demandé","Commander dans l'app, payer à la livraison, le client géolocalisé pour le livreur, des offres chaque nuit, des offres selon le stock (« plus que 2 burgers »), des offres que l'équipe crée elle-même"],["Dans la démo","Burgers aux noms d'Albi (Pont-Vieux, Sainte-Cécile, Castelviel…), cheese naans, canettes en 3D, offres de la nuit, et le « Convoi de nuit » : livraison offerte pendant 5 minutes vers un quartier"],["Son associé","Il aime négocier les prix : il faudra sûrement le convaincre aussi"]],
+ probleme:"Un snack qui ouvre la nuit vit des commandes en livraison. Sur Uber, chaque commande lui coûte une commission, et il ne peut pas lancer ses propres offres quand il lui reste du stock.",
+ ecoute:"La commission d'Uber, le stock qui reste en fin de nuit, comment il compte faire connaître le snack.",
  speech:[
-  ["Pendant la coupe","Pour briser la glace",["Ça fait longtemps que le salon est ouvert ?","517 avis à 5 étoiles, c'est énorme. C'est quoi votre secret ?"],"Laisse-le parler, c'est son salon. Ne parle pas encore de l'app."],
-  ["L'accroche","Au patron, après avoir payé",["Bonjour ! Je m'appelle Clément, je crée des applis pour les commerces d'Albi. J'ai créé celle de Barber Factory, à votre nom et à vos couleurs. Elle est prête, je vous la montre en une minute."],"Téléphone ouvert, le logo bien visible."],
-  ["Une question, puis tu écoutes","30 secondes",["Un client qui ne revient pas pendant deux mois, vous le relancez, ou il est perdu ?"],"Écoute. Ce qu'il te dit devient ton argument."],
-  ["Ce que ça change pour lui","20 secondes",["Avec cette app, un client qui n'est pas revenu depuis 5 semaines, vous le relancez en un geste, au lieu de le perdre.","Votre carte de fidélité est dans son téléphone : il ne la perd plus, et il a une raison de revenir chez vous plutôt qu'ailleurs."],"Dis-le en le regardant, sans « peut-être » ni « je pense ». Tu affirmes."],
-  ["La démo : c'est lui le client","1 minute 30",["Scannez ce code : vous êtes le client. Votre prochain rendez-vous Planity s'affiche ici, avec le compte à rebours.","Et là, le jeu : 25 points et la coupe est offerte. Essayez, c'est très dur."],"Il joue sur SON téléphone. Puis tu passes en mode Barbier (bouton en haut) : onglet Relances, les clients pas revenus depuis 35 jours, un SMS en un geste.",true],
-  ["C'est pas l'App Store","20 secondes",["Rien à télécharger : vos clients scannent le code au miroir ou à la caisse, et l'app s'ajoute sur leur écran avec votre logo. Planity, vous le gardez, l'app vient en plus."],"Montre l'icône Barber Factory sur ton écran d'accueil."],
-  ["Le prix","15 secondes",prix("la prise de rendez-vous"),PRIXDO],
-  ["La conclusion","",["Elle est prête, il ne reste qu'à mettre vos infos exactes. On la lance avant les fêtes, ou début janvier ?"],"S'il hésite : « Je vous laisse le lien, montrez-la à l'équipe. Je repasse jeudi ? »"]],
- obj:[["On a déjà Planity","Gardez-le, c'est très bien pour les rendez-vous. L'app fait ce que Planity ne fait pas : la carte de fidélité, le jeu, et relancer ceux qui ne reviennent plus."],
-  ["On a déjà plein d'avis","Justement, l'avis n'est pas le but. Le but, c'est que vos clients reviennent plus souvent. Le bonus avis, on peut même le couper."],
-  ["C'est cher","Un client qui revient toutes les 5 semaines, c'est une dizaine de coupes par an. Deux clients récupérés par mois et c'est remboursé."],
-  ["Faut que j'en parle à l'équipe","Normal. Je vous laisse le lien, testez le jeu entre vous ce soir. Je repasse quand ?"],STOP],
- verif:["Le prénom du patron","S'ils ont déjà une carte de fidélité (papier ?)","Leur lien Planity et leur compte Instagram exacts"],
- suivi:{etat:"À rappeler",quand:"Vu le 14 déc. à 12h55 · intéressé, à rappeler aujourd'hui",
-  dit:["Il est intéressé « au taquet » pour le salon","Il doit en parler à son associé avant de décider","Son associé aime négocier : il va discuter le prix","Il ouvre un snack fin janvier, et l'app l'intéresse beaucoup pour ce snack","Tu lui as laissé ton numéro"],
-  next:[["Aujourd'hui","Appelle le salon (06 85 04 08 66) quand le salon est calme, entre deux de tes visites. « Bonjour, c'est Clément, pour l'app de Barber Factory. Vous avez pu en parler à votre associé ? »"],["Au téléphone","Propose de passer la montrer à tous les deux (10 minutes), et fixe le jour tout de suite."],["S'il ne répond pas","Envoie le SMS ci-dessous, puis rappelle demain."],["Fin janvier","Le snack ouvre : l'app doit être prête pour l'ouverture, donc il faut signer début janvier."]],
-  nego:[["Les deux offres","L'app complète 990 €, ou la prise de RDV seule à 290 € + 19 €/mois (les 290 € sont déduits s'ils passent à l'app complète)."],["Ce que tu ne baisses pas","Les prix. Si tu baisses une fois, c'est pour toujours."],["Ta carte à jouer : le snack","S'ils hésitent, ils démarrent avec la prise de RDV à 290 €. Pour le snack, la commande à emporter est le module qui compte."],["La phrase","« Commencez par la prise de rendez-vous à 290 €. Si ça vous plaît, l'app complète, c'est 990 € et les 290 € sont déduits. »"]],
-  smsl:"Le SMS s'il ne répond pas",
-  sms:"Bonjour, c'est Clément, pour l'app de Barber Factory. Vous avez pu la montrer à votre associé ? Le lien : https://99sayso.github.io/pea-demo-x7/bf/ Je peux passer vous la présenter à tous les deux quand vous voulez, 10 minutes. Bonne journée !"}},
+  ["L'accroche","10 secondes",["Bonjour ! C'est Clément, pour votre snack. Tenez, regardez : c'est l'app de votre snack de nuit, avec tout ce que vous m'avez demandé."],"Tends-lui le téléphone dès cette phrase, ouvert sur l'accueil /mns/."],
+  ["Une question, puis tu écoutes","30 secondes",["Ça avance, l'ouverture du snack ? Vous visez toujours fin janvier ?"],"Écoute : sa date, son associé, ce qui l'inquiète."],
+  ["Ce que ça change pour lui","20 secondes",["Après 22h, vos clients commandent ici, sans commission, et ils peuvent payer à la livraison.","Le livreur voit où est le client. Et s'il vous reste deux burgers à 2h du matin, vous lancez une offre en un geste."],"Dis-le en le regardant, sans « peut-être » ni « je pense ». Tu affirmes."],
+  ["La démo : c'est lui le client","1 minute 30",["Scannez ce code : vous êtes un client, il est minuit. Prenez un Pont-Vieux et une canette.","La commande arrive côté équipe. Et là, vous lancez une offre de la nuit, ou un Convoi de nuit : livraison offerte 5 minutes vers un quartier."],"Il commande sur SON téléphone. Toi, tu passes côté équipe : la commande arrive, puis lance une offre et montre qu'elle apparaît chez lui.",true],
+  ["C'est pas l'App Store","20 secondes",["Rien à télécharger : vos clients scannent un code sur le sac ou sur vos réseaux, et l'app s'ajoute sur leur écran avec votre logo, en cinq secondes."],"Montre l'icône sur ton écran d'accueil."],
+  ["Le prix","15 secondes",["L'app complète du snack, c'est 990 €. Ou vous commencez juste avec la commande : 290 € à la mise en place, puis 19 € par mois.","Et si ensuite vous passez à l'app complète, les 290 € sont déduits."],PRIXDO],
+  ["La conclusion","",["Pour qu'elle soit prête le jour de l'ouverture, il faut qu'on démarre début janvier. On cale un moment avec votre associé pour la lui montrer ?"],"S'il hésite : « Je vous laisse le lien, montrez-la à votre associé. Je vous rappelle la semaine prochaine ? »"]],
+ obj:[["On ouvre seulement fin janvier","C'est justement le bon moment : l'app est prête le jour de l'ouverture, et vos premiers clients l'ont dès la première nuit."],
+  ["On sera sur Uber","Gardez Uber pour le début de soirée. Après 22h, l'app prend les commandes sans commission, et les clients sont à vous."],
+  ["C'est cher","Chaque commande qui passe par l'app au lieu d'Uber, c'est la commission que vous gardez. Quelques commandes par semaine et c'est remboursé."],
+  ["Faut que j'en parle à mon associé","Normal. Je peux passer vous la montrer à tous les deux, 10 minutes. Quand est-ce qu'il est là ?"],STOP],
+ verif:["La date d'ouverture du snack","Le nom définitif du snack","Où sera le snack, et quand l'associé est disponible"],
+ suivi:{etat:"Intéressé (snack)",quand:"Vu le 14 déc. à 12h55 · appel du 16 déc. : intéressé seulement par l'app du snack",
+  dit:["Il ouvre un snack de nuit fin janvier, et c'est l'app du snack qui l'intéresse (pas le barber)","Il doit en parler à son associé, qui aime négocier","Il t'a décrit ce qu'il veut : commande, paiement à la livraison, géolocalisation, offres de la nuit et selon le stock"],
+  next:[["Jeudi 13h50","Passe au Barber Factory juste après L'Atelier Gourmand et montre-lui l'app du snack"],["Avec lui","Fixe un moment pour la montrer à son associé (10 minutes)"],["S'il n'est pas là","Envoie le SMS ci-dessous"],["Début janvier","Signer pour que l'app soit prête à l'ouverture fin janvier"]],
+  nego:[["Les deux offres","L'app complète 990 €, ou la commande seule à 290 € + 19 €/mois (les 290 € sont déduits s'il passe à l'app complète)."],["Ce que tu ne baisses pas","Les prix. Si tu baisses une fois, c'est pour toujours."],["Si l'associé bloque","Propose de démarrer avec la commande seule à 290 €. Une seule concession."]],
+  smsl:"Le SMS s'il n'est pas là",
+  sms:"Bonjour, c'est Clément. J'ai fait l'app de votre snack de nuit, avec tout ce dont on a parlé : https://99sayso.github.io/pea-demo-x7/mns/ Je peux passer vous la montrer à vous et votre associé quand vous voulez, 10 minutes. Bonne journée !"}},
 boul({id:"benetot",nom:"Philippe Benetot",heure:"14h50",col:"#3b2418",tag:"Pâtisserie · chocolaterie · rue Saint-Julien",
  adr:"8 rue Saint-Julien, Albi",tel:"05 63 38 22 25",demo:BASE+"benetot/",mod:"Commande de bûches",
  moment:"14h50, le creux de l'après-midi. Wizzy est dans la même rue (au 11) : tu y vas juste après.",
@@ -500,12 +499,12 @@ function boul(o){const fid=o.mod==="Fidélité";
 const PLAN={
  today:{titre:"Jeudi 17 déc.",items:[
   {t:"11h05",id:"pizzadoc"},{t:"11h40",id:"amapola"},{t:"13h30",id:"ag"},
-  {t:"13h50",id:"bf",sub:"Juste à côté (au 5), ouvert 10h–20h : passe s'il n'a pas rappelé"},
+  {t:"13h50",id:"bf",sub:"Le patron du Barber Factory (au 5, à côté) : l'app de son snack"},
   {t:"14h30",id:"pasta",sub:"Appel : rappeler le patron et sa femme"}]},
  demain:{titre:"Vendredi 18 déc.",items:[
   {t:"14h30",id:"pasta",sub:"Appel, seulement s'ils n'ont pas répondu jeudi"},
   {t:"15h",id:"allegra",sub:"Si tu ne l'as pas encore vue"},{t:"15h20",id:"story",sub:"Si tu ne l'as pas encore vue : vérifie qu'elle est ouverte avant"}]}};
-const STATUTS=[["Le Milano","Fermé à revérifier","Trouvé fermé le mer. 16 à 18h40 alors que Google l'annonçait ouvert, et personne au téléphone. On n'y retourne pas sans avoir eu quelqu'un.",""],["Wizzy","Fermé, déménage ?","Trouvé fermé le mer. 16 à 19h, on dirait qu'ils déménagent. Mis de côté.",""],["Pasta e Amore","Très intéressés","Le patron et sa femme. Prix annoncé : 500 € + 20 €/mois. Rappelle jeudi vers 14h30 (sinon vendredi).","pasta"],["Barber Factory","Intéressé, à rappeler","Il doit en parler à son associé. Appelle-le aujourd'hui.","bf"],
+const STATUTS=[["Le Milano","Fermé à revérifier","Trouvé fermé le mer. 16 à 18h40 alors que Google l'annonçait ouvert, et personne au téléphone. On n'y retourne pas sans avoir eu quelqu'un.",""],["Wizzy","Fermé, déménage ?","Trouvé fermé le mer. 16 à 19h, on dirait qu'ils déménagent. Mis de côté.",""],["Pasta e Amore","Très intéressés","Le patron et sa femme. Prix annoncé : 500 € + 20 €/mois. Rappelle jeudi vers 14h30 (sinon vendredi).","pasta"],["Barber Factory · snack de nuit","Intéressé (snack)","Seulement l'app de son snack de nuit (fin janvier), pas le barber. Il doit en parler à son associé. Passe jeudi 13h50.","bf"],
  ["Pilou","Refus","Elle craignait que ça lui donne de l'organisation en plus. D'où l'ouverture : tendre le téléphone et dire « zéro travail en plus ».",""],
  ["Mayan","Ne plus démarcher","On ne repasse pas.",""]];
 function offres(full){return `<div class="card"><b>Les offres</b><div class="price" style="grid-template-columns:1fr 1fr;margin-top:10px">
@@ -527,13 +526,13 @@ function today(){
  <p class="note">Chaque fiche se lit en 6 étapes. L'étape 1 suffit si tu n'as que 30 secondes.</p>`}
 function demain(){return `<div class="h2">${PLAN.demain.titre}, dans l'ordre</div>${plan("demain")}
  <p class="note">Boulangeries mises de côté. Le Milano et Wizzy : voir « Le point ».</p>`}
-function point(){return `<div class="h2">Où en est chacun</div>${STATUTS.map(s=>`<div class="biz"><div class="t"><b>${esc(s[0])}</b><span class="tag ${["Refus","Ne plus démarcher","Fermé à revérifier","Fermé, déménage ?"].includes(s[1])?"tg-todo":"tg-ok"}">${esc(s[1])}</span></div><p>${esc(s[2])}</p>${s[3]?`<p style="margin-top:6px"><a href="tel:${s[3]==="pasta"?"0563548243":"0685040866"}">Appeler</a><a href="${BASE}${s[3]==="pasta"?"":"bf/"}" target="_blank" rel="noopener">La démo</a></p>`:""}</div>`).join("")}
+function point(){return `<div class="h2">Où en est chacun</div>${STATUTS.map(s=>`<div class="biz"><div class="t"><b>${esc(s[0])}</b><span class="tag ${["Refus","Ne plus démarcher","Fermé à revérifier","Fermé, déménage ?"].includes(s[1])?"tg-todo":"tg-ok"}">${esc(s[1])}</span></div><p>${esc(s[2])}</p>${s[3]?`<p style="margin-top:6px"><a href="tel:${s[3]==="pasta"?"0563548243":"0685040866"}">Appeler</a><a href="${BASE}${s[3]==="pasta"?"":"mns/"}" target="_blank" rel="noopener">La démo</a></p>`:""}</div>`).join("")}
  <div class="h2">Les offres</div>${offres(true)}`}
 
 function suiviBox(v){const f=v.suivi;if(!f)return"";return `<div class="sbody fol"><h3>Le suivi · ${esc(f.etat)}</h3><p class="note" style="margin:-4px 0 8px">${esc(f.quand)}</p>
   <b class="lb">Ce qu'il t'a dit</b><ul class="dl">${f.dit.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
   <b class="lb">La suite</b>${f.next.map((n,i)=>`<div class="row"><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join("")}
-  <b class="lb">${v.id==="bf"?"La négo avec l'associé":"La négo"}</b>${f.nego.map(n=>`<div class="row ${n[0]==="La phrase"?"":""}"><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join("")}
+  <b class="lb">${v.id==="bf"?"La négo (avec l'associé)":"La négo"}</b>${f.nego.map(n=>`<div class="row ${n[0]==="La phrase"?"":""}"><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join("")}
   ${f.sms?`<b class="lb">${esc(f.smsl||"Le SMS à lui envoyer ce soir")}</b><div class="say">${esc(f.sms)}</div><button class="cp" data-copy="${v.id}">Copier le message</button>`:""}</div>`}
 function stepBody(v,s){
  if(s===0)return `<div class="big">${esc(v.une)}</div>
@@ -572,7 +571,7 @@ function render(){const el=document.getElementById("v");
  document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===V));
  const on=document.querySelector(".stps .on");if(on)on.scrollIntoView({inline:"center",block:"nearest"})}
 function setCur(id,s){CUR=id;STEP=s||0;st.cur=CUR;st.step=STEP;save();render();scrollTo(0,0)}
-document.getElementById("sub").textContent="Jeudi 17 déc. : Pizza d'Oc, Amapola, L'Atelier Gourmand, le barber et l'appel à Pasta e Amore. Horaires vérifiés : appelle quand même avant chaque trajet.";
+document.getElementById("sub").textContent="Jeudi 17 déc. : Pizza d'Oc, Amapola, L'Atelier Gourmand, le patron du Barber Factory pour son snack, et l'appel à Pasta e Amore. Horaires vérifiés : appelle quand même avant chaque trajet.";
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.v){V=b.dataset.v;if(b.closest(".tabs")){CUR=null;st.cur=null;save()}render();scrollTo(0,0)}
  if(b.dataset.open)setCur(b.dataset.open,0);
