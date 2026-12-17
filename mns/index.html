@@ -642,15 +642,19 @@ function put(col,id,data){
  if(col==="state"){if(id==="stock")R.stock=Object.assign({},R.stock,data);else if(id==="cfg")R.cfg=Object.assign({},R.cfg,data)}
  else if(col==="offers"){const i=R.offers.findIndex(o=>o.id===id);if(i>=0)R.offers[i]=Object.assign({},R.offers[i],data);else R.offers.push(Object.assign({id},data))}
  else{const i=R.orders.findIndex(o=>o.id===id);if(i>=0)R.orders[i]=Object.assign({},R.orders[i],data);else R.orders.push(Object.assign({id},data))}
- emit();if(!DB)return;if(col==="offers")return saveOffers();DB.collection(col).doc(id).set(col==="orders"?(R[col].find(o=>o.id===id)||data):(id==="stock"?R.stock:R.cfg)).catch(()=>{})}
+ emit();if(!DB)return;if(col==="offers")return saveOffers();
+ /* on n'envoie que ce qui change (fusion) : deux téléphones qui écrivent en même temps ne s'écrasent plus */
+ DB.collection(col).doc(id).set(data,true).catch(()=>{})}
+/* stock : + / − atomiques, plusieurs commandes en même temps ne se marchent pas dessus */
+function stockAdd(m){for(const k in m)R.stock[k]=Math.max(0,(R.stock[k]||0)+m[k]);emit();if(DB)DB.collection("state").doc("stock").add(m).catch(()=>{})}
 /* les offres de l'équipe vivent dans state/offers (la collection « offers » n'est pas autorisée par les règles Firestore) */
 function saveOffers(){const now=Date.now();R.offers=R.offers.filter(o=>o.until>now-36e5);DB.collection("state").doc("offers").set({list:R.offers}).catch(()=>{})}
 function del(col,id){R[col]=R[col].filter(o=>o.id!==id);emit();if(!DB)return;if(col==="offers")return saveOffers();DB.collection(col).doc(id).delete().catch(()=>{})}
 addEventListener("storage",e=>{if(e.key==="mns_r"&&!DB&&e.newValue){try{Object.assign(R,JSON.parse(e.newValue));renderSoft()}catch(x){}}});
 window.FBREADY.then(db=>{if(!db||!document.documentElement.classList.contains("std"))return;setTimeout(()=>{try{const pr=document.createElement("div");pr.style.cssText="position:fixed;left:0;bottom:0;width:1px;height:0;padding-bottom:env(safe-area-inset-bottom);visibility:hidden";document.body.appendChild(pr);const r=pr.getBoundingClientRect(),n=document.getElementById("nav"),a=document.querySelector(".app");const d={t:new Date().toISOString(),sw:"v23",ih:innerHeight,iw:innerWidth,sh:screen.height,ah:screen.availHeight,ch:document.documentElement.clientHeight,vvh:visualViewport?visualViewport.height:0,vvt:visualViewport?visualViewport.offsetTop:0,sab:r.height,fixb:r.bottom,lost:getComputedStyle(document.documentElement).getPropertyValue("--lost"),app:a?a.getBoundingClientRect().bottom:0,nav:n?n.getBoundingClientRect().bottom:0,dpr:devicePixelRatio,ua:navigator.userAgent};pr.remove();db.collection("diag").doc("std-"+Date.now()).set(d)}catch(e){}},2000)});
 window.FBREADY.then(db=>{if(!db)return;DB=db;
- db.collection("orders").onSnapshot(q=>{R.orders=q.docs.map(d=>Object.assign({id:d.id},d.data()));renderSoft();$("#live")&&$("#live").classList.add("on")},()=>{});
- db.collection("state").onSnapshot(q=>{let has=0;q.docs.forEach(d=>{has=1;if(d.id==="stock")R.stock=d.data();if(d.id==="cfg")R.cfg=d.data();if(d.id==="offers")R.offers=(d.data().list||[])});if(!has){DB.collection("state").doc("stock").set(R.stock);DB.collection("state").doc("cfg").set(R.cfg)}renderSoft()},()=>{});
+ db.collection("orders").onSnapshot(q=>{R.orders=q.docs.map(d=>Object.assign({id:d.id},d.data()));renderSoft();$("#live")&&$("#live").classList.add("on")},()=>{},Date.now()-12*36e5);
+ db.collection("state").onSnapshot(q=>{let has=0;q.docs.forEach(d=>{has=1;if(d.id==="stock"){R.stock=d.data();for(const k in R.stock)if(!(R.stock[k]>0))R.stock[k]=0}if(d.id==="cfg")R.cfg=d.data();if(d.id==="offers")R.offers=(d.data().list||[])});if(!has){DB.collection("state").doc("stock").set(R.stock);DB.collection("state").doc("cfg").set(R.cfg)}renderSoft()},()=>{});
 });
 
 /* ---------- offres actives ---------- */
@@ -905,7 +909,7 @@ function send(){if(!U.cart.some(l=>!l.gift)){toast("Ajoute un produit","Les cade
  const T=totals();const id="o"+Date.now().toString(36);const n=Math.max(0,...R.orders.map(o=>o.n||0))+1||1;
  const o={n,t:Date.now(),st:"new",name:nm,tel:tl,door:U.door,addr:U.loc.label,lat:U.loc.lat,lng:U.loc.lng,demo:!!U.loc.demo,pay:U.pay,chg:U.pay==="cash"?U.chg:0,fee:T.fee,disc:Math.round((T.gift+T.duo+T.half)*100)/100,lines:T.lines.map(l=>Object.assign({id:l.id,q:l.q,u:l.u},l.gift?{gift:1}:{})),total:Math.round(T.total*100)/100};
  let won=0;const a=A();if(a){won=ptsFor(o.total);a.n=(a.n||0)+1;a.hist=a.hist||[];if(U.rew){const r=REW.find(x=>x.id===U.rew.id);a.pts-=r.pts;a.hist.push({t:Date.now(),txt:r.name,pts:-r.pts})}a.pts+=won;a.hist.push({t:Date.now(),txt:"Commande n° "+n,pts:won});o.acct={n:a.n,vip:a.n>=10};U.rew=null}if(T.wheel||(wpActive()&&wpActive().id==="liv"&&!T.fee))U.wp=null;if(T.wheel)o.disc=Math.round((o.disc+T.wheel)*100)/100;
- const st=Object.assign({},R.stock);o.lines.forEach(l=>st[l.id]=Math.max(0,(st[l.id]||0)-l.q));put("state","stock",st);
+ const dec={};o.lines.forEach(l=>dec[l.id]=(dec[l.id]||0)-l.q);stockAdd(dec);
  put("orders",id,o);put("state","cfg",{tn:{t:Date.now(),title:"🔔 Nouvelle commande n° "+n,body:(o.addr||"").split(",")[0]+" · "+eur(o.total)+(o.pay==="cash"?" en espèces":" par carte")}});setTimeout(()=>xNotifyCh("team"),900);U.cur=id;pushSub(id);U.last={t:Date.now(),lines:o.lines.filter(l=>!l.gift).map(l=>({id:l.id,q:l.q}))};U.cart=[];saveU();moonBurst();setTimeout(()=>{go("track");if(won){moonRain(won);toast("+"+won+" lunes","Vous en avez "+a.pts+" au total","🌙")}},900)}
 function moonBurst(){const d=document.createElement("div");d.style.cssText="position:absolute;inset:0;z-index:80;display:grid;place-items:center;background:rgba(21,19,34,.92);pointer-events:none";d.innerHTML='<div style="text-align:center"><img src="img/logo-icon.png" style="width:120px;margin:0 auto;animation:sp .6s var(--ease) both" onerror="this.remove()"><div class="h" style="font-size:30px;margin-top:16px;animation:rise .5s .15s var(--ease) both">C\'est envoyé !</div><div style="color:var(--c2);margin-top:6px;animation:rise .5s .25s var(--ease) both">La cuisine a reçu votre commande</div></div>';$("#app").appendChild(d);d.animate([{opacity:0},{opacity:1}],{duration:250,fill:"forwards"});setTimeout(()=>{d.animate([{opacity:1},{opacity:0}],{duration:350,fill:"forwards"});setTimeout(()=>d.remove(),360)},1400)}
 function open3d(what){const [k,id]=what.split(":");$("#fif").src=k==="cans"?"cans.html?embed"+(id?"&id="+id:""):"burger.html?embed&b="+(id||"pv");$("#fx").style.display=k==="cans"?"":"none";$("#frame").classList.add("on")}
@@ -944,7 +948,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-go],[data-
  if(d.addp){const opts=$$(".opt.on").map(b=>b.dataset.opt);addCart(d.addp,PQ,$("#sheet .ph img"));opts.forEach(k=>addCart(k,PQ));closeSheet();toast(PX[d.addp].name+" ajouté"+(PX[d.addp].name.startsWith("La ")?"e":""),opts.length?"Avec "+opts.map(k=>PX[k].name.toLowerCase()).join(", "):"Dans votre panier","🍔");return}
  if(d.ord){orderSheet(d.ord);return}
  if(d.stt){const[id,st]=d.stt.split(":");const x={st};if(st==="road")x.tRoad=Date.now();if(st==="done")x.tDone=Date.now();put("orders",id,x);setTimeout(()=>pushNotify(id),800);closeSheet();toast(st==="cook"?"En cuisine":st==="road"?"Le livreur est parti":"Livrée","Le client le voit en direct","✓");return}
- if(d.st){const[id,v]=d.st.split(":");const st=Object.assign({},R.stock);st[id]=Math.max(0,(st[id]||0)+ +v);put("state","stock",st);return}
+ if(d.st){const[id,v]=d.st.split(":");if(+v<0&&!(R.stock[id]>0))return;stockAdd({[id]:+v});return}
  if(d.auto){put("state","cfg",{auto:!R.cfg.auto});return}
  if(d.cut){put("state","cfg",{cut:+d.cut});return}
  if(d.nf){const[k,v]=d.nf.split(":");NF.k=k;NF.v=+v;NF.title="";render();return}
@@ -1167,10 +1171,10 @@ mode(U.mode);if(U.mode==="c"&&(!U.onb||GATE))showOnb();setTimeout(()=>$("#splash
 </script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import {getFirestore,collection,doc,setDoc,deleteDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import {getFirestore,collection,doc,setDoc,deleteDoc,onSnapshot,increment,query,where} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 try{const app=initializeApp({apiKey:"AIzaSyChxRtcw-P5dhcIKmZ6DUxEvtbIc9vxRMY",authDomain:"alaskapp-commerces.firebaseapp.com",projectId:"alaskapp-commerces",storageBucket:"alaskapp-commerces.firebasestorage.app",messagingSenderId:"921605801956",appId:"1:921605801956:web:142f14c47cc9b3645b69f1"},"mns");
 const fs=getFirestore(app);const ROOT="apps/mns/";
-window.__fbres({collection:p=>({doc:id=>{const r=doc(fs,ROOT+p,id);return{set:d=>setDoc(r,d),delete:()=>deleteDoc(r)}},onSnapshot:(cb,er)=>onSnapshot(collection(fs,ROOT+p),q=>cb({docs:q.docs.map(s=>({id:s.id,data:()=>s.data()}))}),er)})});window.__fbres=null}catch(e){window.__fbres&&window.__fbres(null)}
+window.__fbres({collection:p=>({doc:id=>{const r=doc(fs,ROOT+p,id);return{set:(d,m)=>setDoc(r,d,m?{merge:true}:{}),delete:()=>deleteDoc(r),add:o=>{const x={};for(const k in o)x[k]=increment(o[k]);return setDoc(r,x,{merge:true})}}},onSnapshot:(cb,er,since)=>onSnapshot(since?query(collection(fs,ROOT+p),where("t",">",since)):collection(fs,ROOT+p),q=>cb({docs:q.docs.map(s=>({id:s.id,data:()=>s.data()}))}),er)})});window.__fbres=null}catch(e){window.__fbres&&window.__fbres(null)}
 </script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 
