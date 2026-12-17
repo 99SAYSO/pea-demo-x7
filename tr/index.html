@@ -452,23 +452,23 @@ boul({id:"millet",nom:"Cédric Millet",heure:"10h",col:"#4a2f4f",tag:"Pâtisseri
 
 ];
 D.push(
- ff({id:"foodpoint",nom:"Food Point",heure:"16h",col:"#7a1e12",tag:"Kebab maison · smash · tacos · rue de Verdusse",adr:"22 rue de Verdusse, Albi",tel:"06 61 62 98 16",
+ ff({id:"foodpoint",demo:"foodpoint",nom:"Food Point",heure:"16h",col:"#7a1e12",tag:"Kebab maison · smash · tacos · rue de Verdusse",adr:"22 rue de Verdusse, Albi",tel:"06 61 62 98 16",
   moment:"Ouvert tous les jours 11h–23h sans coupure (Google Maps, vérifié le 17/12) : 15h, c'est calme.",
   attention:"Il a déjà un site (foodpointalbi.fr) : appuie sur la fidélité et la commande sans commission, pas sur « avoir une app ».",
   bref:[["Adresse","22 rue de Verdusse. Wok & Poké est au 1, même rue"],["Ce qu'ils font","Kebab maison, smash burgers, tacos, pizzas, poutines"],["Note Google","4,7/5 (370 avis)"],["Horaires","Tous les jours 11h–23h"]]}),
- ff({id:"mynaan",nom:"My Naan & Tacos",heure:"15h10",col:"#8a4b0f",tag:"Naan · tacos · Lices Pompidou",adr:"31 Lices Georges Pompidou, Albi",tel:"06 73 76 14 09",
+ ff({id:"mynaan",demo:"mynaan",nom:"My Naan & Tacos",heure:"15h10",col:"#8a4b0f",tag:"Naan · tacos · Lices Pompidou",adr:"31 Lices Georges Pompidou, Albi",tel:"06 73 76 14 09",
   moment:"Ouvert tous les jours 11h–23h sans coupure (Google Maps, vérifié le 17/12).",
   bref:[["Adresse","31 Lices Georges Pompidou"],["Ce qu'ils font","Naans, cheese naans, tacos"],["Note Google","4,4/5 (436 avis)"],["Horaires","Tous les jours 11h–23h"]]}),
- ff({id:"royalfood",nom:"Albi Royal Food",heure:"15h35",col:"#4b2a7a",tag:"Tacos · fast-food · rue Croix Verte",adr:"79 rue Croix Verte, Albi",tel:"05 32 89 19 96",
+ ff({id:"royalfood",demo:"royalfood",nom:"Albi Royal Food",heure:"15h35",col:"#4b2a7a",tag:"Tacos · fast-food · rue Croix Verte",adr:"79 rue Croix Verte, Albi",tel:"05 32 89 19 96",
   moment:"Ouvert tous les jours 11h–23h sans coupure (Google Maps, vérifié le 17/12).",
   bref:[["Adresse","79 rue Croix Verte"],["Ce qu'ils font","Tacos, burgers, fast-food"],["Note Google","4,7/5 (268 avis)"],["Horaires","Tous les jours 11h–23h"]]}),
- ff({id:"onaan",nom:"Ô Naan Kebab",heure:"14h45",col:"#1f4f5a",tag:"Naan · kebab · av. Général de Gaulle",adr:"15 bis av. Général de Gaulle, Albi",tel:"07 74 80 84 92",
+ ff({id:"onaan",demo:"onaan",nom:"Ô Naan Kebab",heure:"14h45",col:"#1f4f5a",tag:"Naan · kebab · av. Général de Gaulle",adr:"15 bis av. Général de Gaulle, Albi",tel:"07 74 80 84 92",
   moment:"Ouvert tous les jours 11h–23h sans coupure (Google Maps, vérifié le 17/12). Tacos Golden est au 61, même avenue.",
   bref:[["Adresse","15 bis av. Général de Gaulle"],["Ce qu'ils font","Naans, kebabs"],["Note Google","4,2/5 (95 avis)"],["Horaires","Tous les jours 11h–23h"]]}),
- ff({id:"golden",nom:"Tacos Golden",heure:"17h05",col:"#9a7400",tag:"Tacos · nouveau sur Uber Eats · av. Général de Gaulle",adr:"61 av. Général de Gaulle, Albi",tel:"09 55 31 06 34",
+ ff({id:"golden",demo:"golden",nom:"Tacos Golden",heure:"17h05",col:"#9a7400",tag:"Tacos · nouveau sur Uber Eats · av. Général de Gaulle",adr:"61 av. Général de Gaulle, Albi",tel:"09 55 31 06 34",
   moment:"Fermé 15h–17h, rouvre à 17h (jeudi 11h–15h puis 17h–23h, Google Maps vérifié le 17/12). Arrive à 17h05, avant le rush.",
   bref:[["Adresse","61 av. Général de Gaulle"],["Ce qu'ils font","French tacos, fast-food"],["Note Google","4,2/5 (176 avis)"],["Sur Uber Eats","Marqué « Nouveau » : il paie déjà la commission"],["Horaires","Lun–jeu 11h–15h et 17h–23h · sam–dim 11h–23h"]]}),
- ff({id:"bash",nom:"BASH Fusion Food",heure:"18h05",col:"#111111",tag:"Bowls · smash · bao · ouvert il y a un an",adr:"Place de l'Amitié entre les peuples, Albi",tel:"09 61 17 49 92",
+ ff({id:"bash",demo:"bash",nom:"BASH Fusion Food",heure:"18h05",col:"#111111",tag:"Bowls · smash · bao · ouvert il y a un an",adr:"Place de l'Amitié entre les peuples, Albi",tel:"09 61 17 49 92",
   moment:"Midi 11h–14h, soir à partir de 18h (dimanche soir seulement). Google Maps vérifié le 17/12. Passe à 18h05, avant le rush.",
   attention:"Le plus chaud de la liste : récent, 5,0/5, aucun site web. Prends ton temps avec lui.",
   bref:[["Adresse","Place de l'Amitié entre les peuples"],["Ce qu'ils font","Bowls fusion, smash burgers, bao, poulet karaage"],["Note Google","5,0/5 (65 avis), ouvert vers novembre 2025"],["En ligne","Pas de site web"],["Horaires","11h–14h et 18h–22h30, dimanche soir seulement"]]}),
@@ -537,11 +537,11 @@ function boul(o){const fid=o.mod==="Fidélité";
  verif:o.verif}}
 
 function ff(o){
- return {id:o.id,nom:o.nom,heure:o.heure,col:o.col,tag:o.tag,adr:o.adr,tel:o.tel,demo:BASE+"mns/",mod:"Commande à emporter",
+ return {id:o.id,nom:o.nom,heure:o.heure,col:o.col,tag:o.tag,adr:o.adr,tel:o.tel,demo:o.demo?BASE+o.demo+"/":BASE+"mns/",mod:"Commande à emporter",
  memo:["Commande directe","Zéro commission","Prêt à l'arrivée"],
  une:"Ses clients commandent directement chez lui depuis leur téléphone : pas de queue, pas d'appel en plein rush, et pas les ~30 % d'Uber.",
  avant:[["À qui parler","Au patron. S'il n'est pas là : « Il est là quand ? » et note le créneau."],["Le bon moment",o.moment],
-  ["Dans ta main","L'app Mid Night Snack ouverte sur l'accueil : c'est l'exemple d'un snack d'Albi. La sienne, tu la fais à son nom en deux jours. Ne dis pas à qui elle est."],
+  ["Dans ta main",o.demo?"SON app ouverte sur l'accueil, à son nom (/"+o.demo+"/). Dis-lui que tu mettras sa vraie carte, ses prix et ses photos.":"L'app Mid Night Snack ouverte sur l'accueil : c'est l'exemple d'un snack d'Albi. La sienne, tu la fais à son nom en deux jours. Ne dis pas à qui elle est."],
   ["Attention",o.attention||"Ne critique pas Uber Eats, il en a peut-être besoin pour la livraison. Dis « sans commission » et « vos clients sont à vous »."]],
  bref:o.bref,
  probleme:"Chaque commande Uber Eats ou Deliveroo lui coûte jusqu'à environ 30 %. Et au comptoir, le rush du midi et du soir se gère à la voix et au téléphone.",
