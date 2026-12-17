@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Albi Royal Food · Albi</title>
-<meta name="theme-color" content="#f2be2e">
+<meta name="theme-color" content="#D7262E">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="img/icon-192.png"><link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Albi Royal Food">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Spline+Sans+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Lilita+One&family=Spline+Sans+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>window.FBREADY=new Promise(r=>window.__fbres=r);setTimeout(()=>window.__fbres&&window.__fbres(null),12000);</script>
 <style>
-:root{--k:#111110;--k2:#1c1b19;--k3:#2a2926;--y:#f2be2e;--y2:#ffd65c;--p:#f4efe2;--g:#8f8a7e;--ok:#3ccf6e;--out:cubic-bezier(.23,1,.32,1);--io:cubic-bezier(.77,0,.175,1);--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom)}
+:root{--k:#171214;--k2:#221a1c;--k3:#3a2c2f;--y:#FFC72C;--y2:#ffd65c;--r:#D7262E;--r2:#a8141b;--p:#fff6ec;--g:#ab9d97;--ok:#3ccf6e;--out:cubic-bezier(.23,1,.32,1);--io:cubic-bezier(.77,0,.175,1);--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom)}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overscroll-behavior:none}
 body{background:var(--k);color:var(--p);font:400 16px/1.4 Archivo,system-ui,sans-serif;font-stretch:100%;-webkit-font-smoothing:antialiased;overflow:hidden;-webkit-user-select:none;user-select:none}
@@ -20,7 +20,7 @@ body{background:var(--k);color:var(--p);font:400 16px/1.4 Archivo,system-ui,sans
 button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
 input,textarea{-webkit-user-select:text;user-select:text;caret-color:var(--y)}
 :focus-visible{outline:3px solid var(--y);outline-offset:2px}
-.X{font-stretch:125%;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:.88}
+.X{font-family:"Lilita One",Archivo,sans-serif;font-weight:400;text-transform:none;letter-spacing:.005em;line-height:.95}
 .C{font-stretch:62%;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
 .num{font-variant-numeric:tabular-nums}
 .app{position:fixed;inset:0;overflow:hidden;overflow:clip;background:var(--k)}
@@ -41,10 +41,10 @@ nav.bar .dot{position:absolute;top:10px;right:calc(50% - 30px);min-width:18px;he
 .sw{position:absolute;z-index:50;top:calc(10px + var(--sat));right:12px;display:flex;align-items:center;gap:8px;font-stretch:62%;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border-radius:4px;background:var(--k);color:var(--p);border:1.5px solid currentColor}
 .sw i{width:8px;height:8px;border-radius:50%;background:var(--g)}.sw i.on{background:var(--ok)}
 /* HOME poster */
-.poster{background:var(--y);color:var(--k);padding:calc(58px + var(--sat)) 20px 0;position:relative;overflow:hidden}
-.poster .logo,#splash img{filter:drop-shadow(0 0 1.5px rgba(0,0,0,.9)) drop-shadow(0 3px 6px rgba(0,0,0,.45))}.poster .logo{width:56%;display:block;margin:0 0 18px -4px;animation:drop 700ms var(--out) both}
+.poster{background:radial-gradient(120% 70% at 80% 0%,#ef3a40 0%,var(--r) 45%,var(--r2) 100%);color:#fff;padding:calc(58px + var(--sat)) 20px 0;position:relative;overflow:hidden}
+.poster .logo,#splash img{filter:drop-shadow(0 0 1.5px rgba(0,0,0,.9)) drop-shadow(0 3px 6px rgba(0,0,0,.45))}.poster .logo{width:46%;display:block;margin:0 0 14px -2px;animation:drop 700ms var(--out) both}
 @keyframes drop{from{transform:translateY(-18px) rotate(-4deg);opacity:0}}
-.poster h1{font-size:64px}
+.poster h1{font-size:58px;text-shadow:0 3px 0 rgba(0,0,0,.18)}.poster h1 em{font-style:normal;color:var(--y)}.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.badges span{font-stretch:62%;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:rgba(0,0,0,.22);color:#fff}.badges span.h{background:#fff;color:var(--r)}
 .poster h1 span{display:block;overflow:hidden}.poster h1 span b{display:block;font-weight:inherit;animation:rise 650ms var(--out) both;animation-delay:var(--d)}
 @keyframes rise{from{transform:translateY(100%)}}
 .poster p{font-weight:600;font-size:17px;max-width:30ch;margin:14px 0 0}
@@ -54,15 +54,15 @@ nav.bar .dot{position:absolute;top:10px;right:calc(50% - 30px);min-width:18px;he
 .poster .plates img:nth-child(2){left:118px;top:-6px;width:210px;height:210px;z-index:2;animation:roll 900ms var(--out) both .25s}
 .poster .plates img:nth-child(3){right:-30px;top:16px;animation:roll 900ms var(--out) both .35s}
 @keyframes roll{from{transform:translateX(60px) rotate(40deg);opacity:0}}
-.stamp{position:absolute;right:16px;top:calc(60px + var(--sat));transform:rotate(8deg);border:3px solid var(--k);padding:6px 10px;font-stretch:62%;font-weight:900;font-size:15px;letter-spacing:.06em;text-transform:uppercase;line-height:1.1;text-align:center}
+.stamp{position:absolute;right:16px;top:calc(60px + var(--sat));transform:rotate(8deg);border:3px solid #fff;color:#fff;padding:6px 10px;font-stretch:62%;font-weight:900;font-size:15px;letter-spacing:.06em;text-transform:uppercase;line-height:1.1;text-align:center}
 .stamp small{display:block;font-size:11px;font-weight:700}
 .blocks{display:grid;gap:2px;background:var(--k);margin-top:-2px}
 .blk{display:flex;align-items:flex-end;justify-content:space-between;padding:22px 20px;min-height:120px;text-align:left;background:var(--k)}
-.blk h2{font-size:38px}.blk small{display:block;font-stretch:100%;font-weight:600;font-size:14px;letter-spacing:0;text-transform:none;color:var(--g);margin-top:8px;line-height:1.3}
-.blk .ar{width:52px;height:52px;flex:none;border-radius:50%;background:var(--y);color:var(--k);display:grid;place-items:center;transition:transform 220ms var(--out)}
+.blk h2{font-size:36px}.blk .bim{width:96px;height:96px;border-radius:50%;object-fit:cover;flex:none;margin:-6px 12px -6px 0;box-shadow:0 10px 20px rgba(0,0,0,.45)}.blk>div{flex:1}.blk small{display:block;font-stretch:100%;font-weight:600;font-size:14px;letter-spacing:0;text-transform:none;color:var(--g);margin-top:8px;line-height:1.3}
+.blk .ar{width:52px;height:52px;flex:none;border-radius:50%;background:var(--r);color:#fff;display:grid;place-items:center;transition:transform 220ms var(--out)}
 .blk:active .ar{transform:translateX(6px)}
 .blk.alt{background:var(--k2)}
-.blk.m3d{text-decoration:none;color:inherit;background:linear-gradient(135deg,#1b1a17 0%,#2a2410 100%)}.new3d{display:inline-block;background:var(--y);color:var(--k);font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:6px;margin-bottom:8px}
+.blk.m3d{text-decoration:none;color:inherit;background:linear-gradient(135deg,#221a1c 0%,#3a1416 100%)}.new3d{display:inline-block;background:var(--y);color:var(--k);font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:6px;margin-bottom:8px}
 .live{margin:0;padding:18px 20px;background:var(--y);color:var(--k);display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%}
 .live b{font-size:22px}.live small{display:block;font-weight:600;font-size:14px}
 .h3{font-size:30px;padding:34px 20px 14px}
@@ -73,14 +73,14 @@ nav.bar .dot{position:absolute;top:10px;right:calc(50% - 30px);min-width:18px;he
 .foot{padding:26px 20px 30px;color:var(--g);font-size:12.5px;line-height:1.5}
 /* MENU board */
 .mhead{padding:calc(62px + var(--sat)) 20px 6px}
-.mhead h2{font-size:54px;color:var(--y)}
+.mhead h2{font-size:54px;color:var(--y)}.facade{display:block;width:100%;height:210px;object-fit:cover}
 .chips{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:12px 20px;background:var(--k);border-bottom:1px solid var(--k3)}.chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;padding:8px 12px;font-stretch:62%;font-weight:800;font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:var(--g);border:1.5px solid var(--k3);border-radius:3px;transition:background 160ms var(--out),color 160ms var(--out)}
-.chips button.on{background:var(--y);color:var(--k);border-color:var(--y)}
+.chips button.on{background:var(--r);color:#fff;border-color:var(--r)}
 .sect{padding:30px 20px 4px;scroll-margin-top:60px}.sect h3{font-size:34px}.sect p{color:var(--g);font-size:14px;margin-top:6px}
 .it{display:block;width:100%;text-align:left;padding:16px 20px;border-bottom:1px dashed var(--k3);position:relative}
 .it .l{display:flex;align-items:baseline;gap:8px}
-.it .l b{font-stretch:62%;font-weight:800;font-size:21px;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
+.it .l b{font-stretch:62%;font-weight:800;font-size:20px;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.it.ph{min-height:118px;padding-right:126px}.it .th{position:absolute;right:20px;top:14px;width:92px;height:92px;border-radius:14px;object-fit:cover;box-shadow:0 6px 14px rgba(0,0,0,.4)}.it.ph .add{right:14px;bottom:10px;background:var(--k);}.it.ph p{padding-right:0}
 .it .l i{flex:1;border-bottom:2px dotted #4a4740;transform:translateY(-4px)}
 .it .l span{font-weight:800;font-size:18px;color:var(--y)}
 .it p{color:var(--g);font-size:14px;margin-top:4px;padding-right:46px;line-height:1.35}
@@ -88,8 +88,8 @@ nav.bar .dot{position:absolute;top:10px;right:calc(50% - 30px);min-width:18px;he
 .it:active .add{background:var(--y);color:var(--k)}
 .it .q{display:inline-block;margin-left:6px;background:var(--y);color:var(--k);font-size:12px;font-weight:900;padding:1px 6px;border-radius:3px;vertical-align:3px}
 .it.so{opacity:.4;pointer-events:none}.it.so .l span:after{content:" · épuisé";color:var(--g);font-weight:600}
-.tag{display:inline-block;font-stretch:62%;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:var(--p);color:var(--k);padding:2px 6px;border-radius:2px;margin-left:6px;vertical-align:4px}
-.photo{display:block;width:calc(100% - 40px);margin:14px 20px 4px;height:170px;border-radius:4px;background:center/cover}
+.tag{display:inline-block;font-stretch:62%;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:var(--r);color:#fff;padding:2px 6px;border-radius:2px;margin-left:6px;vertical-align:4px}
+.photo{display:block;width:calc(100% - 40px);margin:14px 20px 4px;height:180px;border-radius:16px;background:center/cover}
 /* BUILDER (full sheet) */
 .full{position:absolute;inset:0;z-index:80;background:var(--y);color:var(--k);transform:translateY(100%);transition:transform 420ms var(--out);display:flex;flex-direction:column}
 .full.on{transform:none}
@@ -135,12 +135,12 @@ nav.bar .dot{position:absolute;top:10px;right:calc(50% - 30px);min-width:18px;he
 .empty{padding:20px;color:var(--g);font-size:16px}
 .prog{display:flex;margin:14px 0 4px;gap:4px}.prog i{flex:1;height:6px;background:#ddd6c6}.prog i.on{background:#1b1a18}
 /* CARD */
-.punch{margin:0 18px;background:var(--y);color:var(--k);border-radius:8px;padding:20px;position:relative;overflow:hidden;transform-style:preserve-3d}
+.punch{margin:0 18px;background:radial-gradient(120% 90% at 90% 0%,#ef3a40,var(--r) 50%,var(--r2));color:#fff;border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.45);padding:20px;position:relative;overflow:hidden;transform-style:preserve-3d}
 .punch .hd{display:flex;justify-content:space-between;align-items:flex-start}.punch img{width:92px}
 .punch h3{font-size:30px}.punch small{font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
 .holes{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px}
-.holes i{aspect-ratio:1;border-radius:50%;border:2.5px dashed var(--k);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:13px}
-.holes i.on{border:0;background:var(--k);box-shadow:inset 0 3px 6px rgba(0,0,0,.6)}
+.holes i{aspect-ratio:1;border-radius:50%;border:2.5px dashed rgba(255,255,255,.8);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:13px}
+.holes i.on{border:0;background:var(--y);box-shadow:inset 0 3px 6px rgba(0,0,0,.6)}
 .holes i.nw{animation:punch 380ms var(--out)}@keyframes punch{from{transform:scale(1.5);opacity:0}}
 .holes i.gift{border-style:solid;font-size:10px;text-align:center;line-height:1.05}
 .code{margin:18px 18px 0;display:flex;gap:16px;align-items:center;padding:16px;border:2px solid var(--k3);border-radius:6px}
@@ -167,7 +167,7 @@ nav.bar .dot{position:absolute;top:10px;right:calc(50% - 30px);min-width:18px;he
 /* toast */
 #toast{position:absolute;z-index:120;left:12px;right:12px;top:calc(10px + var(--sat));padding:14px 16px;background:var(--y);color:var(--k);border-radius:4px;font-weight:800;display:flex;justify-content:space-between;gap:10px;transform:translateY(calc(-100% - 30px - var(--sat)));visibility:hidden;transition:transform 380ms var(--out),visibility 0s 380ms;box-shadow:0 12px 30px rgba(0,0,0,.4)}
 #toast.on{transform:none;visibility:visible;transition:transform 380ms var(--out)}#toast small{font-weight:600;display:block}
-#splash{position:absolute;inset:0;z-index:200;background:var(--y);display:grid;place-items:center;transition:opacity 400ms var(--out),visibility 400ms}#splash img{width:62%;animation:drop 700ms var(--out) both}#splash.out{opacity:0;visibility:hidden}
+#splash{position:absolute;inset:0;z-index:200;background:radial-gradient(circle at 50% 40%,#ef3a40,var(--r) 45%,var(--r2));display:grid;place-items:center;transition:opacity 400ms var(--out),visibility 400ms}#splash img{width:58%;animation:drop 700ms var(--out) both}#splash.out{opacity:0;visibility:hidden}
 </style>
 </head>
 <body>
@@ -194,24 +194,60 @@ nav.bar .dot{position:absolute;top:10px;right:calc(50% - 30px);min-width:18px;he
 
 <script>
 const MENU={
- tacos:{sizes:[["M","1 viande",8.5,1],["L","2 viandes",11.8,2],["XL","3 viandes",13.5,3],["XXL","4 viandes",16.8,4]],
-  meats:["Poulet","Tenders","Cordon bleu","Viande hachée","Merguez"],sauces:["Algérienne","Samouraï","Blanche","Barbecue","Ketchup"]},
+ tacos:{sizes:[["Simple","1 viande",9.99,1],["Double","2 viandes",12.75,2],["Triple","3 viandes, 2 tortillas",18.69,3]],
+  meats:["Kebab","Poulet tikka","Tenders","Viande hachée","Merguez"],sauces:["Blanche maison","Algérienne","Samouraï","Brésilienne","Biggy","Barbecue"]},
  secs:[
-  {id:"b",n:"Menus burgers",s:"Pain boulanger, steak de bœuf frais. Avec frites et boisson.",img:"burger2",items:[
-   ["chicken","Le Chicken","Galette d'escalope de poulet pané, salade, tomates, oignons, cornichons.",11.9],
-   ["classique","Classique","Steak de bœuf, cheddar, cornichon, crudités au choix.",11.5],
-   ["gourmand","Gourmand","Steak frais, cheddar, stick mozzarella, salade, tomates, oignons.",13.5,"Maison"],
-   ["americain","Américain","Steak frais, œuf, oignons caramélisés, bacon de bœuf, cheddar.",14],
-   ["pastrami","Pastrami","Steak frais, galette de pomme de terre, double cheddar, pastrami.",14],
-   ["savoyard","Savoyard","Steak frais, raclette, lardons, oignons caramélisés.",14],
-   ["raclette","Raclette","Steak frais, galette rösti, raclette, bacon, salade, tomates.",14],
-   ["royal","Royal bacon","Steak frais, cheddar, bacon, salade, tomates, oignons.",12.8],
-   ["vege","Végétarien","Sauce pesto, poivrons grillés, champignons, galette rösti.",12.6,"Veggie"]]},
-  {id:"s",n:"À côté",img:"tacosfr",items:[["frites","Frites fraîches","Coupées et cuites sur place.",2.1],["mozza","Sticks mozzarella ×5","",6.5],["tenders","Tenders ×4","",5.3]]},
-  {id:"d",n:"Dessert",items:[["tira","Tiramisu chocolat","",3.5]]},
-  {id:"k",n:"Boissons 33 cl",img:"softs",items:[["coca","Coca-Cola","",2.1],["zero","Coca zéro","",2.1],["oasis","Oasis pomme-poire","",2.1],["icetea","Ice Tea pêche","",2.1],["hawai","Hawaï tropical","",2.1],["perrier","Perrier","",2.1]]},
-  {id:"e",n:"Enfant",items:[["enfant","Menu enfant","3 tenders ou 6 nuggets, frites, boisson et une surprise.",6.1]]}]};
-const ALL={};MENU.secs.forEach(s=>s.items.forEach(i=>ALL[i[0]]={id:i[0],n:i[1],d:i[2],p:i[3],tag:i[4],sec:s.id}));
+  {id:"k",n:"Kebab & naan",s:"Viande halal, pain au choix, frites maison. Le naan est fait ici.",img:"box",items:[
+   ["menukebab","Menu kebab","Pain au choix, viande au choix, 1 ou 2 sauces. Avec frites maison et boisson.",13.6,"N°1","p_kebab"],
+   ["kebab","Sandwich kebab","1 pain, 1 viande, 1 sauce au choix.",10.2,"","p_kebab"],
+   ["galette","Galette kebab","Galette, crudités, viande kebab, sauce.",9.99,"","p_galette"],
+   ["naanfromage","Naan fromage","Pain naan au fromage fondu, sorti du four.",3.99,"Maison"],
+   ["naan","Naan nature","Moelleux et légèrement doré.",3],
+   ["barquette","Barquette de kebab","La viande kebab, en portion.",10.99]]},
+  {id:"b",n:"Burgers",s:"Pain boulanger ou naan au fromage, steak frais. Existe en menu avec frites maison et boisson.",img:"hburger",items:[
+   ["naanburger","Naan burger","Pain naan au fromage, steak frais, cheddar, crudités, sauce brésilienne.",12.75,"Signature","p_naanb"],
+   ["crispynaan","Crispy naan burger","Naan fromage, poulet croustillant, bacon, œuf, cheddar, oignons caramélisés.",15.3,"","naanplate"],
+   ["cheese","Royal cheeseburger","Steak frais, double cheddar, sauce blanche maison.",10.99,"","p_cheese"],
+   ["bacon","Royal bacon","Steak frais, cheddar, cornichons, crudités, sauce biggy.",14.45],
+   ["chevre","Chèvre-miel","Steak frais, chèvre, miel, poivrons grillés, sauce gruyère.",14.45,"","p_chevre"],
+   ["mexicain","Mexicain","Steak frais, galette de pomme de terre, cheddar, sauce maison.",14.45],
+   ["spicy","Spicy royal","Poulet croustillant épicé, oignons frits, cheddar, sauce blanche.",14.45,"Épicé","p_spicy"],
+   ["furious","Furious","Double steak frais, double cheddar, crudités, sauce maison.",15.3,"","p_furious"],
+   ["bigroyal","Big Royal","Triple steak frais, triple cheddar, crudités, sauce maison.",16.99,"","p_big"],
+   ["king","Royal King","Steak frais, poulet croustillant, bacon, double cheddar, oignons caramélisés.",17.85],
+   ["vege","Végétarien","Steak végétarien, œuf, cheddar, crudités, sauce maison.",12.75,"Veggie"]]},
+  {id:"p",n:"Poutines",s:"Frites maison, fromage râpé, oignons frits et sauce poutine.",img:"p_poutkeb",items:[
+   ["poutkebab","Poutine kebab","Frites maison, kebab, fromage, sauce poutine, oignons frits.",10.99,"","p_poutkeb"],
+   ["poutbeef","Poutine beef","Viande hachée fraîche, fromage, sauce poutine.",12.75],
+   ["poutmerguez","Poutine merguez","Merguez, fromage, sauce poutine, oignons frits.",12.75,"","p_poutmerg"],
+   ["poutspicy","Poutine spicy","Poulet croustillant, sauce fromagère, chili thaï.",12.75,"Épicé"],
+   ["poutroyale","Poutine royale","Poulet, sauce fromagère, barbecue et olives.",12.75],
+   ["poutikka","Poutine royal tikka","Poulet tikka, sauce fromagère, sauce algérienne.",11.68]]},
+  {id:"a",n:"Assiettes",s:"Viandes au choix, crudités, frites maison, naan et boisson.",img:"assiette",items:[
+   ["ass1","Assiette 1 viande","1 viande au choix, crudités, frites maison, naan, boisson.",17.99,"","p_assiette"],
+   ["ass2","Assiette 2 viandes","2 viandes au choix, crudités, frites maison, naan, boisson.",21.49],
+   ["ass3","Assiette 3 viandes","3 viandes au choix, crudités, frites maison, naan, boisson.",24.99]]},
+  {id:"u",n:"Buckets",s:"À partager. Tenders, wings, mozza, frites maison.",img:"bucket",items:[
+   ["bucket","Bucket simple","3 tenders, 5 wings, 4 sticks mozza, 2 petites frites, 2 boissons.",25],
+   ["duo","Duo Royal","5 tenders, 8 wings, 4 mozza, 4 camembert, 2 frites, 1,5 L.",36.5,"Pour 2"],
+   ["mega","Mega Royal","9 tenders, 15 wings, 4 nems, 3 frites maison, 1,5 L.",51,"Pour 4"]]},
+  {id:"n",n:"Paninis & salades",items:[
+   ["panpoulet","Panini poulet curry","Fromage râpé, poulet curry, sauce au choix.",9.3,"","p_panini"],
+   ["pankebab","Panini kebab","Fromage râpé, kebab, sauce au choix.",9.3],
+   ["pan3f","Panini 3 fromages","Chèvre, cheddar, fromage râpé.",9.3],
+   ["cesar","Salade César","Poulet, croûtons, parmesan, tomates.",10.5],
+   ["saltikka","Salade tikka","Poulet tikka, olives, oignons, parmesan.",10.5]]},
+  {id:"s",n:"Petites faims",items:[
+   ["frites","Frites maison","Coupées et cuites ici.",3.4,"Maison"],
+   ["cheddarbacon","Frites cheddar bacon","",11.99],
+   ["mozza","Sticks mozzarella ×6","",7.3,"","p_mozza"],
+   ["camembert","Bouchées camembert ×6","",7.3,"","p_camembert"],
+   ["wings","Wings ×5","",8.5,"","p_wings"],
+   ["nuggets","Nuggets ×6","",6.3],
+   ["rings","Onion rings ×6","",7.3],
+   ["mini","Mini cheeseburger","Steak frais, cheddar, ketchup.",5.95]]},
+  {id:"d",n:"Boissons 33 cl",items:[["coca","Coca-Cola","",2.99],["cherry","Coca-Cola cherry","",2.99],["zero","Coca-Cola zéro","",2.99],["fanta","Fanta orange","",2.99],["pepsi","Pepsi","",2.99],["oasis","Oasis tropical","",2.99],["lipton","Lipton ice tea","",2.99],["perrier","Perrier","",2.99],["capri","Capri-Sun","",2.25]]}]};
+const ALL={};MENU.secs.forEach(s=>s.items.forEach(i=>ALL[i[0]]={id:i[0],n:i[1],d:i[2],p:i[3],tag:i[4],img:i[5],sec:s.id}));
 const HOURS=[[[11,23]],[[11,23]],[[11,23]],[[11,23]],[[11,23]],[[11,23]],[[11,23]]];
 const PREP=20,N=10;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -247,28 +283,30 @@ const cartN=()=>U.cart.reduce((a,c)=>a+c.q,0),cartT=()=>U.cart.reduce((a,c)=>a+c
 /* HOME */
 function home(){const o=openNow(),c=cur();
  return`<div class="poster"><div class="stamp">${o[1]}<small>${o[2]}</small></div><img class="logo" src="img/logo-t.png" alt="Albi Royal Food">
- <h1 class="X"><span><b style="--d:.1s">Tacos</b></span><span><b style="--d:.18s">sur</b></span><span><b style="--d:.26s">mesure.</b></span></h1>
- <p>Et des burgers au steak frais. Commande ici, passe le prendre au 79 rue Croix Verte.</p>
- <div class="plates"><img src="img/burger_t.jpg" alt=""><img src="img/tacos2_t.jpg" alt=""><img src="img/drink_t.jpg" alt=""></div></div>
+ <h1 class="X"><span><b style="--d:.1s">Kebab, tacos</b></span><span><b style="--d:.18s">&amp; <em>naan burgers.</em></b></span></h1>
+ <p>Spécialités bangladaises, frites maison. Commande ici, passe le prendre au 79 rue Croix Verte.</p>
+ <div class="badges"><span class="h">Halal</span><span>Frites maison</span><span>Naan fait ici</span><span>7j/7</span></div>
+ <div class="plates"><img src="img/p_kebab.jpg" alt=""><img src="img/hburger_t.jpg" alt=""><img src="img/p_poutkeb.jpg" alt=""></div></div>
  ${c&&c.st!=="done"?`<button class="live pr" data-go="ticket"><div><small>Ticket ${esc(c.num)}</small><b class="C">${({new:"Envoyé au comptoir",prep:"En cuisine",ready:"C'est prêt, viens !"})[c.st]}</b></div>${IC.arr}</button>`:""}
- <div class="blocks"><button class="blk pr" data-build="1"><div><h2 class="X">Compose<br>ton tacos</h2><small>Regarde-le se monter en 3D. Dès 8,50 €.</small></div><span class="ar">${IC.arr}</span></button>
- <a class="blk m3d pr" href="ar/?app=1"><div><span class="new3d">Nouveau</span><h2 class="X">La carte<br>en 3D</h2><small>Pose ton plat sur ta table avec la caméra avant de commander.</small></div><span class="ar">${IC.arr}</span></a>
-<button class="blk alt pr" data-go="menu"><div><h2 class="X">Burgers<br>&amp; menus</h2><small>Pain boulanger, steak frais, frites et boisson.</small></div><span class="ar">${IC.arr}</span></button></div>
- <h3 class="h3 X">Le resto</h3>
+ <div class="blocks"><button class="blk pr" data-build="1"><img class="bim" src="img/p_tacos1.jpg" alt=""><div><h2 class="X">Compose<br>ton tacos</h2><small>Simple, double ou triple. Regarde-le se monter en 3D. Dès 9,99 €.</small></div><span class="ar">${IC.arr}</span></button>
+ <button class="blk alt pr" data-go="menu"><img class="bim" src="img/p_naanb.jpg" alt=""><div><h2 class="X">Naan<br>burgers</h2><small>Le pain naan au fromage, fait ici, avec un steak frais.</small></div><span class="ar">${IC.arr}</span></button>
+ <a class="blk m3d pr" href="ar/?app=1"><div><span class="new3d">Nouveau</span><h2 class="X">La carte<br>en 3D</h2><small>Pose ton kebab sur ta table avec la caméra avant de commander.</small></div><span class="ar">${IC.arr}</span></a>
+ <button class="blk pr" data-go="menu"><img class="bim" src="img/bucket_t.jpg" alt=""><div><h2 class="X">Buckets<br>à partager</h2><small>Tenders, wings, mozza, frites. Dès 25 €.</small></div><span class="ar">${IC.arr}</span></button></div>
+ <h3 class="h3 X">Le resto</h3><img class="facade" src="img/facade.jpg" alt="Façade Albi Royal Food, 79 rue Croix Verte">
  <div class="rows"><a class="row" href="https://www.google.com/maps/search/?api=1&query=Albi+Royal+Food+79+rue+Croix+Verte+Albi" target="_blank" rel="noopener">${IC.pin}<div><b>79 rue Croix Verte, Albi</b><small>Itinéraire</small></div></a>
  <a class="row" href="tel:0532891996">${IC.tel}<div><b>05 32 89 19 96</b><small>Appeler</small></div></a>
  <div class="row">${IC.clock}<div style="flex:1"><b>Horaires</b><div class="hours">${[1,2,3,4,5,6,0].map(d=>{const t=new Date().getDay()===d;return`<span class="${t?"t":""}">${["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"][d]}</span><span class="${t?"t":""} num">${(HOURS[d].map(h=>fh(h[0])+"–"+fh(h[1])).join(" · ")||"Fermé")}</span>`}).join("")}</div></div></div>
  ${matchMedia("(display-mode: standalone)").matches?"":`<button class="row" data-inst="1" style="width:100%;text-align:left">${IC.dl}<div><b>Mettre l'app sur ton écran</b><small>Commander en 2 touches la prochaine fois</small></div></button>`}</div>
- <p class="foot">Carte et prix d'exemple, à remplacer par les vôtres. Paiement au comptoir.</p>`}
+ <p class="foot">Carte et prix repris de votre page Uber Eats, à ajuster aux prix du comptoir. Paiement au comptoir.</p>`}
 /* MENU */
 function menu(){const q=id=>U.cart.filter(c=>c.id===id).reduce((a,c)=>a+c.q,0);
- return`<div class="mhead"><h2 class="X">La carte</h2></div>
- <div class="chips" id="chips"><button class="on" data-sec="t">Tacos</button>${MENU.secs.map(s=>`<button data-sec="${s.id}">${esc(s.n.split(" ")[0]==="Menus"?"Burgers":s.n.replace(" 33 cl",""))}</button>`).join("")}</div>
- <div class="sect" id="sec-t"><h3 class="X">Tacos</h3><p>Tortilla, frites dedans, sauce fromagère maison.</p></div>
- <div class="photo" style="background-image:url(img/tacos.jpg)"></div>
- ${MENU.tacos.sizes.map(s=>`<button class="it" data-build="${s[0]}"><div class="l"><b>Tacos ${s[0]}</b><i></i><span class="num">${eur(s[2])}</span></div><p>${s[1]}, frites, sauce fromagère, sauce au choix.</p><span class="add">${IC.plus}</span></button>`).join("")}
+ return`<div class="mhead"><h2 class="X">La carte</h2><p style="color:var(--g);font-size:14px;margin-top:6px">Kebab, tacos, naan burgers, poutines. Halal.</p></div>
+ <div class="chips" id="chips"><button class="on" data-sec="t">Tacos</button>${MENU.secs.map(s=>`<button data-sec="${s.id}">${esc(s.n.replace(" 33 cl","").replace(" & salades","").replace(" & naan",""))}</button>`).join("")}</div>
+ <div class="sect" id="sec-t"><h3 class="X">Tacos</h3><p>Frites maison dedans, sauce fromagère. Compose-le en 3D.</p></div>
+ <div class="photo" style="background-image:url(img/p_tacos2.jpg)"></div>
+ ${MENU.tacos.sizes.map(s=>`<button class="it" data-build="${s[0]}"><div class="l"><b>Tacos ${s[0]}</b><i></i><span class="num">${eur(s[2])}</span></div><p>${s[1]}, frites maison, sauce fromagère, sauce au choix.</p><span class="add">${IC.plus}</span></button>`).join("")}
  ${MENU.secs.map(s=>`<div class="sect" id="sec-${s.id}"><h3 class="X">${esc(s.n)}</h3>${s.s?`<p>${esc(s.s)}</p>`:""}</div>${s.img?`<div class="photo" style="background-image:url(img/${s.img}.jpg)"></div>`:""}
-  ${s.items.map(i=>{const n=q(i[0]),so=R.so.includes(i[0]);return`<button class="it ${so?"so":""}" data-add="${i[0]}"><div class="l"><b>${esc(i[1])}${n?`<span class="q">×${n}</span>`:""}</b>${i[4]?`<span class="tag">${i[4]}</span>`:""}<i></i><span class="num">${eur(i[3])}</span></div>${i[2]?`<p>${esc(i[2])}</p>`:""}<span class="add">${IC.plus}</span></button>`}).join("")}`).join("")}
+  ${s.items.map(i=>{const n=q(i[0]),so=R.so.includes(i[0]);return`<button class="it ${so?"so":""} ${i[5]?"ph":""}" data-add="${i[0]}">${i[5]?`<img class="th" src="img/${i[5]}.jpg" alt="" loading="lazy">`:""}<div class="l"><b>${esc(i[1])}${n?`<span class="q">×${n}</span>`:""}</b>${i[4]?`<span class="tag">${i[4]}</span>`:""}<i></i><span class="num">${eur(i[3])}</span></div>${i[2]?`<p>${esc(i[2])}</p>`:""}<span class="add">${IC.plus}</span></button>`}).join("")}`).join("")}
  <div style="height:30px"></div>`}
 function bindMenu(){const el=$("#v-menu"),hs=[...el.querySelectorAll(".sect")];el.onscroll=()=>{if(bindMenu.lock)return;let c=hs[0];hs.forEach(h=>{if(h.offsetTop-90<el.scrollTop)c=h});const id=c.id.slice(4);$$("#chips button").forEach(b=>{const on=b.dataset.sec===id;if(on&&!b.classList.contains("on"))$("#chips").scrollTo({left:b.offsetLeft-20,behavior:"smooth"});b.classList.toggle("on",on)})}}
 /* BUILDER */
@@ -286,8 +324,8 @@ function drawB(){const S=MENU.tacos.sizes,s=S[B.size],max=s?s[3]:0;const labels=
  $("#full").innerHTML=`<div class="top"><div class="steps">${labels.map((l,i)=>`<span class="${i===B.step?"on":""}">${i+1} ${l}</span>`).join("")}</div><button class="x" data-bx="1" aria-label="Fermer">${IC.x}</button></div>
  <div class="body">${body}</div><button class="go" data-bnext="1" ${ok?"":"disabled"}><span>${B.step<2?"Suivant":"Ajouter au ticket"}</span><span class="num">${s?eur(s[2]*B.q):""}</span></button>`}
 function itemSheet(id){$("#full").style.background="";const i=ALL[id];B={mode:"item",id,q:1,opt:0};const kid=id==="enfant";
- $("#full").innerHTML=`<div class="top"><div class="steps"><span class="on">${esc(MENU.secs.find(s=>s.id===i.sec).n)}</span></div><button class="x" data-bx="1" aria-label="Fermer">${IC.x}</button></div>
- <div class="body"><h2 class="X">${esc(i.n)}</h2><p style="font-weight:600;font-size:17px;max-width:32ch">${esc(i.d)}</p>${kid?`<div class="opts" style="margin-top:18px"><button class="op on" data-kid="0">3 tenders</button><button class="op" data-kid="1">6 nuggets</button></div>`:""}
+ $("#full").style.background="var(--y)";$("#full").innerHTML=`<div class="top"><div class="steps"><span class="on">${esc(MENU.secs.find(s=>s.id===i.sec).n)}</span></div><button class="x" data-bx="1" aria-label="Fermer">${IC.x}</button></div>
+ <div class="body">${i.img?`<div class="hero2" style="background-image:url(img/${i.img}.jpg);border-radius:0 0 22px 22px"></div>`:""}<h2 class="X">${esc(i.n)}</h2><p style="font-weight:600;font-size:17px;max-width:32ch">${esc(i.d)}</p>${kid?`<div class="opts" style="margin-top:18px"><button class="op on" data-kid="0">3 tenders</button><button class="op" data-kid="1">6 nuggets</button></div>`:""}
  <div class="qty"><button data-bq="-1">−</button><b class="num" id="bq">1</b><button data-bq="1">+</button></div></div>
  <button class="go" data-bnext="1"><span>Ajouter au ticket</span><span class="num" id="bp">${eur(i.p)}</span></button>`;$("#full").classList.add("on")}
 function addCart(it){const k=it.id+"|"+it.o.join(",");const ex=U.cart.find(c=>c.k===k);if(ex)ex.q+=it.q;else U.cart.push(Object.assign({k},it));saveU();badges();buzz(25)}
@@ -301,7 +339,7 @@ function ticket(){const c=cur();
   ${c.it.map(x=>`<div class="ln"><span>${esc(x.l)}</span><span class="num">${eur(x.p)}</span></div>`).join("")}${c.note?`<div>» ${esc(c.note)}</div>`:""}<hr>
   <div class="ln tot"><span>TOTAL</span><span class="num">${eur(c.tot)}</span></div><div class="c" style="margin-top:8px">À régler au comptoir</div></div>
   ${c.st==="ready"?`<button class="bigcta pr" data-done="1"><span>Récupéré, merci</span>${IC.arr}</button>`:""}<div style="height:30px"></div>`}
- if(!U.cart.length)return`<div class="thead"><h2 class="X">Ton<br>ticket</h2></div><p class="empty">Rien pour l'instant. Compose un tacos ou choisis un burger, il s'imprime ici.</p><button class="bigcta pr" data-build="1"><span>Composer mon tacos</span>${IC.arr}</button><button class="bigcta ghost pr" data-go="menu"><span>Voir la carte</span>${IC.arr}</button>`;
+ if(!U.cart.length)return`<div class="thead"><h2 class="X">Ton<br>ticket</h2></div><p class="empty">Rien pour l'instant. Compose un tacos ou prends un kebab, il s'imprime ici.</p><button class="bigcta pr" data-build="1"><span>Composer mon tacos</span>${IC.arr}</button><button class="bigcta ghost pr" data-go="menu"><span>Voir la carte</span>${IC.arr}</button>`;
  const sl=slots();SL=SL&&sl.includes(SL)?SL:sl[0];
  return`<div class="thead"><h2 class="X">Ton<br>ticket</h2></div>
  <div class="paper"><div class="c">ALBI ROYAL FOOD<br>À emporter · prêt en ${PREP} min</div><hr>
@@ -318,7 +356,7 @@ function send(){const nm=($("#nm").value||"").trim();if(!nm){$("#nm").focus();$(
 function card(){const s=myS();return`<div class="thead"><h2 class="X">Ta carte</h2></div>
  <div class="punch"><div class="hd"><div><h3 class="X">10 passages,<br>1 menu offert</h3><small>${U.name?esc(U.name)+" · ":""}carte fidélité</small></div><img src="img/logo-t.png" alt=""></div>
  <div class="holes">${[...Array(N)].map((_,i)=>i<s?`<i class="on ${i===s-1&&card.nw?"nw":""}"></i>`:i===N-1?`<i class="gift">MENU<br>OFFERT</i>`:`<i class="num">${i+1}</i>`).join("")}</div></div>
- <div class="code"><img src="${qr("AG:"+U.id)}" alt=""><div><b class="num">${U.id}</b><small>Ton code. Donne-le au comptoir à chaque commande : un trou de plus sur ta carte.</small></div></div>
+ <div class="code"><img src="${qr("ARF:"+U.id)}" alt=""><div><b class="num">${U.id}</b><small>Ton code. Donne-le au comptoir à chaque commande : un trou de plus sur ta carte.</small></div></div>
  <p class="foot">Encore ${Math.max(0,N-s)} passage${N-s>1?"s":""} avant ton menu offert.</p>`}
 function qr(t){try{const q=qrcode(0,"M");q.addData(t);q.make();return q.createDataURL(5,0)}catch(e){return""}}
 /* PRO */
@@ -327,9 +365,9 @@ function pOrders(){const act=R.orders.filter(o=>o.st!=="done").sort((a,b)=>a.slo
  <div class="kpis"><div><b class="num">${act.length}</b><small>en cours</small></div><div><b class="num">${td.length}</b><small>aujourd'hui</small></div><div><b class="num">${Math.round(ca)}€</b><small>via l'app</small></div></div>
  ${act.length?`<div class="railbar"></div><div class="rail">${act.map(o=>`<div class="tk ${o.st}"><div class="h"><span class="n num">${esc(o.num)}</span><span class="num">${hm(o.slot)}</span></div><div>${esc(o.n)}</div><ul>${o.it.map(x=>`<li>${esc(x.l)}</li>`).join("")}</ul>${o.note?`<div class="note">» ${esc(o.note)}</div>`:""}
   ${o.st==="new"?`<button class="b pr" data-st="${o.id}:prep">Lancer</button>`:o.st==="prep"?`<button class="b pr" data-st="${o.id}:ready">C'est prêt</button>`:`<button class="b pr" data-st="${o.id}:done">Récupéré · ${eur(o.tot)}</button>`}</div>`).join("")}</div>`
- :`<p class="empty">Aucun ticket. Passe en vue client, commande un tacos : il s'accroche ici en direct.</p>`}
+ :`<p class="empty">Aucun ticket. Passe en vue client, commande un kebab : il s'accroche ici en direct.</p>`}
  <button class="bigcta ghost pr" data-reset="1"><span>Remettre la démo à zéro</span>${IC.x}</button><div style="height:30px"></div>`}
-function pStock(){return`<div class="thead"><h2 class="X">Ruptures</h2></div><p class="empty" style="padding-top:0">Plus de raclette ? Coupe-le, il disparaît de l'app tout de suite.</p>
+function pStock(){return`<div class="thead"><h2 class="X">Ruptures</h2></div><p class="empty" style="padding-top:0">Plus de naan fromage ? Coupe-le, il disparaît de l'app tout de suite.</p>
  ${MENU.secs.map(s=>s.items.map(i=>`<button class="tg ${R.so.includes(i[0])?"":"on"}" data-so="${i[0]}"><div><b>${esc(i[1])}</b><small class="num">${eur(i[3])}</small></div><span class="s"></span></button>`).join("")).join("")}<div style="height:30px"></div>`}
 let PC="";
 function pStamp(){return`<div class="thead"><h2 class="X">Tampons</h2></div><p class="empty" style="padding-top:0">Tape le code du client (sur sa carte). Démo : le tien est <b style="color:var(--y)">${U.id}</b>.</p>

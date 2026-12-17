@@ -10,37 +10,37 @@
    Modèles de viande : chicken, crispy, cordon, beef, sausage.
    La taille est un facteur d'échelle visuel. Le prix est en euros. */
 const CONFIG = {
-  brand: ["ROYAL", "FOOD"], messageType:'ag-tacos',
-  colors: {yellow:'#F2BE2E', black:'#111111', paper:'#FFFCF6', card:'#FFFFFF',
+  brand: ["ALBI ROYAL", "FOOD"], messageType:'ag-tacos',
+  colors: {yellow:'#FFC72C', black:'#161214', paper:'#FFF8EE', card:'#FFFFFF',
            cheese:'#ffcf56', fries:'#f6ae33', bread:'#f6cd8d', grill:'#662607'},
-  initialSize:'L',
+  initialSize:'Double',
   sizes:[
-    {name:'M',  count:1, price:8.50,  scale:.89},
-    {name:'L',  count:2, price:11.80, scale:1},
-    {name:'XL', count:3, price:13.50, scale:1.085},
-    {name:'XXL',count:4, price:16.80, scale:1.16}
+    {name:'Simple', count:1, price:9.99,  scale:.92},
+    {name:'Double', count:2, price:12.75, scale:1},
+    {name:'Triple', count:3, price:18.69, scale:1.12}
   ],
   meats:[
-    {name:'Poulet',     model:'chicken', color:'#df883a'},
-    {name:'Tenders',    model:'crispy',  color:'#de7417'},
-    {name:'Cordon bleu',model:'cordon',  color:'#c4691a'},
-    {name:'Viande hachée',model:'beef',  color:'#85401e'},
-    {name:'Merguez',    model:'sausage', color:'#ac3114'}
+    {name:'Kebab',        model:'chicken', color:'#b0662c'},
+    {name:'Poulet tikka', model:'chicken', color:'#e0782a'},
+    {name:'Tenders',      model:'crispy',  color:'#de7417'},
+    {name:'Viande hachée',model:'beef',    color:'#85401e'},
+    {name:'Merguez',      model:'sausage', color:'#ac3114'}
   ],
   sauces:[
+    {name:'Blanche maison',color:'#fff4dc'},
     {name:'Algérienne',color:'#f67b25'},
     {name:'Samouraï',  color:'#ef4f20'},
-    {name:'Blanche',   color:'#fff4dc'},
-    {name:'Barbecue',  color:'#702311'},
-    {name:'Ketchup',   color:'#c9140c'}
+    {name:'Brésilienne',color:'#e9a23b'},
+    {name:'Biggy',     color:'#e8b04a'},
+    {name:'Barbecue',  color:'#702311'}
   ],
-  base:['Frites','Sauce fromagère maison'],
+  base:['Frites maison','Sauce fromagère'],
   speed:1, pixelRatioMax:2, rotationSpeed:.34, shadows:true
 };
 </script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--yellow:#f2be2e;--black:#111;--paper:#fffcf6;--card:white;--safe:env(safe-area-inset-bottom,0px);font:16px Archivo,Arial,sans-serif;color:var(--black);background:#222}
+:root{--yellow:#FFC72C;--black:#161214;--paper:#fffcf6;--card:white;--safe:env(safe-area-inset-bottom,0px);font:16px Archivo,Arial,sans-serif;color:var(--black);background:#222}
 html,body,#app{overflow:clip!important}
 body,h1,p,button{margin:0}
 body{display:grid;place-items:center;height:100vh;height:100dvh;overflow:hidden}
@@ -130,6 +130,7 @@ footer{display:flex;gap:12px;align-items:stretch;margin-top:2px}
 @media(max-height:655px){
 #sheet{gap:9px;padding-top:15px}#options{gap:8px}.size{height:73px;gap:5px;padding:8px 11px}.size strong{font-size:28px}h1{font-size:25px}#turn{display:none}.meat,.sauce{height:48px}#next,#back{height:46px}.brand{scale:.87;transform-origin:left center}#total{font-size:15px;padding:8px 14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.size strong{font-size:26px!important;letter-spacing:-.6px}.size b{white-space:nowrap}
 </style>
 </head>
 <body>
