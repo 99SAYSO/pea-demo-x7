@@ -6,7 +6,7 @@ const XNAV={boss:["cmd","stk","ann","liv","nuit"],cook:["cmd","stk","ann"],drv:[
 const XICO={cmd:['Commandes','<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6" stroke-linecap="round"/>'],stk:['Stock','<path d="M4 8l8-4 8 4-8 4z"/><path d="M4 8v8l8 4 8-4V8M12 12v8"/>'],ann:['Annonces','<path d="M4 10v4h3l6 4V6L7 10z"/><path d="M17 9a4 4 0 0 1 0 6" stroke-linecap="round"/>'],liv:['Livreurs','<circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h4l3-6h4l1 6M13 11l-2-4H8" stroke-linecap="round"/>'],nuit:['Soirée','<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>'],crs:['Courses','<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.4"/>'],cai:['Ma caisse','<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>']};
 const XQUART=[["Cathédrale",43.9286,2.1430],["Castelviel",43.9301,2.1391],["Madeleine",43.9332,2.1468],["Lapanouse",43.9258,2.1522],["Rayssac",43.9372,2.1255],["Cantepau",43.9382,2.1580],["La Renaudié",43.9185,2.1575],["Le Breuil",43.9160,2.1330]];
 const XSTOCK0={pv:14,sc:10,cv:10,br:8,tl:8,tn:8,cn:12,cc:12,ck:24,cz:12,fa:18,it:12,oa:12,og:12};
-let AN={s:1,pid:null,cv:null,k:"pct",v:30,dur:60,cvd:10,notif:1},XPIN="",XWHO=null,XSEG="todo",XLASTMINE=null,XGEO=null;
+let AN={s:1,pid:null,cv:null,k:"pct",v:30,dur:60,cvd:10,notif:0},XPIN="",XWHO=null,XSEG="todo",XLASTMINE=null,XGEO=null;
 
 const xteam=()=>(R.cfg.team&&R.cfg.team.length?R.cfg.team:XTEAM);
 const xme=()=>U.me&&xteam().find(m=>m.id===U.me);
@@ -141,12 +141,12 @@ function xAnnV(){const now=Date.now(),act=R.offers.filter(o=>o.until>now).sort((
  :`<p class="xq">Quelle offre ?</p><div class="xdeal">${xDeals(AN.pid).map(([k,v,e,t,s])=>`<button class="press ${AN.k===k&&(k!=="off"||AN.v===v)?"on":""}" data-xdeal="${k}:${v}"><span>${e}</span><b>${t}</b><small>${s}</small></button>`).join("")}</div>
  <p class="xq">Pendant</p><div class="xdur">${[[30,"30 min"],[60,"1 h"],[120,"2 h"],[360,"Toute la nuit"]].map(([v,l])=>`<button class="${AN.dur===v?"on":""}" data-xdur="${v}">${l}</button>`).join("")}</div>
  <p class="xq">Ce que verront les clients</p>${prev}`}
- <button class="xnot" data-xnotif="1"><span>🔔</span><div><b>Notifier les clients</b><small>Une notification sur leur téléphone, même verrouillé</small></div><i class="xtg ${AN.notif?"on":""}"></i></button>
+ <p class="xfoot" style="margin-top:12px">Les clients la voient en haut de leur accueil. Pas de notification : on les garde pour les commandes.</p>
  <div class="xsl2"><button class="cta" data-xpub="1" ${AN.cv===""?"disabled":""}>📣 Publier maintenant</button></div>`}
 function xPublish(){const now=Date.now();
  if(AN.cv!==null){const q=XQUART.find(x=>x[0]===AN.cv);if(!q)return toast("Choisis un quartier","","🛵");xcfg({convoi:{lat:q[1],lng:q[2],label:q[0]+", Albi",until:now+AN.cvd*60000}});if(AN.notif)xBlast("🛵 Livraison offerte · "+q[0],"Un livreur part vers votre quartier. Commandez dans les "+AN.cvd+" min.");toast("Convoi lancé",q[0]+" est prévenu","🛵")}
  else{const title=xAnnTitle();put("offers","f"+now.toString(36),{pid:AN.pid,k:AN.k,v:AN.v,title,sub:xAnnSub(),t:now,until:now+AN.dur*60000});if(AN.notif)xBlast("✦ "+title,xAnnSub());toast("Annonce publiée",AN.notif?"Les clients reçoivent une notification":"Elle apparaît chez les clients","📣")}
- AN={s:1,pid:null,cv:null,k:"pct",v:30,dur:60,cvd:10,notif:1};haptic();render();$("#p-ann").scrollTop=0}
+ AN={s:1,pid:null,cv:null,k:"pct",v:30,dur:60,cvd:10,notif:0};haptic();render();$("#p-ann").scrollTop=0}
 
 /* ---------- stock ---------- */
 function xStkV(){return xHead("Stock",`<button class="xpill press" style="background:var(--n3)" data-xst0="1">↺ Début de soirée</button>`)+`

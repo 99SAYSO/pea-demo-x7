@@ -892,7 +892,7 @@ function pushSub(id){try{if(!pushOK())return pushLog("unsupported",id);
  if(Notification.permission==="default"){return Notification.requestPermission().then(()=>{if(Notification.permission==="granted")pushSub(id);else pushLog("perm "+Notification.permission,id);renderSoft()}).catch(e=>pushLog("ask err "+e,id))}
  if(Notification.permission!=="granted")return pushLog("perm "+Notification.permission,id);
  const b=PUSHKEY.replace(/-/g,"+").replace(/_/g,"/");const k=Uint8Array.from(atob(b+"===".slice((b.length+3)%4)),c=>c.charCodeAt(0));
- navigator.serviceWorker.ready.then(r=>{r.active&&r.active.postMessage({cur:id});return r}).then(r=>r.pushManager.getSubscription().then(x=>x||r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k}))).then(sub=>fetch(PUSHURL+"/sub",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({order:id,sub:sub.toJSON()})})).then(r=>r.text()).then(t=>{pushLog("sub "+t,id);if(!U.allSub){U.allSub=Date.now();saveU();chSub("all")}}).catch(e=>pushLog("err "+(e&&e.message||e),id))}catch(e){pushLog("ex "+e.message,id)}}
+ navigator.serviceWorker.ready.then(r=>{r.active&&r.active.postMessage({cur:id});return r}).then(r=>r.pushManager.getSubscription().then(x=>x||r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k}))).then(sub=>fetch(PUSHURL+"/sub",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({order:id,sub:sub.toJSON()})})).then(r=>r.text()).then(t=>{pushLog("sub "+t,id)}).catch(e=>pushLog("err "+(e&&e.message||e),id))}catch(e){pushLog("ex "+e.message,id)}}
 function notifCard(o){if(!pushOK()||o.st==="done")return "";const p=Notification.permission;if(p==="granted")return "";
  return p==="denied"?`<div class="ncard"><b>🔕 Notifications bloquées</b><small>Pour être prévenu à chaque étape : Réglages › Notifications › Mid Night, puis activez « Autoriser ».</small></div>`
  :`<button class="ncard press" data-pushon="1"><b>🔔 Être prévenu à chaque étape</b><small>Même écran verrouillé, quand ça grille et quand le livreur part.</small><span>Activer</span></button>`}
@@ -1127,7 +1127,7 @@ addEventListener("message",e=>{const d=e.data||{};if(d.type==="mns-game"&&d.resu
 /* ---------- rendu ---------- */
 let lastSt=null,lastOff=null,lastN=null,lastCv=null;
 /* annonces de l'équipe : chaque téléphone qui a accepté les notifs s'abonne au canal « all » ; l'équipier connecté reçoit aussi ses messages */
-setTimeout(()=>{try{if(window.Notification&&Notification.permission==="granted"){if(!U.allSub||Date.now()-U.allSub>7*864e5){U.allSub=Date.now();saveU();chSub("all")}if(U.me){chSub("d-"+U.me);if(xrole()&&xrole()!=="drv")chSub("team");swMe(U.me)}}}catch(e){}},2500);
+setTimeout(()=>{try{if(window.Notification&&Notification.permission==="granted"){if(U.me){chSub("d-"+U.me);if(xrole()&&xrole()!=="drv")chSub("team");swMe(U.me)}}}catch(e){}},2500);
 let SCRT=0,SOFTT=0;
 addEventListener("scroll",e=>{const t=e.target;if(t&&t.classList&&t.classList.contains("auto"))return;SCRT=Date.now()},{capture:true,passive:true});
 addEventListener("wheel",()=>{SCRT=Date.now()},{capture:true,passive:true});
