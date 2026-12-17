@@ -1133,10 +1133,14 @@ addEventListener("wheel",()=>{SCRT=Date.now()},{capture:true,passive:true});
 addEventListener("touchmove",()=>{SCRT=Date.now()},{capture:true,passive:true});
 function busy(){return Date.now()-SCRT<1400||(typeof TG!=="undefined"&&TG.down)}
 function renderSoft(){if(busy()){clearTimeout(SOFTT);SOFTT=setTimeout(renderSoft,700);return}render()}
+/* ce dont dépend l'écran client affiché (sans la position GPS du livreur ni les messages de l'équipe) */
+function viewSig(){const c=cur();const cf=Object.assign({},R.cfg);["dm","tn","blast","duty","team"].forEach(k=>delete cf[k]);
+ return JSON.stringify([U.tab,U,R.stock,R.offers,cf,c?[c.st,c.ready,c.drvName,c.eta,c.tRoad,c.why]:0,U.tab==="cart"&&!convoi()?0:Math.floor(Date.now()/60000),nightOn&&nightOn()])}
 function render(){applyNight();
  if(U.mode==="c"){const v={home:homeV,menu:menuV,cart:cartV,track:trackV,loyal:loyalV}[U.tab];const el=$("#v-"+U.tab);
   if(U.tab==="cart"&&document.activeElement&&["nm","tl","door"].includes(document.activeElement.id)){/* ne pas casser la saisie */}
-  else{const st=el.scrollTop,hs=$("#htrk")?$("#htrk").scrollLeft:0;el.innerHTML=v();el.scrollTop=st;if($("#htrk"))$("#htrk").scrollLeft=hs}
+  else if(U.tab!=="track"&&el._sig===viewSig()){/* rien n'a changé pour cet écran : on ne le redessine pas (sinon le défilement saute) */}
+  else{const st=el.scrollTop,hs=$("#htrk")?$("#htrk").scrollLeft:0;el.innerHTML=v();el._sig=viewSig();el.scrollTop=st;if($("#htrk"))$("#htrk").scrollLeft=hs}
   if(U.tab==="home"){autoRail();heroBind()}skel(el)}
  else proRender();
  for(const k in MAPS){if(!document.body.contains(MAPS[k]._container)){MAPS[k].remove();delete MAPS[k]}}
