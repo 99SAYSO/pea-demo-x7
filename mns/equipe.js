@@ -34,7 +34,7 @@ function xLoginV(){const m=XWHO&&xmem(XWHO);
  ${m?`<div class="xpinw">${xav(m,72)}<b>${esc(m.name)}</b><div class="xdots">${[0,1,2,3].map(i=>`<i class="${XPIN.length>i?"f":""}"></i>`).join("")}</div>
  <div class="xpad">${[1,2,3,4,5,6,7,8,9,"‹",0,"✓"].map(k=>`<button class="press" data-xk="${k}">${k}</button>`).join("")}</div><button class="xlink" data-xwho="">Ce n'est pas moi</button>
  <small class="xhint">Démo : François 1234 · Cuisine 0000 · Yanis 1111 · Mehdi 2222</small></div>`
- :`<div class="xprof">${xteam().map(p=>`<button class="press" data-xwho="${p.id}">${xav(p,62)}<b>${esc(p.name)}</b><small>${p.role==="drv"?(xduty(p.id)==="on"?"Livreur · en service":xduty(p.id)==="pause"?"Livreur · en pause":"Livreur"):XROLE[p.role]}</small></button>`).join("")}</div>
+ :`<div class="xprof">${xteam().map(p=>`<button class="press" data-xwho="${p.id}">${xav(p,62)}<b>${esc(p.name)}</b><small>${p.role==="drv"?(xduty(p.id)==="on"?"Livreur · en service":xduty(p.id)==="pause"?"Livreur · en pause":"Livreur"):XROLE[p.role]}</small><em class="xcode">Code ${esc(p.pin)}</em></button>`).join("")}</div>
  <button class="xlink" data-sw="1">← Revenir côté client</button>`}</div>`}
 function xKey(k){if(k==="‹"){XPIN=XPIN.slice(0,-1)}else if(k==="✓"){}else if(XPIN.length<4)XPIN+=k;
  if(XPIN.length===4){const m=xmem(XWHO);if(m&&m.pin===XPIN){U.me=m.id;saveU();XPIN="";XWHO=null;haptic();

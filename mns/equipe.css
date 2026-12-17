@@ -225,3 +225,4 @@
 .shut span{font-size:22px}.shut b{display:block;font-size:14px}.shut small{font-size:12px;color:rgba(255,240,201,.65)}
 .xgrp{margin:-2px 0 9px;padding:7px 10px;border-radius:12px;background:#E6F0FF;color:#1F4E9C;font-size:12px;font-weight:700}
 .xgrp.b{display:block;width:100%;text-align:left;margin:12px 0 0;padding:11px 12px;font-size:13px}
+.xprof .xcode{margin-top:8px;font-style:normal;font-size:12px;font-weight:800;letter-spacing:.08em;background:var(--n3);color:var(--c);padding:4px 10px;border-radius:999px}
