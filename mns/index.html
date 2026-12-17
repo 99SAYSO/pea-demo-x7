@@ -883,9 +883,9 @@ addEventListener("message",e=>{const d=e.data||{};if(d.type==="mns-can"&&PX[d.id
 
 /* garde-fou : un glissé (défilement) ne doit jamais valoir un appui */
 let TG={x:0,y:0,t:0,moved:0},LASTTOUCH=0;
-document.addEventListener("pointerdown",e=>{TG={x:e.clientX,y:e.clientY,t:Date.now(),moved:0,down:1};LASTTOUCH=Date.now()},{capture:true,passive:true});
+document.addEventListener("pointerdown",e=>{TG={x:e.clientX,y:e.clientY,t:Date.now(),moved:0,down:1,el:e.target};LASTTOUCH=Date.now()},{capture:true,passive:true});
 document.addEventListener("pointermove",e=>{if(!TG.down)return;if(Math.abs(e.clientX-TG.x)>8||Math.abs(e.clientY-TG.y)>8)TG.moved=1;LASTTOUCH=Date.now()},{capture:true,passive:true});
-document.addEventListener("scroll",e=>{if(e.target&&e.target.classList&&e.target.classList.contains("auto"))return;if(TG.down){TG.moved=1;LASTTOUCH=Date.now()}},{capture:true,passive:true});
+document.addEventListener("scroll",e=>{if(e.target&&e.target.classList&&e.target.classList.contains("auto"))return;if(TG.down){const t=e.target===document?document.documentElement:e.target;if(TG.el&&t&&t.contains&&!t.contains(TG.el))return;TG.moved=1;LASTTOUCH=Date.now()}},{capture:true,passive:true});
 ["pointerup","pointercancel"].forEach(t=>document.addEventListener(t,()=>{TG.down=0},{capture:true,passive:true}));
 document.addEventListener("click",e=>{if(TG.moved&&Date.now()-TG.t<1500){e.stopImmediatePropagation();e.preventDefault()}},{capture:true});
 document.addEventListener("click",e=>{const t=e.target.closest("[data-go],[data-pgo],[data-sw],[data-p],[data-add],[data-q],[data-loc],[data-pay],[data-chg],[data-send],[data-close],[data-pq],[data-addp],[data-opt],[data-offer],[data-ord],[data-stt],[data-st],[data-auto],[data-cut],[data-nf],[data-dur],[data-pub],[data-unpub],[data-reset],[data-sec],[data-go3d],[data-again],[data-convoi],[data-noconvoi],[data-again2],[data-nuit]");if(!t)return;const d=t.dataset;
