@@ -642,14 +642,15 @@ function put(col,id,data){
  if(col==="state"){if(id==="stock")R.stock=Object.assign({},R.stock,data);else if(id==="cfg")R.cfg=Object.assign({},R.cfg,data)}
  else if(col==="offers"){const i=R.offers.findIndex(o=>o.id===id);if(i>=0)R.offers[i]=Object.assign({},R.offers[i],data);else R.offers.push(Object.assign({id},data))}
  else{const i=R.orders.findIndex(o=>o.id===id);if(i>=0)R.orders[i]=Object.assign({},R.orders[i],data);else R.orders.push(Object.assign({id},data))}
- emit();if(DB)DB.collection(col).doc(id).set(col==="orders"||col==="offers"?(R[col].find(o=>o.id===id)||data):(id==="stock"?R.stock:R.cfg)).catch(()=>{})}
-function del(col,id){R[col]=R[col].filter(o=>o.id!==id);emit();if(DB)DB.collection(col).doc(id).delete().catch(()=>{})}
+ emit();if(!DB)return;if(col==="offers")return saveOffers();DB.collection(col).doc(id).set(col==="orders"?(R[col].find(o=>o.id===id)||data):(id==="stock"?R.stock:R.cfg)).catch(()=>{})}
+/* les offres de l'équipe vivent dans state/offers (la collection « offers » n'est pas autorisée par les règles Firestore) */
+function saveOffers(){const now=Date.now();R.offers=R.offers.filter(o=>o.until>now-36e5);DB.collection("state").doc("offers").set({list:R.offers}).catch(()=>{})}
+function del(col,id){R[col]=R[col].filter(o=>o.id!==id);emit();if(!DB)return;if(col==="offers")return saveOffers();DB.collection(col).doc(id).delete().catch(()=>{})}
 addEventListener("storage",e=>{if(e.key==="mns_r"&&!DB&&e.newValue){try{Object.assign(R,JSON.parse(e.newValue));renderSoft()}catch(x){}}});
 window.FBREADY.then(db=>{if(!db||!document.documentElement.classList.contains("std"))return;setTimeout(()=>{try{const pr=document.createElement("div");pr.style.cssText="position:fixed;left:0;bottom:0;width:1px;height:0;padding-bottom:env(safe-area-inset-bottom);visibility:hidden";document.body.appendChild(pr);const r=pr.getBoundingClientRect(),n=document.getElementById("nav"),a=document.querySelector(".app");const d={t:new Date().toISOString(),sw:"v23",ih:innerHeight,iw:innerWidth,sh:screen.height,ah:screen.availHeight,ch:document.documentElement.clientHeight,vvh:visualViewport?visualViewport.height:0,vvt:visualViewport?visualViewport.offsetTop:0,sab:r.height,fixb:r.bottom,lost:getComputedStyle(document.documentElement).getPropertyValue("--lost"),app:a?a.getBoundingClientRect().bottom:0,nav:n?n.getBoundingClientRect().bottom:0,dpr:devicePixelRatio,ua:navigator.userAgent};pr.remove();db.collection("diag").doc("std-"+Date.now()).set(d)}catch(e){}},2000)});
 window.FBREADY.then(db=>{if(!db)return;DB=db;
  db.collection("orders").onSnapshot(q=>{R.orders=q.docs.map(d=>Object.assign({id:d.id},d.data()));renderSoft();$("#live")&&$("#live").classList.add("on")},()=>{});
- db.collection("offers").onSnapshot(q=>{R.offers=q.docs.map(d=>Object.assign({id:d.id},d.data()));renderSoft()},()=>{});
- db.collection("state").onSnapshot(q=>{let has=0;q.docs.forEach(d=>{has=1;if(d.id==="stock")R.stock=d.data();if(d.id==="cfg")R.cfg=d.data()});if(!has){DB.collection("state").doc("stock").set(R.stock);DB.collection("state").doc("cfg").set(R.cfg)}renderSoft()},()=>{});
+ db.collection("state").onSnapshot(q=>{let has=0;q.docs.forEach(d=>{has=1;if(d.id==="stock")R.stock=d.data();if(d.id==="cfg")R.cfg=d.data();if(d.id==="offers")R.offers=(d.data().list||[])});if(!has){DB.collection("state").doc("stock").set(R.stock);DB.collection("state").doc("cfg").set(R.cfg)}renderSoft()},()=>{});
 });
 
 /* ---------- offres actives ---------- */
