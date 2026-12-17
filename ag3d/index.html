@@ -211,7 +211,7 @@ const MENU={
   {id:"k",n:"Boissons 33 cl",img:"softs",items:[["coca","Coca-Cola","",2.1],["zero","Coca zéro","",2.1],["oasis","Oasis pomme-poire","",2.1],["icetea","Ice Tea pêche","",2.1],["hawai","Hawaï tropical","",2.1],["perrier","Perrier","",2.1]]},
   {id:"e",n:"Enfant",items:[["enfant","Menu enfant","3 tenders ou 6 nuggets, frites, boisson et une surprise.",6.1]]}]};
 const ALL={};MENU.secs.forEach(s=>s.items.forEach(i=>ALL[i[0]]={id:i[0],n:i[1],d:i[2],p:i[3],tag:i[4],sec:s.id}));
-const HOURS=[[[18.5,22.5]],[[11,14],[18.5,22.5]],[[11,14],[18.5,22.5]],[[11,14],[18.5,22.5]],[[11,14],[18.5,22.5]],[[11,14],[18.5,22.5]],[[11,14],[18.5,22.5]]];
+const HOURS=[[[18.5,22]],[[12,14],[18.5,22.5]],[[12,14],[18.5,22.5]],[],[[12,14],[18.5,22]],[[12,14],[18.5,22.5]],[[18.5,22.5]]];
 const PREP=20,N=10;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -236,7 +236,7 @@ function del(id){R.orders=R.orders.filter(o=>o.id!==id);if(!DB)sv("ag3_r",R);emi
 function toast(t,s){$("#tt").textContent=t;$("#ts").textContent=s||"";$("#toast").classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>$("#toast").classList.remove("on"),2400)}
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const fh=h=>Math.floor(h)+"h"+(h%1?String(Math.round(h%1*60)).padStart(2,"0"):"");
-function openNow(){const d=new Date(),x=d.getHours()+d.getMinutes()/60,hs=HOURS[d.getDay()];for(const h of hs)if(x>=h[0]&&x<h[1])return[1,"Ouvert",`jusqu'à ${fh(h[1])}`];for(const h of hs)if(x<h[0])return[0,"Fermé",`ouvre à ${fh(h[0])}`];return[0,"Fermé","ouvre demain 11h"]}
+function openNow(){const d=new Date(),x=d.getHours()+d.getMinutes()/60,hs=HOURS[d.getDay()];for(const h of hs)if(x>=h[0]&&x<h[1])return[1,"Ouvert",`jusqu'à ${fh(h[1])}`];for(const h of hs)if(x<h[0])return[0,"Fermé",`ouvre à ${fh(h[0])}`];for(let k=1;k<7;k++){const n=HOURS[(d.getDay()+k)%7];if(n.length)return[0,"Fermé",(k===1?"ouvre demain ":"ouvre "+["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"][(d.getDay()+k)%7]+" ")+fh(n[0][0])]}return[0,"Fermé",""]}
 function slots(){const o=[],now=new Date();for(let day=0;day<2&&o.length<8;day++){const d=new Date(now);d.setDate(now.getDate()+day);for(const h of HOURS[d.getDay()])for(let t=h[0];t<h[1]-.01;t+=.25){const s=new Date(d);s.setHours(Math.floor(t),Math.round(t%1*60),0,0);if(s-now>PREP*6e4)o.push(s.getTime())}}return o.slice(0,8)}
 const hm=t=>{const d=new Date(t);return(d.toDateString()===new Date().toDateString()?"":"dem. ")+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})};
 const myS=()=>{const c=R.clients["c_"+U.id];return c&&typeof c.s==="number"?c.s:U.st};
@@ -255,7 +255,7 @@ function home(){const o=openNow(),c=cur();
  <h3 class="h3 X">Le resto</h3>
  <div class="rows"><a class="row" href="https://www.google.com/maps/search/?api=1&query=L%27Atelier+Gourmand+8+avenue+G%C3%A9n%C3%A9ral+de+Gaulle+Albi" target="_blank" rel="noopener">${IC.pin}<div><b>8 av. Général de Gaulle, Albi</b><small>Itinéraire</small></div></a>
  <a class="row" href="tel:0563520403">${IC.tel}<div><b>05 63 52 04 03</b><small>Appeler</small></div></a>
- <div class="row">${IC.clock}<div style="flex:1"><b>Horaires</b><div class="hours">${[1,2,3,4,5,6,0].map(d=>{const t=new Date().getDay()===d;return`<span class="${t?"t":""}">${["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"][d]}</span><span class="${t?"t":""} num">${HOURS[d].map(h=>fh(h[0])+"–"+fh(h[1])).join(" · ")}</span>`}).join("")}</div></div></div>
+ <div class="row">${IC.clock}<div style="flex:1"><b>Horaires</b><div class="hours">${[1,2,3,4,5,6,0].map(d=>{const t=new Date().getDay()===d;return`<span class="${t?"t":""}">${["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"][d]}</span><span class="${t?"t":""} num">${(HOURS[d].map(h=>fh(h[0])+"–"+fh(h[1])).join(" · ")||"Fermé")}</span>`}).join("")}</div></div></div>
  ${matchMedia("(display-mode: standalone)").matches?"":`<button class="row" data-inst="1" style="width:100%;text-align:left">${IC.dl}<div><b>Mettre l'app sur ton écran</b><small>Commander en 2 touches la prochaine fois</small></div></button>`}</div>
  <p class="foot">Prix relevés sur Deliveroo, à confirmer avec le restaurant. Paiement au comptoir.</p>`}
 /* MENU */
