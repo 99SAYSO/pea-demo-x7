@@ -42,7 +42,7 @@ nav.bar .dot{position:absolute;top:10px;right:calc(50% - 30px);min-width:18px;he
 .sw i{width:8px;height:8px;border-radius:50%;background:var(--g)}.sw i.on{background:var(--ok)}
 /* HOME poster */
 .poster{background:radial-gradient(120% 70% at 80% 0%,#ef3a40 0%,var(--r) 45%,var(--r2) 100%);color:#fff;padding:calc(58px + var(--sat)) 20px 0;position:relative;overflow:hidden}
-.poster .logo,#splash img{filter:drop-shadow(0 0 1.5px rgba(0,0,0,.9)) drop-shadow(0 3px 6px rgba(0,0,0,.45))}.poster .logo{width:46%;display:block;margin:0 0 14px -2px;animation:drop 700ms var(--out) both}
+.poster .logo{filter:drop-shadow(0 0 1.5px rgba(0,0,0,.9)) drop-shadow(0 3px 6px rgba(0,0,0,.45))}.poster .logo{width:46%;display:block;margin:0 0 14px -2px;animation:drop 700ms var(--out) both}
 @keyframes drop{from{transform:translateY(-18px) rotate(-4deg);opacity:0}}
 .poster h1{font-size:50px;text-shadow:0 3px 0 rgba(0,0,0,.18)}.poster h1 em{font-style:normal;color:var(--y)}.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.badges span{font-stretch:62%;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:rgba(0,0,0,.22);color:#fff}.badges span.h{background:#fff;color:var(--r)}
 .poster h1 span{display:block;overflow:hidden}.poster h1 span b{display:block;font-weight:inherit;animation:rise 650ms var(--out) both;animation-delay:var(--d)}
@@ -167,12 +167,25 @@ nav.bar .dot{position:absolute;top:10px;right:calc(50% - 30px);min-width:18px;he
 /* toast */
 #toast{position:absolute;z-index:120;left:12px;right:12px;top:calc(10px + var(--sat));padding:14px 16px;background:var(--y);color:var(--k);border-radius:4px;font-weight:800;display:flex;justify-content:space-between;gap:10px;transform:translateY(calc(-100% - 30px - var(--sat)));visibility:hidden;transition:transform 380ms var(--out),visibility 0s 380ms;box-shadow:0 12px 30px rgba(0,0,0,.4)}
 #toast.on{transform:none;visibility:visible;transition:transform 380ms var(--out)}#toast small{font-weight:600;display:block}
-#splash{position:absolute;inset:0;z-index:200;background:radial-gradient(circle at 50% 40%,#ef3a40,var(--r) 45%,var(--r2));display:grid;place-items:center;transition:opacity 400ms var(--out),visibility 400ms}#splash img{width:58%;animation:drop 700ms var(--out) both}#splash.out{opacity:0;visibility:hidden}
+#splash{position:absolute;inset:0;z-index:200;background:#120d0f;overflow:hidden;transition:opacity 500ms var(--out),visibility 500ms,transform 500ms var(--out)}#splash.out{opacity:0;visibility:hidden;transform:scale(1.04)}
+#splash .wall{position:absolute;inset:-20% -45%;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-content:start;transform:rotate(-12deg);animation:wall 6s linear both}
+#splash .wall img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;opacity:0;animation:tile 600ms var(--out) both}
+@keyframes wall{from{transform:rotate(-12deg) translateY(0)}to{transform:rotate(-12deg) translateY(-60px)}}
+@keyframes tile{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+#splash .shade{position:absolute;inset:0;background:radial-gradient(60% 30% at 50% 66%,rgba(215,38,46,.45),transparent 70%),linear-gradient(180deg,rgba(18,13,15,.35) 0%,rgba(18,13,15,.55) 35%,rgba(18,13,15,.96) 62%,#120d0f 100%)}
+#splash .in{position:absolute;left:0;right:0;bottom:calc(46px + var(--sab));padding:0 28px;text-align:center;display:flex;flex-direction:column;align-items:center}
+#splash .in img{width:46%;filter:drop-shadow(0 10px 24px rgba(0,0,0,.6));animation:drop 700ms var(--out) both .15s}
+#splash h1{font-size:30px;margin-top:18px;animation:up 600ms var(--out) both .35s}#splash h1 em{font-style:normal;color:var(--y)}
+#splash p{color:var(--g);font-size:14px;margin-top:10px;animation:up 600ms var(--out) both .45s}
+#splash .chipsS{display:flex;gap:6px;justify-content:center;margin-top:16px;animation:up 600ms var(--out) both .55s}
+#splash .chipsS span{font-stretch:62%;font-weight:800;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;padding:6px 10px;border-radius:999px;border:1.5px solid var(--k3);color:var(--p)}#splash .chipsS span.h{background:var(--r);border-color:var(--r);color:#fff}
+#splash .load{width:120px;height:4px;border-radius:2px;background:var(--k3);margin-top:26px;overflow:hidden}#splash .load i{display:block;height:100%;background:var(--y);border-radius:2px;animation:load 1.9s var(--io) both}
+@keyframes load{from{width:0}to{width:100%}}@keyframes up{from{opacity:0;transform:translateY(14px)}}
 </style>
 </head>
 <body>
 <div class="app" id="app">
-<div id="splash"><img src="img/logo-t.png" alt=""></div>
+<div id="splash"><div class="wall"><img src="img/p_kebab.jpg" alt="" style="animation-delay:0ms"><img src="img/hburger_t.jpg" alt="" style="animation-delay:40ms"><img src="img/p_tacos2.jpg" alt="" style="animation-delay:80ms"><img src="img/p_poutkeb.jpg" alt="" style="animation-delay:120ms"><img src="img/p_naanb.jpg" alt="" style="animation-delay:160ms"><img src="img/p_wings.jpg" alt="" style="animation-delay:200ms"><img src="img/p_galette.jpg" alt="" style="animation-delay:240ms"><img src="img/assiette_t.jpg" alt="" style="animation-delay:280ms"><img src="img/p_big.jpg" alt="" style="animation-delay:320ms"><img src="img/p_mozza.jpg" alt="" style="animation-delay:360ms"><img src="img/bucket_t.jpg" alt="" style="animation-delay:400ms"><img src="img/p_chevre.jpg" alt="" style="animation-delay:440ms"><img src="img/p_poutmerg.jpg" alt="" style="animation-delay:480ms"><img src="img/p_spicy.jpg" alt="" style="animation-delay:520ms"><img src="img/p_assiette.jpg" alt="" style="animation-delay:560ms"><img src="img/p_cheese.jpg" alt="" style="animation-delay:600ms"><img src="img/spread_t.jpg" alt="" style="animation-delay:640ms"><img src="img/p_tacos1.jpg" alt="" style="animation-delay:680ms"><img src="img/box_t.jpg" alt="" style="animation-delay:720ms"><img src="img/p_furious.jpg" alt="" style="animation-delay:760ms"></div><div class="shade"></div><div class="in"><img src="img/logo-t.png" alt="Albi Royal Food"><h1 class="X">Kebab, tacos<br>&amp; <em>naan burgers</em></h1><p>Spécialités bangladaises · 79 rue Croix Verte, Albi</p><div class="chipsS"><span class="h">Halal</span><span>Frites maison</span><span>7j/7</span></div><div class="load"><i></i></div></div></div>
 <button class="sw" id="sw"><i id="live"></i><span id="swl">Vue cuisine</span></button>
 
 <div class="side" id="client">
@@ -411,7 +424,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)r
  if(d.kp!==undefined){const k=d.kp;if(k==="←")PC=PC.slice(0,-1);else if(k==="OK"){if(PC.length===4){stamp(PC);PC=""}}else if(PC.length<4)PC+=k;if(PC.length===4&&k!=="OK"){render();setTimeout(()=>{if(PC.length===4){stamp(PC);PC="";render()}},300);return}render();return}
  if(d.reset){R.orders.forEach(o=>del(o.id));put("state","menu",{so:[]});put("state","c_"+U.id,{n:U.name||"Client",s:3,t:Date.now()});U.cur=null;U.cart=[];saveU();render();toast("Démo remise à zéro","");return}
 });
-mode(U.mode);setTimeout(()=>$("#splash").classList.add("out"),900);
+mode(U.mode);setTimeout(()=>$("#splash").classList.add("out"),2100);$("#splash").onclick=()=>$("#splash").classList.add("out");
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script type="module">
