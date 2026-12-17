@@ -43,7 +43,7 @@ const recipe = CONFIG[id];
 if(params.has('embed')) document.documentElement.classList.add('embed');
 </script>
 <style>
-:root{color-scheme:light;--night:#FBF5EC;--red:#F2462C;--cream:#1A1726;--lilac:#7C66E8;--pad:clamp(16px,5.1vw,28px)}
+:root{color-scheme:light;--night:#FBF5EC;--red:#F2462C;--cream:#1A1726;--lilac:#F7891F;--pad:clamp(16px,5.1vw,28px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body,html{width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--night);color:var(--cream);font-family:'DM Sans',sans-serif;user-select:none;-webkit-user-select:none}
 body{display:grid;place-items:center}
@@ -65,7 +65,7 @@ button svg,.hint svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke
 #sky i{position:absolute;border-radius:50%;animation:pulse 3.4s ease-in-out infinite alternate;opacity:.72}
 #sky i.star{clip-path:polygon(50% 0,62% 35%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 35%)}
 @keyframes pulse{from{opacity:.26;transform:scale(.72)}to{opacity:.98;transform:scale(1.13)}}
-#glow{pointer-events:none;position:absolute;inset:-10% 0 -8%;background:radial-gradient(ellipse closest-side at 50% 50%,#ac524338,#70426c40 53%,#50369625 75%,transparent)}
+#glow{pointer-events:none;position:absolute;inset:-10% 0 -8%;background:radial-gradient(ellipse closest-side at 50% 50%,#ac524338,#71574140 53%,#98613425 75%,transparent)}
 #shadow{position:absolute;left:50%;transform:translate(-50%,-50%);background:radial-gradient(ellipse closest-side,#06040e 30%,#060312e0 58%,transparent);pointer-events:none}
 .hint{display:flex;gap:9px;justify-content:center;align-items:center;color:var(--lilac);font-size:13px;font-weight:600;letter-spacing:.1px;position:absolute;bottom:2.2%;width:100%;pointer-events:none}
 .hint svg{width:24px;height:24px;stroke-width:1.55}
@@ -74,13 +74,13 @@ h1{font:400 clamp(25px,8.35vw,42px)/1.12 'Archivo Black',sans-serif;margin:0;let
 #ingredients{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 7px;margin:17px auto clamp(23px,4.4vh,40px);max-width:380px}
 .tag{display:inline-flex;align-items:center;gap:6px;border-radius:22px;border:1px solid #1a172614;background:#1a172606;padding:6px 10px;font-size:clamp(12px,3.4vw,15px);font-weight:600;line-height:1.25;color:#b1aabd;transition:color .25s,background .25s,border-color .25s}
 .tag i{width:6px;height:6px;border-radius:50%;border:1px solid #878099}
-.tag.on{background:#b5a2ff14;border-color:#b5a2ff29;color:#f8f2ff}
-.tag.on i{background:var(--lilac);border-color:transparent;box-shadow:0 0 7px #b5a2ff66}
+.tag.on{background:#FFB06714;border-color:#FFB06729;color:#fff8f2}
+.tag.on i{background:var(--lilac);border-color:transparent;box-shadow:0 0 7px #FFB06766}
 .tag.fresh{animation:land .4s ease-out}
-@keyframes land{40%{background:#b5a2ff45;transform:translateY(-3px)}}
+@keyframes land{40%{background:#FFB06745;transform:translateY(-3px)}}
 .actions{display:grid;grid-template-columns:1fr 1.94fr;gap:11px}
 .actions button{border-radius:18px;height:clamp(51px,7vh,65px);font-size:clamp(14px,4.12vw,18px);letter-spacing:-.3px}
-#replay{border:1px solid #b5a2ff52;background:#b5a2ff09;color:#e1d7ff;font-size:clamp(13px,3.73vw,17px);gap:7px}
+#replay{border:1px solid #FFB06752;background:#FFB06709;color:#ffdcb8;font-size:clamp(13px,3.73vw,17px);gap:7px}
 #replay svg{width:18px}
 #add{background:var(--red);color:var(--night);box-shadow:0 5px 25px #ff573d19}
 #add svg{width:23px;height:23px}
@@ -102,8 +102,8 @@ h1{font:400 clamp(25px,8.35vw,42px)/1.12 'Archivo Black',sans-serif;margin:0;let
 #shadow{background:radial-gradient(ellipse closest-side,rgba(90,40,20,.32) 30%,rgba(90,40,20,.12) 58%,transparent)}
 .tag{background:#fff;border:0;color:#6b6478;box-shadow:0 1px 2px rgba(40,20,10,.05),0 3px 10px rgba(40,20,10,.06)}
 .tag i{border-color:#c9c3d4}
-.tag.on{background:#7C66E8;color:#fff}.tag.on i{background:#fff;box-shadow:none}
-@keyframes land{40%{background:#d9d0ff;transform:translateY(-3px)}}
+.tag.on{background:#F7891F;color:#fff}.tag.on i{background:#fff;box-shadow:none}
+@keyframes land{40%{background:#ffe5d0;transform:translateY(-3px)}}
 #replay{background:#fff;border:0;color:#1a1726;box-shadow:0 1px 2px rgba(40,20,10,.05),0 4px 14px rgba(40,20,10,.08)}
 #add{color:#fff;box-shadow:0 8px 20px rgba(242,70,44,.28)}
 </style></head>
@@ -258,7 +258,7 @@ function light(color,intensity,x,y,z){
   const l=new THREE.DirectionalLight(color,intensity);l.position.set(x,y,z);scene.add(l);
 }
 light(0xffe2bc,2.05,-4,6,4);
-light(0xb9acff,2.65,3.4,3,-4.2);
+light(0xffd1ac,2.65,3.4,3,-4.2);
 light(0xff8a43,2.15,-3,1,-3);
 light(0xfff0e2,.58,2,1,5);
 // Brioche façonnée selon deux profils. L'encoche du pont déplace les sommets du talon.
@@ -595,7 +595,7 @@ for(let i=0;i<76;i++){
   const el=document.createElement('i'),big=i<10;
   const [x,y]=big?[[14,21],[74,15],[90,30],[8,43],[85,54],[24,56],[39,13],[60,53],[6,33],[95,46]][i]:[range(2,98),range(7,68)];
   const size=big?range(5,14):range(1,2.4);
-  el.style.cssText='left:'+x+'%;top:'+y+'%;width:'+size+'px;height:'+size+'px;background:'+(i%3?'#7C66E8':'#F2462C')+';animation-delay:-'+range(0,6)+'s;animation-duration:'+range(1.6,3.8)+'s';
+  el.style.cssText='left:'+x+'%;top:'+y+'%;width:'+size+'px;height:'+size+'px;background:'+(i%3?'#F7891F':'#F2462C')+';animation-delay:-'+range(0,6)+'s;animation-duration:'+range(1.6,3.8)+'s';
   if(big)el.className='star';stars.append(el);
 }
 function startScene(){

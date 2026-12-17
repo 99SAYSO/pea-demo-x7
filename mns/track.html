@@ -8,26 +8,26 @@
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#151322;color:#FFF0C9;font-family:"DM Sans",system-ui,sans-serif}
-body{background:radial-gradient(ellipse at 50% 47%,#353058 0%,#211e36 48%,#151322 83%);user-select:none;-webkit-user-select:none}
+body{background:radial-gradient(ellipse at 50% 47%,#59422f 0%,#211e36 48%,#151322 83%);user-select:none;-webkit-user-select:none}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:none}
-header{position:fixed;z-index:3;top:calc(14px + env(safe-area-inset-top));left:16px;right:16px;max-width:480px;margin:auto;display:flex;align-items:center;gap:12px;padding:13px 15px;border:1px solid #b5a2ff30;border-radius:22px;background:#1c192feF;box-shadow:0 12px 35px #08061755;pointer-events:none}
+header{position:fixed;z-index:3;top:calc(14px + env(safe-area-inset-top));left:16px;right:16px;max-width:480px;margin:auto;display:flex;align-items:center;gap:12px;padding:13px 15px;border:1px solid #FFB06730;border-radius:22px;background:#1c192feF;box-shadow:0 12px 35px #08061755;pointer-events:none}
 #icon{width:43px;height:43px;display:grid;place-items:center;background:#ff573d;border-radius:15px;flex-shrink:0;box-shadow:0 4px 18px #ff573d30}
 #icon svg{width:28px;height:28px}
 .info{flex:1;min-width:0}
-small{display:block;color:#B5A2FF;font-weight:700;font-size:10px;letter-spacing:1.35px;margin-bottom:3px}
+small{display:block;color:#FFB067;font-weight:700;font-size:10px;letter-spacing:1.35px;margin-bottom:3px}
 #status{font-family:"Archivo Black",system-ui,sans-serif;font-weight:900;font-size:clamp(15px,4.4vw,20px);letter-spacing:-.55px;line-height:1.15}
-#eta{font-size:14px;font-weight:800;white-space:nowrap;background:#b5a2ff17;border:1px solid #b5a2ff25;color:#d4caff;padding:9px 11px;border-radius:13px}
+#eta{font-size:14px;font-weight:800;white-space:nowrap;background:#FFB06717;border:1px solid #FFB06725;color:#ffe2ca;padding:9px 11px;border-radius:13px}
 #progress{position:absolute;height:3px;bottom:-1px;left:8%;width:84%;border-radius:8px;overflow:hidden}
 #progress i{display:block;width:100%;height:100%;background:#ff573d;transform-origin:left;transform:scaleX(0);transition:transform .7s ease;border-radius:8px}
-#hint{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#c9bdf2aa;font-size:12px;font-weight:600;pointer-events:none;transition:opacity .6s}
+#hint{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#f3d5bcaa;font-size:12px;font-weight:600;pointer-events:none;transition:opacity .6s}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 <style id="light">
 html,body{background:#FBF5EC;color:#1A1726}
 body{background:radial-gradient(ellipse at 50% 47%,#fff 0%,#FBF5EC 70%)}
 header{background:#fff!important;border:0!important;box-shadow:0 1px 2px rgba(40,20,10,.05),0 8px 24px rgba(40,20,10,.1)!important;color:#1A1726}
-header small{color:#7C66E8}
-#eta{background:#f3eefc;border:0;color:#5b48c9}
+header small{color:#F7891F}
+#eta{background:#fcf4ee;border:0;color:#cc8245}
 #hint{color:rgba(26,23,38,.5)}
 </style></head>
 <body><script>if(window.parent!==window)document.documentElement.classList.add("inapp")</script><style>.inapp header{right:64px!important;margin:0!important}</style>
@@ -50,7 +50,7 @@ function updateUI(){
 $('#status').textContent=states[st];
 let mins=st==='new'?25:st==='cook'?18:Math.max(1,Math.ceil(12*(1-target)));
 $('#eta').textContent=st==='done'?'Bon appétit !':'≈ '+mins+' min';
-$('#icon').style.background=st==='done'?'#8970df':'#FF573D';
+$('#icon').style.background=st==='done'?'#e2a26d':'#FF573D';
 $('#progress i').style.transform=`scaleX(${st==='done'?1:st==='new'?.08:st==='cook'?.22:.25+.75*target})`;
 }
 updateUI();
@@ -75,7 +75,7 @@ l.position.set(x,y,z);scene.add(l);
 }
 sun(0xfff0dc,2.4,5,9,6);
 sun(0xffe2c4,1.15,-7,4,-6);
-const RED='#ff573d',CREAM='#fff0c9',LAV='#b5a2ff',GOLD='#ffcb78';
+const RED='#ff573d',CREAM='#fff0c9',LAV='#FFB067',GOLD='#ffcb78';
 const cube=new T.BoxGeometry(),sphere=new T.SphereGeometry(1,12,8);
 const solid=new T.MeshLambertMaterial({vertexColors:true});
 const lit=new T.MeshBasicMaterial({vertexColors:true});
@@ -138,7 +138,7 @@ s.position.set(x,y,z);s.scale.setScalar(size);parent.add(s);return s;
 }
 function lamp(x,z,y=1,h=.53){
 cyl(x,y+h/2,z,.019,h,0x29253c,7);
-cyl(x,y+.045,z,.044,.09,0x39314c,7);
+cyl(x,y+.045,z,.044,.09,0x4d3d30,7);
 cyl(x,y+h,z,.053,.115,CREAM,6,.046);
 cyl(x,y+h+.079,z,.077,.055,0x35283d,6,.015);
 glow(x,y+h,z,0xffac55,.76,.62);
@@ -149,7 +149,7 @@ ball(x,y,z,w,.005,d,0x272339);
 const BW=9.6,BD=15.6,R=2.8;
 for(let i=0;i<130;i++){
 let x=rand()*9.3-4.65,z=rand()*5.42-2.71;
-box(x,.025+rand()*.012,z,.04+rand()*.38,.009,.012+rand()*.023,pick(['#464b88','#383e76','#6967a2','#393f78']));
+box(x,.025+rand()*.012,z,.04+rand()*.38,.009,.012+rand()*.023,pick(['#8a6444','#785436','#a38166','#7a5537']));
 }
 for(let s of [-1,1])for(let j of [-2.1,-.7,.7,2.1]){
 for(let i=0;i<8;i++){
@@ -385,8 +385,8 @@ function tube(r,c,o=1){
 let m=new T.Mesh(new T.TubeGeometry(path,220,r,6,false),new T.MeshBasicMaterial({color:c,transparent:o<1,opacity:o,depthWrite:o===1}));
 scene.add(m);return m;
 }
-tube(.092,0xb5a2ff,.17);
-tube(.042,0x9b85fa);
+tube(.092,0xffb067,.17);
+tube(.042,0xfdb982);
 const traveled=tube(.048,0xff573d);
 for(let i=0;i<=36;i++){
 let p=path.getPointAt(i/36);
@@ -429,16 +429,16 @@ ball(0,.535,-.28,.116,.097,.097,0xf54b36);
 ball(0,.54,-.352,.08,.068,.035,CREAM);
 box(0,.318,.402,.125,.043,.027,RED);
 for(let s of [-1,1]){
-ball(s*.109,.33,-.03,.068,.127,.085,0x302a43);
+ball(s*.109,.33,-.03,.068,.127,.085,0x443529);
 ball(s*.115,.224,-.102,.073,.052,.12,LAV);
-let arm=box(s*.135,.547,-.119,.07,.07,.26,0x352e4a);
+let arm=box(s*.135,.547,-.119,.07,.07,.26,0x4b3b2d);
 arm.rotation.x=.22;
 ball(s*.153,.574,-.242,.047,.045,.049,0x8c533a);
 }
-ball(0,.556,.045,.16,.205,.143,0x39314e);
-box(0,.611,.269,.35,.365,.249,0x9681dc);
+ball(0,.556,.045,.16,.205,.143,0x4f3e30);
+box(0,.611,.269,.35,.365,.249,0xdeaa7f);
 box(0,.639,.274,.36,.276,.25,LAV);
-box(0,.8,.268,.372,.055,.266,0xc9bbff);
+box(0,.8,.268,.372,.055,.266,0xffdabb);
 ball(0,.64,.405,.081,.081,.012,CREAM);
 ball(.029,.661,.414,.065,.065,.01,LAV);
 for(let s of [-1,1])box(s*.183,.65,.272,.016,.045,.22,CREAM);

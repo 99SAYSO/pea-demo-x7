@@ -9,7 +9,7 @@
 @font-face{font-family:Archivo Black;src:local("Archivo Black"),url("./fonts/ArchivoBlack-Regular.woff2") format("woff2");font-display:swap}
 @font-face{font-family:DM Sans;src:local("DM Sans"),url("./fonts/DMSans-Variable.woff2") format("woff2");font-weight:100 1000;font-display:swap}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--night:#FBF5EC;--red:#F2462C;--cream:#1A1726;--lav:#7C66E8}
+:root{--night:#FBF5EC;--red:#F2462C;--cream:#1A1726;--lav:#F7891F}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--night);color:var(--cream);font-family:"DM Sans",sans-serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
 body{display:flex;flex-direction:column;height:100dvh;background:radial-gradient(ellipse at 50% 40%,#28233e,#151322 72%)}
 button{font:inherit;color:inherit;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;touch-action:manipulation}
@@ -28,24 +28,24 @@ main canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
 #glass{pointer-events:none;z-index:1;opacity:.76}
 #shade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,#151322 0%,transparent 10%,transparent 86%,#151322 100%),linear-gradient(90deg,#15132255,transparent 11%,transparent 89%,#15132255)}
 #loading{position:absolute;inset:0;display:grid;place-items:center;z-index:3;pointer-events:none;transition:opacity .45s}
-#loading i{width:30px;height:30px;border:2px solid #b5a2ff30;border-top-color:var(--lav);border-radius:50%;animation:spin .85s linear infinite}
+#loading i{width:30px;height:30px;border:2px solid #FFB06730;border-top-color:var(--lav);border-radius:50%;animation:spin .85s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-#hint{position:absolute;bottom:2.5%;left:0;right:0;z-index:3;display:flex;align-items:center;justify-content:center;gap:7px;color:#ded6ffb5;font-size:11px;font-weight:600;pointer-events:none;transition:opacity .4s}
+#hint{position:absolute;bottom:2.5%;left:0;right:0;z-index:3;display:flex;align-items:center;justify-content:center;gap:7px;color:#ffe8d6b5;font-size:11px;font-weight:600;pointer-events:none;transition:opacity .4s}
 footer{flex:none;padding:0 16px calc(17px + env(safe-area-inset-bottom));position:relative;z-index:4;width:100%;max-width:510px;margin:auto}
 .nav{height:43px;display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:8px}
-.arrow{border-radius:50%;width:36px;height:36px;background:#b5a2ff0d;border:1px solid #b5a2ff26;color:var(--lav);transition:transform .18s}
+.arrow{border-radius:50%;width:36px;height:36px;background:#FFB0670d;border:1px solid #FFB06726;color:var(--lav);transition:transform .18s}
 #dots{display:flex;gap:1px;align-items:center}
 #dots button{height:32px;width:19px;padding:0;background:none;transition:width .3s}
-#dots button:before{content:"";height:6px;width:6px;background:#b5a2ff42;border-radius:9px;transition:all .3s}
+#dots button:before{content:"";height:6px;width:6px;background:#FFB06742;border-radius:9px;transition:all .3s}
 #dots button.on{width:31px}
-#dots button.on:before{width:23px;background:var(--lav);box-shadow:0 0 12px #b5a2ff88}
-.card{position:relative;border-radius:27px;padding:19px;background:linear-gradient(135deg,#1a172612,#b5a2ff08 65%,#ff573d09),#211e32d9;border:1px solid #d5c9ff26;box-shadow:inset 0 1px 0 #1a17260f,0 12px 35px #08061344;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);overflow:hidden}
-.card:before{content:"";position:absolute;top:0;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,#e4d9ff70,transparent)}
+#dots button.on:before{width:23px;background:var(--lav);box-shadow:0 0 12px #FFB06788}
+.card{position:relative;border-radius:27px;padding:19px;background:linear-gradient(135deg,#1a172612,#FFB06708 65%,#ff573d09),#211e32d9;border:1px solid #ffe1c926;box-shadow:inset 0 1px 0 #1a17260f,0 12px 35px #08061344;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);overflow:hidden}
+.card:before{content:"";position:absolute;top:0;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,#ffead970,transparent)}
 .info{display:flex;justify-content:space-between;align-items:center;min-height:57px;gap:8px}
 h2{font-size:clamp(20px,5.9vw,27px);line-height:1.12;letter-spacing:-.8px}
-#meta{color:#d8d1ebba;font-size:14px;font-weight:500;margin-top:5px}
+#meta{color:#ecddd0ba;font-size:14px;font-weight:500;margin-top:5px}
 #meta b{color:var(--cream);font-weight:800}
-.cold{display:flex;align-items:center;justify-content:center;width:43px;height:43px;border-radius:15px;background:#b5a2ff12;color:var(--lav);border:1px solid #b5a2ff25;flex:none}
+.cold{display:flex;align-items:center;justify-content:center;width:43px;height:43px;border-radius:15px;background:#FFB06712;color:var(--lav);border:1px solid #FFB06725;flex:none}
 #add{width:100%;min-height:55px;margin-top:15px;border-radius:17px;background:var(--red);font-weight:800;font-size:16px;letter-spacing:-.3px;gap:10px;color:#1b1421;box-shadow:inset 0 1px 0 #ffffff35,0 5px 20px #ff573d20;transition:transform .2s,background .25s}
 #add:disabled{opacity:.55;cursor:default}
 #add.added{background:var(--lav)}
@@ -62,7 +62,7 @@ body{background:radial-gradient(ellipse at 50% 40%,#fff,#FBF5EC 72%)}
 #dots button:before{background:rgba(26,23,38,.15)}#dots button.on:before{background:var(--red);box-shadow:none}
 .card{background:#fff;border:0;box-shadow:0 1px 2px rgba(40,20,10,.05),0 8px 26px rgba(40,20,10,.1);backdrop-filter:none;-webkit-backdrop-filter:none}.card:before{display:none}
 #meta{color:rgba(26,23,38,.6)}
-.cold{background:#efeafd;border:0}
+.cold{background:#fdf3ea;border:0}
 #add{color:#fff;box-shadow:0 8px 20px rgba(242,70,44,.28)}
 </style></head>
 <body>
@@ -151,7 +151,7 @@ function texture(c,srgb=true){
 function environment(){
  const c=canvas(1024,512),a=c.getContext('2d');
  const grad=a.createLinearGradient(0,0,0,512);
- [[0,'#e5e6ff'],[.19,'#777491'],[.43,'#38354b'],[.6,'#282638'],[1,'#64647b']].forEach(([p,s])=>grad.addColorStop(p,s));
+ [[0,'#fff1e5'],[.19,'#777491'],[.43,'#38354b'],[.6,'#282638'],[1,'#64647b']].forEach(([p,s])=>grad.addColorStop(p,s));
  a.fillStyle=grad;a.fillRect(0,0,1024,512);
  function strip(x,w,color,y=65,h=355){
   const g=a.createLinearGradient(x,0,x+w,0);
@@ -160,15 +160,15 @@ function environment(){
   g.addColorStop(1,'rgba(255,255,255,0)');
   a.fillStyle=g;a.fillRect(x,y,w,h)
  }
- strip(42,82,'#e2dafd');
+ strip(42,82,'#feead9');
  strip(210,24,'#ffffff');
- strip(315,120,'#9993c3');
+ strip(315,120,'#c4a892');
  strip(466,40,'#fff6f0');
- strip(615,95,'#d0c0ff');
+ strip(615,95,'#ffdcc0');
  strip(776,32,'#ffffff');
  strip(895,48,'#fe9a82');
  a.fillStyle='#fff';a.fillRect(0,68,1024,34);
- a.fillStyle='#aca3df';a.fillRect(0,398,1024,14);
+ a.fillStyle='#e1bea1';a.fillRect(0,398,1024,14);
  const t=texture(c);t.mapping=THREE.EquirectangularReflectionMapping;
  scene.environment=t;scene.environmentIntensity=.85
 }
@@ -431,19 +431,19 @@ function fog(w,h){
  const c=$('glass'),a=c.getContext('2d');
  c.width=w;c.height=h;
  const g=a.createRadialGradient(w*.5,h*.48,w*.22,w*.5,h*.48,h*.72);
- g.addColorStop(0,'#cdc7ff00');g.addColorStop(.65,'#dcd6ff09');g.addColorStop(1,'#dcd6ff28');
+ g.addColorStop(0,'#ffe0c700');g.addColorStop(.65,'#ffe8d609');g.addColorStop(1,'#ffe8d628');
  a.fillStyle=g;a.fillRect(0,0,w,h);
  for(let i=0;i<320;i++){
   const x=Math.random()*w,y=Math.random()*h,r=.4+Math.random()**3*3.1;
   if(x>w*.2&&x<w*.8&&Math.random()<.92)continue;
-  a.fillStyle='#cec9ff15';a.beginPath();
+  a.fillStyle='#ffe1c915';a.beginPath();
   a.ellipse(x,y,r,r*1.25,0,0,TAU);a.fill();
-  a.strokeStyle='#eeeaff45';a.lineWidth=.55;
+  a.strokeStyle='#fff3ea45';a.lineWidth=.55;
   a.beginPath();a.arc(x,y,r,.35,2.4);a.stroke()
  }
  a.save();a.transform(1,0,-.32,1,w*.15,0);
  const l=a.createLinearGradient(0,0,w,0);
- [[0,0],[.12,.045],[.16,0],[.63,0],[.75,.035],[.77,0],[1,0]].forEach(([p,v])=>l.addColorStop(p,`rgba(230,225,255,${v})`));
+ [[0,0],[.12,.045],[.16,0],[.63,0],[.75,.035],[.77,0],[1,0]].forEach(([p,v])=>l.addColorStop(p,`rgba(255,232,214,${v})`));
  a.fillStyle=l;a.fillRect(0,0,w,h);a.restore()
 }
 function resize(){
