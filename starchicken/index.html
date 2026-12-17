@@ -194,23 +194,29 @@ nav.bar .dot{position:absolute;top:10px;right:calc(50% - 30px);min-width:18px;he
 
 <script>
 const MENU={
- tacos:{sizes:[["M","1 viande",8.5,1],["L","2 viandes",11.8,2],["XL","3 viandes",13.5,3],["XXL","4 viandes",16.8,4]],
+ tacos:{sizes:[["Simple","1 viande",9.8,1],["Double","2 viandes",12.8,2],["Triple","3 viandes",16.8,3],["Maxi","4 viandes",24.8,4]],
   meats:["Poulet","Tenders","Cordon bleu","Viande hachée","Merguez"],sauces:["Algérienne","Samouraï","Blanche","Barbecue","Ketchup"]},
  secs:[
-  {id:"b",n:"Menus burgers",s:"Pain boulanger, steak de bœuf frais. Avec frites et boisson.",img:"burger2",items:[
-   ["chicken","Le Chicken","Galette d'escalope de poulet pané, salade, tomates, oignons, cornichons.",11.9],
-   ["classique","Classique","Steak de bœuf, cheddar, cornichon, crudités au choix.",11.5],
-   ["gourmand","Gourmand","Steak frais, cheddar, stick mozzarella, salade, tomates, oignons.",13.5,"Maison"],
-   ["americain","Américain","Steak frais, œuf, oignons caramélisés, bacon de bœuf, cheddar.",14],
-   ["pastrami","Pastrami","Steak frais, galette de pomme de terre, double cheddar, pastrami.",14],
-   ["savoyard","Savoyard","Steak frais, raclette, lardons, oignons caramélisés.",14],
-   ["raclette","Raclette","Steak frais, galette rösti, raclette, bacon, salade, tomates.",14],
-   ["royal","Royal bacon","Steak frais, cheddar, bacon, salade, tomates, oignons.",12.8],
-   ["vege","Végétarien","Sauce pesto, poivrons grillés, champignons, galette rösti.",12.6,"Veggie"]]},
-  {id:"s",n:"À côté",img:"tacosfr",items:[["frites","Frites fraîches","Coupées et cuites sur place.",2.1],["mozza","Sticks mozzarella ×5","",6.5],["tenders","Tenders ×4","",5.3]]},
-  {id:"d",n:"Dessert",items:[["tira","Tiramisu chocolat","",3.5]]},
-  {id:"k",n:"Boissons 33 cl",img:"softs",items:[["coca","Coca-Cola","",2.1],["zero","Coca zéro","",2.1],["oasis","Oasis pomme-poire","",2.1],["icetea","Ice Tea pêche","",2.1],["hawai","Hawaï tropical","",2.1],["perrier","Perrier","",2.1]]},
-  {id:"e",n:"Enfant",items:[["enfant","Menu enfant","3 tenders ou 6 nuggets, frites, boisson et une surprise.",6.1]]}]};
+  {id:"c",n:"Tenders & wings",s:"Tenders panés aux cornflakes, wings maison, nature ou épicés. Menus avec frites et boisson.",img:"tacosfr",items:[
+   ["mtenders","Menu Tenders ×5","5 tenders aux cornflakes, frites, boisson.",14.4,"Star"],
+   ["mhot","Menu Hot Wingos ×7","7 ailes épicées 🌶, frites, boisson.",14.4,"Épicé"],
+   ["mtex","Menu Wings Tex Mex ×7","Wings maison marinés Tex Mex, frites, boisson.",14.4],
+   ["mmix","Menu Mix","Tenders et wings, frites, boisson.",14.4]]},
+  {id:"u",n:"Buckets à partager",s:"Pour la soirée entre potes.",items:[
+   ["bduo","Bucket Duo","12 tenders ou 16 wings, 2 frites, 2 boissons.",30.5,"Duo"],
+   ["bmaxi","Bucket Maxi","24 tenders ou 32 wings, 4 frites, une grande bouteille.",58.9,"Maxi"],
+   ["bt12","Bucket Tenders ×12","",24],["bt24","Bucket Tenders ×24","",44.5],
+   ["bh16","Bucket Hot Wingos ×16","",22.5],["bw16","Wings maison ×16","",22.5]]},
+  {id:"b",n:"Burgers",s:"Pain artisanal. En menu avec frites et boisson.",img:"burger2",items:[
+   ["intru","L'Intru","Steak haché 120 g façon bouchère, cheddar, crudités.",11.2,"Star"],
+   ["crousty","Le Crousty","Filet de dinde pané croustillant, crudités, sauce.",10.4],
+   ["dandy","Le Dandy","Cordon bleu de dinde, cheddar, crudités.",10.4],
+   ["americain","L'Américain","Demi-baguette gratinée à l'emmental, viande au choix.",10.4],
+   ["minstru","Menu L'Intru","L'Intru, frites, boisson.",15.1],
+   ["mcrousty","Menu Crousty, Dandy ou Américain","Le burger de ton choix, frites, boisson.",14.4]]},
+  {id:"s",n:"À côté",items:[["frites","Frites","",3],["onion","Onion rings","",4.5],["pops","Pop's Chicken","",4.5],["camembert","Mini camembert","",4.5],["mozza","Sticks mozza","",4.5],["jalap","Jalapeños","",4.5]]},
+  {id:"d",n:"Desserts",items:[["tirasp","Tiramisu spéculos caramel","",5.9],["tirach","Tiramisu chocolat noisettes","",5.9]]},
+  {id:"k",n:"Boissons",img:"softs",items:[["coca","Coca-Cola 33 cl","",3.2],["zero","Coca zéro 33 cl","",3.2],["oasis","Oasis tropical 33 cl","",3.2],["icetea","Ice Tea pêche 33 cl","",3.2],["bout","Grande bouteille 1,5 L","",6.5]]}]};
 const ALL={};MENU.secs.forEach(s=>s.items.forEach(i=>ALL[i[0]]={id:i[0],n:i[1],d:i[2],p:i[3],tag:i[4],sec:s.id}));
 const HOURS=[[[18,22.75]],[[11.25,14],[18,22.75]],[[11.25,14],[18,22.75]],[[11.25,14],[18,22.75]],[[11.25,14],[18,22.75]],[[11.25,14],[18,22.75]],[[18,22.75]]];
 const PREP=20,N=10;
@@ -247,23 +253,23 @@ const cartN=()=>U.cart.reduce((a,c)=>a+c.q,0),cartT=()=>U.cart.reduce((a,c)=>a+c
 /* HOME */
 function home(){const o=openNow(),c=cur();
  return`<div class="poster"><div class="stamp">${o[1]}<small>${o[2]}</small></div><img class="logo" src="img/logo-t.png" alt="Star Chicken">
- <h1 class="X"><span><b style="--d:.1s">Tacos</b></span><span><b style="--d:.18s">sur</b></span><span><b style="--d:.26s">mesure.</b></span></h1>
- <p>Et des burgers au steak frais. Commande ici, passe le prendre au 13 av. Général de Gaulle.</p>
+ <h1 class="X"><span><b style="--d:.1s">Poulet</b></span><span><b style="--d:.18s">star</b></span><span><b style="--d:.26s">d'Albi.</b></span></h1>
+ <p>Tenders aux cornflakes, wings maison, tacos sur mesure. Halal, burgers au pain artisanal. Commande ici, passe le prendre au 13 av. Général de Gaulle.</p>
  <div class="plates"><img src="img/burger_t.jpg" alt=""><img src="img/tacos2_t.jpg" alt=""><img src="img/drink_t.jpg" alt=""></div></div>
  ${c&&c.st!=="done"?`<button class="live pr" data-go="ticket"><div><small>Ticket ${esc(c.num)}</small><b class="C">${({new:"Envoyé au comptoir",prep:"En cuisine",ready:"C'est prêt, viens !"})[c.st]}</b></div>${IC.arr}</button>`:""}
- <div class="blocks"><button class="blk pr" data-build="1"><div><h2 class="X">Compose<br>ton tacos</h2><small>Regarde-le se monter en 3D. Dès 8,50 €.</small></div><span class="ar">${IC.arr}</span></button>
+ <div class="blocks"><button class="blk pr" data-build="1"><div><h2 class="X">Compose<br>ton tacos</h2><small>Simple, double, triple ou maxi. Regarde-le se monter en 3D. Dès 9,80 €.</small></div><span class="ar">${IC.arr}</span></button>
  <a class="blk m3d pr" href="ar/?app=1"><div><span class="new3d">Nouveau</span><h2 class="X">La carte<br>en 3D</h2><small>Pose ton plat sur ta table avec la caméra avant de commander.</small></div><span class="ar">${IC.arr}</span></a>
-<button class="blk alt pr" data-go="menu"><div><h2 class="X">Burgers<br>&amp; menus</h2><small>Pain boulanger, steak frais, frites et boisson.</small></div><span class="ar">${IC.arr}</span></button></div>
+<button class="blk alt pr" data-go="menu"><div><h2 class="X">Tenders<br>&amp; buckets</h2><small>Tenders, wings, buckets à partager et burgers au pain artisanal.</small></div><span class="ar">${IC.arr}</span></button></div>
  <h3 class="h3 X">Le resto</h3>
  <div class="rows"><a class="row" href="https://www.google.com/maps/search/?api=1&query=Star+Chicken+13+av.+G%C3%A9n%C3%A9ral+de+Gaulle+Albi" target="_blank" rel="noopener">${IC.pin}<div><b>13 av. Général de Gaulle, Albi</b><small>Itinéraire</small></div></a>
  <a class="row" href="tel:0563541790">${IC.tel}<div><b>05 63 54 17 90</b><small>Appeler</small></div></a>
  <div class="row">${IC.clock}<div style="flex:1"><b>Horaires</b><div class="hours">${[1,2,3,4,5,6,0].map(d=>{const t=new Date().getDay()===d;return`<span class="${t?"t":""}">${["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"][d]}</span><span class="${t?"t":""} num">${(HOURS[d].map(h=>fh(h[0])+"–"+fh(h[1])).join(" · ")||"Fermé")}</span>`}).join("")}</div></div></div>
  ${matchMedia("(display-mode: standalone)").matches?"":`<button class="row" data-inst="1" style="width:100%;text-align:left">${IC.dl}<div><b>Mettre l'app sur ton écran</b><small>Commander en 2 touches la prochaine fois</small></div></button>`}</div>
- <p class="foot">Carte et prix d'exemple, à remplacer par les vôtres. Paiement au comptoir.</p>`}
+ <p class="foot">Carte et prix repris de votre page Deliveroo, à vérifier ensemble. Paiement au comptoir : espèces, carte, tickets resto.</p>`}
 /* MENU */
 function menu(){const q=id=>U.cart.filter(c=>c.id===id).reduce((a,c)=>a+c.q,0);
  return`<div class="mhead"><h2 class="X">La carte</h2></div>
- <div class="chips" id="chips"><button class="on" data-sec="t">Tacos</button>${MENU.secs.map(s=>`<button data-sec="${s.id}">${esc(s.n.split(" ")[0]==="Menus"?"Burgers":s.n.replace(" 33 cl",""))}</button>`).join("")}</div>
+ <div class="chips" id="chips"><button class="on" data-sec="t">Tacos</button>${MENU.secs.map(s=>`<button data-sec="${s.id}">${esc(s.n.split(" ")[0])}</button>`).join("")}</div>
  <div class="sect" id="sec-t"><h3 class="X">Tacos</h3><p>Tortilla, frites dedans, sauce fromagère maison.</p></div>
  <div class="photo" style="background-image:url(img/tacos.jpg)"></div>
  ${MENU.tacos.sizes.map(s=>`<button class="it" data-build="${s[0]}"><div class="l"><b>Tacos ${s[0]}</b><i></i><span class="num">${eur(s[2])}</span></div><p>${s[1]}, frites, sauce fromagère, sauce au choix.</p><span class="add">${IC.plus}</span></button>`).join("")}
@@ -316,10 +322,10 @@ function send(){const nm=($("#nm").value||"").trim();if(!nm){$("#nm").focus();$(
  U.cur=id;U.cart=[];saveU();buzz([40,30,40]);go("ticket");toast("Ticket envoyé","Tu seras prévenu quand c'est prêt")}
 /* CARD */
 function card(){const s=myS();return`<div class="thead"><h2 class="X">Ta carte</h2></div>
- <div class="punch"><div class="hd"><div><h3 class="X">10 passages,<br>1 menu offert</h3><small>${U.name?esc(U.name)+" · ":""}carte fidélité</small></div><img src="img/logo-t.png" alt=""></div>
+ <div class="punch"><div class="hd"><div><h3 class="X">10 passages,<br>1 menu tenders offert</h3><small>${U.name?esc(U.name)+" · ":""}carte fidélité</small></div><img src="img/logo-t.png" alt=""></div>
  <div class="holes">${[...Array(N)].map((_,i)=>i<s?`<i class="on ${i===s-1&&card.nw?"nw":""}"></i>`:i===N-1?`<i class="gift">MENU<br>OFFERT</i>`:`<i class="num">${i+1}</i>`).join("")}</div></div>
- <div class="code"><img src="${qr("AG:"+U.id)}" alt=""><div><b class="num">${U.id}</b><small>Ton code. Donne-le au comptoir à chaque commande : un trou de plus sur ta carte.</small></div></div>
- <p class="foot">Encore ${Math.max(0,N-s)} passage${N-s>1?"s":""} avant ton menu offert.</p>`}
+ <div class="code"><img src="${qr("SC:"+U.id)}" alt=""><div><b class="num">${U.id}</b><small>Ton code. Donne-le au comptoir à chaque commande : un trou de plus sur ta carte.</small></div></div>
+ <p class="foot">Encore ${Math.max(0,N-s)} passage${N-s>1?"s":""} avant ton menu tenders offert.</p>`}
 function qr(t){try{const q=qrcode(0,"M");q.addData(t);q.make();return q.createDataURL(5,0)}catch(e){return""}}
 /* PRO */
 function pOrders(){const act=R.orders.filter(o=>o.st!=="done").sort((a,b)=>a.slot-b.slot),td=R.orders.filter(o=>new Date(o.t).toDateString()===new Date().toDateString()),ca=td.reduce((a,o)=>a+(o.tot||0),0);
