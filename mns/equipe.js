@@ -27,7 +27,6 @@ function chSub(ch){try{if(!pushOK()||Notification.permission!=="granted")return;
 function swMe(id){try{navigator.serviceWorker&&navigator.serviceWorker.ready.then(r=>r.active&&r.active.postMessage({me:id||"-"}))}catch(e){}}
 function xNotifyCh(ch){try{fetch(PUSHURL+"/notify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({order:ch})}).catch(()=>{})}catch(e){}}
 function xDm(mid,title,body){if(!mid)return;const dm=Object.assign({},R.cfg.dm||{});dm[mid]={t:Date.now(),title,body};xcfg({dm});setTimeout(()=>xNotifyCh("d-"+mid),700)}
-function xBlast(title,body){xcfg({blast:{t:Date.now(),title,body}});setTimeout(()=>xNotifyCh("all"),700)}
 
 /* ---------- connexion ---------- */
 function xLoginV(){const m=XWHO&&xmem(XWHO);
@@ -144,8 +143,8 @@ function xAnnV(){const now=Date.now(),act=R.offers.filter(o=>o.until>now).sort((
  <p class="xfoot" style="margin-top:12px">Les clients la voient en haut de leur accueil. Pas de notification : on les garde pour les commandes.</p>
  <div class="xsl2"><button class="cta" data-xpub="1" ${AN.cv===""?"disabled":""}>📣 Publier maintenant</button></div>`}
 function xPublish(){const now=Date.now();
- if(AN.cv!==null){const q=XQUART.find(x=>x[0]===AN.cv);if(!q)return toast("Choisis un quartier","","🛵");xcfg({convoi:{lat:q[1],lng:q[2],label:q[0]+", Albi",until:now+AN.cvd*60000}});if(AN.notif)xBlast("🛵 Livraison offerte · "+q[0],"Un livreur part vers votre quartier. Commandez dans les "+AN.cvd+" min.");toast("Convoi lancé",q[0]+" est prévenu","🛵")}
- else{const title=xAnnTitle();put("offers","f"+now.toString(36),{pid:AN.pid,k:AN.k,v:AN.v,title,sub:xAnnSub(),t:now,until:now+AN.dur*60000});if(AN.notif)xBlast("✦ "+title,xAnnSub());toast("Annonce publiée",AN.notif?"Les clients reçoivent une notification":"Elle apparaît chez les clients","📣")}
+ if(AN.cv!==null){const q=XQUART.find(x=>x[0]===AN.cv);if(!q)return toast("Choisis un quartier","","🛵");xcfg({convoi:{lat:q[1],lng:q[2],label:q[0]+", Albi",until:now+AN.cvd*60000}});toast("Convoi lancé",q[0]+" est prévenu","🛵")}
+ else{const title=xAnnTitle();put("offers","f"+now.toString(36),{pid:AN.pid,k:AN.k,v:AN.v,title,sub:xAnnSub(),t:now,until:now+AN.dur*60000});toast("Annonce publiée","Elle apparaît en haut de l'accueil des clients","📣")}
  AN={s:1,pid:null,cv:null,k:"pct",v:30,dur:60,cvd:10,notif:0};haptic();render();$("#p-ann").scrollTop=0}
 
 /* ---------- stock ---------- */
