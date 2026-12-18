@@ -117,6 +117,7 @@ nav.bar .dot{position:absolute;top:10px;right:calc(50% - 30px);min-width:18px;he
 .qty{display:flex;align-items:center;gap:18px;margin-top:22px}.qty button{width:52px;height:52px;border:2.5px solid var(--k);border-radius:50%;font-size:26px;font-weight:900}.qty b{font-size:34px;min-width:36px;text-align:center}
 .hero2{height:220px;margin:0 -20px 14px;background:center/cover}
 /* COMPOSER + AVIS + NEW HOME */
+.it .l .num,.tag{white-space:nowrap}
 .cname{font-weight:800;font-size:14px;letter-spacing:.05em;text-transform:uppercase;opacity:.6;margin-top:6px}
 .full .cname+h2{margin-top:2px}
 .steps{flex-wrap:wrap;gap:6px 12px}.steps span[data-cst]{cursor:pointer}
@@ -126,7 +127,7 @@ nav.bar .dot{position:absolute;top:10px;right:calc(50% - 30px);min-width:18px;he
 .cmpl{color:var(--y)!important;font-weight:700;font-size:12.5px!important;letter-spacing:.02em}
 .pj{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:18px 20px;background:var(--r);color:#fff;position:relative}
 .pj .pjt{position:absolute;top:-1px;left:20px;background:var(--y);color:var(--k);font-weight:900;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:0 0 6px 6px}
-.pj div{flex:1;padding-top:10px}.pj b{font-size:26px;display:block}.pj small{font-size:13px;opacity:.9;font-weight:600}.pj .pjp{font-weight:900;font-size:20px;font-stretch:112%}
+.pj div{flex:1;padding-top:10px}.pjim{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none;margin-top:8px;box-shadow:0 6px 16px rgba(0,0,0,.35)}.pj b{font-size:26px;display:block}.pj small{font-size:13px;opacity:.9;font-weight:600}.pj .pjp{font-weight:900;font-size:20px;font-stretch:112%}
 .etu{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:16px 20px;background:var(--y);color:var(--k)}
 .etu div{flex:1}.etu span{font-weight:900;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}.etu b{display:block;font-size:22px;margin:2px 0}.etu em{font-style:normal;color:var(--r);white-space:nowrap}.etu small{font-weight:700;font-size:13px}
 .blk.bd{background:linear-gradient(135deg,#2a1206 0%,#6b2410 60%,#a8141b 100%)}
@@ -250,11 +251,11 @@ const MENU={
    ["naanfromage","Naan fromage","Pain naan au fromage fondu, sorti du four.",3.99,"Maison"],
    ["naan","Naan nature","Moelleux et légèrement doré.",3],
    ["barquette","Barquette de kebab","La viande kebab, en portion.",10.99]]},
-  {id:"bd",n:"Spécialités bangladaises",s:"Les plats de la maison, cuisinés comme au pays. Servis avec riz basmati et naan. Prix à confirmer.",items:[
-   ["biryani","Biryani de bœuf spécial","Riz basmati parfumé, bœuf mijoté aux épices, oignons frits, œuf.",12.9,"Maison"],
-   ["tikkamasala","Poulet tikka masala","Poulet mariné grillé, sauce tomate crémée aux épices douces.",11.9],
-   ["currymasala","Poulet curry masala","Curry de poulet aux oignons, gingembre et coriandre.",11.9],
-   ["spicybeef","Spicy beef","Bœuf sauté au piment, poivrons et oignons.",12.5,"Épicé"]]},
+  {id:"bd",n:"Spécialités bangladaises",s:"Les plats de la maison, cuisinés comme au pays. Servis avec riz basmati et naan. Prix à confirmer.",img:"bangla",items:[
+   ["biryani","Biryani de bœuf spécial","Riz basmati parfumé, bœuf mijoté aux épices, oignons frits, œuf.",12.9,"Maison","biryani"],
+   ["tikkamasala","Poulet tikka masala","Poulet mariné grillé, sauce tomate crémée aux épices douces.",11.9,"","tikka"],
+   ["currymasala","Poulet curry masala","Curry de poulet aux oignons, gingembre et coriandre.",11.9,"","curry"],
+   ["spicybeef","Spicy beef","Bœuf sauté au piment, poivrons et oignons.",12.5,"Épicé","spicybeef"]]},
   {id:"b",n:"Burgers",s:"Pain boulanger ou naan au fromage, steak frais. Existe en menu avec frites maison et boisson.",img:"hburger",items:[
    ["naanburger","Naan burger","Pain naan au fromage, steak frais, cheddar, crudités, sauce brésilienne.",12.75,"Signature","p_naanb"],
    ["crispynaan","Crispy naan burger","Naan fromage, poulet croustillant, bacon, œuf, cheddar, oignons caramélisés.",15.3,"","naanplate"],
@@ -342,10 +343,10 @@ function home(){const o=openNow(),c=cur();
  <div class="badges"><span class="h">Halal</span><span>Frites maison</span><span>Naan fait ici</span><span>7j/7</span></div>
  <div class="plates"><img src="img/p_kebab.jpg" alt=""><img src="img/hburger_t.jpg" alt=""><img src="img/p_poutkeb.jpg" alt=""></div></div>
  ${c&&c.st!=="done"?`<button class="live pr" data-go="ticket"><div><small>Ticket ${esc(c.num)}</small><b class="C">${({new:"Envoyé au comptoir",prep:"En cuisine",ready:"C'est prêt, viens !"})[c.st]}</b></div>${IC.arr}</button>`:""}
- ${R.pj&&ALL[R.pj]?`<button class="pj pr" data-add="${R.pj}"><span class="pjt">Plat du jour</span><div><b class="X">${esc(ALL[R.pj].n)}</b><small>${esc(ALL[R.pj].d)}</small></div><span class="pjp num">${eur(ALL[R.pj].p)}</span></button>`:""}
+ ${R.pj&&ALL[R.pj]?`<button class="pj pr" data-add="${R.pj}"><span class="pjt">Plat du jour</span>${ALL[R.pj].img?`<img class="pjim" src="img/${ALL[R.pj].img}.jpg" alt="">`:""}<div><b class="X">${esc(ALL[R.pj].n)}</b><small>${esc(ALL[R.pj].d)}</small></div><span class="pjp num">${eur(ALL[R.pj].p)}</span></button>`:""}
  <button class="etu pr" data-add="etudiant"><div><span>Étudiant ?</span><b class="X">Menu étudiant <em class="num">${eur(ALL.etudiant.p)}</em></b><small>Kebab, frites maison, boisson. Montre ta carte au comptoir.</small></div>${IC.arr}</button>
  <div class="blocks"><button class="blk pr" data-build="1"><img class="bim" src="img/p_tacos1.jpg" alt=""><div><h2 class="X">Compose<br>ton tacos</h2><small>Simple, double ou triple. Regarde-le se monter en 3D. Dès 9,99 €.</small></div><span class="ar">${IC.arr}</span></button>
- <button class="blk bd pr" data-gosec="bd"><div><span class="new3d">Fait maison</span><h2 class="X">Spécia&shy;lités<br>bangladaises</h2><small>Biryani de bœuf, poulet tikka masala, curry. Comme au pays.</small></div><span class="ar">${IC.arr}</span></button>
+ <button class="blk bd pr" data-gosec="bd"><img class="bim" src="img/p_biryani.jpg" alt=""><div><span class="new3d">Fait maison</span><h2 class="X">Spécia&shy;lités<br>bangladaises</h2><small>Biryani de bœuf, poulet tikka masala, curry. Comme au pays.</small></div><span class="ar">${IC.arr}</span></button>
  <button class="blk alt pr" data-go="menu"><img class="bim" src="img/p_naanb.jpg" alt=""><div><h2 class="X">Naan<br>burgers</h2><small>Le pain naan au fromage, fait ici, avec un steak frais.</small></div><span class="ar">${IC.arr}</span></button>
  <a class="blk m3d pr" href="ar/?app=1"><div><span class="new3d">Nouveau</span><h2 class="X">La carte<br>en 3D</h2><small>Pose ton kebab sur ta table avec la caméra avant de commander.</small></div><span class="ar">${IC.arr}</span></a>
  <button class="blk pr" data-gosec="k"><img class="bim" src="img/p_kebab.jpg" alt=""><div><h2 class="X">Ton kebab,<br>à ta façon</h2><small>Pain, viande, crudités, 2 sauces. Tout est écrit sur le ticket cuisine.</small></div><span class="ar">${IC.arr}</span></button>
