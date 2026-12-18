@@ -51,6 +51,19 @@
   "page": "https://99sayso.github.io/pea-demo-x7/qr/?s=wokpoke",
   "hero": "https://99sayso.github.io/pea-demo-x7/qr/wallet/wokpoke/hero-{n}.png"
  },
+ "foodpoint": {
+  "name": "Food Point",
+  "city": "Albi",
+  "title": "10e MENU OFFERT",
+  "n": 10,
+  "reward": "Ton 10e menu offert",
+  "sub": "1 tampon par menu acheté",
+  "bg": "#f3ead8",
+  "logo": "https://99sayso.github.io/pea-demo-x7/foodpoint/img/icon-192.png",
+  "maps": "https://www.google.com/maps/search/?api=1&query=Food+Point+22+rue+de+Verdusse+Albi",
+  "page": "https://99sayso.github.io/pea-demo-x7/qr/?s=foodpoint",
+  "hero": "https://99sayso.github.io/pea-demo-x7/qr/wallet/foodpoint/hero-{n}.png"
+ },
  "bash": {
   "name": "BASH",
   "city": "Albi",
