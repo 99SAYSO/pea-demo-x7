@@ -257,6 +257,14 @@ nav.bar .dot[hidden]{display:none}nav.bar .dot{position:absolute;top:7px;left:ca
 .fc .bowls{gap:7px;margin-top:18px}
 .code{margin:16px auto 0;display:flex;justify-content:center;gap:8px}
 .code b{width:48px;height:58px;border-radius:14px;background:var(--s2);border:1px solid var(--line);display:grid;place-items:center;font-family:Anton;font-size:30px;color:var(--gold)}
+.tip{padding:14px 16px;border-radius:16px;background:var(--s1);border:1px dashed #4a4640;color:#d4cec5;font-size:14.5px}
+.say{margin:10px 14px 0;padding:18px;border-radius:22px;background:var(--s1);border:1.5px solid var(--acc);box-shadow:0 0 24px color-mix(in srgb,var(--acc) 18%,transparent)}
+.say>b{display:block;font-size:30px;color:var(--acc);margin-bottom:8px}
+.say div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px dashed #34343a;font-size:17px;font-weight:700}
+.say div small{color:var(--mu);font-size:13px;font-weight:700;flex:none;padding-top:3px}.say div span{text-align:right}
+.say .tt{font-size:22px;font-weight:800}
+.fmini{margin:14px;padding:14px 16px;border-radius:18px;background:var(--s2);display:flex;align-items:center;gap:12px}
+.fmini div{flex:1}.fmini b{display:block}.fmini small{color:var(--mu);font-size:13.5px}.fmini button{font-weight:800;color:var(--gold)}
 /* pro */
 #pro .v{background:#0e0e10}
 .ph{padding:calc(16px + var(--sat)) 16px 6px;display:flex;align-items:center;gap:12px}
@@ -305,35 +313,22 @@ nav.bar .dot[hidden]{display:none}nav.bar .dot{position:absolute;top:7px;left:ca
 
 <!-- CLIENT -->
 <div class="side" id="cli">
- <div class="gbar" id="gbar"></div>
  <section class="v" id="v-home"></section>
  <section class="v" id="v-menu"></section>
- <section class="v" id="v-bureau"></section>
  <section class="v" id="v-fid"></section>
- <button class="cbar pr" id="cbar" data-cart="1"></button>
  <nav class="bar" id="nav">
   <button data-go="home" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/></svg>Accueil</button>
   <button data-go="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M9 3l2 7M15 3l-2 7"/></svg>La carte</button>
-  <button data-go="bureau"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 19a5.5 5.5 0 0 1 11 0M14 19a4 4 0 0 1 7.5-1.5"/></svg>Bureau<span class="dot" id="bdot" hidden></span></button>
   <button data-go="fid"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg>Fidélité</button>
  </nav>
 </div>
 
 <!-- PRO -->
 <div class="side off" id="pro">
- <section class="v" id="p-orders"></section>
- <section class="v" id="p-stock"></section>
- <section class="v" id="p-fid"></section>
- <section class="v" id="p-set"></section>
- <nav class="bar" id="pnav">
-  <button data-pgo="orders" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Commandes<span class="dot" id="pdot" hidden></span></button>
-  <button data-pgo="stock"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg>Ruptures</button>
-  <button data-pgo="fid"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg>Tampons</button>
-  <button data-pgo="set"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Réglages</button>
- </nav>
+ <section class="v on" id="p-fid" style="bottom:0"></section>
 </div>
 
-<button class="sw pr" id="sw"><i id="live"></i><span id="swl">Côté cuisine</span></button>
+<button class="sw pr" id="sw"><i id="live"></i><span id="swl">Côté comptoir</span></button>
 
 <div class="sheet" id="sheet"></div>
 <div class="toast" id="toast"><b id="tt"></b><small id="ts"></small></div>
@@ -399,66 +394,40 @@ const SHOP={tel:"05 63 36 38 81",telh:"+33563363881",adr:"1 rue de Verdusse, 810
 const HRS=d=>d===0?[[19,22]]:[[12,14.5],[19,22]];
 
 /* ---------- état ---------- */
-let U=ld("wokpoke_u",{id:rid(4),name:"",cart:[],cur:null,mode:"c",tab:"home",ptab:"orders",gid:null,join:null});const saveU=()=>sv("wokpoke_u",U);
-let R=ld("wokpoke_r",{orders:[],groups:[],gitems:[],cfg:{cap:6,so:[]},clients:{}});let DB=null;const subs=[];const emit=()=>subs.forEach(f=>{try{f()}catch(e){console.error(e)}});
-const COLS={orders:"orders",groups:"groups",gitems:"gitems"};
-function put(col,id,data){
- if(col==="state"){if(id==="cfg")R.cfg=Object.assign({},R.cfg,data);else R.clients[id]=Object.assign({},R.clients[id]||{},data)}
- else{const L=R[col];const i=L.findIndex(o=>o.id===id);if(i>=0)L[i]=Object.assign({},L[i],data);else L.push(Object.assign({id},data))}
- if(!DB)sv("wokpoke_r",R);emit();
- if(DB){const full=col==="state"?(id==="cfg"?R.cfg:R.clients[id]):R[col].find(o=>o.id===id);const d=JSON.parse(JSON.stringify(full));delete d.id;DB.collection(col).doc(id).set(d).catch(()=>{})}}
-function del(col,id){R[col]=R[col].filter(o=>o.id!==id);if(!DB)sv("wokpoke_r",R);emit();if(DB)DB.collection(col).doc(id).delete().catch(()=>{})}
+let U=ld("wokpoke_u",{id:rid(4),mode:"c",tab:"home"});const saveU=()=>sv("wokpoke_u",U);
+let R=ld("wokpoke_r",{clients:{},log:[]});let DB=null;const subs=[];const emit=()=>subs.forEach(f=>{try{f()}catch(e){console.error(e)}});
+function put(id,data){R.clients[id]=Object.assign({},R.clients[id]||{},data);if(!DB)sv("wokpoke_r",R);emit();if(DB)DB.collection("state").doc(id).set(R.clients[id]).catch(()=>{})}
 addEventListener("storage",e=>{if(e.key==="wokpoke_r"&&!DB){R=ld("wokpoke_r",R);emit()}});
 (async()=>{const db=await window.FBREADY;if(!db)return;DB=db;
- for(const c of ["orders","groups","gitems"])db.collection(c).onSnapshot(q=>{R[c]=q.docs.map(d=>Object.assign({id:d.id},d.data()));emit();$("#live").classList.add("on")},()=>{});
- db.collection("state").onSnapshot(q=>{const cl={};q.docs.forEach(d=>{if(d.id==="cfg")R.cfg=Object.assign({cap:6,so:[]},d.data());else if(d.id.startsWith("c_"))cl[d.id]=d.data()});R.clients=cl;emit()},()=>{})})();
-
+ db.collection("state").onSnapshot(q=>{const cl={};q.docs.forEach(d=>{if(d.id.startsWith("c_"))cl[d.id]=d.data()});R.clients=cl;emit();$("#live").classList.add("on")},()=>{})})();
 function toast(t,s){$("#tt").textContent=t;$("#ts").textContent=s||"";$("#toast").classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>$("#toast").classList.remove("on"),2600)}
 const fh=h=>Math.floor(h)+"h"+String(Math.round(h%1*60)).padStart(2,"0");
 function openState(){const n=new Date(),h=n.getHours()+n.getMinutes()/60,sl=HRS(n.getDay());for(const[a,b]of sl){if(h>=a&&h<b)return{on:1,t:"Ouvert · jusqu'à "+fh(b).replace("h00","h")}}const nx=sl.find(s=>s[0]>h);return{on:0,t:nx?"Fermé · ouvre à "+fh(nx[0]).replace("h00","h"):"Fermé · à demain midi"}}
-/* créneaux de retrait : tous les 1/4 d'heure, dès maintenant +15 min ; sinon prochain service */
-function slots(){const n=new Date(),h=n.getHours()+n.getMinutes()/60;let out=[];
- for(const[a,b]of HRS(n.getDay())){for(let t=a;t<=b-.25;t+=.25){if(t>=h+.25)out.push(t)}}
- if(!out.length){for(const[a,b]of HRS((n.getDay()+1)%7).slice(0,1)){for(let t=a;t<=b-.25;t+=.25)out.push(t)}out.tomorrow=1}
- return out.slice(0,12)}
-const plats=items=>items.reduce((s,i)=>s+(i.d?0:i.q),0);
-function load(s){return R.orders.filter(o=>o.slot===fh(s)&&o.st!=="done").reduce((n,o)=>n+(o.np||0),0)}
-const SO=()=>R.cfg.so||[];
-const soItem=i=>(i.tags||[]).some(t=>SO().includes(t));
-const soOpt=l=>SO().some(t=>l.toLowerCase().startsWith(t.toLowerCase())||l.toLowerCase()===t.toLowerCase());
+const soOpt=()=>false,soItem=()=>false;
 
 /* ---------- navigation ---------- */
 function go(t){U.tab=t;saveU();$$("#cli .v").forEach(v=>v.classList.toggle("on",v.id==="v-"+t));$$("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===t));render();const v=$("#v-"+t);if(v)v.scrollTop=0}
-function pgo(t){U.ptab=t;saveU();$$("#pro .v").forEach(v=>v.classList.toggle("on",v.id==="p-"+t));$$("#pnav button").forEach(b=>b.classList.toggle("on",b.dataset.pgo===t));render()}
-function mode(m){U.mode=m;saveU();$("#cli").classList.toggle("off",m!=="c");$("#pro").classList.toggle("off",m!=="p");$("#swl").textContent=m==="c"?"Côté cuisine":"Côté client";closeSheet();if(m==="c")go(U.tab||"home");else pgo(U.ptab||"orders")}
+function mode(m){U.mode=m;saveU();$("#cli").classList.toggle("off",m!=="c");$("#pro").classList.toggle("off",m!=="p");$("#swl").textContent=m==="c"?"Côté comptoir":"Côté client";closeSheet();if(m==="c")go(U.tab||"home");else renderPro()}
 
 /* ---------- rendu client ---------- */
 const bg=i=>`background-image:url(img/${i}.webp)`;
 function poster(p){return`<div class="po" style="background:${p[0]}"><b>${esc(p[1])}</b><span>${esc(p[2])}</span></div>`}
-function myOrder(){return U.cur&&R.orders.find(o=>o.id===U.cur)}
-function myGroup(){const g=U.gid||(U.join&&U.join.gid);return g&&R.groups.find(x=>x.id===g)}
-function renderHome(){const os=openState(),o=myOrder();
- const top=[ITEMS[0],CWOK,ITEMS[1],ITEMS[6],ITEMS[3],ITEMS[7]];
+function renderHome(){const os=openState();
+ const top=[ITEMS[0],CWOK,ITEMS[1],ITEMS[6],ITEMS[3],CPOKE,ITEMS[7]];
  $("#v-home").innerHTML=`
  <div class="top"><img src="img/logo.webp" alt=""><span class="open ${os.on?"":"cl"}"><i></i>${os.t}</span></div>
  <div class="hero"><div class="ph"></div><div class="in">
   <h1 class="A"><span><b style="--d:80ms">Le goût qui fait</b></span><span><b class="K" style="--d:200ms">la différence</b></span></h1>
   <p>Woks sautés et pokés frais, préparés à la minute, rue de Verdusse.</p></div></div>
- ${o&&o.st!=="done"?`<button class="live pr" data-track="1"><span class="pulse"></span><div><small>Commande n°${o.num} · retrait ${o.slot}</small><b>${{new:"Reçue par la cuisine",wok:"Ton wok est sur le feu",ready:"Prête, viens la chercher !"}[o.st]}</b></div>${IC.arr}</button>`:""}
  <div class="duo">
   <button class="tile w pr" data-comp="cwok" style="${bg("compose-wok")}"><span class="go">${IC.plus}</span><small>dès 11,90 €</small><b class="A">Compose ton wok</b></button>
   <button class="tile p pr" data-comp="cpoke" style="${bg("compose-poke")}"><span class="go">${IC.plus}</span><small>dès 14,90 €</small><b class="A">Compose ton poké</b></button>
  </div>
- <button class="burc pr" data-go="bureau">
-  <div class="A">Le midi <span>au bureau ?</span></div>
-  <p>Un seul lien pour tous les collègues. Chacun compose son plat, un seul retrait, et l'app calcule qui doit combien.</p>
-  <div class="steps3"><div><i>1</i>Tu partages le lien</div><div><i>2</i>Chacun choisit</div><div><i>3</i>Un seul ticket</div></div>
-  <span class="cta">Lancer la commande du bureau ${IC.arr}</span></button>
- <div class="sec"><h2 class="A">Les plus <span class="K">aimés</span></h2><button data-go="menu">Toute la carte</button></div>
- <div class="rail" id="rail">${top.concat(top).map(i=>`<button class="rc pr" ${i.steps?`data-comp="${i.id}"`:`data-item="${i.id}"`}><div class="im" style="${bg(i.img)}">${i.lk?`<em>${i.lk}</em>`:""}</div><b>${esc(i.n)}</b><small>${eur(i.p)}</small></button>`).join("")}</div>
  ${fidMini()}
+ <div class="sec"><h2 class="A">Les plus <span class="K">aimés</span></h2><button data-go="menu">Toute la carte</button></div>
+ <div class="rail" id="rail">${top.concat(top).map(i=>`<button class="rc pr" ${i.steps?`data-comp="${i.id}"`:`data-item="${i.id}"`}><div class="im" style="${bg(i.img)}">${i.lk?`<em>${i.lk}</em>`:""}</div><b>${esc(i.n)}</b><small>${i.steps?"dès ":""}${eur(i.p)}</small></button>`).join("")}</div>
  <div class="info">
-  <div class="r">${IC.clock}<div><b>${os.on?"Ouvert maintenant":"Horaires"}</b><div class="hours">${["Lundi au samedi","12h–14h30 · 19h–22h","Dimanche","19h–22h"].map((x,k)=>`<span class="${(new Date().getDay()===0)===(k>1)&&!(k%2)?"td":""}">${x}</span>`).join("")}</div></div></div>
+  <div class="r">${IC.clock}<div><b>${os.on?"Ouvert maintenant":"Horaires"}</b><div class="hours"><span>Lundi au samedi</span><span>12h–14h30 · 19h–22h</span><span>Dimanche</span><span>19h–22h</span></div></div></div>
   <a href="${SHOP.maps}" target="_blank" rel="noopener">${IC.pin}<div><b>${SHOP.adr}</b><small>Sur place, à emporter ou en livraison</small></div></a>
   <a href="tel:${SHOP.telh}">${IC.tel}<div><b>${SHOP.tel}</b><small>Appeler Wok & Poké</small></div></a>
  </div>
@@ -468,7 +437,7 @@ function fidMini(){const s=stamps();return`<button class="fidm pr" data-go="fid"
 function stamps(){const c=R.clients["c_"+U.id];return c?c.s||0:0}
 function autoRail(el){if(!el)return;cancelAnimationFrame(autoRail.r);let hold=0,last=0,pos=el.scrollLeft;el.onpointerdown=el.ontouchstart=()=>hold=1;el.onpointerup=el.ontouchend=el.onpointercancel=()=>{hold=0;pos=el.scrollLeft};
  const step=t=>{if(!document.body.contains(el))return;const dt=last?Math.min(50,t-last):16;last=t;if(!hold&&!matchMedia("(prefers-reduced-motion:reduce)").matches){pos+=dt*.03;const half=el.scrollWidth/2;if(pos>=half)pos-=half;el.scrollLeft=pos}else pos=el.scrollLeft;autoRail.r=requestAnimationFrame(step)};autoRail.r=requestAnimationFrame(step)}
-function renderMenu(){const card=i=>{const so=soItem(i);return`<button class="card pr ${so?"so":""}" ${so?"":`data-item="${i.id}"`}>${i.img?`<div class="im" style="${bg(i.img)}"></div>`:poster(i.po)}${i.lk&&!so?`<span class="lk">${i.lk}</span>`:""}<div class="tx"><b>${esc(i.n)}</b><small>${esc(i.d)}</small><div class="p num">${eur(i.p)}<i>${IC.plus}</i></div></div></button>`};
+function renderMenu(){const card=i=>{const so=soItem(i);return`<button class="card pr ${so?"so":""}" ${so?"":`data-item="${i.id}"`}>${i.img?`<div class="im" style="${bg(i.img)}"></div>`:poster(i.po)}${i.lk&&!so?`<span class="lk">${i.lk}</span>`:""}<div class="tx"><b>${esc(i.n)}</b><small>${esc(i.d)}</small><div class="p num">${eur(i.p)}</div></div></button>`};
  $("#v-menu").innerHTML=`
  <div class="mh"><h1 class="A">La <span class="K">carte</span></h1><p>Tout est sauté ou assemblé à la minute.</p></div>
  <div class="chips" id="chips"><button class="on" data-sec="wok">Nos woks 🔥</button><button data-sec="poke">Nos pokés</button><button data-sec="formule">Formules</button><button data-sec="boisson">Boissons</button></div>
@@ -481,73 +450,33 @@ function renderMenu(){const card=i=>{const so=soItem(i);return`<button class="ca
  <h2 class="mt f A" id="sec-formule">Les <span class="K">formules</span></h2>
  <div class="grid">${ITEMS.filter(i=>i.cat==="formule").map(card).join("")}</div>
  <h2 class="mt b A" id="sec-boisson">Les <span class="K">boissons</span></h2>
- <div class="rows">${DRINKS.concat([["Ice Tea Pêche",2.8],["Hawaï",2.8]]).filter(d=>d[0]!=="Capri-Sun").concat([["Capri-Sun",2.3]]).map(d=>`<button class="row pr" data-drink="${esc(d[0])}"><b>${esc(d[0])}</b><span class="num">${eur(d[1])}</span><i>${IC.plus}</i></button>`).join("")}</div>
+ <div class="rows">${DRINKS.concat([["Ice Tea Pêche",2.8],["Hawaï",2.8]]).filter(d=>d[0]!=="Capri-Sun").concat([["Capri-Sun",2.3]]).map(d=>`<div class="row"><b>${esc(d[0])}</b><span class="num">${eur(d[1])}</span></div>`).join("")}</div>
  <p class="note">Prix relevés sur la carte Uber Eats de Wok & Poké, à ajuster aux prix du comptoir.</p>`;
  bindMenu()}
 function bindMenu(){const v=$("#v-menu");v.onscroll=()=>{if(bindMenu.lock)return;let cur="wok";["wok","poke","formule","boisson"].forEach(s=>{const h=$("#sec-"+s);if(h&&h.offsetTop-90<v.scrollTop)cur=s});$$("#chips button").forEach(b=>b.classList.toggle("on",b.dataset.sec===cur))}}
 
-/* ---------- bureau ---------- */
-function gItems(gid){return R.gitems.filter(x=>x.gid===gid).sort((a,b)=>a.t-b.t)}
-function people(gid){const m={};gItems(gid).forEach(x=>{(m[x.who]=m[x.who]||{who:x.who,code:x.code,items:[],tot:0}).items.push(x);m[x.who].tot+=x.p*x.q});return Object.values(m)}
-function joinUrl(gid){return location.origin+location.pathname+"?g="+gid}
-function renderBureau(){const g=myGroup();const v=$("#v-bureau");
- if(!g){const sl=slots();v.innerHTML=`
-  <div class="bh"><h1 class="A">Commande <span class="K">du bureau</span></h1><p>Le midi, une seule personne lance la commande, les collègues ajoutent leur plat depuis leur téléphone, et la cuisine reçoit un seul ticket avec le prénom sur chaque boîte.</p></div>
-  <div class="lbl">Ton prénom</div><input class="inp" id="gname" placeholder="Ex. Julie" value="${esc(U.name)}" autocomplete="given-name">
-  <div class="lbl">Heure de retrait${sl.tomorrow?" <small>demain</small>":""}</div>
-  <div class="slots">${sl.map((s,k)=>`<button class="slot ${k===GS?"on":""}" data-gslot="${k}">${fh(s)}</button>`).join("")}</div>
-  <div style="padding:16px 14px 30px"><button class="cta pr" data-gnew="1">Créer la commande du bureau ${IC.arr}</button>
-  <p class="note" style="padding:12px 4px 0">Chacun paie sa part au retrait, l'app affiche qui doit combien.</p></div>`;return}
- const host=g.host===U.id,ps=people(g.id),tot=ps.reduce((s,p)=>s+p.tot,0),n=ps.reduce((s,p)=>s+p.items.reduce((a,i)=>a+i.q,0),0);
- if(g.st==="sent"){const o=R.orders.find(x=>x.id===g.oid);v.innerHTML=`
-  <div class="bh"><h1 class="A">C'est <span class="K">envoyé !</span></h1><p>Commande n°${o?o.num:"…"} · retrait à ${g.slot} chez Wok & Poké, ${ps.length} personnes, ${n} plats.</p></div>
-  ${o?`<button class="live pr" data-track="${o.id}"><span class="pulse"></span><div><small>Suivi en direct</small><b>${{new:"Reçue par la cuisine",wok:"Les woks sont sur le feu",ready:"Prête, venez la chercher !",done:"Récupérée, bon appétit !"}[o.st]}</b></div>${IC.arr}</button>`:""}
-  <div class="owe"><h4>Qui doit combien</h4>${ps.map(p=>`<div><span>${esc(p.who)}</span><b class="num">${eur(p.tot)}</b></div>`).join("")}<div style="border-top:1px solid var(--line);margin-top:6px;padding-top:8px"><b>Total</b><b class="num">${eur(tot)}</b></div></div>
-  <div style="padding:0 14px 30px">${host?`<button class="cta ghost pr" data-gend="1">Nouvelle commande du bureau</button>`:`<button class="cta ghost pr" data-gleave="1">Fermer</button>`}</div>`;return}
- const q=qrSvg(joinUrl(g.id));
- v.innerHTML=`
- <div class="bh"><h1 class="A">Le bureau <span class="K">de ${esc(g.hostName)}</span></h1><p>Retrait à <b>${g.slot}</b>. ${host?"Fais scanner ce code ou partage le lien : chacun ajoute son plat.":"Ajoute ton plat, "+esc(g.hostName)+" envoie tout d'un coup."}</p></div>
- ${host?`<div class="qr">${q}</div><div style="padding:12px 14px 0;display:flex;gap:8px"><button class="cta ghost pr" style="margin:0" data-gshare="1">${IC.share} Partager le lien</button></div>`:""}
- <div class="lbl">${ps.length} ${ps.length>1?"personnes":"personne"} · ${n} ${n>1?"plats":"plat"} <small class="num">${eur(tot)}</small></div>
- <div class="gl">${ps.length?ps.map(p=>`<div class="gp"><div class="t"><b><i>${esc(p.who[0]||"?").toUpperCase()}</i>${esc(p.who)}</b><span class="num">${eur(p.tot)}</span></div><ul>${p.items.map(i=>`<li>${i.q>1?i.q+"× ":""}${esc(i.n)}${i.o.length?` <small>· ${esc(i.o.join(", "))}</small>`:""}</li>`).join("")}</ul></div>`).join(""):`<div class="emp" style="margin:22px">Personne n'a encore choisi. ${host?"Commence par ton plat !":""}</div>`}</div>
- <div style="padding:0 14px 30px;display:flex;flex-direction:column;gap:10px">
-  <button class="cta g pr" style="margin:0" data-go="menu">${IC.plus} ${people(g.id).some(p=>p.who===meName())?"Ajouter un autre plat":"J'ajoute mon plat"}</button>
-  ${host?`<button class="cta ghost pr" style="margin:0" data-gdemo="1">Ajouter 3 collègues (démo)</button><button class="cta pr" style="margin:0" data-gsend="1" ${n?"":"disabled"}>Envoyer à Wok & Poké · ${eur(tot)}</button><button class="note" style="padding:6px" data-gend="1">Annuler cette commande</button>`:""}
- </div>`}
-let GS=0;
-const meName=()=>U.join?U.join.who:(U.name||"Moi");
-function qrSvg(t){try{const q=qrcode(0,"M");q.addData(t);q.make();return q.createSvgTag({cellSize:6,margin:0,scalable:true})}catch(e){return'<small style="color:#111">QR indisponible</small>'}}
-function gbar(){const g=myGroup();const b=$("#gbar");const show=g&&g.st==="open"&&U.tab==="menu";b.classList.toggle("on",!!show);if(show)b.innerHTML=`<b>Tu ajoutes au bureau de ${esc(g.hostName)} · ${g.slot}</b><button class="pr" data-go="bureau" style="font-weight:800;text-decoration:underline">Voir</button>`;$("#bdot").hidden=!(g&&g.st==="open");if(g&&g.st==="open")$("#bdot").textContent=people(g.id).length}
 
 /* ---------- fidélité ---------- */
 function renderFid(){const s=stamps();$("#v-fid").innerHTML=`
- <div class="fc"><img src="img/logo.webp" alt=""><h2 class="A">Ma carte <span class="K" style="color:var(--gold)">Wok & Poké</span></h2><p>Chaque wok ou poké = 1 tampon. Au 10e, ton wok est offert.</p>
+ <div class="fc" style="margin-top:calc(58px + var(--sat))"><img src="img/logo.webp" alt=""><h2 class="A">Ma carte <span class="K" style="color:var(--gold)">Wok & Poké</span></h2><p>Chaque wok ou poké = 1 tampon. Au 10e, ton wok est offert.</p>
  <div class="bowls">${Array.from({length:10},(_,k)=>`<i class="${k<s?"on":""}" style="animation-delay:${k*60}ms">${k<s?IC.bowl:""}</i>`).join("")}</div>
  <p style="margin-top:14px;font-weight:800;color:var(--tx)">${s>=10?"Ton wok offert t'attend !":`Encore ${10-s} ${10-s>1?"plats":"plat"} avant ton wok offert`}</p></div>
  <div class="lbl" style="justify-content:center">Ton code, à donner au comptoir</div>
  <div class="code">${U.id.split("").map(c=>`<b>${c}</b>`).join("")}</div>
- <p class="note">Les commandes passées dans l'app tamponnent toutes seules, même celles du bureau : chacun gagne ses tampons.</p>`}
+ <p class="note">Au moment de payer, donne ton code : le comptoir ajoute tes tampons, ta carte se met à jour toute seule.</p>`}
 
 /* ---------- feuilles ---------- */
 let S=null;
 function openSheet(h){const s=$("#sheet");s.innerHTML=h;requestAnimationFrame(()=>s.classList.add("on"))}
 function closeSheet(){$("#sheet").classList.remove("on");S=null}
-function itemSheet(id){const it=ALL[id];S={kind:"item",id,sel:{},q:1};it.g.forEach(g=>S.sel[g.k]=g.min===1&&g.max===1?[firstOk(g)]:[]);
+function itemSheet(id){const it=ALL[id];S={kind:"item",id};const pk=/^p|poke/.test(it.id)&&it.cat!=="wok";
  openSheet(`<div class="sh-b"><div class="sh-h">${it.img?`<div class="ph1" style="${bg(it.img)}"></div>`:`<div class="ph1" style="background:${it.po[0]};display:flex;flex-direction:column;justify-content:center;padding:60px 24px 0;color:#111"><b class="A" style="font-size:64px">${esc(it.po[1])}</b><span class="K" style="font-size:44px">${esc(it.po[2])}</span></div>`}<button class="sh-x pr" data-close="1">${IC.x}</button></div>
- <div class="it-h"><h2 class="A">${esc(it.n)}</h2><p>${esc(it.d)}</p></div>
- <div id="grps"></div><div class="fm" id="fm"></div>
- <div class="qty"><button class="pr" data-iq="-1">−</button><b id="iq" class="num">1</b><button class="pr" data-iq="1">+</button></div></div>
- <div class="sh-f"><button class="cta g pr" id="iadd" data-iadd="1"></button></div>`);drawItem()}
-function firstOk(g){const o=g.o.find(o=>!soOpt(o[0]));return o?o[0]:g.o[0][0]}
+ <div class="it-h"><h2 class="A">${esc(it.n)}</h2><p>${esc(it.d)}</p><p class="num" style="font-weight:800;font-size:22px;color:var(--tx);margin-top:14px">${eur(it.p)}</p></div>
+ <div style="padding:18px 16px 30px"><div class="tip">Envie de le changer à ta façon ? Compose ton ${pk?"poké":"wok"} étape par étape.</div></div></div>
+ <div class="sh-f"><button class="cta ${pk?"l":"g"} pr" data-comp="${pk?"cpoke":"cwok"}">Compose ton ${pk?"poké":"wok"} ${IC.arr}</button></div>`)}
 function grpHtml(g,sel,acc){const req=g.min>0;return`<div class="grp" style="--acc:${acc}">${g.t?`<h3>${esc(g.t)}<small class="${req?"req":""}">${req?(g.min===g.max&&g.max>1?g.max+" à choisir":"Obligatoire"):(g.max>1?"Jusqu'à "+g.max:"Facultatif")}</small></h3>`:""}<div class="opts">${g.o.map(o=>{const x=soOpt(o[0]),on=sel.includes(o[0]);return`<button class="opt ${on?"on":""} ${x?"x":""}" ${x?"disabled":""} data-opt="${g.k}|${esc(o[0])}">${esc(o[0])}${o[1]?`<em class="num">+${eur(o[1])}</em>`:""}</button>`}).join("")}</div></div>`}
 function optPrice(groups,sel){let p=0;groups.forEach(g=>(sel[g.k]||[]).forEach(l=>{const o=g.o.find(o=>o[0]===l);if(o)p+=o[1]}));return p}
-function itemPrice(){const it=ALL[S.id];let p=it.p+optPrice(it.g,S.sel),fm=0;
- if(it.fm&&S.sel.dr&&S.sel.dr.length&&FDRINKS.includes(S.sel.dr[0])){const drink=DRINKS.find(d=>d[0]===S.sel.dr[0])[1];const withF=it.fm+optPrice(it.g.filter(g=>g.k!=="dr"),S.sel);if(withF<p){fm=p-withF;p=withF}}
- return{p,fm}}
-function drawItem(){const it=ALL[S.id];$("#grps").innerHTML=it.g.map(g=>grpHtml(g,S.sel[g.k],"var(--gold)")).join("");const{p,fm}=itemPrice();
- $("#fm").classList.toggle("on",fm>0);$("#fm").textContent=fm>0?`Formule Wok + Boisson appliquée : ${eur(fm)} d'économie`:"";$("#iq").textContent=S.q;
- const ok=it.g.every(g=>S.sel[g.k].length>=g.min);const add=$("#iadd");add.disabled=!ok;add.style.opacity=ok?1:.5;add.innerHTML=`${myGroup()&&myGroup().st==="open"?"Ajouter au bureau":"Ajouter"} · <span class="num">${eur(p*S.q)}</span>`}
-function compSheet(id){const C=id==="cwok"?CWOK:CPOKE;S={kind:"comp",id,step:0,sel:{},q:1};C.steps.forEach(st=>st.g.forEach(g=>S.sel[g.k]=g.min===1&&g.max===1?[]:[]));
+function compSheet(id){const C=id==="cwok"?CWOK:CPOKE;S={kind:"comp",id,step:0,sel:{}};C.steps.forEach(st=>st.g.forEach(g=>S.sel[g.k]=[]));
  openSheet(`<div class="sh-b" id="cpb"><div class="cp-top ${C.cls}"><div class="bg" style="${bg(C.img)}"></div><button class="sh-x pr" data-close="1">${IC.x}</button><div class="t"><h2 class="A">Compose <span class="K">ton ${C.cls==="w"?"wok":"poké"}</span></h2></div><div class="bowl" id="bowl"></div></div>
  <div class="prog" style="--acc:${C.acc}">${C.steps.map((_,k)=>`<i data-k="${k}"></i>`).join("")}</div><div id="stp" style="--acc:${C.acc}"></div><div style="height:30px"></div></div>
  <div class="sh-f"><div class="cp-f"><button class="bk pr" data-cback="1">${IC.back}</button><button class="cta pr ${C.cls==="w"?"g":"l"}" id="cnext" data-cnext="1"></button></div></div>`);drawComp(1)}
@@ -560,118 +489,52 @@ function drawComp(anim){const C=S.id==="cwok"?CWOK:CPOKE,st=C.steps[S.step];
  const chosen=compAll(C).flatMap(g=>S.sel[g.k]);const bw=$("#bowl");const have=[...bw.querySelectorAll("span:not(.e)")].map(s=>s.textContent);
  if(!chosen.length)bw.innerHTML=`<span class="e">Ton ${C.cls==="w"?"wok":"poké"} se remplit ici</span>`;else{bw.querySelector(".e")&&bw.querySelector(".e").remove();[...bw.children].forEach(s=>{if(!chosen.includes(s.textContent))s.remove()});chosen.forEach(c=>{if(!have.includes(c)){const s=document.createElement("span");s.textContent=c;bw.appendChild(s);bw.scrollTo({left:bw.scrollWidth,behavior:"smooth"})}})}
  const ok=st.g.every(g=>{const n=S.sel[g.k].length;return n>=g.min&&n<=g.max});const last=S.step===C.steps.length-1;const b=$("#cnext");b.disabled=!ok;b.style.opacity=ok?1:.5;
- const grp=myGroup()&&myGroup().st==="open";
- b.innerHTML=last?`${grp?"Ajouter au bureau":"Ajouter"} · <span class="num">${eur(compPrice())}</span>`:`${st.g[0].min===0&&!S.sel[st.g[0].k].length?"Passer":"Suivant"} · <span class="num">${eur(compPrice())}</span>`;
+ b.innerHTML=last?`C'est mon ${C.cls==="w"?"wok":"poké"} · <span class="num">${eur(compPrice())}</span>`:`${st.g[0].min===0&&!S.sel[st.g[0].k].length?"Passer":"Suivant"} · <span class="num">${eur(compPrice())}</span>`;
  $("[data-cback]").style.visibility=S.step?"visible":"hidden"}
-function addLine(line){const g=myGroup();
- if(g&&g.st==="open"){put("gitems",uid(),Object.assign({gid:g.id,who:meName(),code:U.id,t:Date.now()},line));closeSheet();toast("Ajouté au bureau de "+g.hostName,line.n+" pour "+meName());buzz(20);setTimeout(()=>go("bureau"),300);return}
- U.cart.push(line);saveU();closeSheet();toast(line.n+" ajouté","Il t'attend dans ta commande");buzz(20);render()}
-function cartSheet(){const sl=slots();if(CK.slot==null||CK.slot>=sl.length)CK.slot=sl.findIndex(s=>load(s)+plats(U.cart)<=R.cfg.cap);
- const tot=U.cart.reduce((s,l)=>s+l.p*l.q,0),np=plats(U.cart);
- openSheet(`<div class="sh-b"><button class="sh-x pr" data-close="1">${IC.x}</button><div class="ck-h"><h2 class="A">Ma <span class="K" style="color:var(--gold)">commande</span></h2><p>À retirer au 1 rue de Verdusse, paiement au comptoir.</p></div>
- <div class="box">${U.cart.map((l,k)=>`<div class="ln"><div class="q"><button data-cq="${k}:1">+</button><b class="num">${l.q}</b><button data-cq="${k}:-1">−</button></div><div class="d"><b>${esc(l.n)}</b>${l.o.length?`<small>${esc(l.o.join(", "))}</small>`:""}</div><span class="pp num">${eur(l.p*l.q)}</span></div>`).join("")}</div>
- <div class="lbl">Heure de retrait${sl.tomorrow?" <small>demain</small>":` <small>${R.cfg.cap} plats max par quart d'heure</small>`}</div>
- <div class="slots">${sl.map((s,k)=>{const left=R.cfg.cap-load(s);const full=left<np;return`<button class="slot ${k===CK.slot?"on":""} ${full?"full":left-np<=2?"low":""}" data-slot="${k}">${fh(s)}<small>${full?"complet":left-np<=2?"plus que "+left:"libre"}</small></button>`}).join("")}</div>
- <div class="lbl">Ton prénom</div><input class="inp" id="nm" placeholder="Pour l'appeler au comptoir" value="${esc(U.name)}" autocomplete="given-name">
- <div class="tot"><span>Total</span><span class="num">${eur(tot)}</span></div><p class="pay">Tu paies sur place, en carte, espèces ou titre-restaurant.</p></div>
- <div class="sh-f"><button class="cta g pr" data-send="1">Envoyer à la cuisine · ${eur(tot)}</button></div>`)}
-const CK={slot:null};
-function nextNum(){const n=R.orders.reduce((m,o)=>Math.max(m,o.num||100),100);return n+1}
-function send(){const nm=($("#nm")&&$("#nm").value.trim())||"";if(!nm){$("#nm").focus();toast("Ton prénom ?","Pour t'appeler quand c'est prêt");return}
- const sl=slots(),s=sl[CK.slot];if(s==null){toast("Choisis une heure de retrait","");return}
- U.name=nm;const id=uid();const tot=U.cart.reduce((a,l)=>a+l.p*l.q,0);
- put("orders",id,{num:nextNum(),name:nm,code:U.id,slot:fh(s),items:U.cart.map(l=>Object.assign({who:""},l)),tot,np:plats(U.cart),st:"new",t:Date.now(),kind:"solo"});
- U.cart=[];U.cur=id;saveU();closeSheet();buzz([30,40,30]);setTimeout(()=>trackSheet(id),380)}
-function trackSheet(id){S={kind:"track",id};openSheet(`<div class="sh-b"><button class="sh-x pr" data-close="1">${IC.x}</button><div id="tk"></div></div>`);drawTrack()}
-function drawTrack(){const o=R.orders.find(x=>x.id===S.id);if(!o){closeSheet();return}const k={new:0,wok:1,ready:2,done:3}[o.st];
- $("#tk").innerHTML=`<div class="tk"><div class="n">${o.num}</div><h2 class="A">${["C'est reçu !","Sur le feu","C'est prêt !","Bon appétit !"][k]}</h2><p>${["La cuisine a ta commande. Retrait à "+o.slot+".","Ça saute au wok en ce moment.","Viens la chercher au 1 rue de Verdusse, dis ton prénom : "+esc(o.name)+".","Merci "+esc(o.name)+", à très vite !"][k]}</p>
- <div class="fire ${k===1?"":"idle"}"><div class="nd"></div><div class="pan"></div>${[30,58,86,114,142].map((x,i)=>`<i class="fl" style="left:${x}px;animation-delay:${i*120}ms"></i>`).join("")}</div>
- <div class="tl">${["Reçue","Au wok","Prête","Récupérée"].map((t,i)=>`<div class="${i<k?"dn":i===k?"on":""}"><i>${i<k?"✓":i+1}</i>${t}</div>`).join("")}</div></div>`}
+function recap(){const C=S.id==="cwok"?CWOK:CPOKE;const lines=C.steps.map(st=>[st.t,st.g.flatMap(g=>S.sel[g.k])]).filter(x=>x[1].length);const p=compPrice(),w=C.cls==="w";
+ U.last={id:C.id,n:C.n,lines,p,t:Date.now()};saveU();buzz([20,30,20]);
+ openSheet(`<div class="sh-b"><button class="sh-x pr" data-close="1">${IC.x}</button><div class="ck-h"><h2 class="A">Ton ${w?"wok":"poké"} <span class="K" style="color:${C.acc}">est prêt !</span></h2><p>Au comptoir, montre cet écran ou dis simplement :</p></div>
+ <div class="say" style="--acc:${C.acc}"><b class="A">${esc(C.n)}</b>${lines.map(l=>`<div><small>${esc(l[0].replace(/^(Ta |Tes |Le |Une )/,""))}</small><span>${esc(l[1].join(", "))}</span></div>`).join("")}<div class="tt"><small>Total</small><span class="num">${eur(p)}</span></div></div>
+ <div class="fmini"><div><b>Pense à ta carte fidélité</b><small>Donne ton code ${U.id} : +1 tampon (${stamps()}/10)</small></div><button class="pr" data-close="1" data-go="fid">Voir</button></div>
+ <p class="note">Prix relevés sur la carte Uber Eats de Wok & Poké, à ajuster aux prix du comptoir.</p></div>
+ <div class="sh-f"><button class="cta ghost pr" data-comp="${C.id}">Recomposer</button></div>`)}
 
-/* ---------- pro ---------- */
-function renderPro(){const t=U.ptab;
- const act=R.orders.filter(o=>o.st!=="done").sort((a,b)=>a.slot.localeCompare(b.slot,undefined,{numeric:true})||a.t-b.t);
- $("#pdot").hidden=!R.orders.some(o=>o.st==="new");$("#pdot").textContent=R.orders.filter(o=>o.st==="new").length;
- if(t==="orders"){const by={};act.forEach(o=>(by[o.slot]=by[o.slot]||[]).push(o));const done=R.orders.filter(o=>o.st==="done").sort((a,b)=>b.t-a.t).slice(0,4);
-  const np=act.reduce((n,o)=>n+(o.np||0),0),bur=act.filter(o=>o.kind==="bureau").length;
-  $("#p-orders").innerHTML=`<div class="ph"><img src="img/logo.webp" alt=""><div><h1 class="A">La cuisine</h1><small>Rangé par heure de retrait</small></div></div>
-  <div class="stats"><div><b class="num">${act.length}</b><small>commandes</small></div><div><b class="num">${np}</b><small>plats à sortir</small></div><div><b class="num" style="color:var(--red)">${bur}</b><small>bureaux</small></div></div>
-  ${act.length?Object.keys(by).map(s=>{const n=by[s].reduce((a,o)=>a+(o.np||0),0);return`<div class="slh"><b>${s}</b><small class="${n>=R.cfg.cap?"full":""}">${n} / ${R.cfg.cap} plats${n>=R.cfg.cap?" · complet":""}</small></div>`+by[s].map(oc).join("")}).join(""):`<div class="emp">Aucune commande en attente.<br>Passe côté client pour en envoyer une.</div>`}
-  ${done.length?`<div class="slh"><b style="font-size:20px">Récupérées</b></div>${done.map(oc).join("")}`:""}<div style="height:20px"></div>`}
- if(t==="stock"){$("#p-stock").innerHTML=`<div class="ph"><img src="img/logo.webp" alt=""><div><h1 class="A">Ruptures</h1><small>Un appui et c'est retiré de l'app tout de suite</small></div></div>
-  <div class="tg" style="margin-top:12px">${STOCK.map(s=>{const x=SO().includes(s);return`<button class="pr ${x?"x":""}" data-so="${esc(s)}">${esc(s)}<i>${x?"plus aujourd'hui":"dispo"}</i></button>`}).join("")}</div>
-  <p class="note">Les plats et les choix concernés passent en « Plus aujourd'hui » chez les clients.</p>`}
- if(t==="fid"){$("#p-fid").innerHTML=`<div class="ph"><img src="img/logo.webp" alt=""><div><h1 class="A">Tampons</h1><small>Pour un client venu sans l'app</small></div></div>
-  <div class="lbl" style="justify-content:center">Code du client</div><div class="pc">${[0,1,2,3].map(i=>`<b>${PC[i]||""}</b>`).join("")}</div>
-  <div class="kp">${["1","2","3","4","5","6","7","8","9","←","0","OK"].map(k=>`<button class="pr" data-kp="${k}">${k}</button>`).join("")}</div>
-  <p class="note">Les commandes de l'app se tamponnent seules quand tu les passes en « Récupérée ».</p>`}
- if(t==="set"){$("#p-set").innerHTML=`<div class="ph"><img src="img/logo.webp" alt=""><div><h1 class="A">Réglages</h1><small>Wok & Poké · rue de Verdusse</small></div></div>
-  <div class="lbl">Plats max par quart d'heure</div>
-  <div class="stepper"><span style="color:var(--mu);font-size:14px;max-width:18ch">Au-delà, le créneau passe en « complet » chez les clients.</span><div><button class="pr" data-cap="-1">−</button><b class="num">${R.cfg.cap}</b><button class="pr" data-cap="1">+</button></div></div>
-  <div style="padding:22px 14px"><button class="cta ghost pr" data-reset="1">Remettre la démo à zéro</button></div>`}}
-function oc(o){const nx={new:["Lancer au wok","wok",""],wok:["C'est prêt","ready","wk"],ready:["Récupérée","done","rd"]}[o.st];
- return`<div class="oc ${o.st}"><div class="t"><span class="n num">${o.num}</span><b>${esc(o.name)}<small>${o.kind==="bureau"?(o.people||[]).length+" personnes · ":""}${o.np} ${o.np>1?"plats":"plat"} · ${eur(o.tot)}</small></b>${o.kind==="bureau"?`<span class="bd">BUREAU</span>`:""}</div>
- <ul>${o.items.map(i=>`<li>${i.who&&o.kind==="bureau"?`<span class="who">Pour ${esc(i.who)}</span><br>`:""}<b>${i.q>1?i.q+"× ":""}${esc(i.n)}</b>${i.o.length?`<small>${esc(i.o.join(" · "))}</small>`:""}</li>`).join("")}</ul>
- ${nx?`<div class="a"><button class="m ${nx[2]} pr" data-st="${o.id}:${nx[1]}">${nx[0]}</button></div>`:""}</div>`}
+/* ---------- comptoir ---------- */
 let PC="";
-function stampCode(code,n){const k="c_"+code,c=R.clients[k]||{s:0};let s=(c.s||0)+n;put("state",k,{s:s>10?10:s,t:Date.now()})}
+function renderPro(){const recent=(R.log||[]).slice(-4).reverse();$("#p-fid").innerHTML=`<div class="ph" style="padding-top:calc(58px + var(--sat))"><img src="img/logo.webp" alt=""><div><h1 class="A">Tampons</h1><small>Le client donne son code à 4 chiffres</small></div></div>
+  <div class="lbl" style="justify-content:center">Code du client</div><div class="pc">${[0,1,2,3].map(i=>`<b>${PC[i]||""}</b>`).join("")}</div>
+  <div class="stepper" style="margin-top:12px"><span style="color:var(--mu);font-size:14px">Nombre de plats</span><div><button class="pr" data-nb="-1">−</button><b class="num">${NB}</b><button class="pr" data-nb="1">+</button></div></div>
+  <div class="kp">${["1","2","3","4","5","6","7","8","9","←","0","OK"].map(k=>`<button class="pr" data-kp="${k}" ${k==="OK"?'style="background:var(--gold);color:#1a1205"':""}>${k}</button>`).join("")}</div>
+  <div style="padding:14px"><button class="cta ghost pr" data-reset="1">Remettre la démo à zéro</button></div>`}
+let NB=1;
+function stampCode(code,n){const k="c_"+code,c=R.clients[k]||{s:0};let s=(c.s||0)+n;const full=s>=10;put(k,{s:full?10:s,t:Date.now()});return full}
 
 /* ---------- render ---------- */
-function render(){if(U.mode==="p"){renderPro();return}
- const t=U.tab;if(t==="home")renderHome();if(t==="menu"&&!$("#v-menu").innerHTML)renderMenu();if(t==="menu")refreshMenu();if(t==="bureau")renderBureau();if(t==="fid")renderFid();
- const n=U.cart.reduce((s,l)=>s+l.q,0),tot=U.cart.reduce((s,l)=>s+l.p*l.q,0);const cb=$("#cbar");cb.classList.toggle("on",n>0&&!(myGroup()&&myGroup().st==="open"));if(n)cb.innerHTML=`<b>Ma commande · ${n} ${n>1?"articles":"article"}</b><span class="num">${eur(tot)}</span>`;
- gbar();if(S&&S.kind==="track")drawTrack()}
-function refreshMenu(){const k=SO().join("|");if(refreshMenu.k!==k){refreshMenu.k=k;const st=$("#v-menu").scrollTop;renderMenu();$("#v-menu").scrollTop=st}}
+function render(){if(U.mode==="p"){renderPro();return}const t=U.tab;if(t==="home")renderHome();if(t==="menu"&&!$("#v-menu").innerHTML)renderMenu();if(t==="fid")renderFid()}
 subs.push(render);
 
 /* ---------- actions ---------- */
 document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t)return;const d=t.dataset;
  if(t.id==="sw"){mode(U.mode==="c"?"p":"c");return}
- if(d.go){go(d.go);return}if(d.pgo){pgo(d.pgo);return}
- if(d.close){closeSheet();return}
+ if(d.close){closeSheet();if(d.go)setTimeout(()=>go(d.go),200);return}
+ if(d.go){go(d.go);return}
  if(d.item){itemSheet(d.item);return}
- if(d.comp){compSheet(d.comp);return}
- if(d.drink){addLine({id:"dr",n:d.drink,o:[],p:(DRINKS.find(x=>x[0]===d.drink)||[0,d.drink==="Capri-Sun"?2.3:2.8])[1]===2&&d.drink==="Capri-Sun"?2.3:(DRINKS.find(x=>x[0]===d.drink)||[0,2.8])[1],q:1,d:1});return}
- if(d.opt){const[k,l]=d.opt.split("|");const groups=S.kind==="item"?ALL[S.id].g:compAll(S.id==="cwok"?CWOK:CPOKE);const g=groups.find(x=>x.k===k);const a=S.sel[k];const i=a.indexOf(l);
+ if(d.comp){if(S)closeSheet();setTimeout(()=>compSheet(d.comp),S?260:0);return}
+ if(d.opt){const[k,l]=d.opt.split("|");const g=compAll(S.id==="cwok"?CWOK:CPOKE).find(x=>x.k===k);const a=S.sel[k];const i=a.indexOf(l);
   if(g.max===1){S.sel[k]=i>=0&&g.min===0?[]:[l]}else{if(i>=0)a.splice(i,1);else if(a.length<g.max)a.push(l);else{toast("Maximum "+g.max,"Retire un choix pour en mettre un autre");return}}
-  buzz(8);if(S.kind==="item")drawItem();else{drawComp(0);const C=S.id==="cwok"?CWOK:CPOKE,st=C.steps[S.step];if(g.max===1&&g.min===1&&st.g.length===1&&S.step<C.steps.length-1)setTimeout(()=>{if(S&&S.kind==="comp"&&S.sel[k][0]===l){S.step++;drawComp(1);$("#cpb").scrollTo({top:0,behavior:"smooth"})}},260)}return}
- if(d.iq){S.q=Math.max(1,S.q+ +d.iq);drawItem();return}
- if(d.iadd){const it=ALL[S.id],{p}=itemPrice();const o=it.g.flatMap(g=>S.sel[g.k]);addLine({id:it.id,n:it.n,o,p,q:S.q});return}
+  buzz(8);drawComp(0);const C=S.id==="cwok"?CWOK:CPOKE,st=C.steps[S.step];if(g.max===1&&g.min===1&&st.g.length===1&&S.step<C.steps.length-1)setTimeout(()=>{if(S&&S.kind==="comp"&&S.sel[k][0]===l){S.step++;drawComp(1);$("#cpb").scrollTo({top:0,behavior:"smooth"})}},260);return}
  if(d.cback){if(S.step>0){S.step--;drawComp(1)}return}
- if(d.cnext){const C=S.id==="cwok"?CWOK:CPOKE;if(S.step<C.steps.length-1){S.step++;drawComp(1);$("#cpb").scrollTo({top:0,behavior:"smooth"});return}
-  const o=C.steps.flatMap(s=>s.g.flatMap(g=>S.sel[g.k]));addLine({id:C.id,n:C.n,o,p:compPrice(),q:1});return}
- if(d.cart){cartSheet();return}
- if(d.cq){const[k,dq]=d.cq.split(":").map(Number);U.cart[k].q+=dq;if(U.cart[k].q<1)U.cart.splice(k,1);saveU();render();if(U.cart.length){const nm=$("#nm").value;cartSheet();$("#nm").value=nm}else closeSheet();return}
- if(d.slot){CK.slot=+d.slot;$$("[data-slot]").forEach(b=>b.classList.toggle("on",b===t));return}
- if(d.send){send();return}
- if(d.track){trackSheet(d.track==="1"?U.cur:d.track);return}
- if(d.gslot){GS=+d.gslot;$$("[data-gslot]").forEach(b=>b.classList.toggle("on",b===t));return}
- if(d.gnew){const nm=$("#gname").value.trim();if(!nm){$("#gname").focus();toast("Ton prénom ?","Les collègues verront qui organise");return}U.name=nm;const sl=slots();const id=uid();put("groups",id,{host:U.id,hostName:nm,slot:fh(sl[GS]||sl[0]),st:"open",t:Date.now()});U.gid=id;U.join=null;saveU();buzz(20);render();return}
- if(d.gshare){const g=myGroup(),u=joinUrl(g.id),txt=`On commande chez Wok & Poké ce midi, retrait ${g.slot}. Ajoute ton plat ici :`;if(navigator.share)navigator.share({title:"Wok & Poké · bureau",text:txt,url:u}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(txt+" "+u);toast("Lien copié","Colle-le dans le groupe du bureau")}return}
- if(d.gdemo){const g=myGroup();const demo=[["Karim",{id:"psaumon",n:"Poké Saumon",o:["Noix de cajou"],p:18.6,q:1}],["Léa",{id:"cwok",n:"Compose ton Wok",o:["Noodles udon","Bœuf","Sauce Spicy","Brocolis","Coca Zéro"],p:18.5,q:1}],["Thomas",{id:"poulet",n:"Wok Poulet",o:["Orangina"],p:15.9,q:1}]];
-  demo.forEach(([w,l],i)=>setTimeout(()=>put("gitems",uid(),Object.assign({gid:g.id,who:w,code:"d"+i,t:Date.now()},l)),i*450));return}
- if(d.gsend){const g=myGroup(),ps=people(g.id);const items=gItems(g.id).map(x=>({id:x.id,who:x.who,n:x.n,o:x.o,p:x.p,q:x.q,code:x.code}));if(!items.length)return;const id=uid();const tot=items.reduce((a,l)=>a+l.p*l.q,0);
-  put("orders",id,{num:nextNum(),name:"Bureau de "+g.hostName,code:U.id,slot:g.slot,items,tot,np:items.reduce((a,i)=>a+i.q,0),st:"new",t:Date.now(),kind:"bureau",gid:g.id,people:ps.map(p=>({who:p.who,code:p.code,tot:p.tot,n:p.items.reduce((a,i)=>a+i.q,0)}))});
-  put("groups",g.id,{st:"sent",oid:id});U.cur=id;saveU();buzz([30,40,30]);toast("Envoyé à Wok & Poké","Un seul ticket, le prénom sur chaque boîte");return}
- if(d.gend){const g=myGroup();if(g&&g.st==="open"){gItems(g.id).forEach(x=>del("gitems",x.id));del("groups",g.id)}U.gid=null;saveU();render();return}
- if(d.gleave){U.join=null;saveU();go("home");return}
- if(d.st){const[id,st]=d.st.split(":");put("orders",id,{st});buzz(15);if(st==="done"){const o=R.orders.find(x=>x.id===id);if(o){if(o.kind==="bureau")(o.people||[]).forEach(p=>p.code&&!String(p.code).startsWith("d")&&stampCode(p.code,p.n));else stampCode(o.code,o.np)}}return}
- if(d.so){const so=[...SO()],i=so.indexOf(d.so);if(i>=0)so.splice(i,1);else so.push(d.so);put("state","cfg",{so});return}
- if(d.cap){put("state","cfg",{cap:Math.max(1,Math.min(30,R.cfg.cap+ +d.cap))});return}
- if(d.kp!==undefined){const k=d.kp;if(k==="←")PC=PC.slice(0,-1);else if(k==="OK"){if(PC.length===4){stampCode(PC,1);toast("Tampon ajouté","Client "+PC);PC=""}}else if(PC.length<4)PC+=k;renderPro();return}
- if(d.reset){R.orders.forEach(o=>del("orders",o.id));R.groups.forEach(o=>del("groups",o.id));R.gitems.forEach(o=>del("gitems",o.id));put("state","cfg",{so:[],cap:6});put("state","c_"+U.id,{s:3,t:Date.now()});U.cur=null;U.cart=[];U.gid=null;U.join=null;saveU();render();toast("Démo remise à zéro","");return}
+ if(d.cnext){const C=S.id==="cwok"?CWOK:CPOKE;if(S.step<C.steps.length-1){S.step++;drawComp(1);$("#cpb").scrollTo({top:0,behavior:"smooth"});return}recap();return}
+ if(d.nb){NB=Math.max(1,Math.min(10,NB+ +d.nb));renderPro();return}
+ if(d.kp!==undefined){const k=d.kp;if(k==="←")PC=PC.slice(0,-1);else if(k==="OK"){if(PC.length===4){const full=stampCode(PC,NB);R.log=(R.log||[]).concat([{c:PC,n:NB,t:Date.now()}]).slice(-20);sv("wokpoke_r",R);buzz(30);toast(full?"Carte complète : wok offert !":"+"+NB+" tampon"+(NB>1?"s":"")+" ajouté"+(NB>1?"s":""),"Client "+PC);PC="";NB=1}}else if(PC.length<4)PC+=k;renderPro();return}
+ if(d.reset){put("c_"+U.id,{s:3,t:Date.now()});PC="";NB=1;toast("Démo remise à zéro","Ta carte repart à 3 tampons");return}
  if(d.sec){bindMenu.lock=1;const h=$("#sec-"+d.sec);$$("#chips button").forEach(b=>b.classList.toggle("on",b===t));$("#v-menu").scrollTo({top:h.offsetTop-64,behavior:"smooth"});setTimeout(()=>bindMenu.lock=0,700);return}
 });
-/* lien de groupe ?g=… */
-(function(){const g=new URLSearchParams(location.search).get("g");if(!g)return;history.replaceState(null,"",location.pathname);if(U.gid===g)return;
- let who=U.join&&U.join.gid===g?U.join.who:"";const ask=()=>{openSheet(`<div class="sh-b"><div class="bh" style="padding-top:calc(60px + var(--sat))"><h1 class="A">On commande <span class="K">ensemble !</span></h1><p>Un collègue t'invite à ajouter ton plat à la commande du bureau chez Wok & Poké.</p></div><div class="lbl">Ton prénom</div><input class="inp" id="jn" placeholder="Pour mettre ton nom sur ta boîte" value="${esc(U.name)}"></div><div class="sh-f"><button class="cta pr" id="jgo">Choisir mon plat ${IC.arr}</button></div>`);
-  setTimeout(()=>{$("#jgo").onclick=()=>{const n=$("#jn").value.trim();if(!n){$("#jn").focus();return}U.name=n;U.join={gid:g,who:n};U.mode="c";saveU();closeSheet();mode("c");go("menu")}},50)};
- if(who){U.join={gid:g,who};saveU()}else setTimeout(ask,1000)})();
+if(!R.clients["c_"+U.id])R.clients["c_"+U.id]={s:3};
 mode(U.mode);setTimeout(()=>$("#splash").classList.add("out"),1150);
 (function(){function enter(el){if(!el)return;el.classList.remove("enter");void el.offsetWidth;el.classList.add("enter");clearTimeout(el._e);el._e=setTimeout(()=>el.classList.remove("enter"),1000)}
-const g=go,p=pgo;go=function(t){g(t);if(t!=="home")enter(document.getElementById("v-"+t))};pgo=function(t){p(t);enter(document.getElementById("p-"+t))}})();
+const g=go;go=function(t){g(t);if(t!=="home")enter(document.getElementById("v-"+t))}})();
 </script>
-<script src="lib/qrcode.js"></script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {getFirestore,collection,doc,setDoc,deleteDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
