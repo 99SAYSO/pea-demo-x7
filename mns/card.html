@@ -56,6 +56,13 @@ hr{border:0;height:1px;background:#261e1713;margin:17px 0}
 @media(max-height:610px){.brand,#since{display:none}h1{font-size:25px}header p{font-size:12px}.panel{padding:11px 15px}#segments{margin:7px 0}hr{margin:8px 0}footer{padding-top:8px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<style id="inline">
+.inl html,.inl body,html.inl,html.inl body{background:transparent!important}
+.inl main{padding:0!important;background:transparent!important}
+.inl header,.inl #guide,.inl footer,.inl #stars,.inl #toast{display:none!important}
+.inl #stage{width:100%}.inl #stage:before{top:20%;height:60%}.inl #stage:after{bottom:4%}
+.inl #gl{touch-action:pan-y}
+</style>
 <style id="light">
 main{background:radial-gradient(ellipse at 50% 38%,#fff,#FBF5EC 70%)}
 header p,#hint,#vipText{color:rgba(26,23,38,.58)}#since{color:rgba(26,23,38,.4)}
@@ -101,6 +108,7 @@ header p,#hint,#vipText{color:rgba(26,23,38,.58)}#since{color:rgba(26,23,38,.4)}
 <script type="module">
 import * as THREE from "three";
 const $=id=>document.getElementById(id),P=new URLSearchParams(location.search);
+if(P.has("inline"))document.documentElement.classList.add("inl");
 const name=(P.get("name")||"Bunny").trim().slice(0,40)||"Bunny";
 const number=k=>{let v=Number(P.get(k));return Number.isFinite(v)?Math.max(0,Math.floor(v)):0};
 const pts=number("pts"),n=number("n"),since=(P.get("since")||"").slice(0,60),vip=n>=10;

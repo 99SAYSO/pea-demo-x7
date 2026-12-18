@@ -556,6 +556,8 @@ body.nuit .bar em{border-color:var(--n2)}
 .lcd .pg .tr{height:8px;border-radius:99px;background:rgba(255,240,201,.16);overflow:hidden}.lcd .pg .tr i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#F7891F,#FFB067)}
 .lcd .pg small{display:flex;justify-content:space-between;margin-top:7px;font-size:12.5px;color:rgba(255,240,201,.8)}.lcd .pg small b{color:#FFF0C9}
 .lcd.lcd0 .pts{opacity:.45}
+.lc3{height:270px;margin:-6px 0 -4px;position:relative}.lc3 iframe{width:100%;height:100%;border:0;display:block;background:transparent}
+.lc3h{text-align:center;font-size:12.5px;font-weight:700;color:var(--c2);margin-top:-2px}
 .lgo{display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:12px 16px 0;padding:14px 16px;border-radius:18px;background:var(--t);color:#fff;text-align:left;font-weight:700;box-shadow:0 8px 20px -10px rgba(242,70,44,.7)}
 .lgo .ic{font-size:28px}.lgo b{display:block;font-size:16px}.lgo small{font-size:13px;opacity:.9;font-weight:600}.lgo .ar{margin-left:auto;font-size:22px}
 .lgo.ghost{background:var(--n2);color:var(--c);box-shadow:var(--sh)}
@@ -1049,7 +1051,8 @@ function loyalV(){const a=A();
  if(!a)return `<div class="ttl"><h1 class="h">Lunes</h1>${swBtn()}</div>${lcard(null)}
  <button class="lgo" data-acct="1"><span class="ic">🌙</span><div><b>Créer ma carte</b><small>Prénom + téléphone, c'est tout · 10 lunes offertes</small></div><span class="ar">›</span></button>${how}${rw}`;
  const best=[...REW].reverse().find(r=>a.pts>=r.pts);
- return `<div class="ttl"><h1 class="h">Lunes</h1>${swBtn()}</div>${lcard(a)}
+ const q=`name=${encodeURIComponent(a.name)}&pts=${a.pts}&n=${a.n||0}&since=${encodeURIComponent(new Date(a.since).toLocaleDateString("fr-FR",{day:"numeric",month:"long"}))}`;
+ return `<div class="ttl"><h1 class="h">Lunes</h1>${swBtn()}</div><div class="lc3"><iframe src="card.html?inline&embed&${q}" title="Ma carte de fidélité" loading="eager"></iframe></div><div class="lc3h">↔ Glissez la carte pour voir vos récompenses</div>
  ${U.rew?`<div class="lgo ghost"><span class="ic">🎁</span><div><b>${REW.find(r=>r.id===U.rew.id).name}</b><small>Dans votre panier · offert avec la commande</small></div></div>`:best?`<button class="lgo press" data-rew="${best.id}"><span class="ic">${best.ic}</span><div><b>${best.name} pour vous !</b><small>Touchez pour l'ajouter à votre commande</small></div><span class="ar">›</span></button>`:""}
  ${how}${rw}
  <div class="lbl">Chaque nuit</div>${wheelCard()}
@@ -1215,6 +1218,8 @@ function render(){applyNight();
   else{const st=el.scrollTop,hs=$("#htrk")?$("#htrk").scrollLeft:0;el.innerHTML=v();el._sig=viewSig();el.scrollTop=st;if($("#htrk"))$("#htrk").scrollLeft=hs}
   if(U.tab==="home"){autoRail();heroBind()}skel(el)}
  else proRender();
+ /* la carte 3D ne tourne que sur l'écran Lunes */
+ if(U.mode!=="c"||U.tab!=="loyal"){const lf=$("#v-loyal iframe");if(lf){lf.remove();$("#v-loyal")._sig=null}}
  for(const k in MAPS){if(!document.body.contains(MAPS[k]._container)){MAPS[k].remove();delete MAPS[k]}}
  drawMaps();
  const n=cartN(),c=cur();$("#cdot").hidden=!n;$("#cdot").textContent=n;$("#tdot").hidden=!(c&&c.st!=="done"&&c.st!=="x");$("#tdot").textContent="•";
