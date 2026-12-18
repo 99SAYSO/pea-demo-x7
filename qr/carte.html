@@ -1,14 +1,15 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>Aperçu carte de fidélité</title>
-<script src="shops.js"></script><script src="carte.js"></script>
+<script src="shops.js"></script><script src="carte.js"></script><script src="carte-exemples.js"></script>
 <style>body{margin:0;background:#2b2926;font-family:system-ui,sans-serif;color:#eee}.w{width:380px;margin:0 auto;padding:24px 0}.bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.bar a{color:#eee;font-size:13px;padding:4px 8px;border-radius:8px;background:#444;text-decoration:none}
 .hero .cx{width:1032px;height:336px;border-radius:0;box-shadow:none;padding:0;display:flex;align-items:center;justify-content:center}.hero .cx>*:not(.cx-st):not(.cx-deco){display:none}.hero .cx-st{margin:0;grid-template-columns:repeat(var(--cx-cols),120px);gap:16px 26px}.hero .cx-st i.on b{font-size:52px}.hero .cx-st i.gift{font-size:20px}
 body.bare{background:transparent}.bare .bar{display:none}.bare .w{padding:0;width:auto}</style></head><body><div class="w"><div class="bar" id="bar"></div><div id="c"></div></div>
 <script>
-/* Aperçu : carte.html?s=<commerce>&n=<tampons>  (&bare=1 : la carte seule ; &hero=1 : la bande de tampons 1032×336 pour Google Wallet) */
-const q=new URLSearchParams(location.search),id=q.get("s")||"starchicken",S=SHOPS[id],n=+(q.get("n")||4);
-const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?"+S.fonts+"&display=swap";document.head.appendChild(l);
-document.head.insertAdjacentHTML("beforeend","<style>"+carteCSS+"</style>");if(q.get("bare")||q.get("hero"))document.body.classList.add("bare");if(q.get("hero"))document.body.classList.add("hero");
-document.getElementById("c").innerHTML=carteHTML(S,n);
-document.getElementById("bar").innerHTML=Object.keys(SHOPS).map(k=>`<a href="?s=${k}&n=${n}">${SHOPS[k].name}</a>`).join("")+[0,4,9,10].map(k=>`<a href="?s=${id}&n=${k}">${k}</a>`).join("");
+/* Aperçu : carte.html?s=<commerce>&n=<tampons>  ou  ?ex=<exemple> (points, etoiles, tasse, grille, mascotte) ;  (&bare=1 : la carte seule ; &hero=1 : la bande de tampons 1032×336 pour Google Wallet) */
+const q=new URLSearchParams(location.search),ex=q.get("ex"),id=q.get("s")||"starchicken",S=ex?CARTE_EXEMPLES[ex]:SHOPS[id],n=+(q.get("n")||4);
+const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?"+S.fonts+(S.loyalty&&S.loyalty.fonts?"&"+S.loyalty.fonts:"")+"&display=swap";document.head.appendChild(l);
+document.head.insertAdjacentHTML("beforeend","<style>"+carteCSS+".gap{height:14px}</style>");if(q.get("bare")||q.get("hero"))document.body.classList.add("bare");if(q.get("hero"))document.body.classList.add("hero");
+const face=q.get("face");document.getElementById("c").innerHTML=(face?carteHTML(S,n,face):carteHTML(S,n))+(!face&&!q.get("hero")&&S.loyalty&&S.loyalty.recto?'<div class="gap"></div>'+carteHTML(S,n,"recto"):"");
+const qs=(o)=>"?"+new URLSearchParams(Object.assign({n},o)).toString();
+document.getElementById("bar").innerHTML=Object.keys(SHOPS).map(k=>`<a href="${qs({s:k})}">${SHOPS[k].name}</a>`).join("")+Object.keys(CARTE_EXEMPLES).map(k=>`<a href="${qs({ex:k})}">Exemple : ${CARTE_EXEMPLES[k].name}</a>`).join("")+[0,4,9,10].map(k=>`<a href="${qs(Object.assign(ex?{ex}:{s:id},{n:k}))}">${k}</a>`).join("");
 </script></body></html>
