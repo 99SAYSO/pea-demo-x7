@@ -97,19 +97,21 @@ window.SHOPS={
    {n:"Wok Végé",d:"Riz jasmin, tofu, bambou, légumes, sauce curry douce.",p:12.9,img:"../wokpoke/img/cut/vege.webp"}]
  },
  foodpoint:{
-  name:"Food Point",city:"Albi",tag:"Kebab, tacos, burgers & naans",
-  logo:"../foodpoint/img/logo-t.png",icon:"../foodpoint/img/icon-192.png",
+  name:"Food Point",city:"Albi",tag:"Kebab maison, smash & tacos",
+  logo:"img/foodpoint/logo.png",icon:"../foodpoint/img/icon-192.png",
   fonts:"family=Archivo:wdth,wght@62..125,500..900&family=Manrope:wght@500;600;700;800",
   display:"Archivo",dw:900,ls:"-.01em",body:"Manrope",upper:true,photo:true,
-  c:{bg:"#111110",s1:"#1c1b19",s2:"#2a2926",ac:"#f2be2e",ac2:"#ffd65c",on:"#111110",tx:"#f4efe2",mu:"#8f8a7e"},
-  hero:"../foodpoint/img/tacos2_t.jpg",
+  c:{bg:"#141110",s1:"#1f1a18",s2:"#2c2522",ac:"#f8a000",ac2:"#ffb733",on:"#141110",tx:"#fff4e2",mu:"#998c80"},
+  hero:"img/foodpoint/smash.jpg",
+  rating:{n:"4,7",c:"370"},
   maps:"https://www.google.com/maps/search/?api=1&query=Food+Point+22+rue+de+Verdusse+Albi",
-  loyalty:{n:10,stamp:"★",reward:"Ton 10e menu offert",sub:"1 tampon par menu"},
+  loyalty:{n:10,reward:"Ton 10e menu offert",sub:"1 tampon par menu acheté",unit:"menus",gift:"ton kebab maison est offert",
+   bg:"#fff4e2",tx:"#b8182f",acc:"#b8182f",stamp:"img/foodpoint/tampon.svg",stampBg:"transparent",rewardImg:"img/foodpoint/cadeau.svg",deco:"none"},
   dishes:[
-   {n:"Kebab",d:"Viande grillée, crudités, sauce au choix. Vrai plat scanné en 3D.",img:"../foodpoint/img/scan_t.jpg",m3d:"../ag3d/ar/models/scan-exemple.glb",ios:"../ag3d/ar/models/scan-exemple.usdz"},
-   {n:"Tacos",d:"Viande au choix, frites, sauce fromagère maison.",img:"../foodpoint/img/tacos2_t.jpg",m3d:"../ag3d/ar/models/tacos.glb",ios:"../ag3d/ar/models/tacos.usdz"},
-   {n:"Smash burger",d:"Steak frais, cheddar, sauce maison.",img:"../foodpoint/img/burger_t.jpg",m3d:"../golden/ar/models/burger.glb"},
-   {n:"Frites maison",d:"Coupées et cuites sur place.",img:"../foodpoint/img/tacosfr_t.jpg"},
-   {n:"Boissons",d:"Softs bien frais.",img:"../foodpoint/img/softs_t.jpg"}]
+   {n:"Tacos simple",d:"1 viande au choix, frites maison, sauce fromagère. Double 7,50 €, triple 10,50 €. Menu +2 €.",p:6,img:"img/foodpoint/tacos.jpg",m3d:"../ag3d/ar/models/tacos.glb",ios:"../ag3d/ar/models/tacos.usdz"},
+   {n:"Kebab maison",d:"Broche préparée maison, crudités, sauce au choix. Galette, pain rond, baguette ou naan maison. Menu (frites maison + boisson) 8 €.",p:6,img:"img/foodpoint/broche.jpg",m3d:"../ag3d/ar/models/scan-exemple.glb",ios:"../ag3d/ar/models/scan-exemple.usdz"},
+   {n:"Smashy Cheese",d:"Steak smashé, double cheddar, salade, oignon grillé, sauce blanche. Menu +2 €.",p:6,img:"img/foodpoint/smash.jpg",m3d:"../golden/ar/models/burger.glb"},
+   {n:"Mac Poutine",d:"Frites maison, viande hachée, emmental, sauce BBQ, cheddar, oignons frits.",p:7.9,img:"img/foodpoint/poutine.jpg"},
+   {n:"Naan maison",d:"Pain naan fromagé ou nature fait maison, viande, crudités, sauce. Menu 8 €.",p:6,img:"img/foodpoint/naan.jpg"}]
  }
 };
