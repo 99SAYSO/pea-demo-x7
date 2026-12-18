@@ -37,5 +37,18 @@
   "maps": "https://www.google.com/maps/search/?api=1&query=PAIA+BOWL+17+rue+Sainte-C%C3%A9cile+Albi",
   "page": "https://99sayso.github.io/pea-demo-x7/qr/?s=paia",
   "hero": "https://99sayso.github.io/pea-demo-x7/qr/wallet/paia/hero-{n}.png"
+ },
+ "wokpoke": {
+  "name": "Wok & Poké",
+  "city": "Albi",
+  "title": "Compose ton bol",
+  "n": 10,
+  "reward": "Ton 10e bol offert",
+  "sub": "1 tampon par wok ou poké acheté",
+  "bg": "#FFF5DF",
+  "logo": "https://99sayso.github.io/pea-demo-x7/wokpoke/img/icon-192.png",
+  "maps": "https://www.google.com/maps/search/?api=1&query=Wok+%26+Pok%C3%A9+1+rue+de+Verdusse+Albi",
+  "page": "https://99sayso.github.io/pea-demo-x7/qr/?s=wokpoke",
+  "hero": "https://99sayso.github.io/pea-demo-x7/qr/wallet/wokpoke/hero-{n}.png"
  }
 }
