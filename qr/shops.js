@@ -12,7 +12,7 @@ window.SHOPS={
   hero:"../starchicken/img/c-tacos.webp",
   rating:{n:"4,2",c:"258"},
   maps:"https://www.google.com/maps/search/?api=1&query=Star+Chicken+13+avenue+G%C3%A9n%C3%A9ral+de+Gaulle+Albi",
-  loyalty:{n:10,stamp:"★",reward:"Ton 10e menu offert",sub:"1 tampon par menu acheté"},
+  loyalty:{n:10,title:"Star Chicken",reward:"Ton 10e menu tenders offert",sub:"1 tampon par menu acheté",unit:"menus",gift:"ton menu tenders est offert",bg:"#FFD20A",tx:"#14100D",acc:"#14100D",stampBg:"#14100D",stamp:"../starchicken/img/c-tenders.webp",rewardImg:"../starchicken/img/c-tenders.webp",font:"Anton",deco:"★"},
   dishes:[
    {n:"Tacos Double",d:"2 viandes, frites, sauce fromagère maison, sauce au choix.",p:12.8,img:"../starchicken/img/c-tacos.webp",m3d:"../ag3d/ar/models/tacos.glb",ios:"../ag3d/ar/models/tacos.usdz"},
    {n:"L'Intru",d:"Steak haché 120 g façon bouchère, cheddar, crudités. Pain artisanal.",p:11.2,img:"../starchicken/img/c-intru.webp",m3d:"../golden/ar/models/burger.glb"},
@@ -51,7 +51,7 @@ window.SHOPS={
   c:{bg:"#0e0c0b",s1:"#191614",s2:"#2a2420",ac:"#f26a21",ac2:"#ff8a45",on:"#0e0c0b",tx:"#fff6ee",mu:"#a79c93"},
   hero:"../coolchicken/img/cut/burgerbacon.webp",
   maps:"https://www.google.com/maps/search/?api=1&query=Cool+Chicken+130+Bd+Valmy+81000+Albi",
-  loyalty:{n:10,stamp:"🍗",reward:"Ton 10e menu offert",sub:"1 tampon par menu"},
+  loyalty:{n:10,title:"Cool Chicken",reward:"Ton 10e menu offert",sub:"1 tampon par menu récupéré",unit:"menus",gift:"ton menu est offert",bg:"#ff6b1a",tx:"#0b0908",acc:"#0b0908",stampBg:"#0b0908",stamp:"../coolchicken/img/cut/tenders.webp",rewardImg:"../coolchicken/img/cut/bucket.webp",font:"Anton",deco:"ring"},
   dishes:[
    {n:"Burger Cool",d:"Sauce Cool, pickles, salade, chicken et cheddar.",p:11.9,img:"../coolchicken/img/cut/burgercool.webp",m3d:"../golden/ar/models/burger.glb"},
    {n:"Burger bacon",d:"Sauce Cool, pickles, salade, chicken, bacon et cheddar.",p:12.9,img:"../coolchicken/img/cut/burgerbacon.webp"},
