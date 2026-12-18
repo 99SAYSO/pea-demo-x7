@@ -6,6 +6,14 @@ import { RoomEnvironment } from 'three/addons/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/RoundedBoxGeometry.js';
 import { GLTFExporter } from 'three/addons/GLTFExporter.js';
 import { mergeGeometries } from 'three/addons/BufferGeometryUtils.js';
+import { buildBowl } from './paia-ingredients.js';
+
+// Bols poke/chirashi réalistes : module généré avec ChatGPT (paia-ingredients.js, mètres).
+// Nos ids -> noms du module ; le bol réel fait 18 cm, notre scène 2 unités de large.
+const REAL = 1 / .09;
+const GPT_NAME = { chou:'chou rouge', tomate:'tomates cerises', oignons:'oignons frits', cream:'crème cheese', citron:'citron vert', sesame:'sésame blanc et noir', chia:'sésame noir' };
+const GPT_KEY = { chou:['chourouge'], tomate:['tomatecerise'], oignons:['oignonsfrits'], cream:['cremecheese'], citron:['citronvert'], sesame:['sesameblanc','sesamenoir'], chia:['sesamenoir'] };
+const gname = id => GPT_NAME[id] || id;
 
 /* ---------- petit hasard reproductible ---------- */
 function rng(seed) { let s = seed >>> 0 || 1; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
@@ -375,9 +383,11 @@ export class Bowl3D {
     this.dish = dish;
     const old = this.items;
     if (old) { const t0 = performance.now(); this.anims.push({ t0, dur: 260, fn: (k) => { old.scale.setScalar(1 - k * .9); old.position.y = k * .25; if (k >= 1) { this.stage.remove(old); } } }); }
+    if (dish.vessel === 'kraft') return this.buildReal(dish, animate);
     if (this.vesselType !== dish.vessel) this.makeVessel(dish.vessel);
+    if (this.vessel) this.vessel.visible = true;
     const items = this.items = new THREE.Group(); this.stage.add(items);
-    this.groups = {};
+    this.groups = {}; this.real = null;
     const isSmoothie = dish.vessel === 'ceramic';
     const base = this.makeBase(isSmoothie ? 'smoothie' : 'rice', dish.smoothie);
     items.add(base);
@@ -418,6 +428,55 @@ export class Bowl3D {
     if (dish.sauce) this.drizzle(dish.sauce, items, hm, r, surfY, R, order++);
     if (!animate) { for (const a of this.anims) a.fn(1); this.anims = this.anims.filter(() => false); }
     this.updateSize(true);
+  }
+
+  /* ---- bol réaliste (module ChatGPT) ---- */
+  buildReal(dish, animate) {
+    if (this.vessel) this.vessel.visible = false;
+    const items = this.items = new THREE.Group(); this.stage.add(items);
+    this.groups = {};
+    const bowl = this.real = buildBowl({
+      protein: dish.protein || 'saumon',
+      toppings: (dish.zones || []).map(gname),
+      sprinkles: (dish.sprinkles || []).map(gname),
+      singles: (dish.singles || []).map(gname),
+      seed: 17082 + (dish.seed || 0) * 977,
+    });
+    const wrap = new THREE.Group(); wrap.scale.setScalar(REAL); wrap.add(bowl); items.add(wrap);
+    // une remise à zéro des ressources quand le bol est remplacé
+    const old = this._oldReal; this._oldReal = bowl; if (old) setTimeout(() => old.dispose(), 600);
+    // chute des ingrédients, famille par famille
+    let order = 0;
+    for (const m of [...bowl.children]) {
+      const k = m.name; if (k === 'kraft' || k.startsWith('riz')) continue;
+      (this.groups[k] = this.groups[k] || []).push({ mesh: m });
+      const t0 = performance.now() + order++ * 140;
+      m.position.y = .12;
+      this.anims.push({ t0, dur: 900, fn: (t) => { m.position.y = (1 - bounce(t)) * .12; } });
+    }
+    if (dish.sauce) this.drizzleReal(dish.sauce, items, bowl, order);
+    if (!animate) { for (const a of this.anims) a.fn(1); this.anims = []; }
+    this.updateSize(true);
+  }
+  drizzleReal(sauce, parent, bowl, order) {
+    const C = { 'Spicy mayo': '#f08a3c', 'Soja salé': '#4a2612', 'Soja sucré': '#6b3414', 'Sauce tropical': '#f5b21f', 'Ponzu lime': '#c9a24a' }[sauce] || '#6b3414';
+    bowl.updateMatrixWorld(true);
+    const targets = bowl.children.filter(o => o.isMesh && !o.isInstancedMesh && o.name !== 'kraft');
+    const ray = new THREE.Raycaster(); const down = new THREE.Vector3(0, -1, 0); const R = .82, n = 7, pts = [];
+    for (let i = 0; i <= n * 8; i++) {
+      const t = i / (n * 8); const z = (t - .5) * 1.5; const x = Math.sin(t * Math.PI * n) * Math.sqrt(Math.max(0, R * R * .8 - z * z)) * .85;
+      const xr = x * Math.cos(.7) - z * Math.sin(.7), zr = x * Math.sin(.7) + z * Math.cos(.7);
+      const sx = xr * this.stage.scale.x, sz = zr * this.stage.scale.x;
+      ray.set(new THREE.Vector3(sx, 5, sz), down);
+      const hit = ray.intersectObjects(targets, false)[0];
+      pts.push(new THREE.Vector3(xr, (hit ? hit.point.y / this.stage.scale.y : .8) + .025, zr));
+    }
+    const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 400, .017, 6);
+    const mesh = new THREE.Mesh(g, new THREE.MeshPhysicalMaterial({ color: C, roughness: .15, clearcoat: 1 })); parent.add(mesh);
+    const t0 = performance.now() + order * 140; g.setDrawRange(0, 0);
+    const total = g.index.count;
+    this.anims.push({ t0, dur: 1100, fn: (k) => g.setDrawRange(0, Math.floor(total * k / 6) * 6) });
+    this.groups.__sauce = [{ mesh }];
   }
   _inst(id, n, g, m) {
     const im = new THREE.InstancedMesh(g, m, n); im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); im.frustumCulled = false;
@@ -546,8 +605,14 @@ export class Bowl3D {
   }
   /* ---- interactions ---- */
   bump(id) {
-    const arr = this.groups[id]; if (!arr) return;
     const t0 = performance.now();
+    if (this.real) {
+      for (const k of (GPT_KEY[id] || [id])) for (const { mesh } of (this.groups[k] || [])) {
+        this.anims.push({ t0, dur: 900, fn: (t) => { mesh.position.y = Math.sin(Math.min(1, t * 1.25) * Math.PI) * .02; } });
+      }
+      return;
+    }
+    const arr = this.groups[id]; if (!arr) return;
     for (const { im, mats } of arr) {
       const m4 = new THREE.Matrix4(), off = new THREE.Matrix4();
       this.anims.push({ t0, dur: 900, fn: (k) => {
@@ -559,6 +624,23 @@ export class Bowl3D {
   }
   /* ---- export pour la réalité augmentée (GLB à taille réelle) ---- */
   async exportGLB(large) {
+    if (this.real) { // déjà en mètres : on exporte le bol tel quel
+      const root = new THREE.Group(); const c = this.real.clone(); c.scale.setScalar(large ? 1.11 : 1); c.position.set(0, 0, 0);
+      c.traverse(o => { if (o.isMesh && o.name !== 'kraft' && !o.name.startsWith('riz')) o.position.y = 0; });
+      // grains de riz : instances -> un seul maillage (Quick Look et le cadrage ignorent les instances)
+      for (const o of [...c.children]) if (o.isInstancedMesh) {
+        const m4 = new THREE.Matrix4(), geos = [];
+        const g0 = new THREE.BufferGeometry(); g0.setAttribute('position', o.geometry.attributes.position); g0.setAttribute('normal', o.geometry.attributes.normal); g0.setIndex(o.geometry.index);
+        for (let i = 0; i < o.count; i += 2) { o.getMatrixAt(i, m4); const g = g0.clone(); g.applyMatrix4(m4); geos.push(g); }
+        const mat = o.material.clone(); mat.map = null; mat.bumpMap = null; mat.vertexColors = false;
+        const merged = new THREE.Mesh(mergeGeometries(geos), mat); merged.name = o.name;
+        c.remove(o); c.add(merged);
+      }
+      root.add(c);
+      if (this.groups.__sauce) { const s = this.groups.__sauce[0].mesh; const m = new THREE.Mesh(s.geometry.clone(), s.material); m.geometry.setDrawRange(0, Infinity); m.scale.setScalar((large ? 1.11 : 1) / REAL); root.add(m); }
+      const buf = await new GLTFExporter().parseAsync(root, { binary: true, maxTextureSize: 256 });
+      return new Blob([buf], { type: 'model/gltf-binary' });
+    }
     const root = new THREE.Group();
     const real = new THREE.Group(); real.scale.setScalar(large ? .1 : .09); root.add(real); // bol ≈ 18 cm (20 cm en Large)
     const simple = { cube: new THREE.BoxGeometry(1, 1, 1) };
