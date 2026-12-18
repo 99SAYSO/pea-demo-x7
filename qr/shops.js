@@ -47,7 +47,7 @@ window.SHOPS={
   c:{bg:"#0e0c0b",s1:"#191614",s2:"#2a2420",ac:"#f26a21",ac2:"#ff8a45",on:"#0e0c0b",tx:"#fff6ee",mu:"#a79c93"},
   hero:"../coolchicken/img/cut/burgerbacon.webp",
   maps:"https://www.google.com/maps/search/?api=1&query=Cool+Chicken+130+Bd+Valmy+81000+Albi",
-  loyalty:{n:10,stamp:"🍗",reward:"Ton 10e menu offert",sub:"1 tampon par menu"},
+  loyalty:{n:10,title:"Cool Chicken",reward:"Ton 10e menu offert",sub:"1 tampon par menu récupéré",unit:"menus",gift:"ton menu est offert",bg:"#ff6b1a",tx:"#0b0908",acc:"#0b0908",stampBg:"#0b0908",stamp:"../coolchicken/img/cut/tenders.webp",rewardImg:"../coolchicken/img/cut/bucket.webp",font:"Anton",deco:"ring"},
   dishes:[
    {n:"Burger Cool",d:"Sauce Cool, pickles, salade, chicken et cheddar.",p:11.9,img:"../coolchicken/img/cut/burgercool.webp",m3d:"../golden/ar/models/burger.glb"},
    {n:"Burger bacon",d:"Sauce Cool, pickles, salade, chicken, bacon et cheddar.",p:12.9,img:"../coolchicken/img/cut/burgerbacon.webp"},

@@ -1,4 +1,17 @@
 {
+ "coolchicken": {
+  "name": "Cool Chicken",
+  "city": "Albi",
+  "title": "Cool Chicken",
+  "n": 10,
+  "reward": "Ton 10e menu offert",
+  "sub": "1 tampon par menu récupéré",
+  "bg": "#ff6b1a",
+  "logo": "https://99sayso.github.io/pea-demo-x7/coolchicken/img/icon-192.png",
+  "maps": "https://www.google.com/maps/search/?api=1&query=Cool+Chicken+130+Bd+Valmy+81000+Albi",
+  "page": "https://99sayso.github.io/pea-demo-x7/qr/?s=coolchicken",
+  "hero": "https://99sayso.github.io/pea-demo-x7/qr/wallet/coolchicken/hero-{n}.png"
+ },
  "starchicken": {
   "name": "Star Chicken",
   "city": "Albi",
