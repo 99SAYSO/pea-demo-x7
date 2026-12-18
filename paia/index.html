@@ -28,7 +28,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .top .loc b{display:block;color:var(--g);font-weight:700;font-size:12.5px}
 
 /* scène 3D */
-.stage{position:relative;z-index:1;height:min(46vh,430px);min-height:300px;overflow:hidden;transition:height .35s var(--out),box-shadow .35s;background:
+.stage{position:relative;z-index:1;height:min(48vh,440px);min-height:300px;overflow:hidden;transition:height .35s var(--out),box-shadow .35s;background:
   radial-gradient(60% 45% at 8% 8%,rgba(245,193,59,.55),transparent 70%),
   radial-gradient(45% 35% at 0% 30%,rgba(242,140,40,.4),transparent 70%),
   radial-gradient(70% 60% at 50% 62%,#fffdf8,rgba(255,249,239,0) 70%),
@@ -64,8 +64,36 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .title small{display:block;margin-top:3px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--o)}
 .loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--g);font-weight:600}
 
+/* accueil */
+.intro{padding:20px 18px 4px}
+.intro h1{font-size:36px;line-height:1.05;color:var(--g)}
+.intro p{margin-top:6px;font-size:16px;color:var(--ink);font-weight:500}
+.intro p span{display:inline-block;animation:tap 1.6s ease-in-out infinite}
+@keyframes tap{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 14px 4px}
+.grid .dish{width:auto;flex:initial;background:#fff;border-radius:20px;padding:10px 10px 12px;text-align:left;box-shadow:0 6px 18px rgba(23,61,53,.08);border:1px solid #f0e8da;position:relative;transition:transform .16s var(--out)}
+.grid .dish:active{transform:scale(.97)}
+.grid .dish .ph{width:100%;height:auto;aspect-ratio:1;border-radius:14px;border:0;box-shadow:none;background:#f3ebdc center/cover;transform:none}
+.grid .dish b{display:block;margin-top:8px;font-size:17px;font-weight:700;line-height:1.15}
+.grid .dish p{font-size:13px;color:var(--mut);line-height:1.3;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.grid .dish .pp{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.grid .dish .pp span{font-weight:800;color:var(--gd);font-size:15px}
+.grid .dish .pp em{font-style:normal;font-size:12px;font-weight:800;color:#fff;background:var(--g);padding:5px 9px;border-radius:99px}
+.grid .dish.cmp{border:2px dashed var(--o)}
+.grid .dish.cmp .pp em{background:var(--o)}
+.more{display:flex;flex-direction:column;align-items:center;gap:2px;margin:18px 14px 0;width:calc(100% - 28px);padding:14px;border-radius:18px;background:#fff;border:1.5px solid var(--line);color:var(--gd)}
+.more span{font-size:13px;color:var(--mut)}.more b{font-size:16px}.more i{font-style:normal;font-size:14px;transition:transform .3s}
+.more.open i{transform:rotate(180deg)}
+/* fiche plein écran */
+.detail{position:fixed;inset:0;z-index:40;background:var(--c);overflow-y:auto;-webkit-overflow-scrolling:touch;transform:translateX(100%);transition:transform .38s var(--out);visibility:hidden}
+.detail.on{transform:none;visibility:visible}
+.dtop{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:calc(8px + var(--sat)) 12px 8px;background:rgba(255,249,239,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(16,132,111,.12)}
+.dtop img{height:24px;margin-left:auto;margin-right:4px}
+.back{display:flex;align-items:center;gap:4px;padding:9px 14px 9px 8px;border-radius:99px;background:var(--g);color:#fff;font-weight:700;font-size:15px}
+.back svg{width:18px;height:18px}
+.detail .card{margin-bottom:calc(30px + var(--sab))}
 /* onglets */
-.tabs{position:relative;background:var(--c);display:flex;gap:8px;padding:12px 14px 10px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.tabs{position:sticky;top:calc(51px + var(--sat));z-index:15;background:var(--c);display:flex;gap:8px;padding:12px 14px 10px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;padding:9px 15px;border-radius:99px;border:1.5px solid rgba(16,132,111,.25);font-weight:600;font-size:14px;color:var(--gd);transition:background .2s,color .2s,transform .15s var(--out)}
 .tab:active{transform:scale(.96)}
@@ -157,30 +185,33 @@ footer .D{font-size:26px;color:var(--y);display:block;margin-bottom:6px}
     <div class="loc"><b>La carte en 3D</b>Albi · 17 rue Sainte-Cécile</div>
   </div>
 
-  <div class="stage" id="stage">
-    <svg class="splash" viewBox="0 0 200 200" aria-hidden="true"><g fill="#F5C13B"><circle cx="60" cy="60" r="46" opacity=".55"/><circle cx="118" cy="38" r="9"/><circle cx="132" cy="64" r="5"/><circle cx="104" cy="104" r="7"/><circle cx="40" cy="128" r="10" opacity=".8"/><circle cx="150" cy="30" r="4"/></g><g fill="#F28C28"><circle cx="30" cy="40" r="22" opacity=".55"/><circle cx="90" cy="20" r="6"/><circle cx="70" cy="118" r="4"/></g></svg>
-    <svg class="palm" viewBox="0 0 160 200" aria-hidden="true">
-      <path d="M96 200c-2-40 2-80 14-118" stroke="#3e8a3a" stroke-width="7" fill="none" stroke-linecap="round"/>
-      <path d="M134 200c-6-36-8-70 0-104" stroke="#2f7a32" stroke-width="6" fill="none" stroke-linecap="round"/>
-      <g fill="#3aa04a"><path d="M110 82c-20-18-48-22-70-10 24-2 44 6 60 18z"/><path d="M110 82c-6-24-24-40-48-44 18 10 32 26 38 46z"/><path d="M110 82c10-22 32-32 54-28-22 2-38 14-48 32z"/><path d="M110 82c22-6 42 4 50 22-14-12-32-16-48-12z"/><path d="M110 82c-16 2-34 16-40 34 12-14 26-22 42-24z"/></g>
-      <g fill="#2d8a3e"><path d="M134 96c-12-16-32-22-50-16 18 0 34 8 46 20z"/><path d="M134 96c6-20 22-30 40-28-16 4-28 14-36 30z"/><path d="M134 96c16 0 30 10 34 24-10-10-22-16-34-18z"/></g>
-    </svg>
-    <canvas id="c3d"></canvas>
-    <div class="loading" id="loading">Préparation du bowl…</div>
-    <div class="hint" id="hint"><i>↻</i>Fais tourner le bowl avec ton doigt</div>
-    <button class="arbtn" id="arBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M12 7l4.5 2.5v5L12 17l-4.5-2.5v-5z"/><path d="M12 12l4.5-2.5M12 12v5M12 12L7.5 9.5"/></svg>Sur ma table</button>
-    <button class="nav l" id="prev" aria-label="Plat précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <button class="nav r" id="next" aria-label="Plat suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
-    <div class="title"><div class="D" id="tName">Hawaï</div><small id="tKind">Poke bowl signature</small></div>
-  </div>
-
+  <div class="intro"><h1 class="D">Quel bowl te fait envie ?</h1><p>Touche une photo pour voir le bowl en 3D <span>👆</span></p></div>
   <div class="tabs" id="tabs"></div>
-  <div class="rail" id="rail"></div>
-  <div class="card" id="card"></div>
+  <div class="grid" id="rail"></div>
 
 
-  <div class="menu" id="menu"></div>
-  <button class="up" id="up">↑ Voir mon bowl en 3D</button>
+  <button class="more" id="more"><span>Boissons, desserts, onigirazu…</span><b>Voir toute la carte</b><i>▾</i></button>
+  <div class="menu" id="menu" hidden></div>
+  <div class="detail" id="detail">
+    <div class="dtop"><button class="back" id="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>La carte</button><img src="img/logo.png" alt="PAIA BOWL"></div>
+  <div class="stage" id="stage">
+      <svg class="splash" viewBox="0 0 200 200" aria-hidden="true"><g fill="#F5C13B"><circle cx="60" cy="60" r="46" opacity=".55"/><circle cx="118" cy="38" r="9"/><circle cx="132" cy="64" r="5"/><circle cx="104" cy="104" r="7"/><circle cx="40" cy="128" r="10" opacity=".8"/><circle cx="150" cy="30" r="4"/></g><g fill="#F28C28"><circle cx="30" cy="40" r="22" opacity=".55"/><circle cx="90" cy="20" r="6"/><circle cx="70" cy="118" r="4"/></g></svg>
+      <svg class="palm" viewBox="0 0 160 200" aria-hidden="true">
+        <path d="M96 200c-2-40 2-80 14-118" stroke="#3e8a3a" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M134 200c-6-36-8-70 0-104" stroke="#2f7a32" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <g fill="#3aa04a"><path d="M110 82c-20-18-48-22-70-10 24-2 44 6 60 18z"/><path d="M110 82c-6-24-24-40-48-44 18 10 32 26 38 46z"/><path d="M110 82c10-22 32-32 54-28-22 2-38 14-48 32z"/><path d="M110 82c22-6 42 4 50 22-14-12-32-16-48-12z"/><path d="M110 82c-16 2-34 16-40 34 12-14 26-22 42-24z"/></g>
+        <g fill="#2d8a3e"><path d="M134 96c-12-16-32-22-50-16 18 0 34 8 46 20z"/><path d="M134 96c6-20 22-30 40-28-16 4-28 14-36 30z"/><path d="M134 96c16 0 30 10 34 24-10-10-22-16-34-18z"/></g>
+      </svg>
+      <canvas id="c3d"></canvas>
+      <div class="loading" id="loading">Préparation du bowl…</div>
+      <div class="hint" id="hint"><i>↻</i>Fais-le tourner avec ton doigt</div>
+      <button class="arbtn" id="arBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M12 7l4.5 2.5v5L12 17l-4.5-2.5v-5z"/><path d="M12 12l4.5-2.5M12 12v5M12 12L7.5 9.5"/></svg>Sur ma table</button>
+      <button class="nav l" id="prev" aria-label="Plat précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="nav r" id="next" aria-label="Plat suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="title"><div class="D" id="tName">Hawaï</div><small id="tKind">Poke bowl signature</small></div>
+    </div>
+    <div class="card" id="card"></div>
+  </div>
 
   <div class="ar" id="ar"><div class="hd"><div><small id="arKind">Réalité augmentée</small><div class="D" id="arName"></div></div><button class="x" id="arX" aria-label="Fermer">✕</button></div><div style="position:relative;flex:1;display:flex"><div class="wait" id="arWait">Préparation du bowl…</div></div><p id="arTip">Vise ta table avec la caméra : le bowl apparaît à taille réelle. Tu peux tourner autour.</p></div>
 
@@ -225,7 +256,7 @@ const CATS = [
   { k:'poke', t:'Poke bowls', list:POKE },
   { k:'chirashi', t:'Chirashis', list:CHIRASHI },
   { k:'smoothie', t:'Smoothie bowls', list:SMOOTHIE },
-  { k:'nihau', t:'✦ Compose ton bowl', list:[NIHAU] },
+  { k:'nihau', t:'✦ Compose le tien', list:[NIHAU] },
 ];
 const ALL = [...POKE, ...CHIRASHI, ...SMOOTHIE, NIHAU];
 const SAUCES = ['Soja salé','Soja sucré','Spicy mayo','Sauce tropical','Ponzu lime'];
@@ -249,9 +280,16 @@ function fit() { const r = $('#stage').getBoundingClientRect(); B && B.resize(r.
 addEventListener('resize', fit);
 new ResizeObserver(fit).observe($('#stage'));
 // la 3D défile avec la page ; si on change le bowl alors qu'elle est hors écran, on remonte la voir
-new IntersectionObserver(([e]) => $('#up').classList.toggle('on', !e.isIntersecting), { threshold: .15 }).observe($('#stage'));
-$('#up').onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
-function seeBowl() { const r = $('#stage').getBoundingClientRect(); if (r.bottom < 140) scrollTo({ top: 0, behavior: 'smooth' }); }
+function seeBowl() { const r = $('#stage').getBoundingClientRect(); if (r.bottom < 160) $('#detail').scrollTo({ top: 0, behavior: 'smooth' }); }
+/* fiche plein écran : s'ouvre quand on touche un bowl, se ferme avec « La carte » ou le geste retour */
+function openDetail() {
+  const el = $('#detail'); el.scrollTop = 0; el.classList.add('on'); document.body.style.overflow = 'hidden';
+  if (B) B.paused = false; fit();
+  if (!history.state || !history.state.bowl) history.pushState({ bowl: 1 }, '');
+}
+function closeDetail() { $('#detail').classList.remove('on'); document.body.style.overflow = ''; setTimeout(() => { if (B && !$('#detail').classList.contains('on')) B.paused = true; }, 400); }
+$('#back').onclick = () => { if (history.state && history.state.bowl) history.back(); else closeDetail(); };
+addEventListener('popstate', () => closeDetail());
 
 function dishFor(d) {
   const o = { ...d };
@@ -277,16 +315,15 @@ function show(animate = true) {
 function renderTabs() {
   $('#tabs').innerHTML = CATS.map(c => `<button class="tab ${c.k === 'nihau' ? 'cmp' : ''} ${c.k === S.cat ? 'on' : ''}" data-k="${c.k}">${c.t}</button>`).join('');
 }
-$('#tabs').onclick = e => { const b = e.target.closest('.tab'); if (!b) return; S.cat = b.dataset.k; S.i = 0; renderTabs(); show(); };
+$('#tabs').onclick = e => { const b = e.target.closest('.tab'); if (!b) return; S.cat = b.dataset.k; S.i = 0; renderTabs(); renderRail(); };
 
 const THUMB = {};
 function thumbOf(d) { return d.photo ? `img/${d.photo}.jpg` : (THUMB[d.id] || ''); }
 function renderRail() {
   const list = CATS.find(c => c.k === S.cat).list;
-  $('#rail').innerHTML = list.map((d, i) => `<button class="dish ${i === S.i ? 'on' : ''}" data-i="${i}"><div class="ph" style="background-image:url('${thumbOf(d)}')"></div><b>${d.n} ${d.e}</b><span class="num">${eur(d.price[0])}</span></button>`).join('');
-  const on = $('#rail .dish.on'); on && on.scrollIntoView({ block:'nearest', inline:'center', behavior:'smooth' });
+  $('#rail').innerHTML = list.map((d, i) => `<button class="dish ${d.id === 'nihau' ? 'cmp' : ''}" data-i="${i}"><div class="ph" style="background-image:url('${thumbOf(d)}')"></div><b>${d.n} ${d.e}</b><p>${d.id === 'nihau' ? 'Choisis tes ingrédients, il se remplit sous tes yeux.' : (d.base ? 'Base ' + d.base.toLowerCase() : d.d.replace(/, protéine au choix\.?/, '').replace(/^Base riz vinaigré, /, ''))}</p><div class="pp"><span class="num">${eur(d.price[0])}</span><em>${d.id === 'nihau' ? 'À toi' : 'Voir en 3D'}</em></div></button>`).join('');
 }
-$('#rail').onclick = e => { const b = e.target.closest('.dish'); if (!b) return; S.i = +b.dataset.i; show(); seeBowl(); };
+$('#rail').onclick = e => { const b = e.target.closest('.dish'); if (!b) return; S.i = +b.dataset.i; openDetail(); show(); };
 function step(k) { const list = CATS.find(c => c.k === S.cat).list; if (list.length < 2) { const ci = CATS.findIndex(c => c.k === S.cat); S.cat = CATS[(ci + k + CATS.length) % CATS.length].k; S.i = k > 0 ? 0 : CATS.find(c => c.k === S.cat).list.length - 1; renderTabs(); } else S.i = (S.i + k + list.length) % list.length; show(); }
 $('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1);
 
@@ -299,19 +336,16 @@ function renderCard() {
   const ings = nihau ? [] : [...(d.zones || []), ...(d.singles || []), ...(d.sprinkles || [])];
   let h = `<div class="row"><div><div class="kind">${d.kind}</div><h2 class="D">${d.n} ${d.e}</h2></div><div class="price"><b class="num">${eur(price + extra)}</b><small>${two ? (S.large ? 'Large' : 'Medium') : (d.base ? 'Bowl sucré' : '')}</small></div></div>`;
   h += `<p class="desc">${d.d}</p>`;
-  if (!nihau && ings.length) {
-    h += `<div class="lbl">Dans ce bowl <em>· touche pour le voir</em></div><div class="chips">` + ings.map(id => `<button class="chip" data-ing="${id}"><span class="dot" style="background:${ING_DOT[id] || '#ccc'}"></span>${ING[id].label}</button>`).join('') + `</div>`;
-  }
   if (isPoke) {
     const p = S.protein[d.id] || d.protein;
-    h += `<div class="lbl">Ta protéine</div><div class="chips">` + PROTEINS.map(id => `<button class="chip ${id === p ? 'sel' : ''}" data-prot="${id}"><span class="dot" style="background:${PROT_ICON[id]}"></span>${ING[id].label}</button>`).join('') + `</div>`;
+    h += `<div class="lbl">Ta protéine <em>· touche pour changer</em></div><div class="chips">` + PROTEINS.map(id => `<button class="chip ${id === p ? 'sel' : ''}" data-prot="${id}"><span class="dot" style="background:${PROT_ICON[id]}"></span>${ING[id].label}</button>`).join('') + `</div>`;
   }
   if (nihau) {
-    h += `<div class="lbl">Tes garnitures <em>· touche pour ajouter ou retirer</em></div><div class="chips">` + COMPOSE_OPTS.map(id => `<button class="chip add ${S.compose.zones.includes(id) ? 'on' : ''}" data-cmp="${id}">${S.compose.zones.includes(id) ? '✓' : '+'} ${ING[id].label}${COMPOSE_EXTRA[id] ? ` <small>+${eur(COMPOSE_EXTRA[id])}</small>` : ''}</button>`).join('') + `</div>`;
+    h += `<div class="lbl">Tes garnitures <em>· touche pour ajouter ou enlever</em></div><div class="chips">` + COMPOSE_OPTS.map(id => `<button class="chip add ${S.compose.zones.includes(id) ? 'on' : ''}" data-cmp="${id}">${S.compose.zones.includes(id) ? '✓' : '+'} ${ING[id].label}${COMPOSE_EXTRA[id] ? ` <small>+${eur(COMPOSE_EXTRA[id])}</small>` : ''}</button>`).join('') + `</div>`;
   }
   if (isPoke) {
     const sc = S.sauce[d.id];
-    h += `<div class="lbl">Ta sauce</div><div class="chips">` + SAUCES.map(s => `<button class="chip ${s === sc ? 'sel' : ''}" data-sauce="${s}">${s}</button>`).join('') + `</div>`;
+    h += `<div class="lbl">Ta sauce <em>· si tu veux</em></div><div class="chips">` + SAUCES.map(s => `<button class="chip ${s === sc ? 'sel' : ''}" data-sauce="${s}">${s}</button>`).join('') + `</div>`;
   }
   if (two) h += `<div class="lbl">Taille</div><div class="seg"><button class="${S.large ? '' : 'on'}" data-size="0">Medium<small class="num">${eur(d.price[0] + extra)}</small></button><button class="${S.large ? 'on' : ''}" data-size="1">Large<small class="num">${eur(d.price[1] + extra)}</small></button></div>`;
   h += `<button class="cta" data-ar="1" style="border:0;width:100%">📷 Voir ce bowl sur ma table</button>`;
@@ -373,10 +407,11 @@ const MENU = [
   { t:'Boissons', items:[
     ['Coca-Cola / Coca-Cola zéro 33 cl','',2.2],['Vittel / San Pellegrino 50 cl','',2],['Mogu Mogu fraise, litchi, melon 32 cl','',2.5],['Sqweez pétillant 25 cl','Pêche blanche, citron gingembre, fruits rouges.',2.5],['Jane 25 cl','Love, Energy, Beauty, et thés au CBD (vente interdite aux mineurs).',3.9],['Charitea 33 cl','Red rooibos, miel gingembre. Bio.',3.9],['Lemonaid 33 cl','Orange sanguine, citron vert, fruit de la passion. Bio.',3.9]]},
 ];
+$('#more').onclick = () => { const m = $('#menu'); m.hidden = !m.hidden; $('#more').classList.toggle('open', !m.hidden); $('#more b').textContent = m.hidden ? 'Voir toute la carte' : 'Replier la carte'; };
 function renderMenu() {
   $('#menu').innerHTML = `<h2 class="T">Toute la carte</h2>` + MENU.map(s => `<div class="sec"><h3 class="D">${s.t}</h3>${s.sub ? `<div class="sub">${s.sub}</div>` : ''}${s.items.map(([n, d, p, id, tags]) => `<div class="it ${id ? 'has3d' : ''}" ${id ? `data-go="${id}"` : ''}><div class="tx"><b>${n}</b>${id ? '<span class="b3">3D</span>' : ''}${d ? `<p>${d}</p>` : ''}${tags ? `<div class="tags">${tags.map(t => `<span>${t}</span>`).join('')}</div>` : ''}</div><div class="pr num">${Array.isArray(p) ? p.map(([k, v]) => `${eur(v)}<small>${k}</small>`).join('') : eur(p)}</div></div>`).join('')}</div>`).join('');
 }
-$('#menu').onclick = e => { const it = e.target.closest('[data-go]'); if (!it) return; const id = it.dataset.go; const c = CATS.find(c => c.list.some(d => d.id === id)); S.cat = c.k; S.i = c.list.findIndex(d => d.id === id); renderTabs(); show(); scrollTo({ top:0, behavior:'smooth' }); };
+$('#menu').onclick = e => { const it = e.target.closest('[data-go]'); if (!it) return; const id = it.dataset.go; const c = CATS.find(c => c.list.some(d => d.id === id)); S.cat = c.k; S.i = c.list.findIndex(d => d.id === id); renderTabs(); renderRail(); openDetail(); show(); };
 
 /* ======== réalité augmentée : le bowl posé sur la table ======== */
 const AR_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M12 7l4.5 2.5v5L12 17l-4.5-2.5v-5z"/></svg>';
@@ -406,7 +441,7 @@ $('#arX').onclick = () => $('#ar').classList.remove('on');
 /* glisser la scène = l'indice disparaît */
 canvas.addEventListener('pointerdown', () => { $('#hint').style.opacity = 0; }, { once:true });
 
-renderTabs(); renderMenu(); fit(); show();
+renderTabs(); renderMenu(); fit(); show(false); if (B) B.paused = true;
 
 /* miniatures 3D pour les plats sans photo (calculées une fois, gardées en mémoire du téléphone) */
 async function thumbs() {
