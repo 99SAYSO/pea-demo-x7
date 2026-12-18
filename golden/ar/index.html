@@ -8,10 +8,10 @@
 <meta name="theme-color" content="#f2be2e">
 <link rel="icon" href="../img/icon-192.png"><link rel="apple-touch-icon" href="../img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Kaushan+Script&family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <script type="module" src="lib/model-viewer.min.js"></script>
 <style>
-:root{--k:#111110;--k3:#2a2926;--y:#f2be2e;--p:#f4efe2;--g:#8f8a7e;--out:cubic-bezier(.23,1,.32,1);--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom)}
+:root{--k:#0d0d0c;--k3:#262522;--y:#ffc62b;--p:#f4efe2;--g:#8f8a7e;--out:cubic-bezier(.23,1,.32,1);--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{background:var(--k);color:var(--p);font:400 16px/1.4 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
@@ -46,15 +46,31 @@ model-viewer{flex:1;width:100%;min-height:0;--poster-color:transparent;backgroun
 .cta svg{flex:none}
 .noar{display:none;text-align:center;font-weight:700;font-size:13.5px;margin:0 20px 14px}
 .prog{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-weight:800}
+header{background:radial-gradient(120% 90% at 100% 0,#ffe17a,#ffc62b 60%);border-radius:0 0 36px 36px;position:relative;overflow:hidden}
+header img{width:84px;filter:none;border-radius:50%;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+header h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:62px;line-height:.92;letter-spacing:0}
+header .S{font-family:"Kaushan Script",cursive;font-size:22px;display:block;transform:rotate(-5deg);margin-top:6px}
+header .hero3d{position:absolute;right:-24px;top:calc(18px + var(--sat));width:200px;transform:rotate(-14deg);filter:drop-shadow(0 18px 16px rgba(0,0,0,.4));animation:fl 5s ease-in-out infinite}
+@keyframes fl{50%{translate:0 -8px}}
+.list{grid-template-columns:1fr 1fr;gap:14px;padding:44px 16px 40px}
+.it{flex-direction:column;align-items:stretch;gap:6px;padding:0 14px 14px;border:0;border-radius:24px;background:#181816;box-shadow:inset 0 0 0 1px var(--k3);position:relative;margin-top:24px}
+.it .ph{width:auto;height:120px;margin:-30px -4px 0;background:center/contain no-repeat;border-radius:0;filter:drop-shadow(0 12px 10px rgba(0,0,0,.45))}
+.it b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:21px;text-transform:uppercase;line-height:1}
+.it small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px}
+.it .pr{display:block;color:var(--y);font-size:16px}
+.badge{border-radius:20px;padding:8px 12px;justify-content:center;width:100%}
+.sheet{background:radial-gradient(120% 70% at 50% 40%,#ffe17a 0%,#ffc62b 62%)}
+.sheet h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:44px;line-height:.95;letter-spacing:0}
+.cta{border-radius:34px;height:64px;padding:0 18px;font:800 17px/1 Archivo;letter-spacing:0;text-transform:none}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><a class="back" id="back" href="../" hidden>← Retour à l'app</a><img src="../img/logo-t.png" alt="Tacos Golden"><h1 class="X">Ta carte<br>en 3D</h1><p>Touche un plat, puis pose-le sur ta table avec la caméra. Tourne autour avant de commander.</p></header>
+<header><img src="../img/logo-gold.png" alt="Tacos Golden"><img class="hero3d" src="../img/p-tacos-c.png" alt=""><h1>La carte<br>en 3D</h1><span class="S">Eat different.</span><p>Touche un plat, tourne autour, puis pose-le sur ta table avec la caméra.</p></header>
 <div class="list" id="list"></div>
 </div>
 <div class="sheet" id="sheet">
- <div class="top"><span class="badge" style="margin:0">Vu en vrai</span><button class="x" id="close" aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <div class="top"><span class="badge" style="margin:0;width:auto">Tacos Golden · 3D</span><button class="x" id="close" aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
  <h2 class="X" id="sn"></h2><p class="d" id="sd"></p>
  <model-viewer id="mv" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="0" rotation-per-second="18deg" shadow-intensity="1.1" shadow-softness=".8" exposure="1.05" environment-image="neutral" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor" camera-orbit="30deg 62deg auto" interaction-prompt="none" alt="Plat en 3D">
   <button slot="ar-button" class="cta" id="arb"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>Le poser sur ma table</button>
@@ -67,20 +83,21 @@ model-viewer{flex:1;width:100%;min-height:0;--poster-color:transparent;backgroun
 <script>
 /* Chaque plat : photo + modèle 3D. Un scan (Polycam, Scaniverse, Object Capture) exporte un .glb et un .usdz : il suffit de les poser dans models/ et de remplir glb/usdz. */
 const PLATS=[
- {id:"scan",n:"Exemple : vrai plat scanné",d:"Un vrai kebab grillé, scanné en photo 3D. Chaque plat de la carte sera scanné comme ça, ici.",p:0,img:"../img/scan_t.jpg",glb:"../../ag3d/ar/models/scan-exemple.glb",usdz:"../../ag3d/ar/models/scan-exemple.usdz",ex:1,cr:"Scan 3D « Kebab » par Enlil Scan (sketchfab.com/enlil.scan), licence CC BY 4.0"},
- {id:"tacos",n:"Tacos L",d:"Poulet, merguez, frites, sauce fromagère maison et samouraï. Pressé et grillé.",p:11.8,img:"../img/tacos2_t.jpg"},
- {id:"gourmand",n:"Burger Gourmand",d:"Steak frais, cheddar, stick mozzarella.",p:13.5,img:"../img/burger_t.jpg"},
- {id:"americain",n:"Burger Américain",d:"Steak frais, œuf, oignons caramélisés, bacon de bœuf.",p:14,img:"../img/burger2_t.jpg"},
- {id:"frites",n:"Frites fraîches",d:"Frites fraîches coupées sur place.",p:2.1,img:"../img/tacosfr_t.jpg"}];
+ {id:"tacos",n:"Tacos Double",d:"Sauce fromagère maison, 3 viandes, 2 sauces. Pressé et grillé.",p:9.5,img:"../img/p-tacos-c.png",glb:"../../ag3d/ar/models/tacos.glb",usdz:"../../ag3d/ar/models/tacos.usdz"},
+ {id:"naan",n:"Naan Kebab",d:"Cheese naan maison, viande kebab, crudités, 2 sauces.",p:8,img:"../img/p-naan-c.png",glb:"models/naan.glb"},
+ {id:"burger",n:"Smash Cheese Burger",d:"Roquette, poivrons cuits, oignons rouges, tomates, sauce biggy.",p:9,img:"../img/p-burger-c.png",glb:"models/burger.glb"},
+ {id:"krousty",n:"Krousty L",d:"Poulet pané croustillant nappé de sauce.",p:10,img:"../img/p-krousty-c.png",glb:"models/krousty.glb"},
+ {id:"kapsalon",n:"Kapsalon",d:"Frites, fromagère maison, cheddar, viande, crudités, gratiné mozzarella.",p:11,img:"../img/p-kapsalon-c.png",glb:"models/kapsalon.glb"}];
 const eur=n=>n.toFixed(2).replace(".",",")+" €";
 const $=s=>document.querySelector(s);
-$("#list").innerHTML=PLATS.map(x=>`<button class="it ${x.glb?"":"soon"}" data-id="${x.id}"><span class="ph" style="background-image:url(${x.img})"></span><span><b>${x.n}</b><small>${x.d}</small>${x.ex?"":`<span class="pr num">${eur(x.p)}</span>`}<br><span class="badge">${x.glb?(x.ex?"Voir le scan en 3D":"Voir en 3D"):"Scan à venir"}</span></span></button>`).join("");
-const mv=$("#mv");if(/app=1/.test(location.search))$("#back").hidden=false;
-function open(id){const x=PLATS.find(p=>p.id===id);if(!x||!x.glb)return;$("#sn").textContent=x.n;$("#sd").textContent=x.d;$("#cr").textContent=x.cr||"";mv.src=x.glb;if(x.usdz)mv.setAttribute("ios-src",x.usdz);$("#sheet").classList.add("on");history.replaceState(null,"","#"+id)}
+$("#list").innerHTML=PLATS.map(x=>`<button class="it ${x.glb?"":"soon"}" data-id="${x.id}"><span class="ph" style="background-image:url(${x.img})"></span><span><b>${x.n}</b><small>${x.d}</small>${x.ex?"":`<span class="pr num">${eur(x.p)}</span>`}<span class="badge">${x.glb?"Voir en 3D":"Bientôt"}</span></span></button>`).join("");
+const mv=$("#mv");
+function open(id){const x=PLATS.find(p=>p.id===id);if(!x||!x.glb)return;$("#sn").textContent=x.n;$("#sd").textContent=x.d;$("#cr").textContent=x.cr||"";const rel=!x.usdz;if(rel){mv.removeAttribute("auto-rotate");mv.setAttribute("camera-orbit","0deg 84deg auto");mv.setAttribute("min-camera-orbit","-35deg 60deg auto");mv.setAttribute("max-camera-orbit","35deg 95deg auto")}else{mv.setAttribute("auto-rotate","");mv.setAttribute("camera-orbit","30deg 62deg auto");mv.setAttribute("min-camera-orbit","auto auto auto");mv.setAttribute("max-camera-orbit","auto auto auto")}mv.src=x.glb;if(x.usdz)mv.setAttribute("ios-src",x.usdz);else mv.removeAttribute("ios-src");$("#sheet").classList.add("on");history.replaceState(null,"","#"+id)}
 $("#list").onclick=e=>{const b=e.target.closest("[data-id]");if(b)open(b.dataset.id)};
 $("#close").onclick=()=>{$("#sheet").classList.remove("on");history.replaceState(null,"",location.pathname)};
 mv.addEventListener("load",()=>{if(!mv.canActivateAR)$("#noar").style.display="block"});
 if(location.hash)open(location.hash.slice(1));
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
 </html>
