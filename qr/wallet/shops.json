@@ -50,5 +50,18 @@
   "maps": "https://www.google.com/maps/search/?api=1&query=Wok+%26+Pok%C3%A9+1+rue+de+Verdusse+Albi",
   "page": "https://99sayso.github.io/pea-demo-x7/qr/?s=wokpoke",
   "hero": "https://99sayso.github.io/pea-demo-x7/qr/wallet/wokpoke/hero-{n}.png"
+ },
+ "bash": {
+  "name": "BASH",
+  "city": "Albi",
+  "title": "BASH",
+  "n": 10,
+  "reward": "Ton 10e Smash ou Bao offert",
+  "sub": "1 tampon par menu acheté",
+  "bg": "#f7b6d3",
+  "logo": "https://99sayso.github.io/pea-demo-x7/qr/img/bash/icon-192.png",
+  "maps": "https://www.google.com/maps?cid=16479190908941098700",
+  "page": "https://99sayso.github.io/pea-demo-x7/qr/?s=bash",
+  "hero": "https://99sayso.github.io/pea-demo-x7/qr/wallet/bash/hero-{n}.png"
  }
 }
