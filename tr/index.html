@@ -503,7 +503,7 @@ const SIGN=[
  ["Le mensuel (module) : prélèvement automatique","Mandat de prélèvement SEPA signé une fois (via GoCardless ou Stripe), et c'est prélevé tout seul chaque mois. Plus fiable qu'attendre un virement."],
  ["Chaque paiement : une facture","Une facture pour l'acompte, une pour le solde, une par mois pour les 19 € du module (le logiciel les fait tout seul). Numéros qui se suivent, jamais deux fois le même."],
  ["La mise en ligne","Sa propre adresse (son nom de domaine si possible), le QR code imprimé pour sa vitrine et sa caisse, et 10 minutes avec lui pour lui montrer sa vue pro."]];
-const AFTER=["Note le résultat et ce qu'il a dit","S'il est intéressé : son e-mail et son nom exact","Envoie le devis le soir même","Remets la démo à zéro (vue pro → Réglages)","S'il réfléchit : fixe le jour où tu repasses"];
+const AFTER=["Avant de partir : envoie SON app sur SON portable, devant lui (WhatsApp ou SMS), et ajoute-la à son écran d'accueil","Prends son portable à lui, pas seulement celui de la boutique","S'il réfléchit : fixe le jour ET l'heure où tu repasses en personne. Pas « je vous rappelle » : « Jeudi 15h ou vendredi 11h ? »","Note le résultat et ce qu'il a dit","S'il est intéressé : son e-mail et son nom exact","Le soir : la vidéo de 20 s de son app par WhatsApp, puis le devis s'il a dit oui","Remets la démo à zéro (vue pro → Réglages)"];
 const BEFORE=["Avant chaque trajet : appelle le commerce ou regarde les avis récents sur Google Maps pour être sûr qu'il est ouvert","Installe les apps du jour sur ton écran d'accueil (lien → Partager → « Sur l'écran d'accueil »)","Remets les démos à zéro (vue pro → Réglages)","Batterie chargée, luminosité à fond","Avant chaque commerce : lis sa fiche, étape 1 (30 secondes)"];
 
 const st=(()=>{try{return JSON.parse(localStorage.getItem("tournee1"))||{}}catch(e){return {}}})();
@@ -577,9 +577,17 @@ const PLAN={
   {t:"19h20",id:"coolchicken",sub:"130 bd Valmy : le plus loin à pied, compte 15 à 20 min. Rouvre à 18h30"},
   {t:"19h40",id:"paia",sub:"Retour centre, 17 rue Sainte-Cécile. Ouvert jusqu'à 22h"},
   {t:"20h",id:"wokpoke",sub:"Rue de Verdusse, ouvert jusqu'à 22h"},
-  {t:"20h15",id:"foodpoint",sub:"Même rue que Wok & Poké, ouvert jusqu'à 23h"}]},
- demain:{titre:"Samedi 19 déc.",items:[
-  {t:"11h",id:"eatbox",sub:"Pas fait vendredi. Ouvert samedi 11h–19h : appelle avant (09 81 14 75 87), c'est loin du centre"}]}};
+  {t:"20h15",id:"foodpoint",sub:"Même rue que Wok & Poké, ouvert jusqu'à 23h"},
+  {t:"Ce soir",id:"royalfood",sub:"Relance : e-mail à albiroyalfood@gmail.com avec le lien de son app + la vidéo de 20 s (texte prêt dans la proposition de relance)"},
+  {t:"Ce soir",id:"golden",sub:"Relance : message Instagram à @tacosgolden.albi avec le lien de la carte 3D + la vidéo de 20 s"}]},
+ demain:{titre:"Samedi 19 déc. et après",items:[
+  {t:"11h",id:"eatbox",sub:"Pas fait vendredi. Ouvert samedi 11h–19h : appelle avant (09 81 14 75 87), c'est loin du centre"},
+  {t:"11h15",id:"ag",sub:"Appel juste pour savoir s'il est ouvert et fixer une heure où tu passes voir le patron (05 63 52 04 03)"},
+  {t:"11h30",id:"golden",sub:"Appel juste pour savoir à quelle heure le patron est là, pas pour vendre. Puis cale le repassage"},
+  {t:"Lun 17h30",id:"golden",sub:"Repasser voir le patron avec la carte 3D et le QR imprimé (heure à ajuster après l'appel de samedi)"},
+  {t:"Lun 18h",id:"royalfood",sub:"Repasser voir le patron, à la place de l'appel. Prends son portable et envoie-lui l'app devant lui. Vérifie avant qu'il est ouvert"},
+  {t:"Lun 28",id:"royalfood",sub:"Sans réponse : dernier message, porte ouverte (message E)"},
+  {t:"Lun 28",id:"golden",sub:"Sans réponse : dernier message, porte ouverte (message E)"}]}};
 const STATUTS=[["Restos classiques","Mis de côté","Amapola, Pizza d'Oc, Allegra, Story Time Café, Le Milano : on arrête. On vise les snacks, tacos, burgers et bowls, clientèle jeune, besoin de commande à distance.",""],["Le Milano","Fermé à revérifier","Trouvé fermé le mer. 16 à 18h40 alors que Google l'annonçait ouvert, et personne au téléphone. On n'y retourne pas sans avoir eu quelqu'un.",""],["Wizzy","Fermé, déménage ?","Trouvé fermé le mer. 16 à 19h, on dirait qu'ils déménagent. Mis de côté.",""],["Pasta e Amore","Très intéressés","Le patron et sa femme. Prix annoncé : 500 € + 20 €/mois. Rappelle jeudi vers 14h30 (sinon vendredi).","pasta"],["Barber Factory · snack de nuit","Intéressé (snack)","Seulement l'app de son snack de nuit (fin janvier), pas le barber. Il doit en parler à son associé. Passe jeudi 13h50.","bf"],
  ["Pilou","Refus","Elle craignait que ça lui donne de l'organisation en plus. D'où l'ouverture : tendre le téléphone et dire « zéro travail en plus ».",""],
  ["Mayan","Ne plus démarcher","On ne repasse pas.",""]];
