@@ -452,7 +452,7 @@ boul({id:"millet",nom:"Cédric Millet",heure:"10h",col:"#4a2f4f",tag:"Pâtisseri
 
 ];
 D.push(
- ff({id:"foodpoint",demo:"foodpoint",nom:"Food Point",heure:"16h15",col:"#7a1e12",tag:"Kebab maison · smash · tacos · rue de Verdusse",adr:"22 rue de Verdusse, Albi",tel:"06 61 62 98 16",
+ ff({id:"foodpoint",demo:"foodpoint",nom:"Food Point",heure:"20h15",col:"#7a1e12",tag:"Kebab maison · smash · tacos · rue de Verdusse",adr:"22 rue de Verdusse, Albi",tel:"06 61 62 98 16",
   moment:"Ouvert tous les jours 11h–23h sans coupure (Google Maps, vérifié le 17/12) : 15h, c'est calme.",
   attention:"Il a déjà un site (foodpointalbi.fr) : appuie sur la fidélité et la commande sans commission, pas sur « avoir une app ».",
   bref:[["Adresse","22 rue de Verdusse. Wok & Poké est au 1, même rue"],["Ce qu'ils font","Kebab maison, smash burgers, tacos, pizzas, poutines"],["Note Google","4,7/5 (370 avis)"],["Horaires","Tous les jours 11h–23h"]]}),
@@ -483,11 +483,11 @@ D.push(
   moment:"Vendredi 11h30–14h et 18h30–minuit (leur affiche Facebook « Nouveaux horaires »). Passe à 18h50, avant le gros du soir.",
   attention:"Pas de site : seulement Uber Eats (noté 3,9 là-bas contre 5,0 sur Google) et Instagram @coolchickenalbi. Le patron s'appelle sûrement Habib (cité dans les avis). 3 chicken à moins de 600 m (Around Chicken, So Crousty, Crousty Gang) : la fidélité et la commande entre potes le démarquent. Ne critique pas Uber.",
   bref:[["Adresse","130 bd Valmy"],["Ce qu'ils font","Poulet frit, burgers"],["Note Google","5,0/5 (93 avis)"],["Horaires","Vendredi 11h30–14h et 18h30–minuit"]]}),
- ff({id:"eatbox",nom:"Eat in the box",heure:"15h15",col:"#3b3b3b",tag:"Fast-food · tout récent · chemin Eugène Mancel",adr:"62 chemin Eugène Mancel, Albi",tel:"09 81 14 75 87",
+ ff({id:"eatbox",nom:"Eat in the box",heure:"Sam. 11h",col:"#3b3b3b",tag:"Fast-food · tout récent · chemin Eugène Mancel",adr:"62 chemin Eugène Mancel, Albi",tel:"09 81 14 75 87",
   moment:"Ouvert seulement vendredi et samedi 11h–19h, dimanche 11h–13h (fermé du lundi au jeudi). Google Maps vérifié le 17/12.",
   attention:"Seulement 13 avis : c'est tout neuf, appelle avant d'y aller pour être sûr.",
   bref:[["Adresse","62 chemin Eugène Mancel"],["Note Google","5,0/5 (13 avis), tout récent"],["Horaires","Ven–sam 11h–19h, dim 11h–13h"]]}),
- ff({id:"novo",nom:"Novo Burger",heure:"Option",col:"#14365a",tag:"Burgers · av. François Verdier",adr:"190 av. François Verdier, Albi",tel:"09 73 25 52 96",
+ ff({id:"novo",nom:"Novo Burger",heure:"Plus tard",col:"#14365a",tag:"Burgers · av. François Verdier",adr:"190 av. François Verdier, Albi",tel:"09 73 25 52 96",
   moment:"Vendredi 11h–15h et 18h–minuit, fermé le lundi (Google Maps vérifié le 17/12). Passe à 18h05.",
   bref:[["Adresse","190 av. François Verdier"],["Ce qu'ils font","Burgers"],["Note Google","4,7/5 (158 avis)"],["Horaires","Mar–jeu 11h–15h et 18h–23h · ven–sam jusqu'à minuit · fermé lundi"]]}),
  ff({id:"wokpoke",nom:"Wok & Poké",heure:"20h",col:"#7a1f3d",tag:"Wok · poké · rue de Verdusse",adr:"1 rue de Verdusse, Albi",tel:"",
@@ -565,23 +565,21 @@ function ff(o){
 
 const PLAN={
  today:{titre:"Vendredi 18 déc., à partir de 13h",items:[
-  {t:"13h45",id:"starchicken",sub:"Passé : le patron n'est là qu'à partir de 18h, on y retourne à 18h15"},
   {t:"13h30",id:"ag",sub:"Raté : trouvé fermé à 13h40 alors qu'indiqué ouvert, pas de réponse au téléphone. À retenter s'il rappelle"},
+  {t:"13h45",id:"starchicken",sub:"Passé : le patron n'est là qu'à partir de 18h, on y retourne à 18h15"},
   {t:"13h42",id:"onaan",sub:"Unique Kitchen (ex Ô Naan) : fermé aussi, on y retourne à 18h"},
   {t:"13h50",id:"golden",sub:"Fait : patron absent, l'employé est intéressé et doit rappeler"},
   {t:"14h15",id:"royalfood",sub:"Fait : patron vu, app + menu 3D montrés, 990 € annoncé. Il doit rappeler"},
-  {t:"14h30",id:"pasta",sub:"Appel au 05 63 54 82 43 : pas rappelés jeudi"},
-  {t:"15h15",id:"eatbox",sub:"En voiture. Ouvert ven–sam 11h–19h : appelle avant (09 81 14 75 87)"},
-  {t:"16h15",id:"foodpoint",sub:"Rue de Verdusse, ouvert 11h–23h non-stop"},
-  {t:"18h",id:"onaan",sub:"Unique Kitchen, à la réouverture du soir"},
-  {t:"18h15",id:"starchicken",sub:"Le patron est là à partir de 18h : démo /starchicken/"},
-  {t:"19h",id:"bash",sub:"Rouvert depuis 18h, le plus chaud de la liste"},
-  {t:"19h20",id:"coolchicken",sub:"Rouvre à 18h30, 130 bd Valmy"},
-  {t:"19h40",id:"paia",sub:"Ouvert jusqu'à 22h, 17 rue Sainte-Cécile"},
-  {t:"20h",id:"wokpoke",sub:"Ouvert jusqu'à 22h, rue de Verdusse"},
-  {t:"Option",id:"novo",sub:"Si tu as encore de l'énergie : en voiture, ouvert jusqu'à minuit"}]},
+  {t:"14h30",id:"pasta",sub:"Appel de chez toi au 05 63 54 82 43 : pas rappelés jeudi"},
+  {t:"18h",id:"onaan",sub:"Unique Kitchen, à la réouverture du soir (à pied, av. Général de Gaulle)"},
+  {t:"18h15",id:"starchicken",sub:"Le patron est là à partir de 18h, même avenue : démo /starchicken/"},
+  {t:"19h",id:"bash",sub:"À côté du cinéma CGR, centre-ville. Le plus chaud de la liste"},
+  {t:"19h20",id:"coolchicken",sub:"130 bd Valmy : le plus loin à pied, compte 15 à 20 min. Rouvre à 18h30"},
+  {t:"19h40",id:"paia",sub:"Retour centre, 17 rue Sainte-Cécile. Ouvert jusqu'à 22h"},
+  {t:"20h",id:"wokpoke",sub:"Rue de Verdusse, ouvert jusqu'à 22h"},
+  {t:"20h15",id:"foodpoint",sub:"Même rue que Wok & Poké, ouvert jusqu'à 23h"}]},
  demain:{titre:"Samedi 19 déc.",items:[
-  {t:"—",txt:"Rien de prévu pour l'instant",sub:"Ce qui n'est pas fait vendredi sera replacé ici"}]}};
+  {t:"11h",id:"eatbox",sub:"Pas fait vendredi. Ouvert samedi 11h–19h : appelle avant (09 81 14 75 87), c'est loin du centre"}]}};
 const STATUTS=[["Restos classiques","Mis de côté","Amapola, Pizza d'Oc, Allegra, Story Time Café, Le Milano : on arrête. On vise les snacks, tacos, burgers et bowls, clientèle jeune, besoin de commande à distance.",""],["Le Milano","Fermé à revérifier","Trouvé fermé le mer. 16 à 18h40 alors que Google l'annonçait ouvert, et personne au téléphone. On n'y retourne pas sans avoir eu quelqu'un.",""],["Wizzy","Fermé, déménage ?","Trouvé fermé le mer. 16 à 19h, on dirait qu'ils déménagent. Mis de côté.",""],["Pasta e Amore","Très intéressés","Le patron et sa femme. Prix annoncé : 500 € + 20 €/mois. Rappelle jeudi vers 14h30 (sinon vendredi).","pasta"],["Barber Factory · snack de nuit","Intéressé (snack)","Seulement l'app de son snack de nuit (fin janvier), pas le barber. Il doit en parler à son associé. Passe jeudi 13h50.","bf"],
  ["Pilou","Refus","Elle craignait que ça lui donne de l'organisation en plus. D'où l'ouverture : tendre le téléphone et dire « zéro travail en plus ».",""],
  ["Mayan","Ne plus démarcher","On ne repasse pas.",""]];
