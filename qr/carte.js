@@ -17,6 +17,9 @@
    FORME        cell : "circle" (défaut), "square" (coins arrondis) ou "none" (aucun contour autour des cases)
    IMAGES       stamp:"img/x.svg" (case tamponnée) · stampEmpty:"img/vide.svg" (case vide) · giftImg:"img/cadeau.svg" (dernière case)
    BANDE        rewardBand : { bg, tx, font } → la phrase de récompense dans une bande pleine largeur · foot:false masque « 4 / 10 »
+   CASES VIDES  stampEmpties : une image vide différente par case (sinon stampEmpty pour toutes)
+   EN-TÊTE      headerImg : image pleine largeur à la place du logo et du titre (ex. un wordmark dessiné)
+   PHRASE       lineFont · lineSize (px) · lineAlign ("center") : style de la phrase de récompense
    CASE OFFERTE giftCell : { text:"OFFERT", svg, color } (la dernière case)
    RECTO        recto : { title, titleFont, titleSize, tagline, lines:["10 rue …","06 …"], bg, tx, logo, bgImage }
                 Avec recto, la page affiche un bouton « Retourner la carte ».                                          */
@@ -56,10 +59,12 @@
       upper: L.upper != null ? L.upper : S.upper, deco: L.deco || (L.texture || L.bgImage ? "none" : "ring"),
       texture: L.texture || "none", border: L.border || "", bgImage: L.bgImage || "", layout: L.layout || "circles",
       empty: Object.assign({ type: "dashed" }, L.empty || {}), giftCell: Object.assign({ text: "OFFERT" }, L.giftCell || {}),
-      recto: L.recto || null, photo: !!L.photo, cell: L.cell || "circle", band: L.rewardBand || null, foot: L.foot !== false
+      recto: L.recto || null, photo: !!L.photo, cell: L.cell || "circle", band: L.rewardBand || null, foot: L.foot !== false,
+      headerImg: L.headerImg || "", lineFont: L.lineFont || "", lineSize: L.lineSize || 0, lineAlign: L.lineAlign || ""
     };
     if (L.stampEmpty) C.empty = Object.assign(C.empty, { img: L.stampEmpty, type: L.empty && L.empty.type || "none" });
     if (L.giftImg) C.giftCell.img = L.giftImg;
+    C.empties = L.stampEmpties || [];
     C.cols = L.cols || (C.n > 10 ? 6 : C.n <= 6 ? 3 : 5);
     C.ink = L.ink || L.stampBg || C.acc;
     if (L.stampBg && typeof L.stamp === "string" && isImg(L.stamp)) C.legacyBg = L.stampBg; // ancien format : image dans une pastille
@@ -91,13 +96,13 @@ ${(R.lines || []).length ? `<div class="cx-rl">${R.lines.map(l => `<span>${esc(l
       const st = C.stamps[k] || C.stamp, last = k === C.n - 1, pos = ((k + 1) % C.cols === 0 ? " re" : "") + (k >= Math.ceil(C.n / C.cols) * C.cols - C.cols ? " lr" : "");
       if (k < n) cells += `<i class="on${pos}" ${C.legacyBg ? `style="background:${esc(C.legacyBg)};overflow:hidden"` : ""}>${stampHTML(st, k)}</i>`;
       else if (last) cells += `<i class="gift${pos}" style="${C.giftCell.color ? `color:${esc(C.giftCell.color)};border-color:${esc(C.giftCell.color)}` : ""}">${C.giftCell.img ? `<img src="${esc(C.giftCell.img)}" alt="" style="width:100%;height:100%;object-fit:contain">` : C.giftCell.svg ? `<span class="cx-svg" style="width:70%;height:70%">${C.giftCell.svg}</span>` : esc(C.giftCell.text)}</i>`;
-      else cells += `<i class="empty ${esc(C.empty.type)}${pos}" style="${C.empty.fill ? `background:${esc(C.empty.fill)};` : ""}">${C.empty.img ? `<img src="${esc(C.empty.img)}" alt="" style="width:100%;height:100%;object-fit:contain">` : C.empty.svg ? `<span class="cx-svg" style="width:80%;height:80%;opacity:.45">${C.empty.svg}</span>` : ""}</i>`;
+      else cells += `<i class="empty ${esc(C.empty.type)}${pos}" style="${C.empty.fill ? `background:${esc(C.empty.fill)};` : ""}">${C.empties[k] || C.empty.img ? `<img src="${esc(C.empties[k] || C.empty.img)}" alt="" style="width:100%;height:100%;object-fit:contain">` : C.empty.svg ? `<span class="cx-svg" style="width:80%;height:80%;opacity:.45">${C.empty.svg}</span>` : ""}</i>`;
     }
     const line = C.line ? esc(C.line).replace("{left}", left) : left === 0 ? `Bravo, ${esc(C.gift)} !` : left === 1 ? `Plus qu'un passage et ${esc(C.gift)}` : `Encore ${left} ${esc(C.unit)} et ${esc(C.gift)}`;
     return `<div class="cx cx-${esc(C.layout)} cx-cell-${esc(C.cell)}" style="${skin(C, C.bg, C.tx, C.bgImage)}">${layers(C)}
-<div class="cx-hd">${C.logo ? `<img src="${esc(C.logo)}" alt="">` : ""}<span><small>Carte fidélité</small><b style="${titleStyle(C, C.font, C.titleSize)}">${esc(C.title)}</b>${C.tagline ? `<em>${esc(C.tagline)}</em>` : ""}</span></div>
+${C.headerImg ? `<div class="cx-hdi"><img src="${esc(C.headerImg)}" alt="${esc(C.title)}"></div>` : `<div class="cx-hd">${C.logo ? `<img src="${esc(C.logo)}" alt="">` : ""}<span><small>Carte fidélité</small><b style="${titleStyle(C, C.font, C.titleSize)}">${esc(C.title)}</b>${C.tagline ? `<em>${esc(C.tagline)}</em>` : ""}</span></div>`}
 <div class="cx-st">${cells}</div>
-<div class="cx-rw${C.band ? " band" : ""}" style="${C.band ? `background:${esc(C.band.bg || C.acc)};color:${esc(C.band.tx || C.bg)};${C.band.font ? `font-family:'${esc(C.band.font)}',system-ui;` : ""}` : ""}"><span>${line}</span></div>
+<div class="cx-rw${C.band ? " band" : ""}" style="${C.band ? `background:${esc(C.band.bg || C.acc)};color:${esc(C.band.tx || C.bg)};${C.band.font ? `font-family:'${esc(C.band.font)}',system-ui;` : ""}` : ""}${C.lineFont ? `font-family:'${esc(C.lineFont)}',system-ui;` : ""}${C.lineSize ? `font-size:${+C.lineSize}px;` : ""}${C.lineAlign ? `text-align:${esc(C.lineAlign)};` : ""}"><span>${line}</span></div>
 ${C.foot ? `<div class="cx-ft"><span>${n} / ${C.n}</span><span>${esc(C.reward)}</span></div>` : ""}</div>`;
   }
   const css = `.cx{position:relative;overflow:hidden;border-radius:20px;padding:18px;background-color:var(--cx-bg);color:var(--cx-tx);box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 18px 40px rgba(0,0,0,.3);user-select:none;-webkit-user-select:none}
@@ -120,6 +125,7 @@ ${C.foot ? `<div class="cx-ft"><span>${n} / ${C.n}</span><span>${esc(C.reward)}<
 .cx-boxes .cx-st i.re{border-right:0}.cx-boxes .cx-st i.lr{border-bottom:0}
 .cx-rw{margin-top:14px;font-weight:800;font-size:14px;line-height:1.2}.cx-rw.band{margin:14px -18px 0;padding:10px 18px;text-align:center}
 .cx-cell-none .cx-st i.empty,.cx-cell-none .cx-st i.gift{border:0!important;opacity:1}.cx-cell-square .cx-st i{border-radius:10px}
+.cx-hdi img{display:block;width:100%;height:auto}
 .cx-ft{display:flex;justify-content:space-between;margin-top:8px;font-size:11.5px;font-weight:700;opacity:.65}
 .cx-recto{min-height:210px;display:flex;flex-direction:column;justify-content:center}
 .cx-rc{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}.cx-rc b{line-height:.95}.cx-rc small{font-size:13px;font-weight:600;opacity:.8}
