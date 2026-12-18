@@ -304,7 +304,7 @@ const D=[
   ["C'est cher","Quelques commandes par semaine qui passent par l'app au lieu d'Uber, et la commission économisée rembourse l'app."],REFL,STOP],
  verif:["Le jour de fermeture (samedi ?)","La part des commandes Uber et Deliveroo","Le prénom du patron"]},
 
-{id:"ag",nom:"L'Atelier Gourmand",heure:"13h30",mod:"Commande à emporter",col:"#2a2410",tag:"Tacos sur mesure & burgers · à côté du barber",
+{id:"ag",nom:"L'Atelier Gourmand",heure:"Raté (fermé)",mod:"Commande à emporter",col:"#2a2410",tag:"Tacos sur mesure & burgers · à côté du barber",
  adr:"8 av. Général de Gaulle, Albi",tel:"05 63 52 04 03",demo:BASE+"ag3d/",
  memo:["Compose","Prêt à l'arrivée","Zéro commission"],
  une:"Les clients composent leur tacos sur leur téléphone et passent le prendre sans attendre au comptoir.",
@@ -462,7 +462,7 @@ D.push(
  ff({id:"royalfood",demo:"royalfood",nom:"Albi Royal Food",heure:"18h",col:"#4b2a7a",tag:"Tacos · fast-food · rue Croix Verte",adr:"79 rue Croix Verte, Albi",tel:"05 32 89 19 96",
   moment:"Ouvert tous les jours 11h–23h sans coupure (Google Maps, vérifié le 17/12).",
   bref:[["Adresse","79 rue Croix Verte"],["Ce qu'ils font","Tacos, burgers, fast-food"],["Note Google","4,7/5 (268 avis)"],["Horaires","Tous les jours 11h–23h"]]}),
- ff({id:"onaan",demo:"onaan",nom:"Ô Naan Kebab",heure:"14h10",col:"#1f4f5a",tag:"Naan · kebab · av. Général de Gaulle",adr:"15 bis av. Général de Gaulle, Albi",tel:"07 74 80 84 92",
+ ff({id:"onaan",demo:"onaan",nom:"Unique Kitchen (ex Ô Naan)",heure:"13h45",col:"#1f4f5a",tag:"Naan · kebab · av. Général de Gaulle",adr:"15 bis av. Général de Gaulle, Albi",tel:"07 74 80 84 92",
   moment:"Ouvert tous les jours 11h–23h sans coupure (Google Maps, vérifié le 17/12). Tacos Golden est au 61, même avenue.",
   bref:[["Adresse","15 bis av. Général de Gaulle"],["Ce qu'ils font","Naans, kebabs"],["Note Google","4,2/5 (95 avis)"],["Horaires","Tous les jours 11h–23h"]]}),
  ff({id:"golden",demo:"golden",nom:"Tacos Golden",heure:"14h40",col:"#9a7400",tag:"Tacos · nouveau sur Uber Eats · av. Général de Gaulle",adr:"61 av. Général de Gaulle, Albi",tel:"09 55 31 06 34",
@@ -566,8 +566,8 @@ function ff(o){
 const PLAN={
  today:{titre:"Vendredi 18 déc., à partir de 13h",items:[
   {t:"13h10",id:"starchicken",sub:"Le vendredi il serait ouvert seulement le midi (11h–14h, une seule source) : vas-y avant L'Atelier, ou appelle le 05 63 54 17 90"},
-  {t:"13h30",id:"ag",sub:"RDV avec le patron, au 8 : il se souvient de toi. Montrer la démo en entier"},
-  {t:"14h10",id:"onaan",sub:"À 50 m de L'Atelier, ouvert non-stop. Seulement si pas déjà vu"},
+  {t:"13h30",id:"ag",sub:"Raté : trouvé fermé à 13h40 alors qu'indiqué ouvert, pas de réponse au téléphone. À retenter s'il rappelle"},
+  {t:"13h45",id:"onaan",sub:"Unique Kitchen (ex Ô Naan), à 50 m : ferme à 14h, vas-y tout de suite"},
   {t:"14h30",id:"pasta",sub:"Appel au 05 63 54 82 43 : pas rappelés jeudi"},
   {t:"14h40",id:"golden",sub:"61 av. Général de Gaulle, avant la coupure de 15h (horaires du vendredi à confirmer)"},
   {t:"15h15",id:"eatbox",sub:"En voiture. Ouvert ven–sam 11h–19h : appelle avant (09 81 14 75 87)"},
