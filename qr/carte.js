@@ -15,6 +15,7 @@
      photo     1 si stamp/rewardImg sont des photos carrées (recadrées en rond)
      rewardImg image du plat offert, à côté de la phrase
      font      police du titre (défaut : police d'affichage du commerce)
+     fw        graisse du titre (défaut : graisse d'affichage du commerce, S.dw)
      deco      "ring" (anneau), "stripes" (rayures), "none", ou un emoji (grand, en filigrane)  */
 (function () {
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -27,7 +28,7 @@
       title: L.title || S.name, logo: L.logo || S.logo,
       bg: L.bg || c.s1 || "#1c1b19", tx: L.tx || c.tx || "#fff", acc: L.acc || L.tx || c.tx || "#fff",
       stamp: L.stamp || "★", stampBg: L.stampBg || c.ac || "#f2be2e", photo: !!L.photo,
-      rewardImg: L.rewardImg || "", font: L.font || S.display || "inherit", deco: L.deco || "ring", upper: L.upper != null ? L.upper : S.upper
+      rewardImg: L.rewardImg || "", font: L.font || S.display || "inherit", fw: L.fw || S.dw || 400, deco: L.deco || "ring", upper: L.upper != null ? L.upper : S.upper
     };
   }
   function deco(k) {
@@ -48,7 +49,7 @@
     const line = left === 0 ? `Bravo, ${esc(C.gift)} !` : left === 1 ? `Plus qu'un passage et ${esc(C.gift)}` : `Encore ${left} ${esc(C.unit)} et ${esc(C.gift)}`;
     return `<div class="cx" style="--cx-bg:${esc(C.bg)};--cx-tx:${esc(C.tx)};--cx-acc:${esc(C.acc)};--cx-sb:${esc(C.stampBg)};--cx-cols:${C.n > 10 ? 6 : 5}">
 ${deco(C.deco)}
-<div class="cx-hd"><img src="${esc(C.logo)}" alt=""><span><small>Carte fidélité</small><b style="font-family:'${esc(C.font)}',system-ui;${C.upper ? "text-transform:uppercase" : ""}">${esc(C.title)}</b></span></div>
+<div class="cx-hd"><img src="${esc(C.logo)}" alt=""><span><small>Carte fidélité</small><b style="font-family:'${esc(C.font)}',system-ui;font-weight:${+C.fw || 400};${C.upper ? "text-transform:uppercase" : ""}">${esc(C.title)}</b></span></div>
 <div class="cx-st">${cells}</div>
 <div class="cx-rw">${C.rewardImg ? `<img class="${C.photo ? "ph" : ""}" src="${esc(C.rewardImg)}" alt="">` : ""}<span>${line}</span></div>
 <div class="cx-ft"><span>${n} / ${C.n} tampons</span><span>${esc(C.reward)}</span></div></div>`;
