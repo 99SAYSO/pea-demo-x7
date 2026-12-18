@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Créer ma carte · Habitué</title>
+<meta name="theme-color" content="#FFF6E8"><link rel="icon" href="img/smiley-jaune.svg">
+<link rel="stylesheet" href="style.css">
+<script src="../qr/carte.js"></script><script src="config.js"></script><script src="lib/qrcode.js"></script><script src="commun.js"></script>
+</head><body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="./"><img src="img/logo-horizontal.svg" alt="Habitué"></a>
+  <nav class="links"><a href="./#tarifs">Tarifs</a><a href="./#faq">Questions</a></nav>
+  <a class="btn o" href="./" style="padding:10px 18px;font-size:14.5px">Retour au site</a>
+</div></header>
+
+<main class="cr wrap">
+  <div class="cr-top" id="steps"></div>
+
+  <!-- 1. Modèle -->
+  <div data-step="0">
+    <h1 class="disp">Pars d'un modèle qui te ressemble.</h1>
+    <p class="sub">Choisis-en un, tu changes ensuite le nom, le logo, les couleurs et le tampon.</p>
+    <div class="models" id="models"></div>
+  </div>
+
+  <!-- 2. Personnaliser -->
+  <div data-step="1" hidden>
+    <h1 class="disp">Dessine ta carte.</h1>
+    <p class="sub">Tout se met à jour en direct. Touche la carte pour la tamponner.</p>
+    <div class="edit">
+      <div class="panel">
+        <div class="grp"><span class="lab">Ton commerce</span>
+          <div class="row"><label class="fld"><span>Nom sur la carte</span><input class="inp" data-k="nom" maxlength="26"></label>
+          <label class="fld"><span>Petite ligne</span><input class="inp" data-k="tagline" maxlength="34" placeholder="ex. Pain au levain"></label></div>
+          <div class="logo-up" style="margin-top:14px"><div class="pv" id="logo-pv">🙂</div><div><label class="btn o" style="padding:10px 16px;font-size:14.5px">Ajouter mon logo<input type="file" accept="image/*" id="logo-in" hidden></label> <button class="chip" id="logo-x" hidden>Retirer</button><div class="note" style="margin-top:6px">PNG avec fond transparent, c'est l'idéal.</div></div></div>
+        </div>
+        <div class="grp"><span class="lab">Typo du nom</span><div class="chips" id="fonts"></div></div>
+        <div class="grp"><span class="lab">Couleurs</span><div class="sw" id="sw"></div>
+          <div class="cust"><label><input type="color" data-c="0"> Fond</label><label><input type="color" data-c="1"> Texte</label><label><input type="color" data-c="2"> Tampon</label></div></div>
+        <div class="grp"><span class="lab">Ton tampon</span><div class="icons" id="icons"></div>
+          <div class="chips" style="margin-top:12px"><button class="chip" data-st="pastille">Pastille pleine</button><button class="chip" data-st="trait">Dessin au trait</button></div></div>
+        <div class="grp"><span class="lab">La règle</span>
+          <div class="row"><label class="fld"><span>Nombre de cases</span><select class="inp" data-k="n"><option>6</option><option>8</option><option>10</option><option>12</option></select></label>
+          <label class="fld"><span>La récompense</span><input class="inp" data-k="recompense" maxlength="40" placeholder="ex. ton 10e café offert"></label></div></div>
+        <div class="grp"><span class="lab">Finition</span>
+          <label class="tog">Effet papier imprimé <input type="checkbox" data-t="papier"></label>
+          <label class="tog">Filet autour de la carte <input type="checkbox" data-t="filet"></label>
+          <label class="tog">Tampons dans un tableau <input type="checkbox" data-t="cases"></label></div>
+      </div>
+      <div class="preview">
+        <div class="phone"><div class="in"><div class="wt">Wallet <small>Aperçu</small></div><div id="pv"></div><div class="qr"><div id="pv-qr"></div>Présente ce code en caisse</div></div></div>
+        <div class="mob-pv" id="pv-m"></div>
+        <div class="pv-hint">Touche la carte pour ajouter un tampon</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Options -->
+  <div data-step="2" hidden>
+    <h1 class="disp">Choisis tes options.</h1>
+    <p class="sub">Tu commences par 14 jours gratuits. Tu peux ajouter ou retirer une option à tout moment.</p>
+    <div class="prix" id="prix"></div>
+  </div>
+
+  <!-- 4. Compte -->
+  <div data-step="3" hidden>
+    <h1 class="disp">Dernière étape, et c'est parti.</h1>
+    <p class="sub">On te crée ton espace et on t'envoie ton affiche QR.</p>
+    <div class="edit">
+      <form class="panel" id="form">
+        <div class="grp"><div class="row">
+          <label class="fld"><span>Ton prénom</span><input class="inp" name="prenom" required autocomplete="given-name"></label>
+          <label class="fld"><span>Ville</span><input class="inp" name="ville" required autocomplete="address-level2" placeholder="ex. Albi"></label></div>
+          <div class="row" style="margin-top:12px"><label class="fld"><span>E-mail</span><input class="inp" type="email" name="email" required autocomplete="email"></label>
+          <label class="fld"><span>Téléphone</span><input class="inp" type="tel" name="tel" autocomplete="tel"></label></div>
+          <label class="fld" style="margin-top:12px"><span>Type de commerce</span><select class="inp" name="metier"><option>Boulangerie</option><option>Café</option><option>Snack</option><option>Restaurant</option><option>Pizzeria</option><option>Barbier / coiffeur</option><option>Onglerie / esthétique</option><option>Fleuriste</option><option>Bar</option><option>Autre</option></select></label>
+          <p class="note">Essai gratuit de 14 jours, sans carte bancaire. Rien n'est prélevé sans ton accord.</p>
+        </div>
+        <button class="btn j" type="submit" style="justify-self:start">Lancer mon essai gratuit</button>
+      </form>
+      <div class="preview"><div id="pv2"></div><div class="pv-hint" id="tot2"></div></div>
+    </div>
+  </div>
+
+  <!-- 5. Prête -->
+  <div data-step="4" hidden>
+    <h1 class="disp">Ta carte est prête ! 🎉</h1>
+    <p class="sub">Essaie-la tout de suite comme un vrai client.</p>
+    <div class="fin">
+      <div id="pv3" style="max-width:420px;margin:0 auto;width:100%"></div>
+      <div class="box">
+        <span class="lab">Ta carte client</span>
+        <div class="qrb"><div id="fin-qr"></div><p>Scanne ce code avec ton téléphone pour ouvrir ta carte, comme le feront tes clients.</p></div>
+        <div class="acts">
+          <a class="btn c" id="open" target="_blank">Ouvrir ma carte client</a>
+          <button class="btn o" id="copy">Copier le lien</button>
+          <a class="btn j" id="pay">Activer mon abonnement</a>
+        </div>
+        <p class="note" id="fin-note"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-cr" id="navcr"><button class="btn o" id="prev">Retour</button><button class="btn j" id="next">Continuer</button></div>
+</main>
+<div style="height:80px"></div>
+
+<script>
+const H = window.HB, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const ETAPES = ["Modèle", "Ta carte", "Options", "Compte", "Prête"];
+let step = 0, c = null, nb = 4;
+let prix = { opts: {}, annuel: false };
+try { Object.assign(prix, JSON.parse(localStorage.getItem("hb-prix") || "{}")); } catch (e) {}
+try { const s = JSON.parse(localStorage.getItem("hb-carte") || "null"); if (s && s.nom) c = s; } catch (e) {}
+
+const ico = k => `<svg viewBox="0 0 100 100">${H.icones[k].g}</svg>`;
+function render() {
+  if (!c) return;
+  const S = H.shop(c), html = carteHTML(S, nb);
+  ["#pv", "#pv2", "#pv3"].forEach(s => { const el = $(s); if (el) el.innerHTML = html; });
+  $("#pv-m").innerHTML = `<div style="max-width:340px;margin:0 auto">${html}</div>`;
+  try { localStorage.setItem("hb-carte", JSON.stringify(c)); } catch (e) {}
+  syncControls();
+}
+function syncControls() {
+  $$("[data-k]").forEach(i => { if (document.activeElement !== i) i.value = c[i.dataset.k] ?? ""; });
+  $$("#fonts .chip").forEach(b => b.classList.toggle("on", b.dataset.f === c.police));
+  $$("#sw button").forEach((b, i) => b.classList.toggle("on", H.couleurs[i].join() === c.couleurs.join()));
+  $$("[data-c]").forEach(i => i.value = c.couleurs[+i.dataset.c]);
+  $$("#icons button").forEach(b => b.classList.toggle("on", b.dataset.i === c.icone));
+  $$("[data-st]").forEach(b => b.classList.toggle("on", b.dataset.st === (c.style || "pastille")));
+  $$("[data-t]").forEach(i => i.checked = !!c[i.dataset.t]);
+  $("#logo-pv").innerHTML = c.logo ? `<img src="${c.logo}" alt="">` : "🙂"; $("#logo-x").hidden = !c.logo;
+}
+
+/* étape 1 : modèles */
+$("#models").innerHTML = H.modeles.map((m, i) => `<div class="model" data-m="${i}">${carteHTML(H.shop(H.depuis(m)), [4, 3, 7, 2, 5, 6, 3, 8][i])}<div class="cap"><span>${m.nom}<small>${m.metier}</small></span><span class="go">Choisir</span></div></div>`).join("");
+$("#models").addEventListener("click", e => { const m = e.target.closest("[data-m]"); if (!m) return; c = H.depuis(H.modeles[+m.dataset.m]); nb = 4; go(1); });
+
+/* étape 2 : contrôles */
+$("#fonts").innerHTML = H.polices.map(p => `<button class="chip" data-f="${p.f}" style="font-family:'${p.f}';font-weight:${p.w};${p.up ? "text-transform:uppercase;" : ""}font-size:17px">${p.nom}</button>`).join("");
+$("#sw").innerHTML = H.couleurs.map(([bg, tx, ink]) => `<button style="background:${bg}" aria-label="couleurs"><i style="background:${ink};box-shadow:-12px 0 0 ${tx}"></i></button>`).join("");
+$("#icons").innerHTML = Object.keys(H.icones).map(k => `<button data-i="${k}" title="${H.icones[k].nom}">${ico(k)}</button>`).join("");
+document.addEventListener("input", e => {
+  const k = e.target.dataset.k, ci = e.target.dataset.c;
+  if (k) { c[k] = k === "n" ? +e.target.value : e.target.value; if (k === "n") nb = Math.min(nb, c.n); render(); }
+  if (ci != null) { c.couleurs[+ci] = e.target.value; render(); }
+});
+document.addEventListener("change", e => { const t = e.target.dataset.t; if (t) { c[t] = e.target.checked; render(); } });
+document.addEventListener("click", e => {
+  const f = e.target.closest("[data-f]"), i = e.target.closest("[data-i]"), st = e.target.closest("[data-st]"), sw = e.target.closest("#sw button");
+  if (f) c.police = f.dataset.f; else if (i) c.icone = i.dataset.i; else if (st) c.style = st.dataset.st;
+  else if (sw) c.couleurs = H.couleurs[[...sw.parentNode.children].indexOf(sw)].slice();
+  else if (e.target.closest(".preview .cx, .mob-pv .cx")) nb = nb >= c.n ? 0 : nb + 1;
+  else return;
+  render();
+});
+$("#logo-in").addEventListener("change", e => {
+  const f = e.target.files[0]; if (!f) return;
+  const img = new Image(); img.onload = () => {
+    const s = Math.min(1, 220 / Math.max(img.width, img.height)), cv = document.createElement("canvas");
+    cv.width = Math.round(img.width * s); cv.height = Math.round(img.height * s); cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+    c.logo = cv.toDataURL("image/webp", .85); if (c.logo.length > 30000) c.logo = cv.toDataURL("image/jpeg", .8); render(); URL.revokeObjectURL(img.src);
+  }; img.src = URL.createObjectURL(f);
+});
+$("#logo-x").onclick = () => { c.logo = ""; render(); };
+
+/* étape 3 : options */
+H.prixWidget($("#prix"), prix, et => { try { localStorage.setItem("hb-prix", JSON.stringify(et)); } catch (e) {} });
+$("#prix [data-go]").remove();
+
+/* QR */
+const qr = (t, cs) => { try { const q = qrcode(0, "L"); q.addData(t); q.make(); return q.createSvgTag({ cellSize: cs || 3, margin: 0, scalable: true }); } catch (e) { return ""; } };
+$("#pv-qr").innerHTML = qr("https://99sayso.github.io/pea-demo-x7/habitue/");
+const lienCarte = () => new URL("carte.html#" + H.encode(c), location.href).href;
+
+/* étape 4 → 5 */
+$("#form").addEventListener("submit", e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(e.target));
+  try { localStorage.setItem("hb-compte", JSON.stringify(Object.assign(d, { nom: c.nom, date: new Date().toISOString(), prix }))); } catch (er) {}
+  go(4);
+});
+function fin() {
+  const url = lienCarte(), t = H.total(prix.opts, prix.annuel);
+  $("#open").href = url;
+  $("#fin-qr").innerHTML = qr(url.length < 2300 ? url : new URL("carte.html", location.href).href, 2);
+  $("#copy").onclick = async () => { try { await navigator.clipboard.writeText(url); $("#copy").textContent = "Lien copié ✓"; } catch (e) { prompt("Ton lien :", url); } };
+  const stripe = prix.annuel ? H.stripe.annuel : H.stripe.mensuel;
+  $("#pay").textContent = `Activer mon abonnement · ${H.eur(t.mois)}/mois`;
+  if (stripe) { $("#pay").href = stripe; $("#fin-note").textContent = `Ton essai de ${H.prix.essai} jours démarre aujourd'hui. Tu ne paies qu'à la fin si tu continues.`; }
+  else { $("#pay").href = H.instagram; $("#pay").target = "_blank"; $("#fin-note").textContent = `Ton essai de ${H.prix.essai} jours démarre aujourd'hui. Envoie-nous « CARTE » sur Instagram et on active ta carte dans Google Wallet avec toi.`; }
+}
+
+/* navigation */
+function go(k) {
+  if (k > 0 && !c) k = 0;
+  step = k;
+  $$("[data-step]").forEach(s => s.hidden = +s.dataset.step !== k);
+  $("#steps").innerHTML = ETAPES.map((t, i) => `${i ? '<span class="sep"></span>' : ""}<button data-go="${i}" class="${i === k ? "on" : i < k ? "ok" : ""}"><i>${i < k ? "✓" : i + 1}</i>${t}</button>`).join("");
+  $("#navcr").hidden = k === 0 || k === 4;
+  $("#prev").hidden = k === 0;
+  $("#next").hidden = k === 3;
+  $("#next").textContent = k === 1 ? "C'est ma carte, on continue" : "Continuer";
+  if (k === 3) { const t = H.total(prix.opts, prix.annuel); $("#tot2").textContent = `Après l'essai : ${H.eur(t.mois)} / mois${prix.annuel ? " (annuel)" : ""}`; }
+  if (k === 4) fin();
+  render(); scrollTo({ top: 0, behavior: "smooth" });
+  history.replaceState(null, "", "#" + ["modele", "carte", "options", "compte", "prete"][k]);
+}
+$("#steps").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b && +b.dataset.go < step && step < 4) go(+b.dataset.go); });
+$("#prev").onclick = () => go(step - 1);
+$("#next").onclick = () => go(step + 1);
+const h = location.hash.slice(1), hk = ["modele", "carte", "options", "compte"].indexOf(h);
+go(hk > 0 && c ? hk : 0);
+</script>
+</body></html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ma carte de fidélité</title>
+<meta name="theme-color" content="#FFF6E8"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="img/smiley-jaune.svg">
+<link rel="stylesheet" href="style.css">
+<script src="../qr/carte.js"></script><script src="config.js"></script><script src="lib/qrcode.js"></script><script src="commun.js"></script>
+<style>
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:30px 18px 40px}
+.w{width:min(400px,100%)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.top b{font:800 28px/1 'DM Sans'}
+.code{margin:18px auto 0;width:180px;background:#fff;border-radius:18px;padding:12px;text-align:center;font-size:12px;font-weight:700;opacity:.9;box-shadow:0 6px 20px rgba(74,29,8,.08)}
+.code svg{width:100%;height:auto;display:block;margin-bottom:6px}
+.add{display:grid;gap:10px;margin-top:22px}
+.gw{background:#111;color:#fff;border-radius:999px;padding:14px;text-align:center;font-weight:800;opacity:.45}
+.tip{font-size:14px;text-align:center;opacity:.7}
+.by{margin-top:28px;display:flex;justify-content:center;align-items:center;gap:8px;font-size:13px;font-weight:700;opacity:.6;text-decoration:none}
+.by img{height:20px}
+.demo{background:var(--j);border-radius:16px;padding:10px 14px;font-size:13.5px;font-weight:700;margin-bottom:16px;text-align:center}
+</style></head><body>
+<div class="w">
+  <div class="demo">Démo : touche la carte pour ajouter un tampon, comme en caisse.</div>
+  <div class="top"><b id="nm">Ma carte</b></div>
+  <div id="card"></div>
+  <div class="code"><div id="qr"></div>Présente ce code en caisse</div>
+  <div class="add"><div class="gw">Ajouter à Google Wallet · bientôt</div><p class="tip">Sur iPhone : touche <b>Partager</b> puis <b>Sur l'écran d'accueil</b> pour garder ta carte.</p></div>
+  <a class="by" href="./" id="by"><span>Propulsé par</span><img src="img/logo-horizontal.svg" alt="Habitué"></a>
+</div>
+<script>
+const H = window.HB;
+let c; try { c = H.decode(location.hash.slice(1)); } catch (e) { c = H.depuis(H.modeles[0]); }
+const S = H.shop(c), key = "hb-n-" + location.hash.slice(1, 40);
+let n = +(localStorage.getItem(key) || 0);
+document.title = c.nom + " · carte de fidélité";
+document.getElementById("nm").textContent = c.nom;
+const draw = () => { document.getElementById("card").innerHTML = carteHTML(S, n); };
+document.getElementById("card").onclick = () => { n = n >= S.loyalty.n ? 0 : n + 1; localStorage.setItem(key, n); draw(); };
+let id = localStorage.getItem("hb-client"); if (!id) { id = Math.random().toString(36).slice(2, 10); localStorage.setItem("hb-client", id); }
+const q = qrcode(0, "M"); q.addData("HB-" + id); q.make(); document.getElementById("qr").innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+draw();
+</script>
+</body></html>

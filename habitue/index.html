@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Habitué · La carte de fidélité dans leur téléphone</title>
+<meta name="description" content="Crée ta carte de fidélité à ton image en 2 minutes. Tes clients l'ajoutent à leur Wallet, sans appli. Essai 14 jours sans carte bancaire.">
+<meta name="theme-color" content="#FFF6E8"><link rel="icon" href="img/smiley-jaune.svg">
+<meta property="og:title" content="Habitué · Ils ont adoré. Fais-les revenir."><meta property="og:description" content="La carte de fidélité à ton image, dans leur téléphone.">
+<link rel="stylesheet" href="style.css">
+<script src="../qr/carte.js"></script><script src="config.js"></script><script src="lib/qrcode.js"></script><script src="commun.js"></script>
+</head><body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="./"><img src="img/logo-horizontal.svg" alt="Habitué"></a>
+  <nav class="links"><a href="#cartes">Les cartes</a><a href="#comment">Comment ça marche</a><a href="#tarifs">Tarifs</a><a href="#faq">Questions</a></nav>
+  <a class="btn j" href="creer.html">Créer ma carte</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1 class="disp">Ils ont adoré.<span>Fais-les revenir.</span></h1>
+    <div class="pill">💛 La carte de fidélité des commerces de quartier</div>
+    <p class="lead">Ta carte à ton image, directement dans leur téléphone. Un scan au comptoir, un tampon, et ton offre s'affiche sur leur écran verrouillé. Sans appli à télécharger.</p>
+    <div class="cta"><a class="btn j" href="creer.html">Créer ma carte en 2 minutes <svg viewBox="0 0 20 20"><path d="M4 10h12m-5-5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn o" href="#tarifs">Voir les prix</a></div>
+    <div class="checks"><span>Essai 14 jours</span><span>Sans carte bancaire</span><span>Sans engagement</span></div>
+  </div>
+  <div class="stage">
+    <div class="blob"></div>
+    <div class="sticker" style="left:4%;top:58%">+1 tampon</div><div class="sticker y" style="right:0;top:22%">10e offert</div>
+    <span class="doodle d1" data-d="etoile"></span><span class="doodle d2" data-d="spirale"></span><span class="doodle d3" data-d="rayons"></span>
+    <div class="hand"><img src="img/01-main-tel.webp" alt="" width="556" height="900">
+      <div class="scr"><div class="wt">Wallet <i>+</i></div><div class="peeks" id="peeks"></div><div class="zoom stack" id="hero-card"></div><div class="qr" id="hero-qr"></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="cartes" style="padding-top:60px"><div class="wrap">
+  <div class="head rv"><span class="tag lab">Les cartes</span><h2 class="disp">Une carte à l'image de chaque commerce.</h2><p>Ton logo, tes couleurs, ta typo, ton tampon dessiné. Pas une carte générique : une vraie carte qu'on a envie de garder.</p></div>
+  <div class="fan" id="fan"></div>
+  <div class="fan-hint">Touche une carte pour la tamponner</div>
+  <div class="fan-cta"><a class="btn c" href="creer.html">Dessiner la mienne</a></div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap">
+  <div class="feat y rv">
+    <div><h3 class="disp">Ta prochaine offre, sur leur écran verrouillé.</h3>
+      <p>Mardi calme ? Envoie une offre en deux clics : elle s'affiche sur le téléphone de tous tes habitués, depuis ta carte.</p>
+      <ul><li>Offres et nouveautés pour tous tes clients</li><li>Les clients perdus de vue reviennent</li><li>Ni appli, ni e-mail, ni SMS</li></ul></div>
+    <div class="vis"><div class="lock" id="lock"><div class="isl"></div><div class="tm"><small>Mardi 16 décembre</small><b>15:42</b></div>
+      <div class="notif"><span class="ic"><img src="img/smiley-jaune.svg" alt=""></span><span><b>Fournil Lulu <small>maintenant</small></b>Calme cet aprèm' : ton pain au chocolat est offert avec un café, jusqu'à 18h 🥐</span></div>
+      <div class="notif"><span class="ic"><img src="img/smiley-jaune.svg" alt=""></span><span><b>Café Mouette <small>il y a 2 min</small></b>Plus qu'un tampon et ton 10e café est pour nous ☕️</span></div>
+    </div></div>
+  </div>
+  <div class="feat k rv">
+    <div class="vis"><div class="map"><div class="grid"></div><div class="road"></div><div class="zone"></div>
+      <span class="rival" style="left:8%;top:14%">Le voisin</span><span class="rival" style="left:62%;top:80%">Le concurrent</span>
+      <div class="shop"><img src="img/smiley-marron.svg" alt=""></div><div class="who">🙂</div>
+      <div class="pop"><b>Tacos Cosmos</b>Tu passes dans le coin ? Ta boisson est offerte jusqu'à 15h.</div></div></div>
+    <div><span class="badge">Option</span><h3 class="disp">Ne les laisse pas filer chez le voisin.</h3>
+      <p>Quand un habitué passe près de chez toi, ta carte s'affiche sur son écran avec ton offre. C'est chez toi qu'il entre, pas à côté.</p></div>
+  </div>
+</div></section>
+
+<section id="comment"><div class="wrap">
+  <div class="head rv"><span class="tag lab">Comment ça marche</span><h2 class="disp">Du comptoir à leur téléphone.</h2><p>Pas de caisse à brancher, pas d'appli à installer. Ton équipe tamponne avec n'importe quel téléphone.</p></div>
+  <div class="steps">
+    <div class="step rv"><div class="n"><i>1</i><span class="lab">Scanner</span></div><div class="v"><img src="img/10-qr-comptoir.webp" alt="" style="height:92%;width:auto"></div><h4 class="disp">Ils scannent l'affiche</h4><p>On te prépare une affiche QR à ton image pour le comptoir, et une story Instagram.</p></div>
+    <div class="step rv"><div class="n"><i>2</i><span class="lab">S'inscrire</span></div><div class="v"><div class="mini"><b style="font-size:13px">Fournil Lulu</b><input value="Lucie" readonly><input value="lucie@mail.fr" readonly><div class="gw">Ajouter à Google Wallet</div></div></div><h4 class="disp">Un prénom, c'est tout</h4><p>Dix secondes, et leur carte est prête.</p></div>
+    <div class="step rv"><div class="n"><i>3</i><span class="lab">Garder</span></div><div class="v" id="step-card" style="padding:0 14px"></div><h4 class="disp">Dans leur Wallet</h4><p>Google Wallet sur Android, carte web sur iPhone. Toujours sur eux.</p></div>
+    <div class="step rv"><div class="n"><i>4</i><span class="lab">Revenir</span></div><div class="v" style="background:var(--j)"><div style="text-align:center"><div class="disp" style="font-size:64px;color:var(--t)">OFFERT</div><b>Ton 10e café</b></div></div><h4 class="disp">Ils reviennent</h4><p>Ton équipe scanne à chaque passage. Carte pleine, récompense offerte.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="people rv">
+    <div class="big disp">habitués</div>
+    <img class="p1" src="img/02-boulangere.webp" alt=""><img class="p2" src="img/03-gerant-tacos.webp" alt=""><img class="p3" src="img/04-barista.webp" alt="">
+    <span class="lbl" style="left:6%;top:12%">Boulangeries</span><span class="lbl" style="right:8%;top:16%;transform:rotate(3deg)">Cafés</span><span class="lbl" style="left:36%;top:6%;transform:rotate(2deg)">Snacks</span><span class="lbl" style="right:24%;bottom:18%;transform:rotate(-2deg)">Barbiers</span><span class="lbl" style="left:20%;bottom:12%">Ongleries</span>
+  </div>
+  <div class="duo">
+    <div class="feat y rv"><div><span class="badge">Option</span><h3 class="disp" style="font-size:clamp(32px,3.6vw,48px)">Plus d'avis Google, tout seul.</h3><p>Après chaque récompense, on demande un avis à ton client heureux. Pile au bon moment.</p></div>
+      <div class="gcard"><span class="g">G</span><span><span class="st">★★★★★</span><br><b>« Super accueil, et le 10e café offert ! »</b></span></div></div>
+    <div class="feat k rv"><div><span class="badge">Option</span><h3 class="disp" style="font-size:clamp(32px,3.6vw,48px)">Tes habitués ramènent leurs amis.</h3><p>Chaque client partage sa carte. Quand un ami s'inscrit, les deux gagnent un tampon.</p></div>
+      <div style="display:flex;gap:12px;align-items:center;font-weight:800"><span style="font-size:44px">🙂</span>→<span style="font-size:44px">🙂🙂</span><span style="color:var(--j)">+1 tampon chacun</span></div></div>
+  </div>
+</div></section>
+
+<section id="tarifs"><div class="wrap">
+  <div class="head rv"><span class="tag lab">Tarifs</span><h2 class="disp">Un abonnement simple. Tu ajoutes ce dont tu as besoin.</h2><p>Pas de frais de mise en place. 14 jours d'essai gratuit, sans carte bancaire. Coche les options pour voir ton prix.</p></div>
+  <div class="prix" id="prix"></div>
+</div></section>
+
+<section id="faq" style="padding-top:20px"><div class="wrap">
+  <div class="head rv"><h2 class="disp">Tes questions.</h2></div>
+  <div class="faq">
+    <details><summary>Mes clients doivent-ils télécharger une appli ?</summary><p>Non. Sur Android, la carte s'ajoute à Google Wallet. Sur iPhone, c'est une carte web qu'on ajoute à l'écran d'accueil en deux gestes. Rien à installer.</p></details>
+    <details><summary>Comment je tamponne une carte ?</summary><p>Ton équipe scanne la carte du client avec n'importe quel téléphone, et le tampon apparaît tout de suite dans son téléphone. Pas de caisse à brancher.</p></details>
+    <details><summary>La carte peut vraiment être à mon image ?</summary><p>Oui : ton logo, tes couleurs, ta typo, ton tampon dessiné (tasse, croissant, ciseaux, étoile…), le nombre de cases et ta récompense. Tu la modifies quand tu veux.</p></details>
+    <details><summary>Combien ça coûte ?</summary><p>19 € par mois pour démarrer, sans frais de mise en place. Tu ajoutes les options que tu veux (alerte de proximité, relances, avis Google…) et tu les retires quand tu veux. En annuel, 2 mois sont offerts.</p></details>
+    <details><summary>Comment marche l'essai gratuit ?</summary><p>14 jours pour créer ta carte et inscrire tes premiers clients, sans carte bancaire. Tu choisis ton abonnement à la fin si ça te plaît.</p></details>
+    <details><summary>Je peux arrêter quand je veux ?</summary><p>Oui, sans engagement en mensuel. Tu arrêtes en un clic, rien n'est prélevé ensuite.</p></details>
+    <details><summary>Les données de mes clients sont protégées ?</summary><p>On ne demande que le prénom et un e-mail ou un téléphone. Elles servent uniquement à ta carte et ne sont jamais revendues.</p></details>
+  </div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap">
+  <div class="final rv">
+    <span class="doodle" data-d="etoile" style="left:3%;top:8%;width:60px"></span><span class="doodle" data-d="spirale" style="right:7%;bottom:12%;width:80px"></span>
+    <h2 class="disp">Ta carte est prête dans 2 minutes.</h2>
+    <p>Dessine-la maintenant, essaie-la sur ton téléphone, et invite tes premiers habitués dès aujourd'hui.</p>
+    <a class="btn j" href="creer.html">Créer ma carte gratuitement</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <img src="img/logo-horizontal.svg" alt="Habitué">
+  <nav><a href="#tarifs">Tarifs</a><a href="#faq">Questions</a><a href="https://instagram.com/habitue.fr">Instagram</a><a href="creer.html">Créer ma carte</a></nav>
+  <span style="opacity:.6">© 2026 Habitué · Fait à Albi</span>
+</div></footer>
+
+<script>
+const H = window.HB;
+document.querySelectorAll("[data-d]").forEach(el => el.innerHTML = H.doodles[el.dataset.d]);
+document.querySelector("#tarifs .head p").textContent = `Pas de frais de mise en place. ${H.prix.essai} jours d'essai gratuit, sans carte bancaire. Coche les options pour voir ton prix.`;
+
+/* Héros : le Wallet du téléphone fait défiler les cartes */
+const shops = H.modeles.map(m => H.shop(H.depuis(m))), counts = [6, 5, 7, 3, 4, 8, 5, 9];
+let hi = 0;
+function heroCard() {
+  const order = [1, 2, 3].map(k => (hi + k) % shops.length);
+  document.getElementById("peeks").innerHTML = order.map(k => { const L = shops[k].loyalty; return `<div class="peek" style="background:${L.bg};color:${L.tx}">${shops[k].name}</div>`; }).join("");
+  const el = document.getElementById("hero-card"); el.style.opacity = 0;
+  setTimeout(() => { el.innerHTML = carteHTML(shops[hi], counts[hi]); el.style.opacity = 1; }, 250);
+}
+document.getElementById("hero-card").style.transition = "opacity .25s";
+{ const q = qrcode(0, "M"); q.addData("https://99sayso.github.io/pea-demo-x7/habitue/"); q.make(); document.getElementById("hero-qr").innerHTML = q.createSvgTag({ cellSize: 3, margin: 0, scalable: true }) + "<small>Présente ce code en caisse</small>"; }
+heroCard(); setInterval(() => { hi = (hi + 1) % shops.length; heroCard(); }, 2600);
+
+/* Éventail de cartes : touche pour tamponner */
+const fan = document.getElementById("fan"), nb = [4, 3, 7, 2, 5, 6, 3, 8];
+function drawFan() {
+  const w = innerWidth < 700 ? 9 : 11, mid = (shops.length - 1) / 2;
+  fan.innerHTML = shops.map((s, i) => carteHTML(s, nb[i])).join("");
+  [...fan.children].forEach((c, i) => {
+    const a = (i - mid) * w; c.style.transform = `rotate(${a}deg)`; c.style.zIndex = 10 - Math.round(Math.abs(i - mid));
+    c.onclick = () => { const L = shops[i].loyalty; nb[i] = nb[i] >= L.n ? 0 : nb[i] + 1; const nw = document.createElement("div"); nw.innerHTML = carteHTML(shops[i], nb[i]); const n = nw.firstElementChild; n.style.cssText = c.style.cssText; n.onclick = c.onclick; c.replaceWith(n); };
+  });
+}
+drawFan();
+document.getElementById("step-card").innerHTML = `<div style="zoom:.72;width:300px">${carteHTML(shops[0], 6)}</div>`;
+
+/* Notifications qui arrivent quand le bloc est visible */
+new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { const ns = e.target.querySelectorAll(".notif"); setTimeout(() => ns[1].classList.add("on"), 300); setTimeout(() => ns[0].classList.add("on"), 1300); o.disconnect(); } }), { threshold: .4 }).observe(document.getElementById("lock"));
+
+H.prixWidget(document.getElementById("prix"), { opts: { avis: 1, relance: 1 }, annuel: false }, et => {
+  try { localStorage.setItem("hb-prix", JSON.stringify(et)); } catch (e) {}
+});
+H.apparition();
+</script>
+</body></html>
