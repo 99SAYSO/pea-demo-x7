@@ -652,7 +652,7 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const P=[
  {id:"ch",cat:"burgers",name:"Cheese",d:"Steak haché, cheddar fondu, cornichons, oignons, ketchup moutarde",p:5.5,img:"img/p-ch.webp",h:"Le classique. Simple, chaud, et il ne fait jamais défaut à minuit."},
  {id:"dc",cat:"burgers",name:"Double Cheese",d:"Deux steaks, deux cheddars fondus, cornichons, oignons",p:7,img:"img/p-dc.webp",h:"Le Cheese, en deux fois plus généreux."},
- {id:"bm",cat:"burgers",name:"Le Big",d:"Trois pains, deux steaks, cheddar, salade, sauce maison",p:8.5,img:"img/p-bm.webp",h:"Le gros à étages, pour les très grosses faims."},
+ {id:"bm",cat:"burgers",name:"Big Mac",d:"Trois pains, deux steaks, cheddar, salade, sauce maison",p:8.5,img:"img/p-bm.webp",h:"Le gros à étages, pour les très grosses faims."},
  {id:"chk",cat:"burgers",name:"Chicken",d:"Filet de poulet pané croustillant, salade, mayo",p:7,img:"img/p-chk.webp",h:"Le poulet qui croque, frais et léger."},
  {id:"am",cat:"sandwichs",name:"L'Américain",d:"Demi-baguette, deux steaks, frites dedans, sauce au choix",p:8.5,img:"img/p-am.webp",h:"Steak frites dans le pain : le sandwich des nuits blanches."},
  {id:"kb",cat:"sandwichs",name:"Kebab pain rond",d:"Viande kebab, salade, tomate, oignons, sauce blanche",p:8,img:"img/p-kb.webp",h:"Le kebab dans son pain rond, garni comme il faut."},
@@ -680,7 +680,7 @@ const NIGHT=[
  {pid:"chk",k:"off",v:1.5,title:"Nuit blanche à Castelviel",sub:"Le Chicken à 5,50 € au lieu de 7 €",ic:"🌙"},
  {cat:"burgers",k:"half2",img:"img/p-dc.webp",title:"Le Coup de Lautrec",sub:"2e burger à −50 % sur le moins cher",ic:"🎨"},
  {cat:"burgers",k:"can2",img:"img/night-cans.jpg",title:"Le Festin de la Berbie",sub:"Une canette offerte tous les 2 burgers",ic:"🏰"},
- {pid:"bm",k:"off",v:1.5,title:"Minuit à Sainte-Cécile",sub:"Le Big à 7 € au lieu de 8,50 €",ic:"🔔"}
+ {pid:"bm",k:"off",v:1.5,title:"Minuit à Sainte-Cécile",sub:"Le Big Mac à 7 € au lieu de 8,50 €",ic:"🔔"}
 ];
 const nightDay=()=>new Date(Date.now()-6*3600e3).getDay(); /* la nuit de mardi dure jusqu'à 6 h mercredi */
 const DAYS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
@@ -1120,7 +1120,7 @@ function obV(){const k=OBSTEPS[OBS];
   <button class="obgo" data-obloc="1">Utiliser ma position</button><button class="oblink" data-obnext="1">Plus tard, je la saisirai</button></div>`;
  if(k==="notif")return `<div class="obtop">${backBtn}${obProg()}<span style="width:40px"></span></div>
   <div class="obstage">${stars()}${bunny("bell")}</div>
-  <div class="obb2"><h2 class="h">Les bonnes offres<br>tombent la nuit</h2><p>Quand il ne reste que 2 Big, l'équipe lance une offre flash. Soyez prévenu avant tout le monde.</p>
+  <div class="obb2"><h2 class="h">Les bonnes offres<br>tombent la nuit</h2><p>Quand il ne reste que 2 Big Mac, l'équipe lance une offre flash. Soyez prévenu avant tout le monde.</p>
   <button class="obgo" data-obnotif="1">Me prévenir</button><button class="oblink" data-obnext="1">Pas maintenant</button></div>`;
  if(k==="home"){const S=instSteps();return `<div class="obtop">${backBtn}${obProg()}<span style="width:40px"></span></div>
   <div class="obhome">
