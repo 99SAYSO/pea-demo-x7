@@ -225,3 +225,17 @@
 .shut span{font-size:22px}.shut b{display:block;font-size:14px}.shut small{font-size:12px;color:rgba(255,240,201,.65)}
 .xgrp{margin:-2px 0 9px;padding:7px 10px;border-radius:12px;background:#E6F0FF;color:#1F4E9C;font-size:12px;font-weight:700}
 .xgrp.b{display:block;width:100%;text-align:left;margin:12px 0 0;padding:11px 12px;font-size:13px}
+
+/* livreur : commandes à prendre soi-même */
+.xfr{margin:8px 16px 0;padding:14px;border-radius:18px;background:#1e1b2e;border:1px solid rgba(247,137,31,.35)}
+.xfrh{display:flex;align-items:center;gap:10px}.xfrh .hc{font-size:22px;flex:none}.xfrh b{display:block;font-size:15px}.xfrh small{font-size:12.5px;color:rgba(255,240,201,.6)}
+.xfr .xth div{background:rgba(255,240,201,.08)}.xfr .xb{width:100%;margin-top:12px}
+.xphg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 16px 4px}
+.xphi{background:var(--n3);border-radius:16px;padding:10px;text-align:center;border:2px solid transparent}.xphi.on{border-color:var(--t);background:#fff}
+.xphi img{width:64px;height:64px;object-fit:contain;display:block;margin:0 auto}.xphi b{display:block;font-size:13.5px;margin-top:4px}.xphi small{font-size:12px;color:var(--c2)}
+.xphi.so{opacity:.4;pointer-events:none}
+.xphq{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px}.xphq button{width:34px;height:34px;border-radius:50%;background:#fff;font-size:20px;font-weight:700;box-shadow:var(--sh)}.xphi.on .xphq button:last-child{background:var(--t);color:#fff}
+.xphq em{font-style:normal;font-weight:800;min-width:16px}
+.xhd .xpill+.xpill{margin-left:6px}
+.xqr{display:flex;gap:14px;align-items:center;padding:14px}.xqr img{width:112px;height:112px;border-radius:12px;flex:none}.xqr b{display:block;font-size:15px}.xqr small{display:block;font-size:12.5px;color:var(--c2);margin-top:4px;line-height:1.35}
+.xphb{display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:10px 16px 0;padding:12px 14px;border-radius:16px;background:#fff;box-shadow:var(--sh);text-align:left;border:1.5px dashed rgba(21,19,34,.18)}.xphb>span{font-size:24px}.xphb div{flex:1}.xphb b{display:block;font-size:14.5px}.xphb small{font-size:12.5px;color:var(--c2)}.xphb em{font-style:normal;font-size:22px;font-weight:800;color:var(--t)}
