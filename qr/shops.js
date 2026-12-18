@@ -1,7 +1,7 @@
 /* Un commerce = une entrée. Le QR de table pointe vers qr/?s=<id>.
    Chemins relatifs à qr/. m3d = modèle 3D (.glb) ; sans m3d le plat est montré en photo, « scan sur place ». */
 /* Adresse du serveur Google Wallet (wallet-worker/), vide tant qu'il n'est pas en ligne. */
-window.WALLET_URL="";
+window.WALLET_URL="https://habitue-wallet.soundslikesayso.workers.dev";
 window.SHOPS={
  starchicken:{
   name:"Star Chicken",city:"Albi",tag:"Tacos & burgers maison",
