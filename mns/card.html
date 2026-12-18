@@ -104,7 +104,7 @@ const $=id=>document.getElementById(id),P=new URLSearchParams(location.search);
 const name=(P.get("name")||"Bunny").trim().slice(0,40)||"Bunny";
 const number=k=>{let v=Number(P.get(k));return Number.isFinite(v)?Math.max(0,Math.floor(v)):0};
 const pts=number("pts"),n=number("n"),since=(P.get("since")||"").slice(0,60),vip=n>=10;
-const rewards=[[20,"Boisson offerte","Une boisson au choix"],[45,"Cheese naan nature","Un cheese naan nature"],[70,"Burger au choix","Ton burger préféré"],[120,"Nuit VIP","Burger + cheese naan + canette"]];
+const rewards=[[20,"Boisson offerte","Une boisson au choix"],[45,"Nuggets offerts","8 nuggets croustillants"],[70,"Burger au choix","Ton burger préféré"],[120,"Nuit VIP","Burger + nuggets + canette"]];
 const next=rewards.find(r=>r[0]>pts),goal=next?next[0]:120;
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),num=v=>v.toLocaleString("fr-FR");
 const PI=Math.PI,TAU=PI*2,C="#FFF0C9",L="#FFB067",R="#FF573D",N="#221a13";
