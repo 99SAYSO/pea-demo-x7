@@ -24,5 +24,18 @@
   "maps": "https://www.google.com/maps/search/?api=1&query=Star+Chicken+13+avenue+G%C3%A9n%C3%A9ral+de+Gaulle+Albi",
   "page": "https://99sayso.github.io/pea-demo-x7/qr/?s=starchicken",
   "hero": "https://99sayso.github.io/pea-demo-x7/qr/wallet/starchicken/hero-{n}.png"
+ },
+ "paia": {
+  "name": "PAIA Bowl",
+  "city": "Albi",
+  "title": "Passeport des Îles",
+  "n": 10,
+  "reward": "Ton 10e bowl offert",
+  "sub": "1 tampon par passage",
+  "bg": "#F4E6C8",
+  "logo": "https://99sayso.github.io/pea-demo-x7/paia/img/icon-192.png",
+  "maps": "https://www.google.com/maps/search/?api=1&query=PAIA+BOWL+17+rue+Sainte-C%C3%A9cile+Albi",
+  "page": "https://99sayso.github.io/pea-demo-x7/qr/?s=paia",
+  "hero": "https://99sayso.github.io/pea-demo-x7/qr/wallet/paia/hero-{n}.png"
  }
 }
