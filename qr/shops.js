@@ -42,12 +42,12 @@ window.SHOPS={
  coolchicken:{
   name:"Cool Chicken",city:"Albi",tag:"Le poulet croustillant fait avec passion",
   logo:"img/coolchicken-logo.svg",icon:"../coolchicken/img/icon-192.png",
-  fonts:"family=Anton&family=Rubik:wght@400;500;600;700;800",
+  fonts:"family=Anton&family=Permanent+Marker&family=Rubik:wght@400;500;600;700;800",
   display:"Anton",body:"Rubik",upper:true,
   c:{bg:"#0e0c0b",s1:"#191614",s2:"#2a2420",ac:"#f26a21",ac2:"#ff8a45",on:"#0e0c0b",tx:"#fff6ee",mu:"#a79c93"},
   hero:"../coolchicken/img/cut/burgerbacon.webp",
   maps:"https://www.google.com/maps/search/?api=1&query=Cool+Chicken+130+Bd+Valmy+81000+Albi",
-  loyalty:{n:10,title:"Cool Chicken",titleSize:30,tagline:"Le poulet croustillant fait avec passion",reward:"10e menu offert",sub:"1 tampon par menu récupéré",unit:"menus",gift:"ton menu est offert",bg:"#0b0908",tx:"#fff1e2",acc:"#ff6b1a",texture:"grain",stamp:{type:"img",img:"img/coolchicken/stamp-j-o.svg",rotate:false},empty:{type:"dashed"},giftCell:{text:"MENU OFFERT",color:"#ff6b1a"},rewardBand:{bg:"#ff6b1a",tx:"#0b0908",font:"Anton"},deco:"none",recto:{title:"Cool Chicken",titleSize:46,tagline:"Le poulet croustillant fait avec passion",lines:["130 bd Valmy · Albi","05 63 53 37 96"],bg:"#ff6b1a",tx:"#0b0908"}},
+  loyalty:{n:10,title:"Cool Chicken",titleSize:36,tagline:"Le poulet croustillant fait avec passion",reward:"10e menu offert",sub:"1 tampon par menu récupéré",unit:"menus",gift:"ton menu est offert",bg:"#0b0908",tx:"#fff1e2",acc:"#ff6b1a",texture:"grain",bgImage:"img/coolchicken/fond-verso.svg",stamp:{type:"img",img:"img/coolchicken/tampon.svg",size:1.08},stampEmpty:"img/coolchicken/vide.svg",giftImg:"img/coolchicken/cadeau.svg",cell:"none",rewardBand:{bg:"#ff6b1a",tx:"#0b0908",font:"Permanent Marker"},deco:"none",recto:{title:"Cool Chicken",titleSize:50,tagline:"Midi ou soir, Cool Chicken est là pour vous !",lines:["130 bd Valmy · Albi","05 63 53 37 96"],bg:"#ff6b1a",tx:"#fff1e2",bgImage:"img/coolchicken/fond-recto.svg"}},
   dishes:[
    {n:"Burger Cool",d:"Sauce Cool, pickles, salade, chicken et cheddar.",p:11.9,img:"../coolchicken/img/cut/burgercool.webp",m3d:"../golden/ar/models/burger.glb"},
    {n:"Burger bacon",d:"Sauce Cool, pickles, salade, chicken, bacon et cheddar.",p:12.9,img:"../coolchicken/img/cut/burgerbacon.webp"},
