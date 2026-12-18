@@ -24,20 +24,25 @@ window.SHOPS={
    {n:"Tiramisu spéculos",d:"Tiramisu maison spéculos caramel.",p:5.9,img:"../starchicken/img/c-tiramisu.webp"}]
  },
  bash:{
-  name:"BASH Fusion Food",city:"Albi",tag:"Bowls, burgers & yakitori",
-  logo:"../bash/img/logo-t.png",icon:"../bash/img/icon-192.png",
-  fonts:"family=Archivo:wdth,wght@62..125,500..900&family=Manrope:wght@500;600;700;800",
-  display:"Archivo",dw:900,ls:"-.01em",body:"Manrope",upper:true,photo:true,
-  c:{bg:"#111110",s1:"#1c1b19",s2:"#2a2926",ac:"#f2be2e",ac2:"#ffd65c",on:"#111110",tx:"#f4efe2",mu:"#8f8a7e"},
-  hero:"../bash/img/burger2_t.jpg",
-  maps:"https://www.google.com/maps/search/?api=1&query=BASH+Fusion+Food+Place+de+l%27Amiti%C3%A9+entre+les+peuples+Albi",
-  loyalty:{n:10,stamp:"★",reward:"Ton 10e repas offert",sub:"1 tampon par repas"},
+  name:"BASH",city:"Albi",tag:"Smash × Bao · USA x Asie dans ta box",
+  logo:"img/bash/logo.png",icon:"img/bash/icon-192.png",
+  fonts:"family=Lilita+One&family=Bungee&family=Manrope:wght@500;600;700;800",
+  display:"Lilita One",body:"Manrope",upper:true,photo:true,
+  c:{bg:"#141826",s1:"#1e2334",s2:"#2c3247",ac:"#f7b6d3",ac2:"#ffc23a",on:"#141826",tx:"#f6f1ea",mu:"#9aa0b4"},
+  hero:"img/bash/hero.jpg",
+  rating:{n:"5,0",c:"65"},
+  maps:"https://www.google.com/maps?cid=16479190908941098700",
+  loyalty:{n:10,reward:"Ton 10e Smash ou Bao offert",sub:"1 tampon par menu acheté",unit:"menus",gift:"ton Smash ou Bao est offert",title:"BASH",headerImg:"img/bash/entete.svg",line:"10e Smash ou Bao offert",lineFont:"Lilita One",lineSize:26,lineAlign:"center",foot:false,bg:"#f7b6d3",tx:"#111111",acc:"#111111",cell:"none",deco:"none",stamps:["p1","p2","p3","p4","p5","p1","p2","p3","p4"].map(k=>({type:"img",img:"img/bash/"+k+".svg",rotate:false,size:1})).concat([{type:"img",img:"img/bash/cadeau.svg",rotate:false,size:1}]),stampEmpties:["v1","v2","v3","v4","v5","v1","v2","v3","v4"].map(k=>"img/bash/"+k+".svg"),stampEmpty:"img/bash/v1.svg",giftImg:"img/bash/cadeau.svg",
+   recto:{title:"BASH",titleFont:"Bungee",titleSize:58,tagline:"Smash × Bao · USA x Asie dans ta box",lines:["1 place de l'Amitié entre les peuples, Albi","Devant le CGR"],bg:"#141826",tx:"#f7b6d3"}},
   dishes:[
-   {n:"Bowl signature",d:"Riz, protéine marinée, légumes frais, sauce maison.",img:"img/bowl-hawai.jpg",m3d:"models/paia-hawai.glb"},
-   {n:"Burger signature",d:"Steak frais, cheddar, sauce maison, pain brioché.",img:"../bash/img/burger_t.jpg",m3d:"../golden/ar/models/burger.glb"},
-   {n:"Double burger",d:"Deux steaks, bacon, cheddar fondu.",img:"../bash/img/burger2_t.jpg"},
-   {n:"Frites maison",d:"Coupées et cuites sur place.",img:"../bash/img/tacosfr_t.jpg"},
-   {n:"Boissons",d:"Softs bien frais.",img:"../bash/img/softs_t.jpg"}]
+   {n:"Smash Double",d:"Double steak, double cheddar, salade, tomates, oignons, cornichons, sauce smash.",p:13.9,img:"img/bash/smash-double.jpg",m3d:"../golden/ar/models/burger.glb"},
+   {n:"Double Bao",d:"Double steak, double cheddar, salade, coleslaw, pickles d'oignons, sauce ranch.",p:14.9,img:"img/bash/double-bao.jpg"},
+   {n:"Bacon Smokey",d:"Double steak, double cheddar, bacon de bœuf fumé, sauce baconnaise.",p:16.9,img:"img/bash/bacon-smokey.jpg"},
+   {n:"Bao Katsu",d:"Poulet katsu, cheddar, chou rouge, concombre, sauce verte.",p:14.9,img:"img/bash/bao-katsu.jpg"},
+   {n:"Dynamite Karaage",d:"Poulet karaage caramélisé, cheddar, coleslaw, sauce Sweety BBQ.",p:13.9,img:"img/bash/dynamite-karaage.jpg"},
+   {n:"Chicken Fried",d:"Poulet frit, cheddar, salade, tomates, oignons, sauce Sweety BBQ.",p:14.9,img:"img/bash/chicken-fried.jpg"},
+   {n:"Chicken pop caramélisé ×6",d:"6 bouchées de poulet croustillant laquées au caramel.",p:8.5,img:"img/bash/chicken-pop.jpg"},
+   {n:"Twister cheddar bacon",d:"Frites torsadées, cheddar fondu, bacon.",p:6.9,img:"img/bash/twister-cb.jpg"}]
  },
  coolchicken:{
   name:"Cool Chicken",city:"Albi",tag:"Le poulet croustillant fait avec passion",
