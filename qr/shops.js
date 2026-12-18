@@ -26,13 +26,13 @@ window.SHOPS={
  bash:{
   name:"BASH",city:"Albi",tag:"Smash × Bao · USA x Asie dans ta box",
   logo:"img/bash/logo.png",icon:"img/bash/icon-192.png",
-  fonts:"family=Lilita+One&family=Manrope:wght@500;600;700;800",
+  fonts:"family=Lilita+One&family=Bungee&family=Manrope:wght@500;600;700;800",
   display:"Lilita One",body:"Manrope",upper:true,photo:true,
   c:{bg:"#141826",s1:"#1e2334",s2:"#2c3247",ac:"#f7b6d3",ac2:"#ffc23a",on:"#141826",tx:"#f6f1ea",mu:"#9aa0b4"},
   hero:"img/bash/hero.jpg",
   rating:{n:"5,0",c:"65"},
   maps:"https://www.google.com/maps?cid=16479190908941098700",
-  loyalty:{n:10,reward:"Ton 10e Smash ou Bao offert",sub:"1 tampon par menu acheté",unit:"menus",gift:"ton Smash ou ton Bao est offert",title:"BASH",bg:"#ffb21f",tx:"#141826",acc:"#141826",stampBg:"#141826",stamp:"img/bash/cut-bao.webp",rewardImg:"img/bash/cut-smash.webp",deco:"🐼"},
+  loyalty:{n:10,reward:"Ton 10e Smash ou Bao offert",sub:"1 tampon par menu acheté",unit:"menus",gift:"ton Smash ou Bao est offert",title:"BASH",font:"Bungee",bg:"#f7b6d3",tx:"#141826",acc:"#141826",stampBg:"#cde6ea",stamp:"img/bash/tampon-panda.svg",deco:"none"},
   dishes:[
    {n:"Smash Double",d:"Double steak, double cheddar, salade, tomates, oignons, cornichons, sauce smash.",p:13.9,img:"img/bash/smash-double.jpg",m3d:"../golden/ar/models/burger.glb"},
    {n:"Double Bao",d:"Double steak, double cheddar, salade, coleslaw, pickles d'oignons, sauce ranch.",p:14.9,img:"img/bash/double-bao.jpg"},
