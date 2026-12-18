@@ -28,7 +28,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .top .loc b{display:block;color:var(--g);font-weight:700;font-size:12.5px}
 
 /* scène 3D */
-.stage{position:sticky;top:calc(51px + var(--sat));z-index:12;height:min(56vh,520px);min-height:340px;overflow:hidden;transition:height .35s var(--out),box-shadow .35s;background:
+.stage{position:relative;z-index:1;height:min(46vh,430px);min-height:300px;overflow:hidden;transition:height .35s var(--out),box-shadow .35s;background:
   radial-gradient(60% 45% at 8% 8%,rgba(245,193,59,.55),transparent 70%),
   radial-gradient(45% 35% at 0% 30%,rgba(242,140,40,.4),transparent 70%),
   radial-gradient(70% 60% at 50% 62%,#fffdf8,rgba(255,249,239,0) 70%),
@@ -109,6 +109,11 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .cta{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;width:100%;padding:16px;border-radius:16px;background:var(--g);color:#fff;font-weight:700;font-size:16px;text-decoration:none;letter-spacing:.02em;box-shadow:0 10px 24px rgba(16,132,111,.3);transition:transform .15s var(--out)}
 .cta:active{transform:scale(.98)}
 .note{margin-top:10px;font-size:12.5px;color:#93a29d;text-align:center}
+.note a{color:var(--g);font-weight:600}
+.say{margin-top:12px;border:2px dashed rgba(16,132,111,.35);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:end;background:#f6fbf8}
+.say small{grid-column:1/-1;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.say b{font-size:16.5px;line-height:1.3;color:var(--gdd)}
+.say span{font-weight:800;color:var(--gd);font-size:17px}
 
 /* bandeau « vos plats en 3D » */
 .pitch{margin:22px 14px 0;border-radius:22px;background:var(--gd);color:#fff;padding:20px 18px;position:relative;overflow:hidden}
@@ -140,6 +145,8 @@ footer img{height:34px;margin:0 auto 14px;display:block}
 footer b{color:#fff}
 footer a{color:var(--y);font-weight:700;text-decoration:none}
 footer .D{font-size:26px;color:var(--y);display:block;margin-bottom:6px}
+.up{white-space:nowrap;position:fixed;left:50%;bottom:calc(16px + var(--sab));z-index:30;transform:translate(-50%,90px);padding:12px 18px;border-radius:99px;background:var(--gd);color:#fff;font-weight:700;font-size:14.5px;box-shadow:0 10px 24px rgba(13,74,63,.35);transition:transform .35s var(--out)}
+.up.on{transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -147,7 +154,7 @@ footer .D{font-size:26px;color:var(--y);display:block;margin-bottom:6px}
 <div class="wrap">
   <div class="top">
     <img src="img/logo.png" alt="PAIA BOWL">
-    <div class="loc"><b>Albi</b>17 rue Sainte-Cécile</div>
+    <div class="loc"><b>La carte en 3D</b>Albi · 17 rue Sainte-Cécile</div>
   </div>
 
   <div class="stage" id="stage">
@@ -171,13 +178,9 @@ footer .D{font-size:26px;color:var(--y);display:block;margin-bottom:6px}
   <div class="rail" id="rail"></div>
   <div class="card" id="card"></div>
 
-  <div class="pitch">
-    <div class="T">Eʻai maikaʻi · Mangez mieux</div>
-    <h3>Vos clients voient leur bowl avant de commander.</h3>
-    <p>Chaque bowl de la carte se compose sous leurs yeux, ingrédient par ingrédient. Ils le font tourner, choisissent leur protéine et la taille, puis commandent.</p>
-  </div>
 
   <div class="menu" id="menu"></div>
+  <button class="up" id="up">↑ Voir mon bowl en 3D</button>
 
   <div class="ar" id="ar"><div class="hd"><div><small id="arKind">Réalité augmentée</small><div class="D" id="arName"></div></div><button class="x" id="arX" aria-label="Fermer">✕</button></div><div style="position:relative;flex:1;display:flex"><div class="wait" id="arWait">Préparation du bowl…</div></div><p id="arTip">Vise ta table avec la caméra : le bowl apparaît à taille réelle. Tu peux tourner autour.</p></div>
 
@@ -245,7 +248,10 @@ try { B = new Bowl3D(canvas); window.__B = B; } catch (e) { $('#loading').textCo
 function fit() { const r = $('#stage').getBoundingClientRect(); B && B.resize(r.width, r.height); }
 addEventListener('resize', fit);
 new ResizeObserver(fit).observe($('#stage'));
-let mini = false; addEventListener('scroll', () => { const m = scrollY > 60; if (m !== mini) { mini = m; $('#stage').classList.toggle('mini', m); } }, { passive:true });
+// la 3D défile avec la page ; si on change le bowl alors qu'elle est hors écran, on remonte la voir
+new IntersectionObserver(([e]) => $('#up').classList.toggle('on', !e.isIntersecting), { threshold: .15 }).observe($('#stage'));
+$('#up').onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+function seeBowl() { const r = $('#stage').getBoundingClientRect(); if (r.bottom < 140) scrollTo({ top: 0, behavior: 'smooth' }); }
 
 function dishFor(d) {
   const o = { ...d };
@@ -280,7 +286,7 @@ function renderRail() {
   $('#rail').innerHTML = list.map((d, i) => `<button class="dish ${i === S.i ? 'on' : ''}" data-i="${i}"><div class="ph" style="background-image:url('${thumbOf(d)}')"></div><b>${d.n} ${d.e}</b><span class="num">${eur(d.price[0])}</span></button>`).join('');
   const on = $('#rail .dish.on'); on && on.scrollIntoView({ block:'nearest', inline:'center', behavior:'smooth' });
 }
-$('#rail').onclick = e => { const b = e.target.closest('.dish'); if (!b) return; S.i = +b.dataset.i; show(); };
+$('#rail').onclick = e => { const b = e.target.closest('.dish'); if (!b) return; S.i = +b.dataset.i; show(); seeBowl(); };
 function step(k) { const list = CATS.find(c => c.k === S.cat).list; if (list.length < 2) { const ci = CATS.findIndex(c => c.k === S.cat); S.cat = CATS[(ci + k + CATS.length) % CATS.length].k; S.i = k > 0 ? 0 : CATS.find(c => c.k === S.cat).list.length - 1; renderTabs(); } else S.i = (S.i + k + list.length) % list.length; show(); }
 $('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1);
 
@@ -308,17 +314,23 @@ function renderCard() {
     h += `<div class="lbl">Ta sauce</div><div class="chips">` + SAUCES.map(s => `<button class="chip ${s === sc ? 'sel' : ''}" data-sauce="${s}">${s}</button>`).join('') + `</div>`;
   }
   if (two) h += `<div class="lbl">Taille</div><div class="seg"><button class="${S.large ? '' : 'on'}" data-size="0">Medium<small class="num">${eur(d.price[0] + extra)}</small></button><button class="${S.large ? 'on' : ''}" data-size="1">Large<small class="num">${eur(d.price[1] + extra)}</small></button></div>`;
-  h += `<button class="cta" data-ar="1" style="background:var(--gd);border:0;width:100%">📷 Voir ce bowl sur ma table</button>`;
-  h += `<a class="cta" href="https://www.paiabowl.fr" target="_blank" rel="noopener">Commander sur Albi · ${eur(price + extra)}</a>`;
+  h += `<button class="cta" data-ar="1" style="border:0;width:100%">📷 Voir ce bowl sur ma table</button>`;
+  // ce qu'on dit au comptoir : le client n'a plus qu'à lire
+  const say = [d.n];
+  if (two) say.push(S.large ? 'Large' : 'Medium');
+  if (isPoke) { say.push(ING[S.protein[d.id] || d.protein].label); if (S.sauce[d.id]) say.push(S.sauce[d.id]); }
+  if (nihau) say.push(...S.compose.zones.map(id => ING[id].label));
+  h += `<div class="say"><small>Au comptoir, dis simplement</small><b>« ${say.join(' · ')} »</b><span class="num">${eur(price + extra)}</span></div>`;
+  h += `<p class="note">Pressé ? <a href="https://www.paiabowl.fr" target="_blank" rel="noopener">Commande en ligne sur paiabowl.fr</a></p>`;
   if (nihau) h += `<p class="note">Suppléments comme sur la commande en ligne (avocat, mangue, wakamé, cream cheese +1,50 €, cajou +1 €).</p>`;
   $('#card').innerHTML = h;
 }
 $('#card').onclick = e => {
   const t = e.target.closest('button'); if (!t) return; const d = cur();
   if (t.dataset.ar) { openAR(); return; }
-  if (t.dataset.ing) { B && B.bump(t.dataset.ing); t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 700); }
-  else if (t.dataset.prot) { S.protein[d.id] = t.dataset.prot; show(); }
-  else if (t.dataset.sauce) { S.sauce[d.id] = S.sauce[d.id] === t.dataset.sauce ? null : t.dataset.sauce; show(); }
+  if (t.dataset.ing) { seeBowl(); B && B.bump(t.dataset.ing); t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 700); }
+  else if (t.dataset.prot) { S.protein[d.id] = t.dataset.prot; show(); seeBowl(); }
+  else if (t.dataset.sauce) { S.sauce[d.id] = S.sauce[d.id] === t.dataset.sauce ? null : t.dataset.sauce; show(); seeBowl(); }
   else if (t.dataset.size) { S.large = t.dataset.size === '1'; B && B.setSize(S.large); renderCard(); }
   else if (t.dataset.cmp) { const id = t.dataset.cmp, z = S.compose.zones; const k = z.indexOf(id); if (k >= 0) z.splice(k, 1); else z.push(id); show(); }
 };
@@ -399,14 +411,14 @@ renderTabs(); renderMenu(); fit(); show();
 /* miniatures 3D pour les plats sans photo (calculées une fois, gardées en mémoire du téléphone) */
 async function thumbs() {
   const need = ALL.filter(d => !d.photo);
-  const cache = JSON.parse(localStorage.getItem('paia3d_thumbs_v2') || '{}');
+  const cache = JSON.parse(localStorage.getItem('paia3d_thumbs_v3') || '{}');
   if (need.every(d => cache[d.id])) { Object.assign(THUMB, cache); renderRail(); return; }
   await new Promise(r => setTimeout(r, 1800));
   const cv = document.createElement('canvas');
   let T; try { T = new Bowl3D(cv, { snapshot:true }); } catch { return; }
   for (const d of need) { const o = { ...d }; THUMB[d.id] = cache[d.id] = T.snapshot(o, 240); await new Promise(r => setTimeout(r, 30)); }
   T.renderer.forceContextLoss(); T.dispose();
-  try { localStorage.setItem('paia3d_thumbs_v2', JSON.stringify(cache)); } catch {}
+  try { localStorage.setItem('paia3d_thumbs_v3', JSON.stringify(cache)); } catch {}
   renderRail();
 }
 thumbs();
