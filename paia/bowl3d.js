@@ -4,6 +4,8 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/RoundedBoxGeometry.js';
+import { GLTFExporter } from 'three/addons/GLTFExporter.js';
+import { mergeGeometries } from 'three/addons/BufferGeometryUtils.js';
 
 /* ---------- petit hasard reproductible ---------- */
 function rng(seed) { let s = seed >>> 0 || 1; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
@@ -554,6 +556,36 @@ export class Bowl3D {
         im.instanceMatrix.needsUpdate = true;
       } });
     }
+  }
+  /* ---- export pour la réalité augmentée (GLB à taille réelle) ---- */
+  async exportGLB(large) {
+    const root = new THREE.Group();
+    const real = new THREE.Group(); real.scale.setScalar(large ? .1 : .09); root.add(real); // bol ≈ 18 cm (20 cm en Large)
+    const simple = { cube: new THREE.BoxGeometry(1, 1, 1) };
+    const sub = (g, grp) => { // extrait un groupe d'une géométrie indexée
+      if (!grp) return g;
+      const o = new THREE.BufferGeometry(); for (const k in g.attributes) o.setAttribute(k, g.attributes[k]);
+      o.setIndex(Array.from(g.index.array.slice(grp.start, grp.start + grp.count))); return o;
+    };
+    const flat = (m, tint) => { const c = m.clone(); if (tint) c.color = c.color.clone().multiply(tint); c.side = THREE.DoubleSide; return c; };
+    this.vessel.traverse(o => { if (o.isMesh) { const c = o.clone(); c.material = flat(o.material); real.add(c); } });
+    const meshMats = new Map(); for (const id in this.groups) for (const e of this.groups[id]) if (e.im) meshMats.set(e.im, e.mats);
+    this.items.traverse(o => {
+      if (o.isInstancedMesh) {
+        const mats = meshMats.get(o) || []; if (!mats.length) return;
+        let tint = null;
+        if (o.instanceColor) { tint = new THREE.Color(0, 0, 0); const c = new THREE.Color(); for (let i = 0; i < o.count; i++) { o.getColorAt(i, c); tint.r += c.r; tint.g += c.g; tint.b += c.b; } tint.multiplyScalar(1 / o.count); }
+        let g0 = o.geometry; for (const k in simple) if (GEO[k] === g0) g0 = simple[k];
+        const parts = Array.isArray(o.material) ? g0.groups.map((gr, i) => [sub(g0, gr), o.material[gr.materialIndex ?? i]]) : [[g0, o.material]];
+        for (const [g, m] of parts) {
+          const geos = mats.map(mx => { const c = (g.index ? g : g).clone(); c.applyMatrix4(mx); return c; });
+          const merged = mergeGeometries(geos.map(x => { const y = new THREE.BufferGeometry(); y.setAttribute('position', x.attributes.position); y.setAttribute('normal', x.attributes.normal); y.setAttribute('uv', x.attributes.uv || new THREE.BufferAttribute(new Float32Array(x.attributes.position.count * 2), 2)); if (x.index) y.setIndex(x.index); return y; }));
+          if (merged) real.add(new THREE.Mesh(merged, flat(m, tint)));
+        }
+      } else if (o.isMesh) { const c = new THREE.Mesh(o.geometry.clone(), flat(o.material)); c.geometry.setDrawRange(0, Infinity); real.add(c); }
+    });
+    const buf = await new GLTFExporter().parseAsync(root, { binary: true });
+    return new Blob([buf], { type: 'model/gltf-binary' });
   }
   setSize(L) { this.sizeTarget = L ? 1.13 : 1; }
   updateSize(force) { if (force) this.size = this.sizeTarget; this.stage.scale.setScalar(this.size); this.shadow.scale.setScalar(this.size); }

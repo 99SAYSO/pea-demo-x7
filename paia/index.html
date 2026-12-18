@@ -40,6 +40,20 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .hint{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:7px;padding:7px 12px 7px 9px;border-radius:99px;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);font-size:12.5px;font-weight:600;color:var(--gd);box-shadow:0 4px 14px rgba(21,97,83,.12);transition:opacity .5s}
 .hint i{width:20px;height:20px;border-radius:50%;background:var(--g);display:grid;place-items:center;font-style:normal;color:#fff;font-size:11px;font-weight:800}
+.arbtn{position:absolute;right:12px;top:12px;display:flex;align-items:center;gap:7px;background:var(--gd);color:#fff;font-weight:700;font-size:13.5px;padding:9px 13px 9px 10px;border-radius:99px;box-shadow:0 8px 20px rgba(13,74,63,.35);transition:transform .15s var(--out)}
+.arbtn:active{transform:scale(.95)}.arbtn svg{width:20px;height:20px;color:var(--y)}
+.stage.mini .arbtn{top:8px;padding:7px 11px 7px 8px;font-size:12.5px}
+.ar{position:fixed;inset:0;z-index:50;background:radial-gradient(90% 60% at 50% 40%,#fffdf8,#fff3dc);display:flex;flex-direction:column;transform:translateY(100%);transition:transform .45s var(--out)}
+.ar.on{transform:none}
+.ar .hd{display:flex;align-items:center;gap:10px;padding:calc(14px + var(--sat)) 16px 6px}
+.ar .hd .D{font-size:32px;color:var(--g);line-height:1}
+.ar .hd small{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--o)}
+.ar .x{margin-left:auto;width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 4px 14px rgba(23,61,53,.15);font-size:20px;color:var(--gd)}
+.ar model-viewer{position:absolute;inset:0;width:100%;height:100%;--poster-color:transparent;background:transparent}
+.ar .go{margin:0 16px;padding:17px;border-radius:16px;background:var(--g);color:#fff;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 24px rgba(16,132,111,.35)}
+.ar .go svg{width:22px;height:22px;color:var(--y)}
+.ar p{padding:10px 22px calc(18px + var(--sab));text-align:center;font-size:13.5px;color:var(--mut)}
+.ar .wait{position:absolute;inset:0;display:grid;place-items:center;font-weight:600;color:var(--g);pointer-events:none}
 .badge3d{position:absolute;right:14px;top:14px;background:var(--gd);color:var(--y);font-weight:800;font-size:12px;letter-spacing:.08em;padding:7px 11px;border-radius:10px}
 .nav{position:absolute;top:50%;width:42px;height:42px;margin-top:-21px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 6px 18px rgba(21,97,83,.18);display:grid;place-items:center;color:var(--g);transition:transform .16s var(--out)}
 .nav:active{transform:scale(.92)}.nav.l{left:10px}.nav.r{right:10px}
@@ -147,7 +161,7 @@ footer .D{font-size:26px;color:var(--y);display:block;margin-bottom:6px}
     <canvas id="c3d"></canvas>
     <div class="loading" id="loading">Préparation du bowl…</div>
     <div class="hint" id="hint"><i>↻</i>Fais tourner le bowl avec ton doigt</div>
-    <div class="badge3d">3D</div>
+    <button class="arbtn" id="arBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M12 7l4.5 2.5v5L12 17l-4.5-2.5v-5z"/><path d="M12 12l4.5-2.5M12 12v5M12 12L7.5 9.5"/></svg>Sur ma table</button>
     <button class="nav l" id="prev" aria-label="Plat précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button class="nav r" id="next" aria-label="Plat suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
     <div class="title"><div class="D" id="tName">Hawaï</div><small id="tKind">Poke bowl signature</small></div>
@@ -164,6 +178,8 @@ footer .D{font-size:26px;color:var(--y);display:block;margin-bottom:6px}
   </div>
 
   <div class="menu" id="menu"></div>
+
+  <div class="ar" id="ar"><div class="hd"><div><small id="arKind">Réalité augmentée</small><div class="D" id="arName"></div></div><button class="x" id="arX" aria-label="Fermer">✕</button></div><div style="position:relative;flex:1;display:flex"><div class="wait" id="arWait">Préparation du bowl…</div></div><p id="arTip">Vise ta table avec la caméra : le bowl apparaît à taille réelle. Tu peux tourner autour.</p></div>
 
   <footer>
     <img src="img/logo-w.png" alt="PAIA BOWL">
@@ -292,12 +308,14 @@ function renderCard() {
     h += `<div class="lbl">Ta sauce</div><div class="chips">` + SAUCES.map(s => `<button class="chip ${s === sc ? 'sel' : ''}" data-sauce="${s}">${s}</button>`).join('') + `</div>`;
   }
   if (two) h += `<div class="lbl">Taille</div><div class="seg"><button class="${S.large ? '' : 'on'}" data-size="0">Medium<small class="num">${eur(d.price[0] + extra)}</small></button><button class="${S.large ? 'on' : ''}" data-size="1">Large<small class="num">${eur(d.price[1] + extra)}</small></button></div>`;
+  h += `<button class="cta" data-ar="1" style="background:var(--gd);border:0;width:100%">📷 Voir ce bowl sur ma table</button>`;
   h += `<a class="cta" href="https://www.paiabowl.fr" target="_blank" rel="noopener">Commander sur Albi · ${eur(price + extra)}</a>`;
   if (nihau) h += `<p class="note">Suppléments comme sur la commande en ligne (avocat, mangue, wakamé, cream cheese +1,50 €, cajou +1 €).</p>`;
   $('#card').innerHTML = h;
 }
 $('#card').onclick = e => {
   const t = e.target.closest('button'); if (!t) return; const d = cur();
+  if (t.dataset.ar) { openAR(); return; }
   if (t.dataset.ing) { B && B.bump(t.dataset.ing); t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 700); }
   else if (t.dataset.prot) { S.protein[d.id] = t.dataset.prot; show(); }
   else if (t.dataset.sauce) { S.sauce[d.id] = S.sauce[d.id] === t.dataset.sauce ? null : t.dataset.sauce; show(); }
@@ -347,6 +365,31 @@ function renderMenu() {
   $('#menu').innerHTML = `<h2 class="T">Toute la carte</h2>` + MENU.map(s => `<div class="sec"><h3 class="D">${s.t}</h3>${s.sub ? `<div class="sub">${s.sub}</div>` : ''}${s.items.map(([n, d, p, id, tags]) => `<div class="it ${id ? 'has3d' : ''}" ${id ? `data-go="${id}"` : ''}><div class="tx"><b>${n}</b>${id ? '<span class="b3">3D</span>' : ''}${d ? `<p>${d}</p>` : ''}${tags ? `<div class="tags">${tags.map(t => `<span>${t}</span>`).join('')}</div>` : ''}</div><div class="pr num">${Array.isArray(p) ? p.map(([k, v]) => `${eur(v)}<small>${k}</small>`).join('') : eur(p)}</div></div>`).join('')}</div>`).join('');
 }
 $('#menu').onclick = e => { const it = e.target.closest('[data-go]'); if (!it) return; const id = it.dataset.go; const c = CATS.find(c => c.list.some(d => d.id === id)); S.cat = c.k; S.i = c.list.findIndex(d => d.id === id); renderTabs(); show(); scrollTo({ top:0, behavior:'smooth' }); };
+
+/* ======== réalité augmentée : le bowl posé sur la table ======== */
+const AR_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M12 7l4.5 2.5v5L12 17l-4.5-2.5v-5z"/></svg>';
+let mvReady = null, lastUrl = null;
+function loadMV() { return mvReady || (mvReady = new Promise((ok, ko) => { const sc = document.createElement('script'); sc.type = 'module'; sc.src = 'lib/model-viewer.min.js'; sc.onload = () => customElements.whenDefined('model-viewer').then(ok); sc.onerror = ko; document.head.appendChild(sc); })); }
+async function openAR() {
+  const d = cur(); if (!B) return;
+  $('#arName').innerHTML = `${d.n} ${d.e}`; $('#arKind').textContent = 'Sur ta table · ' + d.kind;
+  const box = $('#arWait').parentNode; box.querySelector('model-viewer')?.remove(); $('#arWait').style.display = ''; $('#arWait').textContent = 'Préparation du bowl…';
+  $('#ar').classList.add('on');
+  try {
+    const [blob] = await Promise.all([B.exportGLB(S.large && d.price.length > 1), loadMV()]);
+    if (lastUrl) URL.revokeObjectURL(lastUrl); lastUrl = URL.createObjectURL(blob);
+    const mv = document.createElement('model-viewer');
+    mv.setAttribute('src', lastUrl); mv.setAttribute('ar', ''); mv.setAttribute('ar-modes', 'webxr quick-look scene-viewer');
+    mv.setAttribute('ar-placement', 'floor'); mv.setAttribute('ar-scale', 'fixed'); mv.setAttribute('camera-controls', ''); mv.setAttribute('auto-rotate', '');
+    mv.setAttribute('shadow-intensity', '1'); mv.setAttribute('environment-image', 'neutral'); mv.setAttribute('camera-orbit', '0deg 55deg auto'); mv.setAttribute('touch-action', 'pan-y');
+    mv.innerHTML = `<button slot="ar-button" class="go" style="position:absolute;left:0;right:0;bottom:10px">${AR_ICON}Voir sur ma table</button>`;
+    mv.addEventListener('load', () => { $('#arWait').style.display = 'none'; });
+    box.appendChild(mv);
+    setTimeout(() => { if (!mv.canActivateAR) $('#arTip').textContent = 'Ouvre cette page sur ton téléphone (iPhone ou Android) pour poser le bowl sur ta table avec la caméra.'; else $('#arTip').textContent = 'Vise ta table avec la caméra : le bowl apparaît à taille réelle. Tu peux tourner autour.'; }, 1500);
+  } catch (e) { $('#arWait').textContent = 'La réalité augmentée n’a pas pu démarrer.'; console.error(e); }
+}
+$('#arBtn').onclick = openAR;
+$('#arX').onclick = () => $('#ar').classList.remove('on');
 
 /* glisser la scène = l'indice disparaît */
 canvas.addEventListener('pointerdown', () => { $('#hint').style.opacity = 0; }, { once:true });
