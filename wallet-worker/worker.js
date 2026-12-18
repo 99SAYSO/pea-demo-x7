@@ -1,5 +1,6 @@
 /* Serveur Google Wallet des cartes de fidélité (Cloudflare Worker, gratuit).
-   Secrets (wrangler secret put …) : ISSUER_ID, SA_EMAIL, SA_KEY (clé privée PEM du compte de service).
+   Variables : ISSUER_ID (texte). Secret : SA_JSON = contenu complet du fichier de clé JSON du compte de service
+   (ou SA_EMAIL + SA_KEY séparés). Facultatif : CASH_KEY (code de la caisse pour /stamp).
    Données des commerces : qr/wallet/shops.json, publié par GitHub Pages (voir qr/tools/wallet-build.js).
 
    GET  /save?s=<commerce>&c=<client>   → redirige vers « Ajouter à Google Wallet » (carte à 0 tampon si nouvelle)
@@ -14,14 +15,18 @@ async function key(pem) {
   const der = Uint8Array.from(atob(pem.replace(/-----[^-]+-----|\\n|\s/g, "")), c => c.charCodeAt(0));
   return crypto.subtle.importKey("pkcs8", der, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["sign"]);
 }
+function sa(env) {
+  if (env.SA_JSON) { const j = JSON.parse(env.SA_JSON); return { email: j.client_email, key: j.private_key }; }
+  return { email: env.SA_EMAIL, key: env.SA_KEY };
+}
 async function jwt(env, payload) {
   const h = b64uStr(JSON.stringify({ alg: "RS256", typ: "JWT" })), p = b64uStr(JSON.stringify(payload));
-  const sig = await crypto.subtle.sign("RSASSA-PKCS1-v1_5", await key(env.SA_KEY), new TextEncoder().encode(h + "." + p));
+  const sig = await crypto.subtle.sign("RSASSA-PKCS1-v1_5", await key(sa(env).key), new TextEncoder().encode(h + "." + p));
   return h + "." + p + "." + b64u(sig);
 }
 async function token(env) {
   const now = Math.floor(Date.now() / 1000);
-  const a = await jwt(env, { iss: env.SA_EMAIL, scope: "https://www.googleapis.com/auth/wallet_object.issuer", aud: "https://oauth2.googleapis.com/token", iat: now, exp: now + 3600 });
+  const a = await jwt(env, { iss: sa(env).email, scope: "https://www.googleapis.com/auth/wallet_object.issuer", aud: "https://oauth2.googleapis.com/token", iat: now, exp: now + 3600 });
   const r = await fetch("https://oauth2.googleapis.com/token", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: "grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer&assertion=" + a });
   return (await r.json()).access_token;
 }
@@ -43,12 +48,14 @@ function objectOf(env, id, S, client, n) {
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json", "access-control-allow-origin": "*" } });
 export default {
   async fetch(req, env) {
+    if (req.method === "OPTIONS") return new Response(null, { headers: { "access-control-allow-origin": "*", "access-control-allow-methods": "GET,POST" } });
+    if (new URL(req.url).pathname === "/") return json({ ok: true, issuer: env.ISSUER_ID, key: !!(env.SA_JSON || env.SA_KEY) });
     const u = new URL(req.url), id = clean(u.searchParams.get("s")), client = clean(u.searchParams.get("c"));
     const shops = await (await fetch(SHOPS_URL, { cf: { cacheTtl: 60 } })).json(), S = shops[id];
     if (!S || !client) return json({ error: "commerce ou client manquant" }, 400);
     const oid = `${env.ISSUER_ID}.${id}-${client}`;
     if (u.pathname === "/save") {
-      const t = await jwt(env, { iss: env.SA_EMAIL, aud: "google", typ: "savetowallet", origins: [], payload: { loyaltyClasses: [classOf(env, id, S)], loyaltyObjects: [objectOf(env, id, S, client, 0)] } });
+      const t = await jwt(env, { iss: sa(env).email, aud: "google", typ: "savetowallet", origins: [], payload: { loyaltyClasses: [classOf(env, id, S)], loyaltyObjects: [objectOf(env, id, S, client, 0)] } });
       return Response.redirect("https://pay.google.com/gp/v/save/" + t, 302);
     }
     const auth = { authorization: "Bearer " + (await token(env)), "content-type": "application/json" };

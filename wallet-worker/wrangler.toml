@@ -1,3 +1,6 @@
 name = "habitue-wallet"
 main = "worker.js"
 compatibility_date = "2026-12-01"
+
+[vars]
+ISSUER_ID = "3388000000023273915"
