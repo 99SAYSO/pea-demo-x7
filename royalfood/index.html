@@ -116,6 +116,36 @@ nav.bar .dot{position:absolute;top:10px;right:calc(50% - 30px);min-width:18px;he
 .recap{font-weight:700;font-size:15px;margin:-6px 0 16px;min-height:21px}
 .qty{display:flex;align-items:center;gap:18px;margin-top:22px}.qty button{width:52px;height:52px;border:2.5px solid var(--k);border-radius:50%;font-size:26px;font-weight:900}.qty b{font-size:34px;min-width:36px;text-align:center}
 .hero2{height:220px;margin:0 -20px 14px;background:center/cover}
+/* COMPOSER + AVIS + NEW HOME */
+.cname{font-weight:800;font-size:14px;letter-spacing:.05em;text-transform:uppercase;opacity:.6;margin-top:6px}
+.full .cname+h2{margin-top:2px}
+.steps{flex-wrap:wrap;gap:6px 12px}.steps span[data-cst]{cursor:pointer}
+.hint{font-weight:700;font-size:14px;margin-top:14px;opacity:.75}
+.crec{margin-top:22px;background:#faf8f2;color:#1b1a18;font-family:"Spline Sans Mono",ui-monospace,monospace;font-size:13.5px;padding:14px;border-radius:4px;display:flex;flex-direction:column;gap:2px}
+.crec small{text-transform:uppercase;letter-spacing:.08em;opacity:.6;font-size:11px}.crec b{font-size:15px;margin-bottom:4px}.crec span:before{content:"› "}
+.cmpl{color:var(--y)!important;font-weight:700;font-size:12.5px!important;letter-spacing:.02em}
+.pj{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:18px 20px;background:var(--r);color:#fff;position:relative}
+.pj .pjt{position:absolute;top:-1px;left:20px;background:var(--y);color:var(--k);font-weight:900;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:0 0 6px 6px}
+.pj div{flex:1;padding-top:10px}.pj b{font-size:26px;display:block}.pj small{font-size:13px;opacity:.9;font-weight:600}.pj .pjp{font-weight:900;font-size:20px;font-stretch:112%}
+.etu{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:16px 20px;background:var(--y);color:var(--k)}
+.etu div{flex:1}.etu span{font-weight:900;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}.etu b{display:block;font-size:22px;margin:2px 0}.etu em{font-style:normal;color:var(--r);white-space:nowrap}.etu small{font-weight:700;font-size:13px}
+.blk.bd{background:linear-gradient(135deg,#2a1206 0%,#6b2410 60%,#a8141b 100%)}
+.pjtag{background:var(--y)!important;color:var(--k)!important}
+.tk li b{display:block}.cks{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 2px}
+.ck{font:inherit;font-size:12px;padding:3px 7px;border:1.5px solid #1b1a18;border-radius:3px;background:#fff}
+.ck.on{background:#1f8a46;border-color:#1f8a46;color:#fff;text-decoration:line-through}
+.pjs{padding:0 20px 8px}.pjs .op{border-color:var(--y);color:var(--y);font-size:16px;padding:12px 14px}.pjs .op.on{background:var(--y);color:var(--k)}
+.rate h2{color:var(--y);font-size:44px}.rate{color:#fff}
+.stars{display:flex;gap:6px;margin:6px 0 20px}.stars button{font-size:50px;line-height:1;color:var(--k3);transition:transform .2s var(--out),color .15s}.stars button.on{color:var(--y);transform:scale(1.08)}
+.rq{font-weight:700;font-size:17px;line-height:1.35;margin-bottom:16px;max-width:30ch}
+.rate .opts.small .op{border-color:#fff;color:#fff;font-size:15px;padding:10px 12px}.rate .opts.small .op.on{background:var(--y);border-color:var(--y);color:var(--k)}
+.rate textarea{width:100%;margin:14px 0;background:var(--k2);border:1.5px solid var(--k3);color:#fff;border-radius:6px;padding:12px;font:inherit;font-size:16px}
+.rate .go{margin:0 0 12px!important;text-decoration:none;background:var(--y)!important;color:var(--k)!important}
+.rate .skip{display:block;text-align:center;color:var(--g);font-weight:700;font-size:14px;padding:10px;width:100%}
+.av{margin:0 18px 10px;padding:14px;background:var(--k2);border-left:4px solid var(--ok);border-radius:4px}.av.low{border-left-color:var(--r)}
+.av .h{display:flex;justify-content:space-between}.av .st{color:var(--y)}.av .st i{color:var(--k3);font-style:normal}.av small{color:var(--g)}
+.av .why{display:inline-block;margin-top:8px;background:var(--r);color:#fff;font-weight:800;font-size:12px;padding:3px 8px;border-radius:3px;text-transform:uppercase;letter-spacing:.04em}
+.av p{margin-top:8px;font-style:italic}.av .todo{display:block;margin-top:8px;color:var(--y);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
 /* TICKET */
 .thead{padding:calc(62px + var(--sat)) 20px 18px}.thead h2{font-size:54px;color:var(--y)}
 .paper{margin:0 18px;background:#faf8f2;color:#1b1a18;font-family:"Spline Sans Mono",ui-monospace,monospace;font-size:14px;line-height:1.5;padding:22px 18px 30px;position:relative;filter:drop-shadow(0 14px 18px rgba(0,0,0,.4));
@@ -199,7 +229,8 @@ nav.bar .dot{position:absolute;top:10px;right:calc(50% - 30px);min-width:18px;he
  <section class="v on" id="p-orders"></section>
  <section class="v" id="p-stock"></section>
  <section class="v" id="p-stamp"></section>
- <nav class="bar" id="pnav"><button data-pgo="orders" class="on">Cuisine<span class="dot" id="pdot" hidden></span></button><button data-pgo="stock">Ruptures</button><button data-pgo="stamp">Tampons</button></nav>
+ <section class="v" id="p-avis"></section>
+ <nav class="bar" id="pnav"><button data-pgo="orders" class="on">Cuisine<span class="dot" id="pdot" hidden></span></button><button data-pgo="stock">Carte</button><button data-pgo="stamp">Tampons</button><button data-pgo="avis">Avis</button></nav>
 </div>
 <div class="full" id="full"></div>
 <div id="toast"><div><span id="tt"></span><small id="ts"></small></div></div>
@@ -210,6 +241,8 @@ const MENU={
  tacos:{sizes:[["Simple","1 viande",9.99,1],["Double","2 viandes",12.75,2],["Triple","3 viandes, 2 tortillas",18.69,3]],
   meats:["Kebab","Poulet tikka","Tenders","Viande hachée","Merguez"],sauces:["Blanche maison","Algérienne","Samouraï","Brésilienne","Biggy","Barbecue"]},
  secs:[
+  {id:"e",n:"Menu étudiant",s:"Sur présentation de la carte étudiante au comptoir. Contenu et prix à confirmer.",items:[
+   ["etudiant","Menu étudiant","Sandwich kebab composé comme tu veux, frites maison et boisson 33 cl.",9.9,"Étudiant","p_kebab"]]},
   {id:"k",n:"Kebab & naan",s:"Viande halal, pain au choix, frites maison. Le naan est fait ici.",img:"box",items:[
    ["menukebab","Menu kebab","Pain au choix, viande au choix, 1 ou 2 sauces. Avec frites maison et boisson.",13.6,"N°1","p_kebab"],
    ["kebab","Sandwich kebab","1 pain, 1 viande, 1 sauce au choix.",10.2,"","p_kebab"],
@@ -217,6 +250,11 @@ const MENU={
    ["naanfromage","Naan fromage","Pain naan au fromage fondu, sorti du four.",3.99,"Maison"],
    ["naan","Naan nature","Moelleux et légèrement doré.",3],
    ["barquette","Barquette de kebab","La viande kebab, en portion.",10.99]]},
+  {id:"bd",n:"Spécialités bangladaises",s:"Les plats de la maison, cuisinés comme au pays. Servis avec riz basmati et naan. Prix à confirmer.",items:[
+   ["biryani","Biryani de bœuf spécial","Riz basmati parfumé, bœuf mijoté aux épices, oignons frits, œuf.",12.9,"Maison"],
+   ["tikkamasala","Poulet tikka masala","Poulet mariné grillé, sauce tomate crémée aux épices douces.",11.9],
+   ["currymasala","Poulet curry masala","Curry de poulet aux oignons, gingembre et coriandre.",11.9],
+   ["spicybeef","Spicy beef","Bœuf sauté au piment, poivrons et oignons.",12.5,"Épicé"]]},
   {id:"b",n:"Burgers",s:"Pain boulanger ou naan au fromage, steak frais. Existe en menu avec frites maison et boisson.",img:"hburger",items:[
    ["naanburger","Naan burger","Pain naan au fromage, steak frais, cheddar, crudités, sauce brésilienne.",12.75,"Signature","p_naanb"],
    ["crispynaan","Crispy naan burger","Naan fromage, poulet croustillant, bacon, œuf, cheddar, oignons caramélisés.",15.3,"","naanplate"],
@@ -261,6 +299,9 @@ const MENU={
    ["mini","Mini cheeseburger","Steak frais, cheddar, ketchup.",5.95]]},
   {id:"d",n:"Boissons 33 cl",items:[["coca","Coca-Cola","",2.99],["cherry","Coca-Cola cherry","",2.99],["zero","Coca-Cola zéro","",2.99],["fanta","Fanta orange","",2.99],["pepsi","Pepsi","",2.99],["oasis","Oasis tropical","",2.99],["lipton","Lipton ice tea","",2.99],["perrier","Perrier","",2.99],["capri","Capri-Sun","",2.25]]}]};
 const ALL={};MENU.secs.forEach(s=>s.items.forEach(i=>ALL[i[0]]={id:i[0],n:i[1],d:i[2],p:i[3],tag:i[4],img:i[5],sec:s.id}));
+const PAINS=["Pain maison","Galette","Naan nature","Naan fromage"],VEG=["Salade","Tomates","Oignons"],SAUCES=[...MENU.tacos.sauces,"Harissa","Ketchup","Mayo","Sans sauce"],DRINKS=MENU.secs.find(s=>s.id==="d").items.map(i=>i[1]);
+const CMP={etudiant:{pain:1,meats:1,veg:1,sauces:2,drink:1},menukebab:{pain:1,meats:1,veg:1,sauces:2,drink:1},kebab:{pain:1,meats:1,veg:1,sauces:2},galette:{veg:1,sauces:2},pankebab:{sauces:2},panpoulet:{sauces:2},ass1:{meats:1,veg:1,sauces:2,drink:1},ass2:{meats:2,veg:1,sauces:2,drink:1},ass3:{meats:3,veg:1,sauces:2,drink:1}};
+const SPEC=["biryani","tikkamasala","currymasala","spicybeef"];
 const HOURS=[[[11,23]],[[11,23]],[[11,23]],[[11,23]],[[11,23]],[[11,23]],[[11,23]]];
 const PREP=20,N=10;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -276,13 +317,13 @@ const IC={arr:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" strok
  clock:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
  dl:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>'};
 let U=ld("royalfood_u",{id:rid(4),name:"",cart:[],cur:null,mode:"c",tab:"home",ptab:"orders",st:3});const saveU=()=>sv("royalfood_u",U);
-let R=ld("royalfood_r",{orders:[],so:[],clients:{}});let DB=null;const subs=[];const emit=()=>subs.forEach(f=>{try{f()}catch(e){console.error(e)}});
-function put(col,id,data){if(col==="state"){if(id==="menu")R.so=data.so||[];else R.clients[id]=Object.assign({},R.clients[id]||{},data)}else{const i=R.orders.findIndex(o=>o.id===id);if(i>=0)R.orders[i]=Object.assign({},R.orders[i],data);else R.orders.push(Object.assign({id},data))}
- if(!DB)sv("royalfood_r",R);emit();if(DB){const full=col==="state"?(id==="menu"?{so:R.so}:R.clients[id]):R.orders.find(o=>o.id===id);const d=Object.assign({},full);delete d.id;DB.collection(col).doc(id).set(d).catch(()=>{})}}
+let R=ld("royalfood_r",{orders:[],so:[],pj:"",clients:{}});let DB=null;const subs=[];const emit=()=>subs.forEach(f=>{try{f()}catch(e){console.error(e)}});
+function put(col,id,data){if(col==="state"){if(id==="menu"){if(data.so)R.so=data.so;if(data.pj!==undefined)R.pj=data.pj}else R.clients[id]=Object.assign({},R.clients[id]||{},data)}else{const i=R.orders.findIndex(o=>o.id===id);if(i>=0)R.orders[i]=Object.assign({},R.orders[i],data);else R.orders.push(Object.assign({id},data))}
+ if(!DB)sv("royalfood_r",R);emit();if(DB){const full=col==="state"?(id==="menu"?{so:R.so,pj:R.pj||""}:R.clients[id]):R.orders.find(o=>o.id===id);const d=Object.assign({},full);delete d.id;DB.collection(col).doc(id).set(d).catch(()=>{})}}
 function del(id){R.orders=R.orders.filter(o=>o.id!==id);if(!DB)sv("royalfood_r",R);emit();if(DB)DB.collection("orders").doc(id).delete().catch(()=>{})}
 (async()=>{const db=await window.FBREADY;if(!db)return;DB=db;
  db.collection("orders").onSnapshot(q=>{R.orders=q.docs.map(d=>Object.assign({id:d.id},d.data()));emit();$("#live").classList.add("on")},()=>{});
- db.collection("state").onSnapshot(q=>{const cl={};let so=[];q.docs.forEach(d=>{if(d.id==="menu")so=d.data().so||[];else cl[d.id]=d.data()});R.so=so;R.clients=cl;emit()},()=>{})})();
+ db.collection("state").onSnapshot(q=>{const cl={};let so=[],pj="";q.docs.forEach(d=>{if(d.id==="menu"){so=d.data().so||[];pj=d.data().pj||""}else cl[d.id]=d.data()});R.so=so;R.pj=pj;R.clients=cl;emit()},()=>{})})();
 function toast(t,s){$("#tt").textContent=t;$("#ts").textContent=s||"";$("#toast").classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>$("#toast").classList.remove("on"),2400)}
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const fh=h=>Math.floor(h)+"h"+(h%1?String(Math.round(h%1*60)).padStart(2,"0"):"");
@@ -301,9 +342,13 @@ function home(){const o=openNow(),c=cur();
  <div class="badges"><span class="h">Halal</span><span>Frites maison</span><span>Naan fait ici</span><span>7j/7</span></div>
  <div class="plates"><img src="img/p_kebab.jpg" alt=""><img src="img/hburger_t.jpg" alt=""><img src="img/p_poutkeb.jpg" alt=""></div></div>
  ${c&&c.st!=="done"?`<button class="live pr" data-go="ticket"><div><small>Ticket ${esc(c.num)}</small><b class="C">${({new:"Envoyé au comptoir",prep:"En cuisine",ready:"C'est prêt, viens !"})[c.st]}</b></div>${IC.arr}</button>`:""}
+ ${R.pj&&ALL[R.pj]?`<button class="pj pr" data-add="${R.pj}"><span class="pjt">Plat du jour</span><div><b class="X">${esc(ALL[R.pj].n)}</b><small>${esc(ALL[R.pj].d)}</small></div><span class="pjp num">${eur(ALL[R.pj].p)}</span></button>`:""}
+ <button class="etu pr" data-add="etudiant"><div><span>Étudiant ?</span><b class="X">Menu étudiant <em class="num">${eur(ALL.etudiant.p)}</em></b><small>Kebab, frites maison, boisson. Montre ta carte au comptoir.</small></div>${IC.arr}</button>
  <div class="blocks"><button class="blk pr" data-build="1"><img class="bim" src="img/p_tacos1.jpg" alt=""><div><h2 class="X">Compose<br>ton tacos</h2><small>Simple, double ou triple. Regarde-le se monter en 3D. Dès 9,99 €.</small></div><span class="ar">${IC.arr}</span></button>
+ <button class="blk bd pr" data-gosec="bd"><div><span class="new3d">Fait maison</span><h2 class="X">Spécia&shy;lités<br>bangladaises</h2><small>Biryani de bœuf, poulet tikka masala, curry. Comme au pays.</small></div><span class="ar">${IC.arr}</span></button>
  <button class="blk alt pr" data-go="menu"><img class="bim" src="img/p_naanb.jpg" alt=""><div><h2 class="X">Naan<br>burgers</h2><small>Le pain naan au fromage, fait ici, avec un steak frais.</small></div><span class="ar">${IC.arr}</span></button>
  <a class="blk m3d pr" href="ar/?app=1"><div><span class="new3d">Nouveau</span><h2 class="X">La carte<br>en 3D</h2><small>Pose ton kebab sur ta table avec la caméra avant de commander.</small></div><span class="ar">${IC.arr}</span></a>
+ <button class="blk pr" data-gosec="k"><img class="bim" src="img/p_kebab.jpg" alt=""><div><h2 class="X">Ton kebab,<br>à ta façon</h2><small>Pain, viande, crudités, 2 sauces. Tout est écrit sur le ticket cuisine.</small></div><span class="ar">${IC.arr}</span></button>
  <button class="blk pr" data-go="menu"><img class="bim" src="img/bucket_t.jpg" alt=""><div><h2 class="X">Buckets<br>à partager</h2><small>Tenders, wings, mozza, frites. Dès 25 €.</small></div><span class="ar">${IC.arr}</span></button></div>
  <h3 class="h3 X">Le resto</h3><img class="facade" src="img/facade.jpg" alt="Façade Albi Royal Food, 79 rue Croix Verte">
  <div class="rows"><a class="row" href="https://www.google.com/maps/search/?api=1&query=Albi+Royal+Food+79+rue+Croix+Verte+Albi" target="_blank" rel="noopener">${IC.pin}<div><b>79 rue Croix Verte, Albi</b><small>Itinéraire</small></div></a>
@@ -314,12 +359,12 @@ function home(){const o=openNow(),c=cur();
 /* MENU */
 function menu(){const q=id=>U.cart.filter(c=>c.id===id).reduce((a,c)=>a+c.q,0);
  return`<div class="mhead"><h2 class="X">La carte</h2><p style="color:var(--g);font-size:14px;margin-top:6px">Kebab, tacos, naan burgers, poutines. Halal.</p></div>
- <div class="chips" id="chips"><button class="on" data-sec="t">Tacos</button>${MENU.secs.map(s=>`<button data-sec="${s.id}">${esc(s.n.replace(" 33 cl","").replace(" & salades","").replace(" & naan",""))}</button>`).join("")}</div>
+ <div class="chips" id="chips"><button class="on" data-sec="t">Tacos</button>${MENU.secs.map(s=>`<button data-sec="${s.id}">${esc(s.n.replace(" 33 cl","").replace(" & salades","").replace(" & naan","").replace(" bangladaises","").replace("Menu étudiant","Étudiant"))}</button>`).join("")}</div>
  <div class="sect" id="sec-t"><h3 class="X">Tacos</h3><p>Frites maison dedans, sauce fromagère. Compose-le en 3D.</p></div>
  <div class="photo" style="background-image:url(img/p_tacos2.jpg)"></div>
  ${MENU.tacos.sizes.map(s=>`<button class="it" data-build="${s[0]}"><div class="l"><b>Tacos ${s[0]}</b><i></i><span class="num">${eur(s[2])}</span></div><p>${s[1]}, frites maison, sauce fromagère, sauce au choix.</p><span class="add">${IC.plus}</span></button>`).join("")}
  ${MENU.secs.map(s=>`<div class="sect" id="sec-${s.id}"><h3 class="X">${esc(s.n)}</h3>${s.s?`<p>${esc(s.s)}</p>`:""}</div>${s.img?`<div class="photo" style="background-image:url(img/${s.img}.jpg)"></div>`:""}
-  ${s.items.map(i=>{const n=q(i[0]),so=R.so.includes(i[0]);return`<button class="it ${so?"so":""} ${i[5]?"ph":""}" data-add="${i[0]}">${i[5]?`<img class="th" src="img/${i[5]}.jpg" alt="" loading="lazy">`:""}<div class="l"><b>${esc(i[1])}${n?`<span class="q">×${n}</span>`:""}</b>${i[4]?`<span class="tag">${i[4]}</span>`:""}<i></i><span class="num">${eur(i[3])}</span></div>${i[2]?`<p>${esc(i[2])}</p>`:""}<span class="add">${IC.plus}</span></button>`}).join("")}`).join("")}
+  ${s.items.map(i=>{const n=q(i[0]),so=R.so.includes(i[0]);return`<button class="it ${so?"so":""} ${i[5]?"ph":""}" data-add="${i[0]}">${i[5]?`<img class="th" src="img/${i[5]}.jpg" alt="" loading="lazy">`:""}<div class="l"><b>${esc(i[1])}${n?`<span class="q">×${n}</span>`:""}</b>${R.pj===i[0]?`<span class="tag pjtag">Du jour</span>`:i[4]?`<span class="tag">${i[4]}</span>`:""}<i></i><span class="num">${eur(i[3])}</span></div>${i[2]?`<p>${esc(i[2])}</p>`:""}${CMP[i[0]]?`<p class="cmpl">À composer : ${[CMP[i[0]].pain&&"pain",CMP[i[0]].meats&&"viande",CMP[i[0]].veg&&"crudités","sauces",CMP[i[0]].drink&&"boisson"].filter(Boolean).join(", ")}</p>`:""}<span class="add">${IC.plus}</span></button>`}).join("")}`).join("")}
  <div style="height:30px"></div>`}
 function bindMenu(){const el=$("#v-menu"),hs=[...el.querySelectorAll(".sect")];el.onscroll=()=>{if(bindMenu.lock)return;let c=hs[0];hs.forEach(h=>{if(h.offsetTop-90<el.scrollTop)c=h});const id=c.id.slice(4);$$("#chips button").forEach(b=>{const on=b.dataset.sec===id;if(on&&!b.classList.contains("on"))$("#chips").scrollTo({left:b.offsetLeft-20,behavior:"smooth"});b.classList.toggle("on",on)})}}
 /* BUILDER */
@@ -341,6 +386,29 @@ function itemSheet(id){$("#full").style.background="";const i=ALL[id];B={mode:"i
  <div class="body">${i.img?`<div class="hero2" style="background-image:url(img/${i.img}.jpg);border-radius:0 0 22px 22px"></div>`:""}<h2 class="X">${esc(i.n)}</h2><p style="font-weight:600;font-size:17px;max-width:32ch">${esc(i.d)}</p>${kid?`<div class="opts" style="margin-top:18px"><button class="op on" data-kid="0">3 tenders</button><button class="op" data-kid="1">6 nuggets</button></div>`:""}
  <div class="qty"><button data-bq="-1">−</button><b class="num" id="bq">1</b><button data-bq="1">+</button></div></div>
  <button class="go" data-bnext="1"><span>Ajouter au ticket</span><span class="num" id="bp">${eur(i.p)}</span></button>`;$("#full").classList.add("on")}
+function cmp(id){const c=CMP[id];B={mode:"cmp",id,c,step:0,pain:-1,meats:[],veg:[0,1,2],sauces:[],drink:-1,q:1,steps:[c.pain&&"pain",c.meats&&"meats",c.veg&&"veg","sauces",c.drink&&"drink"].filter(Boolean)};$("#full").style.background="var(--y)";drawC();$("#full").classList.add("on")}
+function cmpOk(k){return k==="pain"?B.pain>=0:k==="meats"?B.meats.length===B.c.meats:k==="veg"?true:k==="sauces"?B.sauces.length>0:B.drink>=0}
+function cmpOpts(){const o=[];if(B.c.pain)o.push(PAINS[B.pain]);B.meats.forEach(i=>o.push(MENU.tacos.meats[i]));if(B.c.veg){const no=VEG.filter((v,i)=>!B.veg.includes(i));o.push(no.length===3?"Sans crudités":no.length?"Sans "+no.join(", ").toLowerCase():"Crudités complètes")}
+ o.push(B.sauces[0]===SAUCES.length-1?"Sans sauce":"Sauce "+B.sauces.map(i=>SAUCES[i]).join(" + "));if(B.c.drink)o.push(DRINKS[B.drink]);return o}
+function drawC(){const i=ALL[B.id],k=B.steps[B.step],L={pain:"Pain",meats:B.c.meats>1?"Viandes":"Viande",veg:"Crudités",sauces:"Sauces",drink:"Boisson"};let body="";
+ if(k==="pain")body=`<h2 class="X">Quel<br>pain ?</h2><div class="opts">${PAINS.map((m,j)=>`<button class="op ${B.pain===j?"on":""}" data-cp="${j}">${m}</button>`).join("")}</div><p class="hint">Le naan est fait ici, au four.</p>`;
+ if(k==="meats")body=`<h2 class="X">${B.c.meats>1?"Tes "+B.c.meats+"<br>viandes":"Ta<br>viande"}</h2><p class="count num">${B.meats.length}/${B.c.meats} choisie${B.meats.length>1?"s":""} · halal</p><div class="opts">${MENU.tacos.meats.map((m,j)=>`<button class="op ${B.meats.includes(j)?"on":""} ${B.meats.length>=B.c.meats&&!B.meats.includes(j)&&B.c.meats>1?"off":""}" data-cm="${j}">${m}</button>`).join("")}</div>`;
+ if(k==="veg")body=`<h2 class="X">Les<br>crudités</h2><p class="count">Enlève ce que tu ne veux pas.</p><div class="opts">${VEG.map((m,j)=>`<button class="op ${B.veg.includes(j)?"on":""}" data-cv="${j}">${B.veg.includes(j)?"✓ ":"✕ "}${m}</button>`).join("")}</div>`;
+ if(k==="sauces")body=`<h2 class="X">Tes<br>sauces</h2><p class="count num">${B.sauces[0]===SAUCES.length-1?"Sans sauce, c'est noté":B.sauces.length+"/2 · jusqu'à 2 sauces"}</p><div class="opts">${SAUCES.map((m,j)=>`<button class="op ${B.sauces.includes(j)?"on":""}" data-cs="${j}">${m}</button>`).join("")}</div>`;
+ if(k==="drink")body=`<h2 class="X">Ta<br>boisson</h2><div class="opts">${DRINKS.map((m,j)=>`<button class="op ${B.drink===j?"on":""}" data-cd="${j}">${m}</button>`).join("")}</div>`;
+ const last=B.step===B.steps.length-1,ok=cmpOk(k);
+ if(last&&ok)body+=`<div class="crec"><small>Sur le ticket cuisine</small><b>${esc(i.n)}</b>${cmpOpts().map(x=>`<span>${esc(x)}</span>`).join("")}</div><div class="qty"><button data-bq="-1">−</button><b class="num">${B.q}</b><button data-bq="1">+</button></div>`;
+ $("#full").innerHTML=`<div class="top"><div class="steps">${B.steps.map((s,j)=>`<span class="${j===B.step?"on":""}" data-cst="${j}">${j+1} ${L[s]}</span>`).join("")}</div><button class="x" data-bx="1" aria-label="Fermer">${IC.x}</button></div>
+ <div class="body"><p class="cname">${esc(i.n)}</p>${body}</div><button class="go" data-bnext="1" ${ok?"":"disabled"}><span>${last?"Ajouter au ticket":"Suivant"}</span><span class="num">${eur(i.p*B.q)}</span></button>`}
+function cmpAuto(){setTimeout(()=>{if(B&&B.mode==="cmp"&&cmpOk(B.steps[B.step])&&B.step<B.steps.length-1){B.step++;drawC()}},260)}
+/* AVIS */
+let RT=null;
+function rateSheet(id){RT={id,r:0};$("#full").style.background="var(--k)";drawR();$("#full").classList.add("on")}
+function drawR(){const r=RT.r,c=R.orders.find(o=>o.id===RT.id)||{};let more="";
+ if(r>=4)more=`<p class="rq">Merci ${esc(c.n||"")} ! Un avis Google, ça aide énormément un petit resto du quartier.</p><a class="go gg" href="https://www.google.com/maps/search/?api=1&query=Albi+Royal+Food+79+rue+Croix+Verte+Albi" target="_blank" rel="noopener" data-gg="1"><span>Laisser un avis Google</span><span>★</span></a><button class="skip" data-bx="1">Plus tard</button>`;
+ if(r&&r<4)more=`<p class="rq">Dis-nous ce qui n'allait pas. Le patron le lit directement et te répond.</p><div class="opts small">${["Pas la bonne viande","Sauce oubliée","Frites froides","Trop d'attente","Autre"].map(x=>`<button class="op ${RT.why===x?"on":""}" data-rwhy="${x}">${x}</button>`).join("")}</div><textarea id="rfb" rows="3" placeholder="Raconte en deux mots…"></textarea><button class="go" data-rsend="1"><span>Envoyer au patron</span>${IC.arr}</button><a class="skip" href="https://www.google.com/maps/search/?api=1&query=Albi+Royal+Food+79+rue+Croix+Verte+Albi" target="_blank" rel="noopener">Laisser plutôt un avis Google</a>`;
+ $("#full").innerHTML=`<div class="top"><div class="steps"><span class="on">Ticket ${esc(c.num||"")}</span></div><button class="x" data-bx="1" aria-label="Fermer">${IC.x}</button></div>
+ <div class="body rate"><h2 class="X">C'était<br>comment ?</h2><div class="stars">${[1,2,3,4,5].map(i=>`<button class="${i<=r?"on":""}" data-rate="${i}" aria-label="${i} étoile${i>1?"s":""}">★</button>`).join("")}</div>${more}</div>`}
 function addCart(it){const k=it.id+"|"+it.o.join(",");const ex=U.cart.find(c=>c.k===k);if(ex)ex.q+=it.q;else U.cart.push(Object.assign({k},it));saveU();badges();buzz(25)}
 /* TICKET */
 let SL=null;
@@ -349,7 +417,7 @@ function ticket(){const c=cur();
   return`<div class="thead"><h2 class="X">${c.st==="ready"?"C'est<br>prêt !":"Ton<br>ticket"}</h2></div>
   <div class="paper"><div class="rub ${c.st}">${({new:"Reçu",prep:"En cuisine",ready:"Prêt"})[c.st]}</div><div class="c">ALBI ROYAL FOOD<br>79 rue Croix Verte · Albi</div><hr>
   <div class="big num">${esc(c.num)}</div><div class="c">${esc(c.n)} · retrait ${hm(c.slot)}</div><div class="prog">${[0,1,2].map(i=>`<i class="${i<=k?"on":""}"></i>`).join("")}</div><hr>
-  ${c.it.map(x=>`<div class="ln"><span>${esc(x.l)}</span><span class="num">${eur(x.p)}</span></div>`).join("")}${c.note?`<div>» ${esc(c.note)}</div>`:""}<hr>
+  ${c.it.map(x=>`<div class="ln"><span>${esc(x.l)}${x.o&&x.o.length?`<br><small style="opacity:.7">${esc(x.o.join(" · "))}</small>`:""}</span><span class="num">${eur(x.p)}</span></div>`).join("")}${c.note?`<div>» ${esc(c.note)}</div>`:""}<hr>
   <div class="ln tot"><span>TOTAL</span><span class="num">${eur(c.tot)}</span></div><div class="c" style="margin-top:8px">À régler au comptoir</div></div>
   ${c.st==="ready"?`<button class="bigcta pr" data-done="1"><span>Récupéré, merci</span>${IC.arr}</button>`:""}<div style="height:30px"></div>`}
  if(!U.cart.length)return`<div class="thead"><h2 class="X">Ton<br>ticket</h2></div><p class="empty">Rien pour l'instant. Compose un tacos ou prends un kebab, il s'imprime ici.</p><button class="bigcta pr" data-build="1"><span>Composer mon tacos</span>${IC.arr}</button><button class="bigcta ghost pr" data-go="menu"><span>Voir la carte</span>${IC.arr}</button>`;
@@ -363,7 +431,7 @@ function ticket(){const c=cur();
  <button class="bigcta pr" data-send="1" ${sl.length?"":"disabled"}><span>Envoyer au comptoir</span>${IC.arr}</button><div style="height:30px"></div>`}
 function send(){const nm=($("#nm").value||"").trim();if(!nm){$("#nm").focus();$("#nm").placeholder="TON PRÉNOM, POUR T'APPELER";return}U.name=nm.slice(0,20);
  const id="o"+U.id+Date.now().toString(36),num="N°"+(100+((Date.now()/1000|0)%900));
- put("orders",id,{num,c:U.id,n:U.name,it:U.cart.map(c=>({l:`${c.q}× ${c.n}${c.o.length?" ("+c.o.join(", ")+")":""}`,p:c.q*c.p})),tot:Math.round(cartT()*100)/100,slot:SL,note:($("#nt").value||"").slice(0,120),st:"new",t:Date.now()});
+ put("orders",id,{num,c:U.id,n:U.name,it:U.cart.map(c=>({l:`${c.q}× ${c.n}`,o:c.o,p:c.q*c.p})),tot:Math.round(cartT()*100)/100,slot:SL,note:($("#nt").value||"").slice(0,120),st:"new",t:Date.now()});
  U.cur=id;U.cart=[];saveU();buzz([40,30,40]);go("ticket");toast("Ticket envoyé","Tu seras prévenu quand c'est prêt")}
 /* CARD */
 function card(){const s=myS();return`<div class="thead"><h2 class="X">Ta carte</h2></div>
@@ -373,14 +441,15 @@ function card(){const s=myS();return`<div class="thead"><h2 class="X">Ta carte</
  <p class="foot">Encore ${Math.max(0,N-s)} passage${N-s>1?"s":""} avant ton menu offert.</p>`}
 function qr(t){try{const q=qrcode(0,"M");q.addData(t);q.make();return q.createDataURL(5,0)}catch(e){return""}}
 /* PRO */
+const CHK=new Set();
 function pOrders(){const act=R.orders.filter(o=>o.st!=="done").sort((a,b)=>a.slot-b.slot),td=R.orders.filter(o=>new Date(o.t).toDateString()===new Date().toDateString()),ca=td.reduce((a,o)=>a+(o.tot||0),0);
  return`<div class="thead"><h2 class="X">Cuisine</h2></div>
- <div class="kpis"><div><b class="num">${act.length}</b><small>en cours</small></div><div><b class="num">${td.length}</b><small>aujourd'hui</small></div><div><b class="num">${Math.round(ca)}€</b><small>via l'app</small></div></div>
- ${act.length?`<div class="railbar"></div><div class="rail">${act.map(o=>`<div class="tk ${o.st}"><div class="h"><span class="n num">${esc(o.num)}</span><span class="num">${hm(o.slot)}</span></div><div>${esc(o.n)}</div><ul>${o.it.map(x=>`<li>${esc(x.l)}</li>`).join("")}</ul>${o.note?`<div class="note">» ${esc(o.note)}</div>`:""}
+ <p class="empty" style="padding:0 20px 14px;text-align:left">Coche chaque ligne en préparant : plus de sauce oubliée ni de mauvaise viande.</p><div class="kpis"><div><b class="num">${act.length}</b><small>en cours</small></div><div><b class="num">${td.length}</b><small>aujourd'hui</small></div><div><b class="num">${Math.round(ca)}€</b><small>via l'app</small></div></div>
+ ${act.length?`<div class="railbar"></div><div class="rail">${act.map(o=>`<div class="tk ${o.st}"><div class="h"><span class="n num">${esc(o.num)}</span><span class="num">${hm(o.slot)}</span></div><div>${esc(o.n)}</div><ul>${o.it.map((x,li)=>`<li><b>${esc(x.l)}</b>${x.o&&x.o.length?`<div class="cks">${x.o.map((y,oi)=>{const k=o.id+":"+li+":"+oi;return`<button class="ck ${CHK.has(k)?"on":""}" data-ck="${k}">${esc(y)}</button>`}).join("")}</div>`:""}</li>`).join("")}</ul>${o.note?`<div class="note">» ${esc(o.note)}</div>`:""}
   ${o.st==="new"?`<button class="b pr" data-st="${o.id}:prep">Lancer</button>`:o.st==="prep"?`<button class="b pr" data-st="${o.id}:ready">C'est prêt</button>`:`<button class="b pr" data-st="${o.id}:done">Récupéré · ${eur(o.tot)}</button>`}</div>`).join("")}</div>`
  :`<p class="empty">Aucun ticket. Passe en vue client, commande un kebab : il s'accroche ici en direct.</p>`}
  <button class="bigcta ghost pr" data-reset="1"><span>Remettre la démo à zéro</span>${IC.x}</button><div style="height:30px"></div>`}
-function pStock(){return`<div class="thead"><h2 class="X">Ruptures</h2></div><p class="empty" style="padding-top:0">Plus de naan fromage ? Coupe-le, il disparaît de l'app tout de suite.</p>
+function pStock(){return`<div class="thead"><h2 class="X">Carte</h2></div><h3 class="h3 X" style="margin-top:0">Plat du jour</h3><p class="empty" style="padding-top:0">Un tap : il s'affiche en haut de l'app des clients.</p><div class="opts pjs">${[["","Aucun"],...SPEC.map(k=>[k,ALL[k].n])].map(x=>`<button class="op ${R.pj===x[0]?"on":""}" data-pj="${x[0]}">${esc(x[1])}</button>`).join("")}</div><h3 class="h3 X">Ruptures</h3><p class="empty" style="padding-top:0">Plus de naan fromage ? Coupe-le, il disparaît de l'app tout de suite.</p>
  ${MENU.secs.map(s=>s.items.map(i=>`<button class="tg ${R.so.includes(i[0])?"":"on"}" data-so="${i[0]}"><div><b>${esc(i[1])}</b><small class="num">${eur(i[3])}</small></div><span class="s"></span></button>`).join("")).join("")}<div style="height:30px"></div>`}
 let PC="";
 function pStamp(){return`<div class="thead"><h2 class="X">Tampons</h2></div><p class="empty" style="padding-top:0">Tape le code du client (sur sa carte). Démo : le tien est <b style="color:var(--y)">${U.id}</b>.</p>
@@ -388,8 +457,12 @@ function pStamp(){return`<div class="thead"><h2 class="X">Tampons</h2></div><p c
  <div class="pad">${[1,2,3,4,5,6,7,8,9,"←",0,"OK"].map(k=>`<button data-kp="${k}">${k}</button>`).join("")}</div><div style="height:30px"></div>`}
 function stamp(code){const k="c_"+code,c=R.clients[k];if(!c&&code!==U.id){$("#cbx").classList.add("err");setTimeout(()=>$("#cbx")&&$("#cbx").classList.remove("err"),450);toast("Code inconnu","Vérifie sur la carte du client");return}
  const cur=(c&&typeof c.s==="number")?c.s:(code===U.id?myS():0);const s=cur>=N?1:cur+1;put("state",k,{n:(c&&c.n)||U.name||"Client",s,t:Date.now()});toast("Tampon ajouté",`${s}/${N}${s>=N?" · menu offert !":""}`)}
+function pAvis(){const rs=R.orders.filter(o=>o.rate).sort((a,b)=>b.t-a.t),avg=rs.length?rs.reduce((a,o)=>a+o.rate,0)/rs.length:0,bad=rs.filter(o=>o.rate<4);
+ return`<div class="thead"><h2 class="X">Avis</h2></div><div class="kpis"><div><b class="num">${rs.length?avg.toFixed(1).replace(".",","):"–"}★</b><small>moyenne</small></div><div><b class="num">${rs.length-bad.length}</b><small>vers Google</small></div><div><b class="num">${bad.length}</b><small>en privé</small></div></div>
+ <p class="empty" style="padding:0 20px 14px;text-align:left">Après chaque commande, le client note. 4 ou 5 étoiles : on l'envoie sur Google. Moins : il vous écrit à vous d'abord, vous pouvez rattraper le coup.</p>
+ ${rs.length?rs.map(o=>`<div class="av ${o.rate<4?"low":""}"><div class="h"><b>${esc(o.n)}</b><span class="st">${"★".repeat(o.rate)}<i>${"★".repeat(5-o.rate)}</i></span></div><small class="num">${esc(o.num)} · ${hm(o.t)}</small>${o.why?`<div class="why">${esc(o.why)}</div>`:""}${o.fb?`<p>« ${esc(o.fb)} »</p>`:""}${o.rate<4?`<span class="todo">À rappeler au prochain passage</span>`:""}</div>`).join(""):`<p class="empty">Aucun avis encore. Passe en vue client, commande, puis « Récupéré » : la note arrive ici.</p>`}<div style="height:30px"></div>`}
 /* NAV */
-const V={home,menu,ticket,card},PV={orders:pOrders,stock:pStock,stamp:pStamp};
+const V={home,menu,ticket,card},PV={orders:pOrders,stock:pStock,stamp:pStamp,avis:pAvis};
 function go(t){U.tab=t;saveU();$$("#client .v").forEach(v=>v.classList.toggle("on",v.id==="v-"+t));$$("#cnav button").forEach(b=>b.classList.toggle("on",b.dataset.go===t));const el=$("#v-"+t);el.innerHTML=V[t]();el.scrollTop=0;if(t==="menu")bindMenu();badges()}
 function pgo(t){U.ptab=t;saveU();$$("#pro .v").forEach(v=>v.classList.toggle("on",v.id==="p-"+t));$$("#pnav button").forEach(b=>b.classList.toggle("on",b.dataset.pgo===t));$("#p-"+t).innerHTML=PV[t]();$("#p-"+t).scrollTop=0;badges()}
 function render(){if(U.mode==="c"){const el=$("#v-"+U.tab),sc=el.scrollTop;el.innerHTML=V[U.tab]();el.scrollTop=sc;if(U.tab==="menu")bindMenu()}else{const el=$("#p-"+U.ptab),sc=el.scrollTop;el.innerHTML=PV[U.ptab]();el.scrollTop=sc}badges()}
@@ -403,27 +476,41 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)r
  if(t.id==="sw"){mode(U.mode==="c"?"p":"c");return}
  if(d.go){go(d.go);return}if(d.pgo){pgo(d.pgo);return}
  if(d.build!==undefined){build(d.build==="1"?null:d.build);return}
- if(d.add){if(R.so.includes(d.add))return;itemSheet(d.add);return}
+ if(d.add){if(R.so.includes(d.add))return;if(CMP[d.add])cmp(d.add);else itemSheet(d.add);return}
+ if(d.gosec){go("menu");setTimeout(()=>{const b=$(`#chips [data-sec="${d.gosec}"]`);b&&b.click()},60);return}
+ if(d.cp!==undefined){B.pain=+d.cp;drawC();cmpAuto();return}
+ if(d.cm!==undefined){const j=+d.cm,ix=B.meats.indexOf(j);if(ix>=0)B.meats.splice(ix,1);else if(B.meats.length<B.c.meats)B.meats.push(j);else if(B.c.meats===1)B.meats=[j];drawC();if(B.c.meats===1)cmpAuto();return}
+ if(d.cv!==undefined){const j=+d.cv,ix=B.veg.indexOf(j);if(ix>=0)B.veg.splice(ix,1);else B.veg.push(j);B.veg.sort();drawC();return}
+ if(d.cs!==undefined){const j=+d.cs,none=SAUCES.length-1,ix=B.sauces.indexOf(j);if(j===none)B.sauces=ix>=0?[]:[none];else{B.sauces=B.sauces.filter(x=>x!==none);if(ix>=0)B.sauces.splice(ix,1);else if(B.sauces.length<2)B.sauces.push(j);else B.sauces=[B.sauces[1],j]}drawC();return}
+ if(d.cd!==undefined){B.drink=+d.cd;drawC();return}
+ if(d.cst!==undefined){return}
+ if(d.rate){RT.r=+d.rate;buzz(20);const c=R.orders.find(o=>o.id===RT.id);if(c&&RT.r>=4)put("orders",c.id,{rate:RT.r,why:"",fb:""});drawR();return}
+ if(d.rwhy){RT.why=RT.why===d.rwhy?"":d.rwhy;$$("[data-rwhy]").forEach(b=>b.classList.toggle("on",b.dataset.rwhy===RT.why));return}
+ if(d.rsend){const c=R.orders.find(o=>o.id===RT.id);if(c)put("orders",c.id,{rate:RT.r,why:RT.why||"",fb:($("#rfb").value||"").slice(0,300)});$("#full").classList.remove("on");toast("Message envoyé au patron","Merci, on rattrape ça au prochain passage");return}
+ if(d.ck){CHK.has(d.ck)?CHK.delete(d.ck):CHK.add(d.ck);t.classList.toggle("on");buzz(10);return}
+ if(d.pj!==undefined){put("state","menu",{pj:d.pj});toast(d.pj?ALL[d.pj].n+" en plat du jour":"Plus de plat du jour","C'est en ligne pour les clients");return}
  if(d.bx){$("#full").classList.remove("on");return}
  if(d.sz){B.size=+d.sz;B.meats=B.meats.slice(0,MENU.tacos.sizes[B.size][3]);drawB();setTimeout(()=>{if(B&&B.step===0){B.step=1;drawB()}},260);return}
  if(d.meat){const i=+d.meat,max=MENU.tacos.sizes[B.size][3],ix=B.meats.indexOf(i);if(ix>=0)B.meats.splice(ix,1);else if(B.meats.length<max)B.meats.push(i);else if(max===1)B.meats=[i];drawB();return}
  if(d.sauce){B.sauce=+d.sauce;drawB();return}
  if(d.kid){B.opt=+d.kid;$$("[data-kid]").forEach(b=>b.classList.toggle("on",b===t));return}
- if(d.bq){B.q=Math.max(1,B.q+ +d.bq);if(B.mode==="tacos")drawB();else{$("#bq").textContent=B.q;$("#bp").textContent=eur(ALL[B.id].p*B.q)}return}
- if(d.bnext){if(B.mode==="tacos"){if(B.step<2){B.step++;drawB();return}const s=MENU.tacos.sizes[B.size];addCart({id:"tacos"+s[0],n:"Tacos "+s[0],o:[...B.meats.map(i=>MENU.tacos.meats[i]),MENU.tacos.sauces[B.sauce]],p:s[2],q:B.q});toast("Tacos "+s[0]+" ajouté","Il est sur ton ticket")}
+ if(d.bq){B.q=Math.max(1,B.q+ +d.bq);if(B.mode==="tacos")drawB();else if(B.mode==="cmp")drawC();else{$("#bq").textContent=B.q;$("#bp").textContent=eur(ALL[B.id].p*B.q)}return}
+ if(d.bnext){if(B.mode==="cmp"){if(B.step<B.steps.length-1){B.step++;drawC();return}const i=ALL[B.id];addCart({id:i.id,n:i.n,o:cmpOpts(),p:i.p,q:B.q});toast(i.n+" ajouté","Tout est noté pour la cuisine");$("#full").classList.remove("on");if(U.tab==="menu")render();return}
+  if(B.mode==="tacos"){if(B.step<2){B.step++;drawB();return}const s=MENU.tacos.sizes[B.size];addCart({id:"tacos"+s[0],n:"Tacos "+s[0],o:[...B.meats.map(i=>MENU.tacos.meats[i]),MENU.tacos.sauces[B.sauce]],p:s[2],q:B.q});toast("Tacos "+s[0]+" ajouté","Il est sur ton ticket")}
   else{const i=ALL[B.id];addCart({id:i.id,n:i.n,o:B.id==="enfant"?[["3 tenders","6 nuggets"][B.opt]]:[],p:i.p,q:B.q});toast(i.n+" ajouté","Il est sur ton ticket")}
   $("#full").classList.remove("on");if(U.tab==="menu")render();return}
  if(d.cq){const[k,dq]=d.cq.split(":").map(Number);U.cart[k].q+=dq;if(U.cart[k].q<1)U.cart.splice(k,1);saveU();render();return}
  if(d.slot){SL=+d.slot;$$("[data-slot]").forEach(b=>b.classList.toggle("on",b===t));return}
  if(d.send){send();return}
- if(d.done){const c=cur();if(c)put("orders",c.id,{st:"done"});U.cur=null;saveU();render();toast("Bon appétit","Pense à ton tampon fidélité");return}
+ if(d.done){const c=cur();if(c)put("orders",c.id,{st:"done"});U.cur=null;saveU();render();if(c)setTimeout(()=>rateSheet(c.id),350);return}
  if(d.inst){toast("Sur iPhone : Partager, puis « Sur l'écran d'accueil »","Sur Android : menu ⋮, puis « Installer »");return}
  if(d.sec){bindMenu.lock=1;const h=$("#sec-"+d.sec);$$("#chips button").forEach(b=>b.classList.toggle("on",b===t));$("#chips").scrollTo({left:t.offsetLeft-20,behavior:"smooth"});$("#v-menu").scrollTo({top:h.offsetTop-56,behavior:"smooth"});setTimeout(()=>bindMenu.lock=0,700);return}
  if(d.st){const[id,st]=d.st.split(":");put("orders",id,{st});return}
  if(d.so){const so=[...R.so],i=so.indexOf(d.so);if(i>=0)so.splice(i,1);else so.push(d.so);put("state","menu",{so});return}
  if(d.kp!==undefined){const k=d.kp;if(k==="←")PC=PC.slice(0,-1);else if(k==="OK"){if(PC.length===4){stamp(PC);PC=""}}else if(PC.length<4)PC+=k;if(PC.length===4&&k!=="OK"){render();setTimeout(()=>{if(PC.length===4){stamp(PC);PC="";render()}},300);return}render();return}
- if(d.reset){R.orders.forEach(o=>del(o.id));put("state","menu",{so:[]});put("state","c_"+U.id,{n:U.name||"Client",s:3,t:Date.now()});U.cur=null;U.cart=[];saveU();render();toast("Démo remise à zéro","");return}
+ if(d.reset){R.orders.forEach(o=>del(o.id));put("state","menu",{so:[],pj:"biryani"});put("state","c_"+U.id,{n:U.name||"Client",s:3,t:Date.now()});U.cur=null;U.cart=[];saveU();render();toast("Démo remise à zéro","");return}
 });
+document.addEventListener("click",e=>{const sp=e.target.closest("[data-cst]");if(!sp||!B||B.mode!=="cmp")return;const j=+sp.dataset.cst;if(j<B.step||B.steps.slice(0,j).every(cmpOk)){B.step=j;drawC()}});
 mode(U.mode);setTimeout(()=>$("#splash").classList.add("out"),2100);$("#splash").onclick=()=>$("#splash").classList.add("out");
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
