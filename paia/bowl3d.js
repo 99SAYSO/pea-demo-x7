@@ -303,7 +303,7 @@ export class Bowl3D {
     this.items = new THREE.Group(); this.stage.add(this.items);
     this.anims = []; this.groups = {}; this.size = 1; this.sizeTarget = 1;
     this.clock = new THREE.Clock(); this.running = !opts.snapshot;
-    if (this.running) { this._loop = () => { this.frame(); this._raf = requestAnimationFrame(this._loop); }; this._loop(); }
+    if (this.running) { this._loop = () => { if (!this.paused) this.frame(); this._raf = requestAnimationFrame(this._loop); }; this._loop(); }
   }
   resize(w, h) {
     this.renderer.setSize(w, h, false);
