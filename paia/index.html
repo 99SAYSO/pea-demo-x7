@@ -399,14 +399,14 @@ renderTabs(); renderMenu(); fit(); show();
 /* miniatures 3D pour les plats sans photo (calculées une fois, gardées en mémoire du téléphone) */
 async function thumbs() {
   const need = ALL.filter(d => !d.photo);
-  const cache = JSON.parse(localStorage.getItem('paia3d_thumbs_v1') || '{}');
+  const cache = JSON.parse(localStorage.getItem('paia3d_thumbs_v2') || '{}');
   if (need.every(d => cache[d.id])) { Object.assign(THUMB, cache); renderRail(); return; }
   await new Promise(r => setTimeout(r, 1800));
   const cv = document.createElement('canvas');
   let T; try { T = new Bowl3D(cv, { snapshot:true }); } catch { return; }
   for (const d of need) { const o = { ...d }; THUMB[d.id] = cache[d.id] = T.snapshot(o, 240); await new Promise(r => setTimeout(r, 30)); }
   T.renderer.forceContextLoss(); T.dispose();
-  try { localStorage.setItem('paia3d_thumbs_v1', JSON.stringify(cache)); } catch {}
+  try { localStorage.setItem('paia3d_thumbs_v2', JSON.stringify(cache)); } catch {}
   renderRail();
 }
 thumbs();
