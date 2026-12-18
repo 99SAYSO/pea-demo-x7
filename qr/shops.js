@@ -12,7 +12,7 @@ window.SHOPS={
   hero:"../starchicken/img/c-tacos.webp",
   rating:{n:"4,2",c:"258"},
   maps:"https://www.google.com/maps/search/?api=1&query=Star+Chicken+13+avenue+G%C3%A9n%C3%A9ral+de+Gaulle+Albi",
-  loyalty:{n:10,title:"Star Chicken",reward:"Ton 10e menu tenders offert",sub:"1 tampon par menu acheté",unit:"menus",gift:"ton menu tenders est offert",bg:"#FFD20A",tx:"#14100D",acc:"#14100D",stampBg:"#14100D",stamp:"../starchicken/img/c-tenders.webp",rewardImg:"../starchicken/img/c-tenders.webp",font:"Anton",deco:"★"},
+  loyalty:{n:10,title:"Star Chicken",titleFont:"Anton",upper:true,reward:"Ton 10e menu tenders offert",sub:"1 tampon par menu acheté",unit:"menus",gift:"ton menu tenders est offert",bg:"#FFD20A",tx:"#14100D",acc:"#14100D",cell:"none",stamp:{type:"img",img:"img/starchicken/plein.svg",rotate:false},stampEmpty:"img/starchicken/vide.svg",giftImg:"img/starchicken/cadeau.svg",rewardBand:{bg:"#E1251B",tx:"#FFD20A",font:"Anton"},deco:"none"},
   dishes:[
    {n:"Tacos Double",d:"2 viandes, frites, sauce fromagère maison, sauce au choix.",p:12.8,img:"../starchicken/img/c-tacos.webp",m3d:"../ag3d/ar/models/tacos.glb",ios:"../ag3d/ar/models/tacos.usdz"},
    {n:"L'Intru",d:"Steak haché 120 g façon bouchère, cheddar, crudités. Pain artisanal.",p:11.2,img:"../starchicken/img/c-intru.webp",m3d:"../golden/ar/models/burger.glb"},
