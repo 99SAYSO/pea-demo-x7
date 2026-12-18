@@ -14,11 +14,100 @@ window.SHOPS={
   dishes:[
    {n:"Tacos Double",d:"2 viandes, frites, sauce fromagère maison, sauce au choix.",p:12.8,img:"../starchicken/img/c-tacos.webp",m3d:"../ag3d/ar/models/tacos.glb",ios:"../ag3d/ar/models/tacos.usdz"},
    {n:"L'Intru",d:"Steak haché 120 g façon bouchère, cheddar, crudités. Pain artisanal.",p:11.2,img:"../starchicken/img/c-intru.webp",m3d:"../golden/ar/models/burger.glb"},
-   {n:"Le Crousty",d:"Filet de dinde pané croustillant, crudités, sauce.",p:10.4,img:"../starchicken/img/c-crousty.webp",m3d:"../golden/ar/models/krousty.glb"},
-   {n:"Menu Tenders ×5",d:"5 tenders panés aux cornflakes, frites, boisson.",p:14.4,img:"../starchicken/img/c-tenders.webp"},
+   {n:"Menu Tenders ×5",d:"5 tenders panés aux cornflakes, frites, boisson.",p:14.4,img:"../starchicken/img/c-tenders.webp",m3d:"../golden/ar/models/krousty.glb"},
+   {n:"Le Crousty",d:"Filet de dinde pané croustillant, crudités, sauce.",p:10.4,img:"../starchicken/img/c-crousty.webp"},
    {n:"Hot Wingos ×7",d:"7 ailes épicées, frites, boisson.",p:14.4,img:"../starchicken/img/c-wings.webp"},
    {n:"Bucket Duo",d:"12 tenders ou 16 wings, 2 frites, 2 boissons.",p:30.5,img:"../starchicken/img/c-bucket.webp"},
    {n:"L'Américain",d:"Demi-baguette gratinée à l'emmental, viande au choix.",p:10.4,img:"../starchicken/img/c-americain.webp"},
    {n:"Tiramisu spéculos",d:"Tiramisu maison spéculos caramel.",p:5.9,img:"../starchicken/img/c-tiramisu.webp"}]
+ },
+ bash:{
+  name:"BASH Fusion Food",city:"Albi",tag:"Bowls, burgers & yakitori",
+  logo:"../bash/img/logo-t.png",icon:"../bash/img/icon-192.png",
+  fonts:"family=Archivo:wdth,wght@62..125,500..900&family=Manrope:wght@500;600;700;800",
+  display:"Archivo",dw:900,ls:"-.01em",body:"Manrope",upper:true,photo:true,
+  c:{bg:"#111110",s1:"#1c1b19",s2:"#2a2926",ac:"#f2be2e",ac2:"#ffd65c",on:"#111110",tx:"#f4efe2",mu:"#8f8a7e"},
+  hero:"../bash/img/burger2_t.jpg",
+  maps:"https://www.google.com/maps/search/?api=1&query=BASH+Fusion+Food+Place+de+l%27Amiti%C3%A9+entre+les+peuples+Albi",
+  loyalty:{n:10,stamp:"★",reward:"Ton 10e repas offert",sub:"1 tampon par repas"},
+  dishes:[
+   {n:"Bowl signature",d:"Riz, protéine marinée, légumes frais, sauce maison.",img:"img/bowl-hawai.jpg",m3d:"models/paia-hawai.glb"},
+   {n:"Burger signature",d:"Steak frais, cheddar, sauce maison, pain brioché.",img:"../bash/img/burger_t.jpg",m3d:"../golden/ar/models/burger.glb"},
+   {n:"Double burger",d:"Deux steaks, bacon, cheddar fondu.",img:"../bash/img/burger2_t.jpg"},
+   {n:"Frites maison",d:"Coupées et cuites sur place.",img:"../bash/img/tacosfr_t.jpg"},
+   {n:"Boissons",d:"Softs bien frais.",img:"../bash/img/softs_t.jpg"}]
+ },
+ coolchicken:{
+  name:"Cool Chicken",city:"Albi",tag:"Le poulet croustillant fait avec passion",
+  logo:"img/coolchicken-logo.svg",icon:"../coolchicken/img/icon-192.png",
+  fonts:"family=Anton&family=Rubik:wght@400;500;600;700;800",
+  display:"Anton",body:"Rubik",upper:true,
+  c:{bg:"#0e0c0b",s1:"#191614",s2:"#2a2420",ac:"#f26a21",ac2:"#ff8a45",on:"#0e0c0b",tx:"#fff6ee",mu:"#a79c93"},
+  hero:"../coolchicken/img/cut/burgerbacon.webp",
+  maps:"https://www.google.com/maps/search/?api=1&query=Cool+Chicken+130+Bd+Valmy+81000+Albi",
+  loyalty:{n:10,stamp:"🍗",reward:"Ton 10e menu offert",sub:"1 tampon par menu"},
+  dishes:[
+   {n:"Burger Cool",d:"Sauce Cool, pickles, salade, chicken et cheddar.",p:11.9,img:"../coolchicken/img/cut/burgercool.webp",m3d:"../golden/ar/models/burger.glb"},
+   {n:"Burger bacon",d:"Sauce Cool, pickles, salade, chicken, bacon et cheddar.",p:12.9,img:"../coolchicken/img/cut/burgerbacon.webp"},
+   {n:"Bucket tenders solo",d:"5 tenders, 1 frite maison, 1 boisson, 2 sauces.",p:14.9,img:"../coolchicken/img/cut/bucket.webp",m3d:"../golden/ar/models/krousty.glb"},
+   {n:"Toast Steak",d:"Steak, bacon de bœuf, oignons crispy, cheddar, sauce fumée.",p:10.9,img:"../coolchicken/img/cut/toaststeak.webp"},
+   {n:"Wrap chicken Cool",d:"Sauce Cool, salade, oignons frits, chicken, cheddar.",p:11.9,img:"../coolchicken/img/cut/wrap.webp"},
+   {n:"3 brochettes Satay",d:"Sauce piquante ou sucrée.",p:8.9,img:"../coolchicken/img/cut/satay3.webp"},
+   {n:"Burger spicy",d:"Sauce spicy, pickles, salade, chicken, oignons frits, cheddar.",p:11.9,img:"../coolchicken/img/cut/burgerspicy.webp"},
+   {n:"Frite maison",d:"Coupées et frites chez nous.",p:3.2,img:"../coolchicken/img/cut/frites.webp"}]
+ },
+ paia:{
+  name:"PAIA Bowl",city:"Albi",tag:"Hawaiian food · Mangez mieux",
+  logo:"../paia/img/logo.png",icon:"../paia/img/icon-192.png",
+  fonts:"family=Jost:wght@400;500;600;700;800",
+  display:"Jost",dw:800,ls:"-.02em",body:"Jost",upper:false,photo:true,light:true,
+  c:{bg:"#FFF9EF",s1:"#ffffff",s2:"#ece3d2",ac:"#10846F",ac2:"#156153",on:"#ffffff",tx:"#173d35",mu:"#5d7a72"},
+  hero:"../paia/img/maui.jpg",
+  maps:"https://www.google.com/maps/search/?api=1&query=PAIA+BOWL+17+rue+Sainte-C%C3%A9cile+Albi",
+  loyalty:{n:10,stamp:"🍍",reward:"Ton 10e bowl offert",sub:"1 tampon par bowl"},
+  dishes:[
+   {n:"Maui",d:"Poké bowl au saumon, riz, légumes frais.",p:10.9,img:"../paia/img/maui.jpg",m3d:"models/paia-maui.glb"},
+   {n:"Hawaï",d:"Le classique hawaïen.",p:10.9,img:"../paia/img/hawai.jpg",m3d:"models/paia-hawai.glb"},
+   {n:"Oahu",d:"Poké bowl, protéine au choix.",p:10.9,img:"../paia/img/oahu.jpg",m3d:"models/paia-oahu.glb"},
+   {n:"Waikiki",d:"Poké bowl généreux et coloré.",p:10.9,img:"../paia/img/waikiki.jpg",m3d:"models/paia-waikiki.glb"},
+   {n:"Lanai",d:"Poké bowl.",p:10.9,img:"../paia/img/lanai.jpg"},
+   {n:"Chirashi",d:"Encore plus de protéines.",p:12.9,img:"../paia/img/chirashi.jpg"},
+   {n:"Smoothie bowl",d:"Base smoothie de fruits frais, toppings.",p:6.9,img:"../paia/img/uliuli.jpg"},
+   {n:"Bubble tea",d:"Thé vert et vrais morceaux de fruits, 40 cl.",p:5.9,img:"../paia/img/bubble.jpg"}]
+ },
+ wokpoke:{
+  name:"Wok & Poké",city:"Albi",tag:"Woks minute & poké bowls",
+  logo:"../wokpoke/img/logo.webp",icon:"../wokpoke/img/icon-192.png",
+  fonts:"family=Archivo:wdth,wght@62..125,500..900&family=Manrope:wght@500;600;700;800",
+  display:"Archivo",dw:900,ls:"-.01em",body:"Manrope",upper:true,
+  c:{bg:"#170907",s1:"#22110d",s2:"#3a1d16",ac:"#ffc23d",ac2:"#c9f04d",on:"#170907",tx:"#fff4e2",mu:"#b39a8a"},
+  hero:"../wokpoke/img/cut/poulet.webp",
+  maps:"https://www.google.com/maps/search/?api=1&query=Wok+%26+Pok%C3%A9+1+rue+de+Verdusse+Albi",
+  loyalty:{n:10,stamp:"🥢",reward:"Ton 10e wok offert",sub:"1 tampon par wok ou poké"},
+  dishes:[
+   {n:"Poké Saumon",d:"Riz vinaigré, saumon frais, avocat, ananas, tomates cerises, mesclun.",p:16.9,img:"../wokpoke/img/cut/poke-saumon.webp",m3d:"models/paia-maui.glb"},
+   {n:"Wok Poulet",d:"Nouilles aux œufs, poulet tendre, champignons, légumes et œufs.",p:13.9,img:"../wokpoke/img/cut/poulet.webp"},
+   {n:"Wok Bœuf",d:"Nouilles aux œufs, bœuf fondant, poivrons, légumes, sésame.",p:15.9,img:"../wokpoke/img/cut/boeuf.webp"},
+   {n:"Wok Thaï",d:"Noodles de riz, crevettes, brocolis, sauce chili thaï.",p:15.9,img:"../wokpoke/img/cut/thai.webp"},
+   {n:"Wok Spicy",d:"Udon, poulet, poivrons, sauce Hot épicée.",p:13.9,img:"../wokpoke/img/cut/spicy.webp"},
+   {n:"Poké César",d:"Mesclun, poulet, tomates cerises, mozzarella, mangue.",p:15.9,img:"../wokpoke/img/cut/poke-cesar.webp"},
+   {n:"Wok Riz",d:"Riz, poulet, poivrons, oignons frits, sauce teriyaki.",p:15.9,img:"../wokpoke/img/cut/riz.webp"},
+   {n:"Wok Végé",d:"Riz jasmin, tofu, bambou, légumes, sauce curry douce.",p:12.9,img:"../wokpoke/img/cut/vege.webp"}]
+ },
+ foodpoint:{
+  name:"Food Point",city:"Albi",tag:"Kebab, tacos, burgers & naans",
+  logo:"../foodpoint/img/logo-t.png",icon:"../foodpoint/img/icon-192.png",
+  fonts:"family=Archivo:wdth,wght@62..125,500..900&family=Manrope:wght@500;600;700;800",
+  display:"Archivo",dw:900,ls:"-.01em",body:"Manrope",upper:true,photo:true,
+  c:{bg:"#111110",s1:"#1c1b19",s2:"#2a2926",ac:"#f2be2e",ac2:"#ffd65c",on:"#111110",tx:"#f4efe2",mu:"#8f8a7e"},
+  hero:"../foodpoint/img/tacos2_t.jpg",
+  maps:"https://www.google.com/maps/search/?api=1&query=Food+Point+22+rue+de+Verdusse+Albi",
+  loyalty:{n:10,stamp:"★",reward:"Ton 10e menu offert",sub:"1 tampon par menu"},
+  dishes:[
+   {n:"Kebab",d:"Viande grillée, crudités, sauce au choix. Vrai plat scanné en 3D.",img:"../foodpoint/img/scan_t.jpg",m3d:"../ag3d/ar/models/scan-exemple.glb",ios:"../ag3d/ar/models/scan-exemple.usdz"},
+   {n:"Tacos",d:"Viande au choix, frites, sauce fromagère maison.",img:"../foodpoint/img/tacos2_t.jpg",m3d:"../ag3d/ar/models/tacos.glb",ios:"../ag3d/ar/models/tacos.usdz"},
+   {n:"Smash burger",d:"Steak frais, cheddar, sauce maison.",img:"../foodpoint/img/burger_t.jpg",m3d:"../golden/ar/models/burger.glb"},
+   {n:"Frites maison",d:"Coupées et cuites sur place.",img:"../foodpoint/img/tacosfr_t.jpg"},
+   {n:"Boissons",d:"Softs bien frais.",img:"../foodpoint/img/softs_t.jpg"}]
  }
 };

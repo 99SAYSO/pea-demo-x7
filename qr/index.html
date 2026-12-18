@@ -12,7 +12,7 @@
 document.title=S.name+" · À table";document.querySelector('meta[name=theme-color]').content=S.c.bg;
 const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?"+S.fonts+"&display=swap";document.head.appendChild(l);
 const ic=document.createElement("link");ic.rel="icon";ic.href=S.icon;document.head.appendChild(ic);
-const r=document.documentElement.style;for(const k in S.c)r.setProperty("--"+k,S.c[k]);r.setProperty("--fd","'"+S.display+"'");r.setProperty("--fb","'"+S.body+"'");r.setProperty("--tt",S.upper?"uppercase":"none");})();
+const r=document.documentElement.style;for(const k in S.c)r.setProperty("--"+k,S.c[k]);r.setProperty("--fd","'"+S.display+"'");r.setProperty("--fb","'"+S.body+"'");r.setProperty("--tt",S.upper?"uppercase":"none");r.setProperty("--dw",S.dw||400);if(S.dw>=800&&S.upper)r.setProperty("--h1","40px");r.setProperty("--ls",S.ls||".005em");document.documentElement.classList.toggle("photo",!!S.photo);document.documentElement.classList.toggle("light",!!S.light);})();
 </script>
 <script type="module" src="../golden/ar/lib/model-viewer.min.js"></script>
 <style>
@@ -21,7 +21,7 @@ const r=document.documentElement.style;for(const k in S.c)r.setProperty("--"+k,S
 html,body{height:100%;overscroll-behavior:none}
 body{background:var(--bg);color:var(--tx);font:500 16px/1.4 var(--fb),system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
 button,a{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-decoration:none}
-.D{font-family:var(--fd),system-ui,sans-serif;text-transform:var(--tt);font-weight:400;line-height:.92;letter-spacing:.005em}
+.D{font-family:var(--fd),system-ui,sans-serif;text-transform:var(--tt);font-weight:var(--dw);line-height:.92;letter-spacing:var(--ls)}
 .num{font-variant-numeric:tabular-nums}
 .app{position:fixed;inset:0;overflow:hidden}
 @media(min-width:720px){body{display:grid;place-items:center;background:#000}.app{position:relative;width:400px;height:min(860px,96vh);border-radius:44px;box-shadow:0 0 0 10px #1a1a1a,0 40px 80px rgba(0,0,0,.6)}}
@@ -31,8 +31,8 @@ button,a{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text
 /* HOME */
 .hero{position:relative;padding:calc(22px + var(--sat)) 22px 0;min-height:290px;overflow:hidden}
 .hero:before{content:"";position:absolute;inset:-40% -30% auto auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,var(--ac),transparent);opacity:.18}
-.logo{height:86px;width:auto;display:block;position:relative;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
-.hero h1{position:relative;font-size:54px;margin-top:20px;max-width:8ch}
+.logo{height:86px;max-width:62%;object-fit:contain;border-radius:18px;width:auto;display:block;position:relative;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+.hero h1{position:relative;font-size:var(--h1,54px);margin-top:20px;max-width:8ch}
 .hero h1 em{font-style:normal;color:var(--ac)}
 .hero p{position:relative;color:var(--mu);font-weight:600;margin-top:10px;font-size:15px}
 .hero .food{position:absolute;right:-40px;top:calc(14px + var(--sat));width:180px;transform:rotate(-8deg);filter:drop-shadow(0 18px 24px rgba(0,0,0,.55));animation:fl 6s ease-in-out infinite}
@@ -70,6 +70,14 @@ button,a{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text
 .dc.big .ph{width:52%;height:136px;flex:none}.dc.big .ph img{max-height:150px}
 .dc.big .tx{display:flex;flex-direction:column;align-self:stretch;padding:6px 0}
 .dc.big b{font-size:19px}
+.photo .dc .ph img{width:100%;height:112px;max-width:none;max-height:none;object-fit:cover;border-radius:14px;filter:none}
+.photo .dc.big .ph img{height:136px}
+.photo .hero .food{width:170px;height:170px;object-fit:cover;border-radius:50%;right:-18px;top:calc(26px + var(--sat));box-shadow:0 18px 40px rgba(0,0,0,.35);filter:none}
+.photo .t1 .cub{width:96px;height:96px;object-fit:cover;border-radius:50%;bottom:16px;right:70px}
+.photo .sheet .still img{border-radius:24px;max-width:80%}
+.light .hero:before{opacity:.12}.light .logo,.light .lg{filter:none}.light .bar{background:linear-gradient(var(--bg) 70%,transparent)}
+.light .card{box-shadow:0 20px 40px rgba(23,61,53,.15)}.light .rv{box-shadow:0 10px 30px rgba(23,61,53,.12)}
+.light .dc .ph img{filter:none}
 /* SHEET */
 .sheet{position:absolute;inset:0;z-index:10;background:radial-gradient(120% 70% at 50% 40%,var(--s2) 0%,var(--bg) 70%);display:flex;flex-direction:column;transform:translateY(100%);transition:transform 420ms var(--out)}
 .sheet.on{transform:none}
@@ -86,7 +94,7 @@ model-viewer{flex:1;width:100%;min-height:0;--poster-color:transparent;backgroun
 .card{margin:20px 16px 0;border-radius:24px;padding:20px;background:linear-gradient(150deg,var(--s2),var(--s1) 60%);border:1.5px solid var(--s2);box-shadow:0 24px 50px rgba(0,0,0,.45);position:relative;overflow:hidden}
 .card:after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:var(--ac);opacity:.13}
 .card .hd{display:flex;align-items:center;gap:12px;position:relative}
-.card .hd img{height:52px}
+.card .hd img{height:52px;max-width:44%;object-fit:contain}
 .card .hd b{font-size:22px;display:block}.card .hd small{color:var(--mu);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 .stp{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:20px;position:relative}
 .stp i{aspect-ratio:1;border-radius:50%;border:2px dashed color-mix(in srgb,var(--ac) 55%,transparent);display:grid;place-items:center;font-style:normal;font-size:22px;color:var(--on);transition:transform 300ms var(--out),background 200ms}
@@ -120,7 +128,7 @@ model-viewer{flex:1;width:100%;min-height:0;--poster-color:transparent;backgroun
   <div class="hero">
    <img class="logo" id="logo" alt="">
    <img class="food" id="food" alt="">
-   <h1 class="D">Bien&shy;venue <em>à table</em></h1>
+   <h1 class="D">Bienvenue <em>à table</em></h1>
    <p id="tag"></p>
   </div>
   <div class="tiles">
@@ -172,12 +180,12 @@ model-viewer{flex:1;width:100%;min-height:0;--poster-color:transparent;backgroun
 </div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const eur=n=>n.toFixed(2).replace(".",",")+" €";
+const eur=n=>n==null?"":n.toFixed(2).replace(".",",")+" €";
 const ARR='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>';
 /* fill shop */
 $("#logo").src=S.logo;$("#food").src=S.hero;$("#cub").src=S.dishes.find(d=>d.m3d)?.img||S.hero;$("#tag").textContent=S.tag+" · "+S.city;
 $$(".lg,.lg2").forEach(i=>i.src=S.logo);$("#cn").textContent=S.name;
-$("#rt").textContent=S.rating.n+" · "+S.rating.c+" avis";$("#rn").textContent=S.rating.n;$("#rc").textContent=S.rating.c+" avis sur Google";$("#rvb").href=S.maps;
+if(S.rating){$("#rt").textContent=S.rating.n+" · "+S.rating.c+" avis";$("#rn").textContent=S.rating.n;$("#rc").textContent=S.rating.c+" avis sur Google";}else{$("#rt").textContent="Note ta visite";$("#rn").remove();$(".rv > .stars").remove();$("#rc").remove();}$("#rvb").href=S.maps;
 const L=S.loyalty;$("#fsub").textContent=L.reward;$("#fp").textContent=L.sub+". "+L.reward+".";$("#rwd").textContent=L.reward;$("#how3").textContent=L.reward+", automatiquement.";
 /* menu */
 $("#grid").innerHTML=S.dishes.map((d,i)=>`<button class="dc pr ${i===0?"big":""}" data-i="${i}"><span class="ph"><img src="${d.img}" alt="" loading="${i<4?"eager":"lazy"}"></span><span class="tx"><b>${d.n}</b><span class="pz"><span class="num">${eur(d.p)}</span><span class="b3 ${d.m3d?"":"ph2"}">${d.m3d?"3D":"Photo"}</span></span></span></button>`).join("");
@@ -212,7 +220,7 @@ $("#rate").innerHTML=[1,2,3,4,5].map(k=>`<button data-r="${k}" aria-label="${k} 
 $("#rate").onclick=e=>{const b=e.target.closest("[data-r]");if(!b)return;const r=+b.dataset.r;$$("#rate button").forEach((x,k)=>x.classList.toggle("on",k<r));if(r>=4)setTimeout(()=>window.open(S.maps,"_blank"),350);else toast("Merci ! On transmet ton retour à l'équipe.")};
 let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2600)}
 /* hors ligne : on met tout en cache dès l'ouverture */
-if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>{const urls=[location.pathname+location.search,"shops.js","../golden/ar/lib/model-viewer.min.js",S.logo,S.icon,S.hero,...S.dishes.flatMap(d=>[d.img,d.m3d,d.ios].filter(Boolean))].map(u=>new URL(u,location.href).href);r.active&&r.active.postMessage({warm:urls})}).catch(()=>{})}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>{const urls=[location.pathname+location.search,"shops.js","../golden/ar/lib/model-viewer.min.js",S.logo,S.icon,S.hero,...S.dishes.flatMap(d=>[d.img,d.m3d].filter(Boolean))].map(u=>new URL(u,location.href).href);r.active&&r.active.postMessage({warm:urls})}).catch(()=>{})}
 </script>
 </body>
 </html>
