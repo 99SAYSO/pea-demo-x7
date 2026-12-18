@@ -44,7 +44,7 @@ nav.bar .dot{position:absolute;top:10px;right:calc(50% - 30px);min-width:18px;he
 .poster{background:var(--y);color:var(--k);padding:calc(58px + var(--sat)) 20px 0;position:relative;overflow:hidden}
 .poster .logo,#splash img{filter:drop-shadow(0 0 1.5px rgba(0,0,0,.9)) drop-shadow(0 3px 6px rgba(0,0,0,.45))}.poster .logo{width:56%;display:block;margin:0 0 18px -4px;animation:drop 700ms var(--out) both}
 @keyframes drop{from{transform:translateY(-18px) rotate(-4deg);opacity:0}}
-.poster h1{font-size:64px}
+.poster h1{font-size:47px}
 .poster h1 span{display:block;overflow:hidden}.poster h1 span b{display:block;font-weight:inherit;animation:rise 650ms var(--out) both;animation-delay:var(--d)}
 @keyframes rise{from{transform:translateY(100%)}}
 .poster p{font-weight:600;font-size:17px;max-width:30ch;margin:14px 0 0}
@@ -172,7 +172,7 @@ nav.bar .dot{position:absolute;top:10px;right:calc(50% - 30px);min-width:18px;he
 </head>
 <body>
 <div class="app" id="app">
-<div id="splash"><img src="img/logo-t.png" alt=""></div>
+<div id="splash"><img src="img/logo-gold.png" alt=""></div>
 <button class="sw" id="sw"><i id="live"></i><span id="swl">Vue cuisine</span></button>
 
 <div class="side" id="client">
@@ -194,25 +194,45 @@ nav.bar .dot{position:absolute;top:10px;right:calc(50% - 30px);min-width:18px;he
 
 <script>
 const MENU={
- tacos:{sizes:[["M","1 viande",8.5,1],["L","2 viandes",11.8,2],["XL","3 viandes",13.5,3],["XXL","4 viandes",16.8,4]],
-  meats:["Poulet","Tenders","Cordon bleu","Viande hachée","Merguez"],sauces:["Algérienne","Samouraï","Blanche","Barbecue","Ketchup"]},
+ tacos:{sizes:[["Simple","3 viandes, 2 sauces",8,3],["Double","3 viandes, 2 sauces",9.5,3],["Maxi","3 viandes, 2 sauces",11,3],["Méga","3 viandes, 2 sauces",14,3],["Giga Family","3 viandes, gratiné raclette",17.5,3]],
+  meats:["Kebab","Tenders","Cordon bleu","Viande hachée","Falafel"],sauces:["Algérienne","Samouraï","Blanche","Biggy burger","Barbecue","Andalouse","Harissa","Curry"]},
  secs:[
-  {id:"b",n:"Menus burgers",s:"Pain boulanger, steak de bœuf frais. Avec frites et boisson.",img:"burger2",items:[
-   ["chicken","Le Chicken","Galette d'escalope de poulet pané, salade, tomates, oignons, cornichons.",11.9],
-   ["classique","Classique","Steak de bœuf, cheddar, cornichon, crudités au choix.",11.5],
-   ["gourmand","Gourmand","Steak frais, cheddar, stick mozzarella, salade, tomates, oignons.",13.5,"Maison"],
-   ["americain","Américain","Steak frais, œuf, oignons caramélisés, bacon de bœuf, cheddar.",14],
-   ["pastrami","Pastrami","Steak frais, galette de pomme de terre, double cheddar, pastrami.",14],
-   ["savoyard","Savoyard","Steak frais, raclette, lardons, oignons caramélisés.",14],
-   ["raclette","Raclette","Steak frais, galette rösti, raclette, bacon, salade, tomates.",14],
-   ["royal","Royal bacon","Steak frais, cheddar, bacon, salade, tomates, oignons.",12.8],
-   ["vege","Végétarien","Sauce pesto, poivrons grillés, champignons, galette rösti.",12.6,"Veggie"]]},
-  {id:"s",n:"À côté",img:"tacosfr",items:[["frites","Frites fraîches","Coupées et cuites sur place.",2.1],["mozza","Sticks mozzarella ×5","",6.5],["tenders","Tenders ×4","",5.3]]},
-  {id:"d",n:"Dessert",items:[["tira","Tiramisu chocolat","",3.5]]},
-  {id:"k",n:"Boissons 33 cl",img:"softs",items:[["coca","Coca-Cola","",2.1],["zero","Coca zéro","",2.1],["oasis","Oasis pomme-poire","",2.1],["icetea","Ice Tea pêche","",2.1],["hawai","Hawaï tropical","",2.1],["perrier","Perrier","",2.1]]},
-  {id:"e",n:"Enfant",items:[["enfant","Menu enfant","3 tenders ou 6 nuggets, frites, boisson et une surprise.",6.1]]}]};
-const ALL={};MENU.secs.forEach(s=>s.items.forEach(i=>ALL[i[0]]={id:i[0],n:i[1],d:i[2],p:i[3],tag:i[4],sec:s.id}));
-const HOURS=[[[11,23]],[[11,15],[17,23]],[[11,15],[17,23]],[[11,15],[17,23]],[[11,15],[17,23]],[[11,15],[17,23]],[[11,23]]];
+  {id:"p",n:"Les bons plans",items:[
+   ["duo","2 tacos à prix réduit","2 tacos Simple, sauce fromagère maison, 3 viandes et 2 sauces au choix.",13.9,"Promo"],
+   ["duok","Duo Krousty","2 Krousty L à prix réduit.",16.9,"Promo"]]},
+  {id:"n",n:"Naans",s:"Pain naan fromage indien.",img:"p-naan",items:[
+   ["nkebab","Naan Kebab","Viande kebab, salade, tomates, oignons et 2 sauces au choix.",8],
+   ["namerican","Naan American","Légumes grillés, 2 sauces et salade.",9.5],
+   ["ntenders","Naan Tenders","Légumes grillés, 2 sauces et salade.",8],
+   ["ncordon","Naan Cordon Bleu","Légumes grillés, 2 sauces et salade.",8],
+   ["nfalafel","Naan Falafel","Légumes grillés, 2 sauces et salade.",8],
+   ["ncurry","Naan Curry Poulet","Légumes grillés, 2 sauces et salade.",8],
+   ["nsteak","Naan Steak","Légumes grillés, 2 sauces et salade.",10.5],
+   ["nkefta","Naan Kefta","Légumes grillés, 2 sauces et salade.",8],
+   ["nburger","Naan Burger","Pain naan, steak haché, cheddar, bacon, salade, tomates et sauce.",8],
+   ["nbig","Naan Big","Double naan, double steak, bacon, cheddar, oignons cuits.",13.9]]},
+  {id:"b",n:"Smash burgers",s:"Roquette, poivrons cuits, oignons rouges, tomates et sauce biggy.",img:"p-burger",items:[
+   ["smash","Menu Smash Cheese Burger","",9],["smash2","Menu Smash Cheese Double","",10],
+   ["schick","Smash Chicken Burger","",9],["schick2","Smash Chicken Double","",10]]},
+  {id:"k",n:"Krousty",s:"Poulet pané croustillant nappé de sauce.",img:"p-krousty",items:[["kl","Krousty L","",10],["kxl","Krousty XL","",13]]},
+  {id:"s",n:"Sandwichs & paninis",items:[
+   ["skebab","Sandwich Kebab","Pain au choix, salade, tomates, oignons rouges.",8],["stenders","Sandwich Tenders","Pain au choix, salade, tomates, oignons rouges.",8],
+   ["spoulet","Sandwich Poulet","Pain au choix, salade, tomates, oignons rouges.",8],["scordon","Sandwich Cordon Bleu","Pain au choix, salade, tomates, oignons rouges.",8],
+   ["shache","Sandwich Viande Hachée","Pain au choix, salade, tomates, oignons rouges.",8],["snuggets","Sandwich Nuggets","Pain au choix, salade, tomates, oignons rouges.",8],
+   ["sfalafel","Sandwich Falafel","Pain au choix, salade, tomates, oignons rouges.",8],
+   ["pkebab","Panini Kebab","",6.5],["ppoulet","Panini Poulet","",6.5],["pkefta","Panini Kefta","",6.5],["pcordon","Panini Cordon Bleu","",6.5],["pmerguez","Panini Merguez","",6.5],["p3f","Panini Trois Fromages","",8]]},
+  {id:"a",n:"Assiettes & kapsalon",img:"p-kapsalon",items:[
+   ["kapsalon","Kapsalon","Frites, sauce fromagère maison, cheddar, 1 viande, crudités, 2 sauces, gratiné mozzarella.",11],
+   ["poutine","Poutine Bol","Sauce cheddar, frites, 1 viande et 2 sauces au choix.",9],
+   ["assiette","Assiette","Salade, tomates, oignons, olives, vinaigrette et 1 protéine.",11],["assmix","Assiette Mixte","Salade, tomates, oignons, olives, vinaigrette et 2 protéines.",13]]},
+  {id:"x",n:"Tex-mex & frites",items:[
+   ["nuggets","Nuggets ×5","",5.5],["wings","Wings ×5","",5.5],["tenders","Tenders ×5","",7],["rings","Onion rings ×5","",5.5],["camembert","Bouchées camembert ×5","",5.5],["mozza","Mozzarella sticks ×5","",5.5],
+   ["frites","Frites","",3.5],["ffrom","Frites fromagère maison","",5],["fched","Frites cheddar","",4],["fbacon","Frites cheddar bacon","",5],["flard","Frites cheddar lardons","",5]]},
+  {id:"d",n:"Desserts",items:[["daim","Tarte au Daim","",4.5],["tira","Tiramisu cacao","",5.5]]},
+  {id:"o",n:"Boissons",items:[["coca","Coca-Cola","",2],["zero","Coca-Cola Zéro","",2],["cherry","Coca-Cola Cherry","",2],["icetea","Ice Tea","",2],["oasis","Oasis Tropical","",2],["orangina","Orangina","",2],["tropico","Tropico","",2],["sprite","Sprite","",2],["mojito","7 Up Mojito","",2.5],["fanta","Fanta Orange","",2],["perrier","Perrier","",2],["eau","Eau","",1]]},
+  {id:"e",n:"Enfant",items:[["enfant","Menu enfant","1 tacos, 5 nuggets ou 4 wings. Avec frites, Capri-Sun et 1 bonbon.",7.5]]}]};
+const ALL={};MENU.secs.forEach(s=>s.items.forEach(i=>ALL[i[0]]={id:i[0],n:i[1],d:i[2],p:i[3],tag:i[4],sec:s.id}));ALL.giga={id:"giga",n:"Tacos Giga Family",d:"Sauce fromagère maison, 3 viandes et 2 sauces au choix, gratiné raclette. Viandes et sauces à dire au comptoir.",p:17.5,sec:"tacos"};
+const HOURS=[[[11,24]],[[11,15],[17,23]],[[11,15],[17,23]],[[11,15],[17,23]],[[11,15],[17,23]],[[11,24]],[[11,24]]];
 const PREP=20,N=10;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -236,7 +256,7 @@ function del(id){R.orders=R.orders.filter(o=>o.id!==id);if(!DB)sv("golden_r",R);
  db.collection("state").onSnapshot(q=>{const cl={};let so=[];q.docs.forEach(d=>{if(d.id==="menu")so=d.data().so||[];else cl[d.id]=d.data()});R.so=so;R.clients=cl;emit()},()=>{})})();
 function toast(t,s){$("#tt").textContent=t;$("#ts").textContent=s||"";$("#toast").classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>$("#toast").classList.remove("on"),2400)}
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
-const fh=h=>Math.floor(h)+"h"+(h%1?String(Math.round(h%1*60)).padStart(2,"0"):"");
+const fh=h=>h>=24?"minuit":Math.floor(h)+"h"+(h%1?String(Math.round(h%1*60)).padStart(2,"0"):"");
 function openNow(){const d=new Date(),x=d.getHours()+d.getMinutes()/60,hs=HOURS[d.getDay()];for(const h of hs)if(x>=h[0]&&x<h[1])return[1,"Ouvert",`jusqu'à ${fh(h[1])}`];for(const h of hs)if(x<h[0])return[0,"Fermé",`ouvre à ${fh(h[0])}`];for(let k=1;k<7;k++){const n=HOURS[(d.getDay()+k)%7];if(n.length)return[0,"Fermé",(k===1?"ouvre demain ":"ouvre "+["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"][(d.getDay()+k)%7]+" ")+fh(n[0][0])]}return[0,"Fermé",""]}
 function slots(){const o=[],now=new Date();for(let day=0;day<2&&o.length<8;day++){const d=new Date(now);d.setDate(now.getDate()+day);for(const h of HOURS[d.getDay()])for(let t=h[0];t<h[1]-.01;t+=.25){const s=new Date(d);s.setHours(Math.floor(t),Math.round(t%1*60),0,0);if(s-now>PREP*6e4)o.push(s.getTime())}}return o.slice(0,8)}
 const hm=t=>{const d=new Date(t);return(d.toDateString()===new Date().toDateString()?"":"dem. ")+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})};
@@ -246,27 +266,27 @@ const cartN=()=>U.cart.reduce((a,c)=>a+c.q,0),cartT=()=>U.cart.reduce((a,c)=>a+c
 
 /* HOME */
 function home(){const o=openNow(),c=cur();
- return`<div class="poster"><div class="stamp">${o[1]}<small>${o[2]}</small></div><img class="logo" src="img/logo-t.png" alt="Tacos Golden">
- <h1 class="X"><span><b style="--d:.1s">Tacos</b></span><span><b style="--d:.18s">sur</b></span><span><b style="--d:.26s">mesure.</b></span></h1>
- <p>Et des burgers au steak frais. Commande ici, passe le prendre au 61 av. Général de Gaulle.</p>
- <div class="plates"><img src="img/burger_t.jpg" alt=""><img src="img/tacos2_t.jpg" alt=""><img src="img/drink_t.jpg" alt=""></div></div>
+ return`<div class="poster"><div class="stamp">${o[1]}<small>${o[2]}</small></div><img class="logo" src="img/logo-gold.png" alt="Tacos Golden">
+ <h1 class="X"><span><b style="--d:.1s">Eat</b></span><span><b style="--d:.18s">different.</b></span></h1>
+ <p>Tacos, cheese naans, smash burgers. Commande ici, passe le prendre au 61 av. Général de Gaulle.</p>
+ <div class="plates"><img src="img/p-naan.jpg" alt=""><img src="img/p-tacos.jpg" alt=""><img src="img/p-burger.jpg" alt=""></div></div>
  ${c&&c.st!=="done"?`<button class="live pr" data-go="ticket"><div><small>Ticket ${esc(c.num)}</small><b class="C">${({new:"Envoyé au comptoir",prep:"En cuisine",ready:"C'est prêt, viens !"})[c.st]}</b></div>${IC.arr}</button>`:""}
- <div class="blocks"><button class="blk pr" data-build="1"><div><h2 class="X">Compose<br>ton tacos</h2><small>Regarde-le se monter en 3D. Dès 8,50 €.</small></div><span class="ar">${IC.arr}</span></button>
- <a class="blk m3d pr" href="ar/?app=1"><div><span class="new3d">Nouveau</span><h2 class="X">La carte<br>en 3D</h2><small>Pose ton plat sur ta table avec la caméra avant de commander.</small></div><span class="ar">${IC.arr}</span></a>
-<button class="blk alt pr" data-go="menu"><div><h2 class="X">Burgers<br>&amp; menus</h2><small>Pain boulanger, steak frais, frites et boisson.</small></div><span class="ar">${IC.arr}</span></button></div>
+ <div class="blocks"><button class="blk pr" data-build="1"><div><span class="new3d">En 3D</span><h2 class="X">Compose<br>ton tacos</h2><small>Regarde-le se monter en 3D, viande par viande. Dès 8 €.</small></div><span class="ar">${IC.arr}</span></button>
+
+<button class="blk alt pr" data-go="menu"><div><h2 class="X">Naans<br>&amp; smash</h2><small>Cheese naans, smash burgers, Krousty, kapsalon.</small></div><span class="ar">${IC.arr}</span></button></div>
  <h3 class="h3 X">Le resto</h3>
  <div class="rows"><a class="row" href="https://www.google.com/maps/search/?api=1&query=Tacos+Golden+61+av.+G%C3%A9n%C3%A9ral+de+Gaulle+Albi" target="_blank" rel="noopener">${IC.pin}<div><b>61 av. Général de Gaulle, Albi</b><small>Itinéraire</small></div></a>
  <a class="row" href="tel:0955310634">${IC.tel}<div><b>09 55 31 06 34</b><small>Appeler</small></div></a>
  <div class="row">${IC.clock}<div style="flex:1"><b>Horaires</b><div class="hours">${[1,2,3,4,5,6,0].map(d=>{const t=new Date().getDay()===d;return`<span class="${t?"t":""}">${["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"][d]}</span><span class="${t?"t":""} num">${(HOURS[d].map(h=>fh(h[0])+"–"+fh(h[1])).join(" · ")||"Fermé")}</span>`}).join("")}</div></div></div>
  ${matchMedia("(display-mode: standalone)").matches?"":`<button class="row" data-inst="1" style="width:100%;text-align:left">${IC.dl}<div><b>Mettre l'app sur ton écran</b><small>Commander en 2 touches la prochaine fois</small></div></button>`}</div>
- <p class="foot">Carte et prix d'exemple, à remplacer par les vôtres. Paiement au comptoir.</p>`}
+ <p class="foot">Carte et prix du comptoir repris de votre page de commande en ligne. Paiement au comptoir.</p>`}
 /* MENU */
 function menu(){const q=id=>U.cart.filter(c=>c.id===id).reduce((a,c)=>a+c.q,0);
  return`<div class="mhead"><h2 class="X">La carte</h2></div>
  <div class="chips" id="chips"><button class="on" data-sec="t">Tacos</button>${MENU.secs.map(s=>`<button data-sec="${s.id}">${esc(s.n.split(" ")[0]==="Menus"?"Burgers":s.n.replace(" 33 cl",""))}</button>`).join("")}</div>
  <div class="sect" id="sec-t"><h3 class="X">Tacos</h3><p>Tortilla, frites dedans, sauce fromagère maison.</p></div>
- <div class="photo" style="background-image:url(img/tacos.jpg)"></div>
- ${MENU.tacos.sizes.map(s=>`<button class="it" data-build="${s[0]}"><div class="l"><b>Tacos ${s[0]}</b><i></i><span class="num">${eur(s[2])}</span></div><p>${s[1]}, frites, sauce fromagère, sauce au choix.</p><span class="add">${IC.plus}</span></button>`).join("")}
+ <div class="photo" style="background-image:url(img/p-tacos.jpg)"></div>
+ ${MENU.tacos.sizes.map(s=>`<button class="it" ${s[0]==="Giga Family"?`data-add="giga"`:`data-build="${s[0]}"`}><div class="l"><b>Tacos ${s[0]}</b><i></i><span class="num">${eur(s[2])}</span></div><p>${s[1]}, frites et sauce fromagère maison.</p><span class="add">${IC.plus}</span></button>`).join("")}
  ${MENU.secs.map(s=>`<div class="sect" id="sec-${s.id}"><h3 class="X">${esc(s.n)}</h3>${s.s?`<p>${esc(s.s)}</p>`:""}</div>${s.img?`<div class="photo" style="background-image:url(img/${s.img}.jpg)"></div>`:""}
   ${s.items.map(i=>{const n=q(i[0]),so=R.so.includes(i[0]);return`<button class="it ${so?"so":""}" data-add="${i[0]}"><div class="l"><b>${esc(i[1])}${n?`<span class="q">×${n}</span>`:""}</b>${i[4]?`<span class="tag">${i[4]}</span>`:""}<i></i><span class="num">${eur(i[3])}</span></div>${i[2]?`<p>${esc(i[2])}</p>`:""}<span class="add">${IC.plus}</span></button>`}).join("")}`).join("")}
  <div style="height:30px"></div>`}
@@ -286,8 +306,8 @@ function drawB(){const S=MENU.tacos.sizes,s=S[B.size],max=s?s[3]:0;const labels=
  $("#full").innerHTML=`<div class="top"><div class="steps">${labels.map((l,i)=>`<span class="${i===B.step?"on":""}">${i+1} ${l}</span>`).join("")}</div><button class="x" data-bx="1" aria-label="Fermer">${IC.x}</button></div>
  <div class="body">${body}</div><button class="go" data-bnext="1" ${ok?"":"disabled"}><span>${B.step<2?"Suivant":"Ajouter au ticket"}</span><span class="num">${s?eur(s[2]*B.q):""}</span></button>`}
 function itemSheet(id){$("#full").style.background="";const i=ALL[id];B={mode:"item",id,q:1,opt:0};const kid=id==="enfant";
- $("#full").innerHTML=`<div class="top"><div class="steps"><span class="on">${esc(MENU.secs.find(s=>s.id===i.sec).n)}</span></div><button class="x" data-bx="1" aria-label="Fermer">${IC.x}</button></div>
- <div class="body"><h2 class="X">${esc(i.n)}</h2><p style="font-weight:600;font-size:17px;max-width:32ch">${esc(i.d)}</p>${kid?`<div class="opts" style="margin-top:18px"><button class="op on" data-kid="0">3 tenders</button><button class="op" data-kid="1">6 nuggets</button></div>`:""}
+ $("#full").innerHTML=`<div class="top"><div class="steps"><span class="on">${esc((MENU.secs.find(s=>s.id===i.sec)||{n:"Tacos"}).n)}</span></div><button class="x" data-bx="1" aria-label="Fermer">${IC.x}</button></div>
+ <div class="body"><h2 class="X">${esc(i.n)}</h2><p style="font-weight:600;font-size:17px;max-width:32ch">${esc(i.d)}</p>${kid?`<div class="opts" style="margin-top:18px"><button class="op on" data-kid="0">Tacos</button><button class="op" data-kid="1">5 nuggets</button><button class="op" data-kid="2">4 wings</button></div>`:""}
  <div class="qty"><button data-bq="-1">−</button><b class="num" id="bq">1</b><button data-bq="1">+</button></div></div>
  <button class="go" data-bnext="1"><span>Ajouter au ticket</span><span class="num" id="bp">${eur(i.p)}</span></button>`;$("#full").classList.add("on")}
 function addCart(it){const k=it.id+"|"+it.o.join(",");const ex=U.cart.find(c=>c.k===k);if(ex)ex.q+=it.q;else U.cart.push(Object.assign({k},it));saveU();badges();buzz(25)}
@@ -316,10 +336,10 @@ function send(){const nm=($("#nm").value||"").trim();if(!nm){$("#nm").focus();$(
  U.cur=id;U.cart=[];saveU();buzz([40,30,40]);go("ticket");toast("Ticket envoyé","Tu seras prévenu quand c'est prêt")}
 /* CARD */
 function card(){const s=myS();return`<div class="thead"><h2 class="X">Ta carte</h2></div>
- <div class="punch"><div class="hd"><div><h3 class="X">10 passages,<br>1 menu offert</h3><small>${U.name?esc(U.name)+" · ":""}carte fidélité</small></div><img src="img/logo-t.png" alt=""></div>
- <div class="holes">${[...Array(N)].map((_,i)=>i<s?`<i class="on ${i===s-1&&card.nw?"nw":""}"></i>`:i===N-1?`<i class="gift">MENU<br>OFFERT</i>`:`<i class="num">${i+1}</i>`).join("")}</div></div>
- <div class="code"><img src="${qr("AG:"+U.id)}" alt=""><div><b class="num">${U.id}</b><small>Ton code. Donne-le au comptoir à chaque commande : un trou de plus sur ta carte.</small></div></div>
- <p class="foot">Encore ${Math.max(0,N-s)} passage${N-s>1?"s":""} avant ton menu offert.</p>`}
+ <div class="punch"><div class="hd"><div><h3 class="X">10 passages,<br>1 tacos offert</h3><small>${U.name?esc(U.name)+" · ":""}carte fidélité</small></div><img src="img/logo-gold.png" alt=""></div>
+ <div class="holes">${[...Array(N)].map((_,i)=>i<s?`<i class="on ${i===s-1&&card.nw?"nw":""}"></i>`:i===N-1?`<i class="gift">TACOS<br>OFFERT</i>`:`<i class="num">${i+1}</i>`).join("")}</div></div>
+ <div class="code"><img src="${qr("TG:"+U.id)}" alt=""><div><b class="num">${U.id}</b><small>Ton code. Donne-le au comptoir à chaque commande : un trou de plus sur ta carte.</small></div></div>
+ <p class="foot">Encore ${Math.max(0,N-s)} passage${N-s>1?"s":""} avant ton tacos offert.</p>`}
 function qr(t){try{const q=qrcode(0,"M");q.addData(t);q.make();return q.createDataURL(5,0)}catch(e){return""}}
 /* PRO */
 function pOrders(){const act=R.orders.filter(o=>o.st!=="done").sort((a,b)=>a.slot-b.slot),td=R.orders.filter(o=>new Date(o.t).toDateString()===new Date().toDateString()),ca=td.reduce((a,o)=>a+(o.tot||0),0);
@@ -329,14 +349,14 @@ function pOrders(){const act=R.orders.filter(o=>o.st!=="done").sort((a,b)=>a.slo
   ${o.st==="new"?`<button class="b pr" data-st="${o.id}:prep">Lancer</button>`:o.st==="prep"?`<button class="b pr" data-st="${o.id}:ready">C'est prêt</button>`:`<button class="b pr" data-st="${o.id}:done">Récupéré · ${eur(o.tot)}</button>`}</div>`).join("")}</div>`
  :`<p class="empty">Aucun ticket. Passe en vue client, commande un tacos : il s'accroche ici en direct.</p>`}
  <button class="bigcta ghost pr" data-reset="1"><span>Remettre la démo à zéro</span>${IC.x}</button><div style="height:30px"></div>`}
-function pStock(){return`<div class="thead"><h2 class="X">Ruptures</h2></div><p class="empty" style="padding-top:0">Plus de raclette ? Coupe-le, il disparaît de l'app tout de suite.</p>
+function pStock(){return`<div class="thead"><h2 class="X">Ruptures</h2></div><p class="empty" style="padding-top:0">Plus de falafel ? Coupe-le, il disparaît de l'app tout de suite.</p>
  ${MENU.secs.map(s=>s.items.map(i=>`<button class="tg ${R.so.includes(i[0])?"":"on"}" data-so="${i[0]}"><div><b>${esc(i[1])}</b><small class="num">${eur(i[3])}</small></div><span class="s"></span></button>`).join("")).join("")}<div style="height:30px"></div>`}
 let PC="";
 function pStamp(){return`<div class="thead"><h2 class="X">Tampons</h2></div><p class="empty" style="padding-top:0">Tape le code du client (sur sa carte). Démo : le tien est <b style="color:var(--y)">${U.id}</b>.</p>
  <div class="cbox" id="cbx">${[0,1,2,3].map(i=>`<i class="${i===PC.length?"f":""}">${PC[i]||""}</i>`).join("")}</div>
  <div class="pad">${[1,2,3,4,5,6,7,8,9,"←",0,"OK"].map(k=>`<button data-kp="${k}">${k}</button>`).join("")}</div><div style="height:30px"></div>`}
 function stamp(code){const k="c_"+code,c=R.clients[k];if(!c&&code!==U.id){$("#cbx").classList.add("err");setTimeout(()=>$("#cbx")&&$("#cbx").classList.remove("err"),450);toast("Code inconnu","Vérifie sur la carte du client");return}
- const cur=(c&&typeof c.s==="number")?c.s:(code===U.id?myS():0);const s=cur>=N?1:cur+1;put("state",k,{n:(c&&c.n)||U.name||"Client",s,t:Date.now()});toast("Tampon ajouté",`${s}/${N}${s>=N?" · menu offert !":""}`)}
+ const cur=(c&&typeof c.s==="number")?c.s:(code===U.id?myS():0);const s=cur>=N?1:cur+1;put("state",k,{n:(c&&c.n)||U.name||"Client",s,t:Date.now()});toast("Tampon ajouté",`${s}/${N}${s>=N?" · tacos offert !":""}`)}
 /* NAV */
 const V={home,menu,ticket,card},PV={orders:pOrders,stock:pStock,stamp:pStamp};
 function go(t){U.tab=t;saveU();$$("#client .v").forEach(v=>v.classList.toggle("on",v.id==="v-"+t));$$("#cnav button").forEach(b=>b.classList.toggle("on",b.dataset.go===t));const el=$("#v-"+t);el.innerHTML=V[t]();el.scrollTop=0;if(t==="menu")bindMenu();badges()}
@@ -360,7 +380,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)r
  if(d.kid){B.opt=+d.kid;$$("[data-kid]").forEach(b=>b.classList.toggle("on",b===t));return}
  if(d.bq){B.q=Math.max(1,B.q+ +d.bq);if(B.mode==="tacos")drawB();else{$("#bq").textContent=B.q;$("#bp").textContent=eur(ALL[B.id].p*B.q)}return}
  if(d.bnext){if(B.mode==="tacos"){if(B.step<2){B.step++;drawB();return}const s=MENU.tacos.sizes[B.size];addCart({id:"tacos"+s[0],n:"Tacos "+s[0],o:[...B.meats.map(i=>MENU.tacos.meats[i]),MENU.tacos.sauces[B.sauce]],p:s[2],q:B.q});toast("Tacos "+s[0]+" ajouté","Il est sur ton ticket")}
-  else{const i=ALL[B.id];addCart({id:i.id,n:i.n,o:B.id==="enfant"?[["3 tenders","6 nuggets"][B.opt]]:[],p:i.p,q:B.q});toast(i.n+" ajouté","Il est sur ton ticket")}
+  else{const i=ALL[B.id];addCart({id:i.id,n:i.n,o:B.id==="enfant"?[["Tacos","5 nuggets","4 wings"][B.opt]]:[],p:i.p,q:B.q});toast(i.n+" ajouté","Il est sur ton ticket")}
   $("#full").classList.remove("on");if(U.tab==="menu")render();return}
  if(d.cq){const[k,dq]=d.cq.split(":").map(Number);U.cart[k].q+=dq;if(U.cart[k].q<1)U.cart.splice(k,1);saveU();render();return}
  if(d.slot){SL=+d.slot;$$("[data-slot]").forEach(b=>b.classList.toggle("on",b===t));return}
