@@ -11,7 +11,7 @@
 <script>
 (function(){const id=(new URLSearchParams(location.search).get("s")||"starchicken").toLowerCase();const S=window.SHOPS[id]||window.SHOPS.starchicken;window.S=S;window.SID=id;
 document.title=S.name+" · À table";document.querySelector('meta[name=theme-color]').content=S.c.bg;
-const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?"+S.fonts+"&display=swap";document.head.appendChild(l);
+const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?"+S.fonts+(S.loyalty&&S.loyalty.fonts?"&"+S.loyalty.fonts:"")+"&display=swap";document.head.appendChild(l);
 const ic=document.createElement("link");ic.rel="icon";ic.href=S.icon;document.head.appendChild(ic);
 const r=document.documentElement.style;for(const k in S.c)r.setProperty("--"+k,S.c[k]);r.setProperty("--fd","'"+S.display+"'");r.setProperty("--fb","'"+S.body+"'");r.setProperty("--tt",S.upper?"uppercase":"none");r.setProperty("--dw",S.dw||400);if(S.dw>=800&&S.upper)r.setProperty("--h1","40px");r.setProperty("--ls",S.ls||".005em");document.documentElement.classList.toggle("photo",!!S.photo);document.documentElement.classList.toggle("light",!!S.light);})();
 </script>
@@ -106,6 +106,7 @@ model-viewer{flex:1;width:100%;min-height:0;--poster-color:transparent;backgroun
 .card .rw span{color:var(--mu);font-size:13px;font-weight:700}
 .qrz{display:flex;justify-content:center;margin-top:16px;position:relative}.qrz div{background:#fff;padding:8px;border-radius:12px;display:grid;grid-template-columns:repeat(11,7px);gap:0}
 .qrz div i{width:7px;height:7px}.qrz div i.k{background:#111}
+.flip{display:block;margin:12px auto 0;padding:8px 14px;border-radius:99px;background:var(--s2);color:var(--tx);font-weight:700;font-size:13px}
 .wal{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px 16px 0;padding:16px;border-radius:16px;background:#000;color:#fff;font-weight:700;font-size:17px;border:1.5px solid #333;width:calc(100% - 32px)}
 .wal svg{flex:none}
 .how{margin:14px 16px calc(24px + var(--sab));padding:16px;border-radius:18px;background:var(--s1);color:var(--mu);font-weight:600;font-size:14px;display:grid;gap:8px}
@@ -151,6 +152,7 @@ model-viewer{flex:1;width:100%;min-height:0;--poster-color:transparent;backgroun
   <div class="bar"><button class="bk" data-go="home" aria-label="Retour"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><img class="lg" alt=""></div>
   <div class="ttl"><h2 class="D">Ta carte</h2><p id="fp"></p></div>
   <div id="card" style="margin:20px 16px 0;cursor:pointer"></div>
+  <button class="flip pr" id="flip" hidden>↻ Retourner la carte</button>
   <button class="wal pr" id="wal"><svg width="26" height="20" viewBox="0 0 26 20"><rect x="1" y="1" width="24" height="18" rx="4" fill="#fff"/><rect x="1" y="1" width="24" height="6" rx="3" fill="#ff5f57"/><rect x="1" y="5" width="24" height="5" fill="#ffbd2e"/><rect x="1" y="9" width="24" height="5" fill="#28c840"/><rect x="1" y="12" width="24" height="7" rx="3" fill="#2aa1ff"/></svg>Ajouter à Wallet</button>
   <div class="how"><span><b>1.</b> Ajoute la carte à ton téléphone, une seule fois.</span><span><b>2.</b> À chaque passage, montre-la en caisse : un tampon.</span><span><b>3.</b> <span id="how3"></span></span><span style="opacity:.7">Démo : touche la carte pour ajouter un tampon.</span></div>
  </section>
@@ -207,10 +209,11 @@ $("#close").onclick=()=>history.back();
 $("#arb").onclick=()=>{if(!mv||$("#arb").classList.contains("off"))return;if(mv.canActivateAR)mv.activateAR();else toast("Ouvre sur iPhone ou Android pour le poser sur ta table")};
 /* fidélité */
 const KEY="qr-stamps-"+SID;let n=+(localStorage.getItem(KEY)||3);
-function drawCard(){$("#card").innerHTML=carteHTML(S,n);
+let face="verso";const HASR=!!(S.loyalty&&S.loyalty.recto);$("#flip").hidden=!HASR;$("#flip").onclick=()=>{face=face==="recto"?"verso":"recto";drawCard()};
+function drawCard(){$("#card").innerHTML=carteHTML(S,n,face);
  $("#mini").innerHTML=Array.from({length:L.n||10},(_,k)=>`<i class="${k<n?"f":""}"></i>`).join("")}
 drawCard();
-$("#card").onclick=()=>{if(n>=L.n){n=0;toast("Carte remise à zéro");}else{n++;if(n===L.n)toast("🎉 "+L.reward+" !");}localStorage.setItem(KEY,n);drawCard()};
+$("#card").onclick=()=>{if(face==="recto"){face="verso";drawCard();return}if(n>=L.n){n=0;toast("Carte remise à zéro");}else{n++;if(n===L.n)toast("🎉 "+L.reward+" !");}localStorage.setItem(KEY,n);drawCard()};
 const CID=localStorage.getItem("qr-client")||(()=>{const c=Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>b.toString(16).padStart(2,"0")).join("");localStorage.setItem("qr-client",c);return c})();
 $("#wal").onclick=()=>{const W=window.WALLET_URL;if(W&&!/iPhone|iPad/.test(navigator.userAgent)){location.href=W+"/save?s="+encodeURIComponent(SID)+"&c="+CID;return}toast(W?"Sur iPhone, garde cette page : Apple Wallet arrive bientôt":"Démo : la vraie carte s'ajoute à Google Wallet")};
 /* avis */
