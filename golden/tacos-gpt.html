@@ -13,26 +13,27 @@ const CONFIG = {
   brand: ["TACOS", "GOLDEN"], messageType:'ag-tacos',
   colors: {yellow:'#F2BE2E', black:'#111111', paper:'#FFFCF6', card:'#FFFFFF',
            cheese:'#ffcf56', fries:'#f6ae33', bread:'#f6cd8d', grill:'#662607'},
-  initialSize:'L',
+  initialSize:'Double',
   sizes:[
-    {name:'M',  count:1, price:8.50,  scale:.89},
-    {name:'L',  count:2, price:11.80, scale:1},
-    {name:'XL', count:3, price:13.50, scale:1.085},
-    {name:'XXL',count:4, price:16.80, scale:1.16}
+    {name:'Simple', count:3, price:8.00,  scale:.89},
+    {name:'Double', count:3, price:9.50,  scale:1},
+    {name:'Maxi',   count:3, price:11.00, scale:1.085},
+    {name:'Méga',   count:3, price:14.00, scale:1.16}
   ],
   meats:[
-    {name:'Poulet',     model:'chicken', color:'#df883a'},
-    {name:'Tenders',    model:'crispy',  color:'#de7417'},
-    {name:'Cordon bleu',model:'cordon',  color:'#c4691a'},
-    {name:'Viande hachée',model:'beef',  color:'#85401e'},
-    {name:'Merguez',    model:'sausage', color:'#ac3114'}
+    {name:'Kebab',        model:'beef',    color:'#9a5a2c'},
+    {name:'Tenders',      model:'crispy',  color:'#de7417'},
+    {name:'Cordon bleu',  model:'cordon',  color:'#c4691a'},
+    {name:'Viande hachée',model:'beef',    color:'#85401e'},
+    {name:'Falafel',      model:'crispy',  color:'#7d6a2c'}
   ],
   sauces:[
     {name:'Algérienne',color:'#f67b25'},
     {name:'Samouraï',  color:'#ef4f20'},
     {name:'Blanche',   color:'#fff4dc'},
+    {name:'Biggy burger',color:'#e9a23b'},
     {name:'Barbecue',  color:'#702311'},
-    {name:'Ketchup',   color:'#c9140c'}
+    {name:'Andalouse', color:'#f08a3c'}
   ],
   base:['Frites','Sauce fromagère maison'],
   speed:1, pixelRatioMax:2, rotationSpeed:.34, shadows:true
@@ -85,10 +86,10 @@ h1{font-size:clamp(26px,8.35vw,35px);line-height:1.08;letter-spacing:-1.55px;fon
 .card.sel{background:var(--yellow);box-shadow:inset 0 0 0 2px var(--black),0 3px var(--black)}
 .card:nth-child(odd):last-child,.full{grid-column:1/-1}
 .size{height:99px;display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr auto;gap:9px 0;padding:13px 15px 15px}
-.size strong{font-size:37px;line-height:1;letter-spacing:-1.6px;font-weight:900;transform:skewX(-9deg);font-stretch:93%;margin-left:2px}
+.size strong{font-size:31px;white-space:nowrap;line-height:1;letter-spacing:-1.6px;font-weight:900;transform:skewX(-9deg);font-stretch:93%;margin-left:2px}
 .size small{font-size:13px;letter-spacing:-.25px;color:#625f59;font-weight:550;align-self:center}
 .sel small{color:inherit}
-.size b{font-size:16px;letter-spacing:-.55px;font-weight:850}
+.size b{white-space:nowrap;font-size:16px;letter-spacing:-.55px;font-weight:850}
 .radio{height:21px;width:21px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.6px #dedbd4;justify-self:end;align-self:start;margin-top:3px}
 .radio svg{opacity:0}
 .sel .radio,.done .radio{color:var(--yellow);background:var(--black);box-shadow:none}
@@ -137,12 +138,7 @@ footer{display:flex;gap:12px;align-items:stretch;margin-top:2px}
 <div class="dots"></div>
 <header>
 <div class="brand">
-<svg width="45" height="41" viewBox="0 0 49 44" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.9" aria-hidden="true">
-<g transform="rotate(-13 24 24)">
-<path d="M5 24 13 14Q15 12 19 12H39Q43 12 44 17L46 27Q46 32 41 33H10Q4 33 4 28Z" fill="var(--yellow)"/>
-<path d="M5 26Q5 21 11 21H34Q39 21 40 26L41 32M10 28q0-4 4-2t6 0q2-2 5 0t6 0q4-2 4 2M21 13l-6 7m14-7-6 7m14-7-6 7"/>
-<path d="M16 7l1-3m7 3 2-4m6 5 2-3"/>
-</g></svg>
+<img src="img/logo-gold.png" alt="Tacos Golden" width="54" height="54" style="display:block;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))">
 <b id="wordmark"></b>
 </div>
 <div id="total" aria-live="polite">
