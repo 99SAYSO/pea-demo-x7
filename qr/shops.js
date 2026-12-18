@@ -106,7 +106,9 @@ window.SHOPS={
   rating:{n:"4,7",c:"370"},
   maps:"https://www.google.com/maps/search/?api=1&query=Food+Point+22+rue+de+Verdusse+Albi",
   loyalty:{n:10,reward:"Ton 10e menu offert",sub:"1 tampon par menu acheté",unit:"menus",gift:"ton kebab maison est offert",
-   bg:"#fff4e2",tx:"#b8182f",acc:"#b8182f",stamp:"img/foodpoint/tampon.svg",stampBg:"transparent",rewardImg:"img/foodpoint/cadeau.svg",deco:"none"},
+   bg:"#fff4e2",tx:"#b8182f",acc:"#b8182f",texture:"paper",border:"#b8182f",stamp:{type:"img",img:"img/foodpoint/tampon.svg"},cols:5,giftImg:"img/foodpoint/cadeau.svg",
+   tagline:"Le vrai goût du kebab maison",fw:900,
+   recto:{title:"Food Point",tagline:"Savoureux · Généreux · Délicieux",lines:["22 rue de Verdusse, Albi","06 61 62 98 16 · 7j/7 11h–23h"],bg:"#b8182f",tx:"#fff4e2",logo:"img/foodpoint/logo-blanc.png"}},
   dishes:[
    {n:"Tacos simple",d:"1 viande au choix, frites maison, sauce fromagère. Double 7,50 €, triple 10,50 €. Menu +2 €.",p:6,img:"img/foodpoint/tacos.jpg",m3d:"../ag3d/ar/models/tacos.glb",ios:"../ag3d/ar/models/tacos.usdz"},
    {n:"Kebab maison",d:"Broche préparée maison, crudités, sauce au choix. Galette, pain rond, baguette ou naan maison. Menu (frites maison + boisson) 8 €.",p:6,img:"img/foodpoint/broche.jpg",m3d:"../ag3d/ar/models/scan-exemple.glb",ios:"../ag3d/ar/models/scan-exemple.usdz"},
