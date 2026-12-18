@@ -7,6 +7,7 @@
 <title>À table</title>
 <meta name="theme-color" content="#111110">
 <script src="shops.js"></script>
+<script src="carte.js"></script>
 <script>
 (function(){const id=(new URLSearchParams(location.search).get("s")||"starchicken").toLowerCase();const S=window.SHOPS[id]||window.SHOPS.starchicken;window.S=S;window.SID=id;
 document.title=S.name+" · À table";document.querySelector('meta[name=theme-color]').content=S.c.bg;
@@ -121,6 +122,7 @@ model-viewer{flex:1;width:100%;min-height:0;--poster-color:transparent;backgroun
 .rate button{font-size:44px;line-height:1;color:#dadce0;transition:transform 160ms var(--out),color 120ms}.rate button.on{color:#fbbc04}.rate button:active{transform:scale(.85)}
 .rv .q{font:700 17px/1.3 system-ui,sans-serif;margin-top:20px}
 </style>
+<script>document.write('<style>'+carteCSS+'</style>')</script>
 </head>
 <body>
 <div class="app" id="app">
@@ -148,11 +150,7 @@ model-viewer{flex:1;width:100%;min-height:0;--poster-color:transparent;backgroun
  <section class="v" id="v-fid">
   <div class="bar"><button class="bk" data-go="home" aria-label="Retour"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><img class="lg" alt=""></div>
   <div class="ttl"><h2 class="D">Ta carte</h2><p id="fp"></p></div>
-  <div class="card" id="card">
-   <div class="hd"><img class="lg2" alt=""><span><small>Carte de fidélité</small><b class="D" id="cn"></b></span></div>
-   <div class="stp" id="stp"></div>
-   <div class="rw"><span id="cnt"></span><span id="rwd"></span></div>
-  </div>
+  <div id="card" style="margin:20px 16px 0;cursor:pointer"></div>
   <button class="wal pr" id="wal"><svg width="26" height="20" viewBox="0 0 26 20"><rect x="1" y="1" width="24" height="18" rx="4" fill="#fff"/><rect x="1" y="1" width="24" height="6" rx="3" fill="#ff5f57"/><rect x="1" y="5" width="24" height="5" fill="#ffbd2e"/><rect x="1" y="9" width="24" height="5" fill="#28c840"/><rect x="1" y="12" width="24" height="7" rx="3" fill="#2aa1ff"/></svg>Ajouter à Wallet</button>
   <div class="how"><span><b>1.</b> Ajoute la carte à ton téléphone, une seule fois.</span><span><b>2.</b> À chaque passage, montre-la en caisse : un tampon.</span><span><b>3.</b> <span id="how3"></span></span><span style="opacity:.7">Démo : touche la carte pour ajouter un tampon.</span></div>
  </section>
@@ -184,9 +182,9 @@ const eur=n=>n==null?"":n.toFixed(2).replace(".",",")+" €";
 const ARR='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>';
 /* fill shop */
 $("#logo").src=S.logo;$("#food").src=S.hero;$("#cub").src=S.dishes.find(d=>d.m3d)?.img||S.hero;$("#tag").textContent=S.tag+" · "+S.city;
-$$(".lg,.lg2").forEach(i=>i.src=S.logo);$("#cn").textContent=S.name;
+$$(".lg,.lg2").forEach(i=>i.src=S.logo);
 if(S.rating){$("#rt").textContent=S.rating.n+" · "+S.rating.c+" avis";$("#rn").textContent=S.rating.n;$("#rc").textContent=S.rating.c+" avis sur Google";}else{$("#rt").textContent="Note ta visite";$("#rn").remove();$(".rv > .stars").remove();$("#rc").remove();}$("#rvb").href=S.maps;
-const L=S.loyalty;$("#fsub").textContent=L.reward;$("#fp").textContent=L.sub+". "+L.reward+".";$("#rwd").textContent=L.reward;$("#how3").textContent=L.reward+", automatiquement.";
+const L=Object.assign({},S.loyalty,{n:carteCfg(S).n,reward:carteCfg(S).reward,sub:carteCfg(S).sub});$("#fsub").textContent=L.reward;$("#fp").textContent=L.sub+". "+L.reward+".";$("#how3").textContent=L.reward+", automatiquement.";
 /* menu */
 $("#grid").innerHTML=S.dishes.map((d,i)=>`<button class="dc pr ${i===0?"big":""}" data-i="${i}"><span class="ph"><img src="${d.img}" alt="" loading="${i<4?"eager":"lazy"}"></span><span class="tx"><b>${d.n}</b><span class="pz"><span class="num">${eur(d.p)}</span><span class="b3 ${d.m3d?"":"ph2"}">${d.m3d?"3D":"Photo"}</span></span></span></button>`).join("");
 /* nav */
@@ -209,18 +207,18 @@ $("#close").onclick=()=>history.back();
 $("#arb").onclick=()=>{if(!mv||$("#arb").classList.contains("off"))return;if(mv.canActivateAR)mv.activateAR();else toast("Ouvre sur iPhone ou Android pour le poser sur ta table")};
 /* fidélité */
 const KEY="qr-stamps-"+SID;let n=+(localStorage.getItem(KEY)||3);
-function drawCard(pop){const out=[];for(let k=0;k<L.n;k++){const last=k===L.n-1;out.push(`<i class="${k<n?"f":""} ${last&&k>=n?"g":""}">${k<n?L.stamp:(last?"OFFERT":"")}</i>`)}$("#stp").innerHTML=out.join("");if(pop!==undefined){const el=$$("#stp i")[pop];el&&el.classList.add("f")}
- $("#cnt").textContent=n+" / "+L.n+" tampons";
- $("#mini").innerHTML=Array.from({length:L.n},(_,k)=>`<i class="${k<n?"f":""}"></i>`).join("")}
+function drawCard(){$("#card").innerHTML=carteHTML(S,n);
+ $("#mini").innerHTML=Array.from({length:L.n||10},(_,k)=>`<i class="${k<n?"f":""}"></i>`).join("")}
 drawCard();
 $("#card").onclick=()=>{if(n>=L.n){n=0;toast("Carte remise à zéro");}else{n++;if(n===L.n)toast("🎉 "+L.reward+" !");}localStorage.setItem(KEY,n);drawCard()};
-$("#wal").onclick=()=>toast("Démo : la vraie carte s'ajoute à Apple Wallet et Google Wallet");
+const CID=localStorage.getItem("qr-client")||(()=>{const c=Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>b.toString(16).padStart(2,"0")).join("");localStorage.setItem("qr-client",c);return c})();
+$("#wal").onclick=()=>{const W=window.WALLET_URL;if(W&&!/iPhone|iPad/.test(navigator.userAgent)){location.href=W+"/save?s="+encodeURIComponent(SID)+"&c="+CID;return}toast(W?"Sur iPhone, garde cette page : Apple Wallet arrive bientôt":"Démo : la vraie carte s'ajoute à Google Wallet")};
 /* avis */
 $("#rate").innerHTML=[1,2,3,4,5].map(k=>`<button data-r="${k}" aria-label="${k} étoiles">★</button>`).join("");
 $("#rate").onclick=e=>{const b=e.target.closest("[data-r]");if(!b)return;const r=+b.dataset.r;$$("#rate button").forEach((x,k)=>x.classList.toggle("on",k<r));if(r>=4)setTimeout(()=>window.open(S.maps,"_blank"),350);else toast("Merci ! On transmet ton retour à l'équipe.")};
 let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2600)}
 /* hors ligne : on met tout en cache dès l'ouverture */
-if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>{const urls=[location.pathname+location.search,"shops.js","../golden/ar/lib/model-viewer.min.js",S.logo,S.icon,S.hero,...S.dishes.flatMap(d=>[d.img,d.m3d].filter(Boolean))].map(u=>new URL(u,location.href).href);r.active&&r.active.postMessage({warm:urls})}).catch(()=>{})}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>{const urls=[location.pathname+location.search,"shops.js","carte.js","../golden/ar/lib/model-viewer.min.js",S.logo,(S.loyalty||{}).stamp,(S.loyalty||{}).rewardImg,(S.loyalty||{}).logo,S.icon,S.hero,...S.dishes.flatMap(d=>[d.img,d.m3d].filter(Boolean))].filter(Boolean).map(u=>new URL(u,location.href).href);r.active&&r.active.postMessage({warm:urls})}).catch(()=>{})}
 </script>
 </body>
 </html>
