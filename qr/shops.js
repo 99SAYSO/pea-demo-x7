@@ -32,7 +32,8 @@ window.SHOPS={
   hero:"img/bash/hero.jpg",
   rating:{n:"5,0",c:"65"},
   maps:"https://www.google.com/maps?cid=16479190908941098700",
-  loyalty:{n:10,reward:"Ton 10e Smash ou Bao offert",sub:"1 tampon par menu acheté",unit:"menus",gift:"ton Smash ou Bao est offert",title:"BASH",font:"Bungee",bg:"#f7b6d3",tx:"#141826",acc:"#141826",stampBg:"#cde6ea",stamp:"img/bash/tampon-panda.svg",deco:"none"},
+  loyalty:{n:10,reward:"Ton 10e Smash ou Bao offert",sub:"1 tampon par menu acheté",unit:"menus",gift:"ton Smash ou Bao est offert",title:"BASH",titleFont:"Bungee",titleSize:30,tagline:"Panda Club · Smash × Bao",bg:"#f7b6d3",tx:"#141826",acc:"#141826",texture:"paper",cell:"none",stamps:["p1","p2","p3","p4","p5","p6","p7","p8","p9","cadeau"].map(k=>({type:"img",img:"img/bash/"+k+".svg",rotate:false})),stampEmpty:"img/bash/vide.svg",giftImg:"img/bash/cadeau.svg",deco:"none",
+   recto:{title:"BASH",titleFont:"Bungee",titleSize:58,tagline:"Smash × Bao · USA x Asie dans ta box",lines:["1 place de l'Amitié entre les peuples, Albi","Devant le CGR"],bg:"#141826",tx:"#f7b6d3"}},
   dishes:[
    {n:"Smash Double",d:"Double steak, double cheddar, salade, tomates, oignons, cornichons, sauce smash.",p:13.9,img:"img/bash/smash-double.jpg",m3d:"../golden/ar/models/burger.glb"},
    {n:"Double Bao",d:"Double steak, double cheddar, salade, coleslaw, pickles d'oignons, sauce ranch.",p:14.9,img:"img/bash/double-bao.jpg"},
