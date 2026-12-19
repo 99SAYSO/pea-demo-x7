@@ -1,6 +1,6 @@
 /* Habitué · accueil v2 : animations et interactions */
 (function () {
-const H = window.HB, $ = s => document.querySelector(s), reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const H = window.HB, $ = s => document.querySelector(s), reduit = matchMedia("(prefers-reduced-motion: reduce)").matches, MOB = matchMedia("(max-width:768px)").matches;
 const shops = H.modeles.map(m => H.shop(H.depuis(m)));
 const card = (i, n) => carteHTML(shops[i], n);
 const icoSVG = (k, bg) => `<svg viewBox="0 0 100 100" style="color:${bg}">${H.icones[k].g}</svg>`;
@@ -175,7 +175,14 @@ function stepAt(p) {
   steps.forEach((s, i) => { const on = i === k; s.style.opacity = on ? 1 : 0; s.style.transform = on ? "none" : `translateY(${i < k ? -30 : 30}px)`; s.style.transition = "opacity .5s, transform .6s cubic-bezier(.23,1,.32,1)"; });
   bars.forEach((b, i) => b.style.width = Math.max(0, Math.min(1, p * 4 - i)) * 100 + "%");
 }
-if (window.gsap && window.ScrollTrigger && !reduit) {
+if (MOB) {
+  /* téléphone : carrousel des 4 étapes, une carte sous chaque étape */
+  const ex = [[0, 2], [2, 4], [6, 6], [3, 8]], tx = $("#fall .txt");
+  steps.forEach((st, i) => st.insertAdjacentHTML("beforeend", `<div class="ill">${card(ex[i][0], ex[i][1])}</div>`));
+  tx.insertAdjacentHTML("afterend", `<div class="dots">${[...steps].map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>`);
+  const dots = document.querySelectorAll("#fall .dots i");
+  tx.addEventListener("scroll", () => { const k = Math.round(tx.scrollLeft / (steps[0].offsetWidth + 12)); dots.forEach((d, i) => d.classList.toggle("on", i === k)); }, { passive: true });
+} else if (window.gsap && window.ScrollTrigger && !reduit) {
   const mob = innerWidth < 900;
   fcs.forEach((el, i) => gsap.set(el, { x: (i - 3.5) * (mob ? 60 : 110) + (Math.random() - .5) * 80, y: -innerHeight * (1 + Math.random() * .6), rotateX: 120 + Math.random() * 180, rotateY: (Math.random() - .5) * 300, rotateZ: (Math.random() - .5) * 120, z: Math.random() * 200 }));
   $("#comment").classList.add("colle");
@@ -202,7 +209,14 @@ if (window.gsap && window.ScrollTrigger && !reduit) {
   const maj = p => { prog = p; send(); const k = p < .35 ? 0 : p < .55 ? 1 : p < .75 ? 2 : 3; if (k !== k0) { k0 = k; t.textContent = txt[k]; } };
   /* défilement collant en CSS (position: sticky) au lieu d'un pin GSAP : Safari décalait le pin et le téléphone restait par-dessus la suite */
   const sec = $("#poche");
-  if (!reduit) {
+  if (MOB && !reduit) {
+    /* téléphone : l'animation se joue seule (4,5 s) quand on arrive dessus, un tap la rejoue */
+    let t0 = 0, run = false;
+    const jouer = () => { if (run) return; run = true; t0 = performance.now(); const pas = n => { const p = Math.min(1, (n - t0) / 4500); maj(p); if (p < 1) requestAnimationFrame(pas); else run = false; }; requestAnimationFrame(pas); };
+    new IntersectionObserver(es => { if (es[0].isIntersecting && prog < 1) setTimeout(jouer, 400); }, { threshold: .55 }).observe($(".poche .pscene"));
+    $(".poche .pscene").addEventListener("click", () => { prog = 0; jouer(); });
+    $(".poche .pscene").style.pointerEvents = "auto";
+  } else if (!reduit) {
     sec.classList.add("colle");
     let raf = 0; const lire = () => { raf = 0; const r = sec.getBoundingClientRect(), L = r.height - innerHeight; maj(Math.max(0, Math.min(1, L > 0 ? -r.top / L : 1))); };
     addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(lire); }, { passive: true }); addEventListener("resize", lire); lire();
@@ -297,4 +311,17 @@ H.prixWidget($("#prix"), { opts: {}, annuel: false }, et => {
   const b = document.querySelector("#prix [data-t]"); if (b && b.animate) b.animate([{ transform: "scale(1.12)" }, { transform: "none" }], { duration: 300, easing: "cubic-bezier(.2,1.6,.4,1)" });
 });
 H.apparition();
+
+/* ---------- Téléphone : portefeuille 3D dans le héros, en-tête qui se cache, bouton collant ---------- */
+if (MOB) {
+  const h3 = $("#hx3d");
+  if (h3) setTimeout(() => { h3.innerHTML = `<iframe src="3d/portefeuille.html?embed=1" title="" tabindex="-1"></iframe>`; }, reduit ? 0 : 600);
+  let y0 = scrollY, cta = true, fin = false;
+  const maj = () => document.body.classList.toggle("mcta-on", !cta && !fin);
+  new IntersectionObserver(es => { cta = es[0].isIntersecting; maj(); }).observe($("#hx-cta"));
+  const cachent = [...document.querySelectorAll("#tarifs, footer, section:last-of-type")], vus = new Set();
+  const io3 = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vus.add(e.target) : vus.delete(e.target)); fin = vus.size > 0; maj(); });
+  cachent.forEach(el => io3.observe(el));
+  addEventListener("scroll", () => { const y = scrollY; if (Math.abs(y - y0) > 8) { document.body.classList.toggle("nav-off", y > y0 && y > 120); y0 = y; } }, { passive: true });
+}
 })();
