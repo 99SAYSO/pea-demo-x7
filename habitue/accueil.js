@@ -89,9 +89,40 @@ function drawBig(nouveau) {
 $("#styles").innerHTML = choix.map((k, i) => `<button data-s="${i}" class="${i ? "" : "on"}">${H.modeles[k].nom}</button>`).join("");
 $("#styles").addEventListener("click", e => { const b = e.target.closest("[data-s]"); if (!b) return; ci = +b.dataset.s; n = Math.min(n, shops[choix[ci]].loyalty.n - 1); plein = false; document.querySelectorAll("#styles button").forEach(x => x.classList.toggle("on", x === b)); drawBig(); });
 drawBig();
+/* tampon en bois 3D : fait par ChatGPT (3d/tampon.html), on lui envoie la case visée et on pose le tampon à l'impact */
+const t3 = $("#tamp3d"); let t3ok = false, t3att = null;
+if (t3 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { t3.src = t3.dataset.src; t3.onload = () => { t3ok = true; t3.classList.add("ok"); }; io.disconnect(); } }, { rootMargin: "400px" });
+  io.observe(t3);
+}
+function cible(i) {
+  const c = big.querySelectorAll(".cx-st i")[i], f = t3.getBoundingClientRect();
+  const r = c ? c.getBoundingClientRect() : big.getBoundingClientRect();
+  return { x: r.left + r.width / 2 - f.left, y: r.top + r.height / 2 - f.top };
+}
+window.addEventListener("message", e => {
+  if (!t3 || e.source !== t3.contentWindow || !e.data || e.data.type !== "hb-impact") return;
+  if (t3att) { const f = t3att; t3att = null; f(); }
+});
+let occupe = false;
 $("#tampon").addEventListener("click", e => {
   const L = shops[choix[ci]].loyalty;
+  if (occupe) return;
   if (plein) { n = 0; plein = false; drawBig(); $("#tampon").innerHTML = "TAMPON&shy;NER"; $("#cree-la").hidden = true; return; }
+  const poser = () => { occupe = false; poserTampon(L); };
+  if (t3ok) {
+    occupe = true;
+    const go = () => {
+      const p = cible(n), sh = shops[choix[ci]], full = n + 1 >= L.n;
+      t3.contentWindow.postMessage({ type: full ? "hb-recompense" : "hb-tampon", x: p.x, y: p.y, couleur: (sh.loyalty.stampColor || sh.c.ac || "#4A1D08") }, "*");
+      t3att = poser; setTimeout(() => { if (t3att === poser) { t3att = null; poser(); } }, 900);
+    };
+    /* sur téléphone la carte peut être hors de l'écran : on la ramène avant que le tampon tombe */
+    const r = big.getBoundingClientRect();
+    if (r.top < 70 || r.bottom > innerHeight) { big.scrollIntoView({ block: "center", behavior: "smooth" }); setTimeout(go, 450); } else go();
+  } else poser();
+});
+function poserTampon(L) {
   n++; drawBig(true);
   const t = $("#tampon"); t.classList.add("hit"); setTimeout(() => t.classList.remove("hit"), 140);
   big.classList.remove("shake"); void big.offsetWidth; big.classList.add("shake");
@@ -103,7 +134,7 @@ $("#tampon").addEventListener("click", e => {
     if (peek) peek.gold(); const cta = $("#cree-la"); cta.href = "creer.html?m=" + H.modeles[choix[ci]].id; cta.hidden = false;
     toast({ s: choix[ci], t: H.modeles[choix[ci]].nom, m: `Bravo, ${L.gift} ! Montre ta carte en caisse.`, p: "OFFERT", tom: 1 });
   }
-});
+}
 /* inclinaison 3D qui suit la souris */
 const tilt = $("#tilt"), tin = tilt.querySelector(".in");
 tilt.addEventListener("pointermove", e => { const r = tilt.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; tin.style.transform = `rotateY(${x * 18}deg) rotateX(${-y * 14}deg) translateZ(10px)`; });

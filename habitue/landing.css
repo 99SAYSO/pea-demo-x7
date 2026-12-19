@@ -170,3 +170,9 @@ body{overflow-x:clip}
 @media (max-width:600px){.kit{grid-template-columns:1fr}.simu{grid-template-columns:1fr;padding:26px 22px}.gal-row{grid-auto-columns:82%}.kt-v{min-height:0}}
 .fl-chips{display:flex;flex-wrap:wrap;gap:8px}
 @media (max-width:520px){.hx{min-height:0}.hx .wrap{padding:26px 0 0}.hx h1{font-size:46px}.hx p.lead{margin-top:16px;font-size:16.5px}.hx .cta{margin-top:20px}.hx-stage{height:380px}.masc{width:200px}.orb{width:128px}}
+
+/* tampon en bois 3D (ChatGPT) posé au-dessus de la carte */
+.tamp3d-wrap{position:relative}
+.tamp3d{position:absolute;left:-12%;right:-12%;top:-55%;bottom:-12%;width:124%;height:167%;border:0;pointer-events:none;z-index:5;background:transparent;opacity:0;transition:opacity .3s}
+.tamp3d.ok{opacity:1}
+.cree-la[hidden]{display:none!important}
