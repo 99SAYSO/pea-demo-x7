@@ -65,7 +65,7 @@
       texture: L.texture || "none", border: L.border || "", bgImage: L.bgImage || "", layout: L.layout || "circles",
       empty: Object.assign({ type: "dashed" }, L.empty || {}), giftCell: Object.assign({ text: "OFFERT" }, L.giftCell || {}),
       recto: L.recto || null, photo: !!L.photo, cell: L.cell || "circle", band: L.rewardBand || null, foot: L.foot !== false,
-      headerImg: L.headerImg || "", mid: L.mid || null, titleColor: L.titleColor || "", art: L.art || null, shape: L.shape || "", bandeau: L.band || null, motif: L.motif || null, lineFont: L.lineFont || "", lineSize: L.lineSize || 0, lineAlign: L.lineAlign || ""
+      headerImg: L.headerImg || "", mid: L.mid || null, titleColor: L.titleColor || "", art: L.art || null, shape: L.shape || "", bandeau: L.band || null, motif: L.motif || null, lineFont: L.lineFont || "", lineSize: L.lineSize || 0, lineAlign: L.lineAlign || "", fin: L.brillance || ""
     };
     if (L.stampEmpty) C.empty = Object.assign(C.empty, { img: L.stampEmpty, type: L.empty && L.empty.type || "none" });
     if (L.giftImg) C.giftCell.img = L.giftImg;
@@ -108,7 +108,7 @@
     return `<span class="cx-band" style="${pos};background:${bg};${festons}"></span>`;
   }
   const skin = (C, bg, tx, img) => `--cx-bg:${esc(bg)};--cx-tx:${esc(tx)};--cx-acc:${esc(C.acc)};--cx-cols:${C.cols};${img ? `background-image:url(${esc(img)});background-size:cover;background-position:center;` : ""}`;
-  const layers = C => `${C.motif ? MOT(C.motif.type, C.motif.c || C.tx, C.motif.o) : ""}${bandeau(C.bandeau)}${C.texture !== "none" ? `<span class="cx-tex ${esc(C.texture)}"></span>` : ""}${C.border ? `<span class="cx-line" style="border-color:${esc(C.border)}"></span>` : ""}${deco(C.deco)}`;
+  const layers = C => `${C.motif ? MOT(C.motif.type, C.motif.c || C.tx, C.motif.o) : ""}${bandeau(C.bandeau)}${C.texture !== "none" ? `<span class="cx-tex ${esc(C.texture)}"></span>` : ""}${C.border ? `<span class="cx-line" style="border-color:${esc(C.border)}"></span>` : ""}${deco(C.deco)}${C.fin ? `<span class="cx-fin cx-fin-${esc(C.fin)}"></span>` : ""}`;
   const titleStyle = (C, font, size) => `font-family:'${esc(font)}',system-ui;font-weight:${+C.fw || 400};${C.it ? "font-style:italic;" : ""}font-size:${size}px;${C.upper ? "text-transform:uppercase" : ""}`;
   function recto(C) {
     const R = C.recto, logo = R.logo === false ? "" : (R.logo || C.logo);
@@ -155,7 +155,14 @@ ${C.foot ? `<div class="cx-ft"><span>${n} / ${C.n}</span><span>${esc(C.reward)}<
 .cx-deco,.cx-tex,.cx-line{position:absolute;pointer-events:none;z-index:0}
 .cx-tex{inset:0;background-image:${PAPER};mix-blend-mode:multiply;opacity:.38}.cx-tex.grain{opacity:.6;background-size:120px}
 .cx-line{inset:8px;border:1.5px solid;border-radius:14px}
-.cx>*:not(.cx-deco):not(.cx-tex):not(.cx-line):not(.cx-mot):not(.cx-band):not(.cx-art):not(.cx-sart){position:relative;z-index:1}
+.cx>*:not(.cx-deco):not(.cx-tex):not(.cx-line):not(.cx-mot):not(.cx-band):not(.cx-art):not(.cx-sart):not(.cx-fin){position:relative;z-index:1}
+.cx-fin{position:absolute;inset:0;pointer-events:none;z-index:3;border-radius:inherit;background-size:250% 250%;animation:cxfin 5s ease-in-out infinite alternate}
+.cx-fin-dorure{background-image:linear-gradient(115deg,transparent 30%,rgba(255,226,140,.0) 38%,rgba(255,236,170,.85) 46%,rgba(214,158,40,.55) 50%,rgba(255,246,200,.9) 54%,transparent 64%);mix-blend-mode:overlay}
+.cx-fin-holo{background-image:linear-gradient(120deg,rgba(255,0,128,.35),rgba(255,200,0,.35),rgba(0,255,170,.35),rgba(0,160,255,.35),rgba(190,0,255,.35),rgba(255,0,128,.35));mix-blend-mode:hard-light;opacity:.42}
+.cx-fin-relief{background-image:linear-gradient(135deg,rgba(255,255,255,.45),transparent 35%,transparent 65%,rgba(0,0,0,.18));mix-blend-mode:soft-light;box-shadow:inset 2px 2px 0 rgba(255,255,255,.5),inset -2px -2px 0 rgba(0,0,0,.12)}
+.cx:has(.cx-fin-relief) .cx-st i{filter:drop-shadow(1px 1px 0 rgba(255,255,255,.55)) drop-shadow(-1px -1px 0 rgba(0,0,0,.25))}
+@keyframes cxfin{from{background-position:0% 30%}to{background-position:100% 70%}}
+@media (prefers-reduced-motion:reduce){.cx-fin{animation:none;background-position:50% 50%}}
 .cx-hd{display:flex;align-items:center;gap:12px}.cx-hd img{height:46px;max-width:40%;object-fit:contain}
 .cx-hd small{display:block;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
 .cx-hd b{display:block;line-height:1}.cx-hd em{display:block;font-style:normal;font-size:12px;font-weight:600;opacity:.75;margin-top:4px}

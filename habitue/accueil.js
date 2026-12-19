@@ -205,6 +205,20 @@ if (window.gsap && window.ScrollTrigger && !reduit) {
   }), { rootMargin: "200px" }).observe(f);
 })();
 
+
+/* ---------- Finitions brillantes (3d/finitions.html, ChatGPT) ---------- */
+(() => {
+  const f = $("#fin3d"); if (!f) return;
+  const W = [0, 2, 3, 5, 6, 9];
+  $("#fin-c").innerHTML = W.map((k, i) => `<button class="chip${i ? "" : " on"}" data-c="${i + 1}">${H.modeles[k].nom}</button>`).join("");
+  let fin = "dorure", c = 1, pret = false;
+  const send = m => { if (pret) f.contentWindow.postMessage(m, "*"); };
+  window.addEventListener("message", e => { if (e.source === f.contentWindow && e.data && e.data.type === "hb-finition-pret") { pret = true; send({ type: "hb-finition", finition: fin, carte: `./cartes/${c}.webp` }); } });
+  new IntersectionObserver((es, o) => { if (es.some(x => x.isIntersecting)) { f.src = f.dataset.src + "?c=1"; f.addEventListener("load", () => setTimeout(() => { pret = true; send({ type: "hb-finition", finition: fin }); }, 300), { once: true }); o.disconnect(); } }, { rootMargin: "400px" }).observe(f);
+  $("#fin-f").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; fin = b.dataset.f; $("#fin-f").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); send({ type: "hb-finition", finition: fin }); send({ type: "hb-gyro" }); });
+  $("#fin-c").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (!b) return; c = +b.dataset.c; $("#fin-c").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); send({ type: "hb-finition", carte: `./cartes/${c}.webp` }); send({ type: "hb-gyro" }); });
+})();
+
 /* ---------- Bento ---------- */
 $("#fl").innerHTML = card(1, 4);
 const lk = $("#lk"), lkn = [notifs[1], notifs[2], notifs[0]];

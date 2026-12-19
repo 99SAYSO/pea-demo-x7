@@ -117,14 +117,14 @@ HB.shop = function (c) {
       shape: c.forme || "", motif,
       band: c.bandeau ? { pos: c.bandeauPos || (c.bandeau === "damier" ? "right" : "bottom"), motif: c.bandeau, c1: c.bc || ink, c2: c.bandeau === "damier" ? bg : c.bandeau === "store" ? "#FFF6E8" : bg, size: c.bandeau === "store" ? 18 : 16 } : null,
       giftCell: { text: "OFFERT", color: titre }, line: "", unit: "passages", gift: c.recompense || "ta récompense est offerte",
-      mid: c.mi ? { k: Math.floor(n / 2) - 1, text: "CADEAU" } : null,
+      mid: c.mi ? { k: Math.floor(n / 2) - 1, text: "CADEAU" } : null, brillance: c.brillance || "",
       reward: HB.regles(c) || (c.recompense || "Récompense").replace(/^./, m => m.toUpperCase()), sub: "1 tampon par passage"
     }
   };
 };
 /* Règles du programme → petite ligne en bas de la carte */
 HB.regles = c => [c.tranche ? `1 tampon / ${c.tranche} €` : "", c.double ? `Double le ${c.double}` : "", c.bienvenue ? "1er tampon offert" : "", c.validite ? `Valable ${c.validite}` : ""].filter(Boolean).join(" · ");
-const CLES = ["nom", "tagline", "police", "icone", "n", "recompense", "papier", "filet", "cases", "style", "art", "artCote", "forme", "motif", "bandeau", "bandeauPos", "bc", "metier", "mi", "tranche", "double", "bienvenue", "validite"];
+const CLES = ["nom", "tagline", "police", "icone", "n", "recompense", "papier", "filet", "cases", "style", "art", "artCote", "forme", "motif", "bandeau", "bandeauPos", "bc", "metier", "mi", "tranche", "double", "bienvenue", "validite", "brillance"];
 HB.depuis = m => { const c = { couleurs: m.couleurs.slice(), logo: "", tampon: "" }; CLES.forEach(k => { if (m[k] != null) c[k] = m[k]; }); c.style = c.style || "pastille"; return c; };
 /* Carte partageable : réglages encodés dans le lien (pas de serveur pour l'instant) */
 HB.encode = c => btoa(unescape(encodeURIComponent(JSON.stringify(c)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
