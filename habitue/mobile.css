@@ -72,10 +72,11 @@
   .tile h3{font-size:22px;line-height:1.08}
   .tile p{font-size:15px;margin-top:8px}
   .t1,.t2,.t3,.t4,.t5{grid-column:span 2!important;min-height:0}
-  .t1{padding-bottom:300px}
-  .t1 .ph{height:290px;transform:translateX(-62%)}
+  .t1{padding-bottom:330px}
+  .t1 .ph{height:300px;left:0;transform:none}
   .t1 .bw{top:auto;bottom:150px;font-size:96px;-webkit-text-stroke:2px var(--c)}
-  .t1 .fl{width:150px;right:4%;bottom:18px}
+  .t1 .fl{width:204px;right:14px;bottom:30px}
+  .t1 .fl>*{zoom:.6}
   .t2{min-height:0;padding-bottom:22px}
   .t3{min-height:210px;padding-right:120px}
   .t3 .rad{transform:scale(.7);transform-origin:right bottom}
@@ -87,7 +88,8 @@
 
   /* modèles : le portefeuille 3D est déjà dans le héros */
   #wallet3d{display:none}
-  .gal-row{grid-auto-columns:82%;scroll-snap-type:x mandatory}
+  .gal-row{grid-auto-columns:289px;scroll-snap-type:x mandatory}
+  .g-it>.cx{width:340px;zoom:.85}
   .gal-row>*{scroll-snap-align:center}
 
   /* rue + finitions */
@@ -108,4 +110,4 @@
   body{padding-bottom:0}
   footer{padding-bottom:90px}
 }
-@media (max-width:380px){.hx h1{font-size:34px}.hx .checks{font-size:11.5px;gap:8px}.fall .st{flex-basis:88%}}
+@media (max-width:380px){.hx h1{font-size:34px}.hx .checks{font-size:11.5px;gap:8px}.fall .st{flex-basis:88%}.gal-row{grid-auto-columns:265px}.g-it>.cx{zoom:.78}.t1 .fl{width:190px}.t1 .fl>*{zoom:.56}}

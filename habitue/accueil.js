@@ -319,7 +319,7 @@ if (MOB) {
   let y0 = scrollY, cta = true, fin = false;
   const maj = () => document.body.classList.toggle("mcta-on", !cta && !fin);
   new IntersectionObserver(es => { cta = es[0].isIntersecting; maj(); }).observe($("#hx-cta"));
-  const cachent = [...document.querySelectorAll("#tarifs, footer, section:last-of-type")], vus = new Set();
+  const cachent = [...document.querySelectorAll("#tarifs, footer, section:last-of-type, #g-row")], vus = new Set();
   const io3 = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vus.add(e.target) : vus.delete(e.target)); fin = vus.size > 0; maj(); });
   cachent.forEach(el => io3.observe(el));
   addEventListener("scroll", () => { const y = scrollY; if (Math.abs(y - y0) > 8) { document.body.classList.toggle("nav-off", y > y0 && y > 120); y0 = y; } }, { passive: true });
