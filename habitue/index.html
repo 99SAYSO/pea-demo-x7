@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#FFF6E8"><link rel="icon" href="img/smiley-jaune.svg">
 <meta property="og:title" content="Habitué · Ils ont adoré. Fais-les revenir."><meta property="og:description" content="La carte de fidélité à ton image, dans leur téléphone.">
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="landing.css">
-<script src="../qr/carte.js"></script><script src="config.js"></script><script src="commun.js"></script><script src="mascotte.js"></script>
+<script src="../qr/carte.js"></script><script src="config.js"></script><script src="lib/qrcode.js"></script><script src="commun.js"></script><script src="mascotte.js"></script>
 <script src="lib/gsap.min.js"></script><script src="lib/ScrollTrigger.min.js"></script>
 </head><body>
 <header class="nav"><div class="wrap">
@@ -34,7 +34,7 @@
 <div class="mq k"><div class="tr disp" id="mq2"></div></div>
 
 <!-- ESSAIE -->
-<section id="essaie"><div class="wrap">
+<section id="essaie"><div id="peek" class="peek" aria-hidden="true"></div><div class="wrap">
   <div class="try">
     <div>
       <div class="tilt" id="tilt"><div class="in big" id="big"></div></div>
@@ -46,6 +46,7 @@
       <p style="font-size:18px;opacity:.8;max-width:420px">Chaque passage en caisse, ton équipe scanne et un tampon tombe sur la carte. Remplis-la pour voir ce qui se passe.</p>
       <button class="tampon" id="tampon">TAMPON&shy;NER</button>
       <div class="cnt" id="cnt"></div>
+      <a class="btn j cree-la" id="cree-la" href="creer.html" hidden>Créer cette carte pour mon commerce →</a>
     </div>
   </div>
 </div></section>
@@ -70,17 +71,38 @@
     <div class="tile t1"><h3 class="disp">Une carte qui te ressemble.</h3><p>Ton logo, tes couleurs, ta typo, ton tampon dessiné. Une vraie carte qu'on a envie de garder.</p>
       <div class="bw disp">merci&nbsp;!</div><img class="ph" src="img/02-boulangere.webp" alt=""><div class="fl" id="fl"></div></div>
     <div class="tile t2"><div><span style="display:inline-block;background:var(--j);color:var(--c);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px">Notifications</span><h3 class="disp">Ton offre, sur leur écran verrouillé.</h3><p>Mardi calme ? Une notif, et ils passent.</p></div><div class="lk" id="lk"></div></div>
-    <div class="tile t3"><h3 class="disp">Ils passent devant ? Ta carte s'allume.</h3><p>L'alerte de proximité affiche ton offre quand un habitué passe dans ta rue.</p><div class="rad"><i></i><i></i><i></i><b><img src="img/smiley-jaune.svg" alt=""></b></div></div>
-    <div class="tile t4" id="avis"><div><div class="lab" style="opacity:.6">Avis Google</div><div class="nb disp" id="nb">4,2</div><div class="stars" id="stars"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div></div><p style="font-size:14.5px">Un avis demandé après chaque récompense.</p></div>
+    <div class="tile t3"><h3 class="disp">Ils passent devant ? Ta carte s'allume.</h3><p>L'alerte de proximité peut afficher ton offre quand un habitué passe dans ta rue (si sa localisation est activée).</p><div class="rad"><i></i><i></i><i></i><b><img src="img/smiley-jaune.svg" alt=""></b></div></div>
+    <div class="tile t4" id="avis"><div><div class="lab" style="opacity:.6">Avis Google</div><div class="nb disp" id="nb">4,2</div><div class="stars" id="stars"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div></div><p style="font-size:14.5px">On invite tes clients à laisser un avis après une récompense.</p></div>
     <div class="tile t5"><div><h3 class="disp" style="font-size:clamp(36px,4vw,56px)">Tes habitués ramènent leurs amis.</h3><p style="max-width:440px">Chacun partage sa carte. Un ami s'inscrit, les deux gagnent un tampon.</p></div>
       <div class="ppl"><img src="img/04-barista.webp" alt="" style="left:8%"><img src="img/03-gerant-tacos.webp" alt="" style="right:0"><span class="bub" style="left:0;top:10%">+1 tampon 🎉</span><span class="bub" style="right:4%;top:0;animation-delay:-2s">Viens, c'est offert !</span></div></div>
   </div>
 </div></section>
 
 <!-- TARIFS -->
+<!-- MODÈLES -->
+<section id="modeles"><div class="wrap">
+  <div class="head rv"><span class="tag lab">Modèles</span><h2 class="disp">16 styles. Tape ton nom, choisis le tien.</h2><p>Chaque carte se change ensuite entièrement : illustration, couleurs, typo, tampon, motif.</p></div>
+  <div id="wallet3d" class="w3d" hidden></div>
+  <div class="gal-top"><input class="inp gal-nom" id="g-nom" maxlength="26" placeholder="Le nom de ton commerce" autocomplete="organization"><div class="chips" id="g-amb"></div></div>
+  <div class="gal-row" id="g-row"></div>
+</div></section>
+
+<!-- LE KIT -->
+<section id="kit"><div class="wrap">
+  <div class="head rv"><span class="tag lab">Ce que tu reçois</span><h2 class="disp">Tout ton kit, à ton image.</h2><p>Choisis un modèle juste au-dessus : tout le kit change avec lui.</p></div>
+  <div class="kit" id="kit-g"></div>
+  <div style="text-align:center;margin-top:28px"><a class="btn j" id="kit-go" href="creer.html">Créer ma carte avec ce modèle</a></div>
+</div></section>
+
 <section id="tarifs"><div class="wrap">
   <div class="head rv"><span class="tag lab">Tarifs</span><h2 class="disp">Un abonnement simple. Tu ajoutes ce dont tu as besoin.</h2><p>Pas de frais de mise en place. 14 jours d'essai gratuit, sans carte bancaire. Coche les options pour voir ton prix.</p></div>
   <div class="prix" id="prix"></div>
+  <div class="simu rv" id="simu">
+    <div><span class="tag lab">Rentable ?</span><h3 class="disp">Combien de passages pour payer Habitué ?</h3></div>
+    <label class="fld"><span>Ton panier moyen : <b id="s-pv">12 €</b></span><input type="range" id="s-p" min="3" max="80" value="12"></label>
+    <label class="fld"><span>Ta marge : <b id="s-mv">60 %</b></span><input type="range" id="s-m" min="10" max="90" step="5" value="60"></label>
+    <div class="simu-r"><b class="disp" id="s-n">3</b><span id="s-t"></span></div>
+  </div>
 </div></section>
 
 <section id="faq" style="padding-top:20px"><div class="wrap">
