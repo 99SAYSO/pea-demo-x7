@@ -193,6 +193,18 @@ if (window.gsap && window.ScrollTrigger && !reduit) {
   else maj(1);
 })();
 
+
+/* ---------- La rue d'Albi des habitués (3d/rue.html, ChatGPT) ---------- */
+(() => {
+  const f = $("#rue3d"); if (!f) return; let pret = false, vu = false;
+  const play = () => { if (pret) f.contentWindow.postMessage({ type: "hb-rue", play: vu }, "*"); };
+  new IntersectionObserver(es => es.forEach(e => {
+    vu = e.isIntersecting;
+    if (vu && !f.src) { f.src = f.dataset.src; f.onload = () => { pret = true; play(); }; }
+    play();
+  }), { rootMargin: "200px" }).observe(f);
+})();
+
 /* ---------- Bento ---------- */
 $("#fl").innerHTML = card(1, 4);
 const lk = $("#lk"), lkn = [notifs[1], notifs[2], notifs[0]];

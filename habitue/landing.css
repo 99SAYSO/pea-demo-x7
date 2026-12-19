@@ -185,3 +185,11 @@ body{overflow-x:clip}
 .poche .pscene{position:relative;height:100%}
 .poche iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;pointer-events:none}
 @media (max-width:900px){.poche .wrap{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding-top:90px}.poche .ptx h2{font-size:38px}.poche .ptx p{font-size:16px}}
+
+/* rue d'Albi 3D (ChatGPT) */
+.rue{display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;gap:30px}
+.rue h2{font-size:clamp(38px,4.2vw,60px);margin:14px 0}
+.rue p{font-size:18px;opacity:.85;max-width:430px;margin-bottom:22px}
+.rue .rsc{position:relative;aspect-ratio:4/3;border-radius:36px;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,#fff 0,#FFF6E8 60%,#F3D9B1 100%)}
+.rue iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}
+@media (max-width:900px){.rue{grid-template-columns:1fr}.rue .rsc{aspect-ratio:1/1;border-radius:28px}}
