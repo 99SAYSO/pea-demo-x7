@@ -49,11 +49,21 @@ const notifs = [
 ];
 const chipHTML = (o) => { const L = shops[o.s].loyalty; return `<div class="chp"><span class="ic" style="background:${L.ink}">${icoSVG(H.modeles[o.s].icone, L.bg)}</span><span><b>${o.t}</b><small>${o.m}</small></span><span class="pl${o.tom ? " t" : ""}">${o.p}</span></div>`; };
 let ni = 0;
+let lastChip = 0;
 function pushChip(o) {
+  /* jamais plus de 3 notifications : les plus anciennes s'en vont une à une (glissent, rétrécissent, la pile se resserre) */
+  const now = performance.now(); if (o && now - lastChip < 220) return; lastChip = now;
   chips.insertAdjacentHTML("beforeend", chipHTML(o || notifs[ni++ % notifs.length]));
-  const all = chips.children, last = all[all.length - 1];
-  if (window.gsap) gsap.from(last, { y: 40, opacity: 0, scale: .9, duration: .7, ease: "back.out(1.6)" });
-  if (all.length > 3) { const f = all[0]; if (window.gsap) gsap.to(f, { y: -20, opacity: 0, height: 0, marginBottom: -8, duration: .45, ease: "power2.in", onComplete: () => f.remove() }); else f.remove(); }
+  const last = chips.lastElementChild;
+  if (window.gsap) gsap.from(last, { y: 40, opacity: 0, scale: .9, duration: .6, ease: "back.out(1.6)" });
+  const live = [...chips.children].filter(c => !c.dataset.out);
+  live.slice(0, Math.max(0, live.length - 3)).forEach((f, i) => {
+    f.dataset.out = 1;
+    if (!window.gsap) { f.remove(); return; }
+    gsap.timeline({ delay: i * .06, onComplete: () => f.remove() })
+      .to(f, { x: -24, y: -10, scale: .86, opacity: 0, filter: "blur(4px)", duration: .32, ease: "power2.in" })
+      .to(f, { height: 0, marginTop: -8, paddingTop: 0, paddingBottom: 0, duration: .28, ease: "power2.inOut" }, "-=.08");
+  });
 }
 pushChip(); setTimeout(pushChip, 700); setTimeout(pushChip, 1400);
 setInterval(() => { if (!document.hidden) pushChip(); }, 2600);
