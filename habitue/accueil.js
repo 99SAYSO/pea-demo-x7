@@ -178,6 +178,21 @@ if (window.gsap && window.ScrollTrigger && !reduit) {
   stepAt(0);
 } else { fcs.forEach((el, i) => el.style.transform = `translateX(${(i - 3.5) * 40}px) rotate(${(i - 3.5) * 8}deg)`); stepAt(.99); }
 
+
+/* ---------- La carte papier entre dans le téléphone (3d/telephone.html, ChatGPT) ---------- */
+(() => {
+  const f = $("#tel3d"); if (!f) return;
+  const txt = ["Ta carte papier s'envole dans leur téléphone. Elle ne s'oublie plus, elle ne se froisse plus, et elle leur rappelle de revenir.", "Elle devient une vraie carte Google Wallet, rangée à côté de leur carte bancaire.", "À chaque passage, un tampon tombe. Ils le voient en direct.", "Carte pleine : une notification leur dit que c'est offert. Et ils reviennent."];
+  let prog = reduit ? 1 : 0, pret = false;
+  const send = () => { if (pret) f.contentWindow.postMessage({ type: "hb-progression", p: prog }, "*"); };
+  const io2 = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { f.src = f.dataset.src; f.onload = () => { pret = true; send(); }; io2.disconnect(); } }, { rootMargin: "600px" });
+  io2.observe(f);
+  const t = $("#poche-t"); let k0 = 0;
+  const maj = p => { prog = p; send(); const k = p < .35 ? 0 : p < .55 ? 1 : p < .75 ? 2 : 3; if (k !== k0) { k0 = k; t.textContent = txt[k]; } };
+  if (window.gsap && window.ScrollTrigger && !reduit) ScrollTrigger.create({ trigger: "#poche-pin", start: "top top", end: "+=" + (innerWidth < 900 ? 1600 : 2200), pin: true, scrub: true, onUpdate: s => maj(s.progress) });
+  else maj(1);
+})();
+
 /* ---------- Bento ---------- */
 $("#fl").innerHTML = card(1, 4);
 const lk = $("#lk"), lkn = [notifs[1], notifs[2], notifs[0]];
