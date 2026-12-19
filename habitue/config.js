@@ -9,17 +9,17 @@ HB.prix = {
   base: 19, essai: 14, moisAnnuel: 10,           // annuel = 10 mois payés pour 12
   inclus: ["1 carte de fidélité dessinée à ton image", "Clients illimités", "Google Wallet + carte web sur iPhone", "Scanner pour ton équipe", "Affiche QR à imprimer et story Instagram", "Notification à chaque tampon et récompense"],
   options: [
-    { id: "proxi",   nom: "Alerte de proximité",            prix: 9,  txt: "Ta carte peut s'afficher sur son écran quand il passe près de chez toi (si sa localisation est activée).", g: "revenir" },
-    { id: "relance", nom: "Relances automatiques",          prix: 9,  txt: "« Ça fait 30 jours, on t'offre le café ? » envoyé tout seul.", g: "revenir" },
-    { id: "push",    nom: "Campagnes illimitées",           prix: 9,  txt: "Envoie tes offres et nouveautés sur leur téléphone (Google limite à 3 par jour, c'est largement assez).", g: "parler" },
-    { id: "avis",    nom: "Avis Google",                    prix: 7,  txt: "On invite tes clients à laisser un avis Google après une récompense.", g: "trouver" },
-    { id: "parrain", nom: "Parrainage",                     prix: 7,  txt: "Un tampon offert quand un habitué ramène un ami.", g: "trouver" },
-    { id: "anniv",   nom: "Anniversaire automatique",       prix: 5,  txt: "Un cadeau envoyé le jour de son anniversaire.", g: "revenir" },
-    { id: "stats",   nom: "Statistiques avancées",          prix: 5,  txt: "Qui revient, quand, et qui risque de partir.", g: "grandir" },
-    { id: "saison",  nom: "Carte de saison",                prix: 12, txt: "On redessine ta carte à chaque saison : Noël, été, rentrée.", g: "parler" },
-    { id: "marque",  nom: "Sans « Propulsé par Habitué »",  prix: 9,  txt: "Ta carte 100 % à ton nom.", g: "marque" },
-    { id: "carte",   nom: "Carte en plus",                  prix: 9,  txt: "Points, prépayée, abonnement ou coupon.", qte: true, g: "grandir" },
-    { id: "boutique",nom: "Boutique en plus",               prix: 15, txt: "Une autre adresse, la même carte.", qte: true, g: "grandir" }
+    { id: "proxi",   nom: "Alerte de proximité",            prix: 7,  txt: "Ta carte peut s'afficher sur son écran quand il passe près de chez toi (si sa localisation est activée).", g: "revenir" },
+    { id: "relance", nom: "Relances automatiques",          prix: 6,  txt: "« Ça fait 30 jours, on t'offre le café ? » envoyé tout seul.", g: "revenir" },
+    { id: "push",    nom: "Campagnes illimitées",           prix: 6,  txt: "Envoie tes offres et nouveautés sur leur téléphone (Google limite à 3 par jour, c'est largement assez).", g: "parler" },
+    { id: "avis",    nom: "Avis Google",                    prix: 4,  txt: "On invite tes clients à laisser un avis Google après une récompense.", g: "trouver" },
+    { id: "parrain", nom: "Parrainage",                     prix: 4,  txt: "Un tampon offert quand un habitué ramène un ami.", g: "trouver" },
+    { id: "anniv",   nom: "Anniversaire automatique",       prix: 3,  txt: "Un cadeau envoyé le jour de son anniversaire.", g: "revenir" },
+    { id: "stats",   nom: "Statistiques avancées",          prix: 3,  txt: "Qui revient, quand, et qui risque de partir.", g: "grandir" },
+    { id: "saison",  nom: "Carte de saison",                prix: 4, txt: "On redessine ta carte à chaque saison : Noël, été, rentrée.", g: "parler" },
+    { id: "marque",  nom: "Sans « Propulsé par Habitué »",  prix: 3,  txt: "Ta carte 100 % à ton nom.", g: "marque" },
+    { id: "carte",   nom: "Carte en plus",                  prix: 7,  txt: "Points, prépayée, abonnement ou coupon.", qte: true, g: "grandir" },
+    { id: "boutique",nom: "Boutique en plus",               prix: 12, txt: "Une autre adresse, la même carte.", qte: true, g: "grandir" }
   ]
 };
 HB.prix.groupes = [["revenir", "Faire revenir", "Ils reviennent sans que tu y penses."], ["trouver", "Trouver des clients", "Tes habitués ramènent leurs amis."], ["parler", "Communiquer", "Tes offres, directement sur leur téléphone."], ["grandir", "Développer", "Plus de cartes, plus d'adresses, plus de chiffres."], ["marque", "Ta marque", ""]];
