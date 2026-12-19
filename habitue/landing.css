@@ -215,3 +215,6 @@ body{overflow-x:clip}
 /* le titre du héros passe toujours devant les cartes qui flottent */
 .hx .wrap>div:first-child{position:relative;z-index:6}
 .hx h1{font-size:clamp(54px,6.2vw,104px)}
+/* carte du bloc « Une carte qui te ressemble » : rendue à sa vraie taille puis réduite, pour garder sa mise en page */
+.t1 .fl{width:245px}
+.t1 .fl>*{width:340px;zoom:.72}
