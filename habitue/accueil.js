@@ -188,7 +188,10 @@ $("#g-nom").addEventListener("input", e => { gNom = e.target.value.trim(); galer
 $("#g-row").addEventListener("click", e => { const it = e.target.closest("[data-g]"); if (!it || e.target.closest("a")) { if (gNom && e.target.closest("a")) e.target.closest("a").href += "&nom=" + encodeURIComponent(gNom); return; } gSel = +it.dataset.g; document.querySelectorAll(".g-it").forEach(x => x.classList.toggle("on", x === it)); kit(); });
 galerie();
 /* le portefeuille 3D renvoie le modèle choisi */
-addEventListener("message", e => { if (e.data && e.data.type === "hb-modele" && H.modeles[e.data.i]) location.href = "creer.html?m=" + H.modeles[e.data.i].id; });
+const W3D = [0, 2, 3, 5, 6, 9]; // ordre des cartes dans 3d/cartes/1..6
+addEventListener("message", e => { if (e.data && e.data.type === "hb-modele" && W3D[e.data.i] != null) location.href = "creer.html?m=" + H.modeles[W3D[e.data.i]].id + (gNom ? "&nom=" + encodeURIComponent(gNom) : ""); });
+/* le portefeuille 3D (fait par ChatGPT) ne se charge qu'à l'approche */
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { $("#wallet3d").innerHTML = `<iframe src="3d/portefeuille.html?embed=1" title="Portefeuille de cartes en 3D" loading="lazy"></iframe>`; o.disconnect(); } }, { rootMargin: "400px" }).observe($("#wallet3d"));
 
 /* ---------- Simulateur ---------- */
 let total = H.prix.base;
