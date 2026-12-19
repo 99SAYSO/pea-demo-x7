@@ -212,3 +212,6 @@ body{overflow-x:clip}
 #comment.colle{height:calc(100svh + 2400px)}
 #comment.colle .fall{position:sticky;top:0}
 @media (max-width:900px){#comment.colle{height:calc(100svh + 1800px)}}
+/* le titre du héros passe toujours devant les cartes qui flottent */
+.hx .wrap>div:first-child{position:relative;z-index:6}
+.hx h1{font-size:clamp(54px,6.2vw,104px)}
