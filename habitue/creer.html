@@ -17,7 +17,11 @@
   <!-- 1. Modèle -->
   <div data-step="0">
     <h1 class="disp">Pars d'un modèle qui te ressemble.</h1>
-    <p class="sub">Choisis-en un, tu changes ensuite le nom, le logo, les couleurs et le tampon.</p>
+    <p class="sub">Tape le nom de ton commerce : toutes les cartes se mettent à ton nom.</p>
+    <div class="gal-top">
+      <input class="inp gal-nom" id="gal-nom" maxlength="26" placeholder="Le nom de ton commerce" autocomplete="organization">
+      <div class="chips" id="amb"></div>
+    </div>
     <div class="models" id="models"></div>
   </div>
 
@@ -25,6 +29,12 @@
   <div data-step="1" hidden>
     <h1 class="disp">Dessine ta carte.</h1>
     <p class="sub">Tout se met à jour en direct. Touche la carte pour la tamponner.</p>
+    <div class="studio-bar">
+      <div class="seg" id="mode"><button data-mode="rapide">Rapide</button><button data-mode="studio">Studio</button></div>
+      <button class="chip" id="surprise">🎲 Surprends-moi</button>
+      <button class="chip" id="undo" disabled>↶ Annuler</button>
+      <span class="draft" id="draft">Brouillon enregistré</span>
+    </div>
     <div class="edit">
       <div class="panel">
         <div class="grp"><span class="lab">Ton commerce</span>
@@ -32,23 +42,39 @@
           <label class="fld"><span>Petite ligne</span><input class="inp" data-k="tagline" maxlength="34" placeholder="ex. Pain au levain"></label></div>
           <div class="logo-up" style="margin-top:14px"><div class="pv" id="logo-pv">🙂</div><div><label class="btn o" style="padding:10px 16px;font-size:14.5px">Ajouter mon logo<input type="file" accept="image/*" id="logo-in" hidden></label> <button class="chip" id="logo-x" hidden>Retirer</button><div class="note" style="margin-top:6px">PNG avec fond transparent, c'est l'idéal.</div></div></div>
         </div>
-        <div class="grp"><span class="lab">Typo du nom</span><div class="chips" id="fonts"></div></div>
+        <div class="grp st"><span class="lab">Grande illustration</span><div class="arts" id="arts"></div>
+          <div class="chips" style="margin-top:10px"><button class="chip" data-side="left">À gauche</button><button class="chip" data-side="right">À droite</button></div></div>
         <div class="grp"><span class="lab">Couleurs</span><div class="sw" id="sw"></div>
-          <div class="cust"><label><input type="color" data-c="0"> Fond</label><label><input type="color" data-c="1"> Texte</label><label><input type="color" data-c="2"> Tampon</label></div></div>
+          <div id="logo-pal" hidden><div class="note" style="margin:12px 0 8px">Tirées de ton logo :</div><div class="sw" id="sw-logo"></div></div>
+          <div class="cust st"><label><input type="color" data-c="0"> Fond</label><label><input type="color" data-c="1"> Texte</label><label><input type="color" data-c="2"> Tampon</label><label><input type="color" data-c="3"> Titre</label></div></div>
+        <div class="grp st"><span class="lab">Typo du nom</span><div class="chips" id="fonts"></div></div>
         <div class="grp"><span class="lab">Ton tampon</span><div class="icons" id="icons"></div>
-          <div class="chips" style="margin-top:12px"><button class="chip" data-st="pastille">Pastille pleine</button><button class="chip" data-st="trait">Dessin au trait</button></div></div>
+          <div class="chips" style="margin-top:12px"><button class="chip" data-st="rempli">Dessin en couleur</button><button class="chip" data-st="pastille">Pastille pleine</button><button class="chip" data-st="trait">Au trait</button></div>
+          <div class="chips st" style="margin-top:10px"><label class="chip">Importer mon dessin<input type="file" accept="image/*" id="tampon-in" hidden></label><button class="chip" id="tampon-logo" hidden>Mon logo en tampon</button><button class="chip" id="tampon-x" hidden>Retirer mon tampon</button></div></div>
+        <div class="grp st"><span class="lab">Forme de la carte</span><div class="chips" id="formes"></div><p class="note wallet-note">Sur la carte web. Dans Google Wallet, la carte reste un rectangle arrondi.</p></div>
+        <div class="grp st"><span class="lab">Motif et matière</span><div class="chips" id="motifs"></div>
+          <span class="lab" style="margin-top:14px;display:block">Bandeau</span><div class="chips" id="bandeaux"></div></div>
         <div class="grp"><span class="lab">La règle</span>
           <div class="row"><label class="fld"><span>Nombre de cases</span><select class="inp" data-k="n"><option>6</option><option>8</option><option>10</option><option>12</option></select></label>
-          <label class="fld"><span>La récompense</span><input class="inp" data-k="recompense" maxlength="40" placeholder="ex. ton 10e café offert"></label></div></div>
-        <div class="grp"><span class="lab">Finition</span>
+          <label class="fld"><span>La récompense</span><input class="inp" data-k="recompense" maxlength="40" placeholder="ex. ton 10e café offert"></label></div>
+          <div class="st">
+          <label class="tog">Petit cadeau à mi-parcours <input type="checkbox" data-t="mi"></label>
+          <label class="tog">1er tampon offert à l'inscription <input type="checkbox" data-t="bienvenue"></label>
+          <div class="row" style="margin-top:8px"><label class="fld"><span>Double tampon le…</span><select class="inp" data-k="double"><option value="">Jamais</option><option>lundi</option><option>mardi</option><option>mercredi</option><option>jeudi</option><option>vendredi</option><option>samedi</option><option>dimanche</option></select></label>
+          <label class="fld"><span>1 tampon par…</span><select class="inp" data-k="tranche"><option value="">passage</option><option value="5">tranche de 5 €</option><option value="10">tranche de 10 €</option><option value="20">tranche de 20 €</option></select></label></div>
+          <label class="fld" style="margin-top:8px"><span>Validité de la carte</span><select class="inp" data-k="validite"><option value="">Sans limite</option><option value="6 mois">6 mois</option><option value="1 an">1 an</option></select></label>
+          </div></div>
+        <div class="grp st"><span class="lab">Finition</span>
           <label class="tog">Effet papier imprimé <input type="checkbox" data-t="papier"></label>
           <label class="tog">Filet autour de la carte <input type="checkbox" data-t="filet"></label>
-          <label class="tog">Tampons dans un tableau <input type="checkbox" data-t="cases"></label></div>
+          <label class="tog">Tampons dans un tableau <input type="checkbox" data-t="cases"></label>
+          <label class="fld" style="margin-top:8px"><span>Brillance (carte web iPhone, Google Wallet reste plat)</span><select class="inp" data-k="brillance"><option value="">Mate</option><option value="dorure">Dorure</option><option value="holo">Holographique</option><option value="relief">Relief</option></select></label></div>
       </div>
       <div class="preview">
-        <div class="phone"><div class="in"><div class="wt">Wallet <small>Aperçu</small></div><div id="pv"></div><div class="qr"><div id="pv-qr"></div>Présente ce code en caisse</div></div></div>
-        <div class="mob-pv" id="pv-m"></div>
-        <div class="pv-hint">Touche la carte pour ajouter un tampon</div>
+        <div class="seg pv-tabs" id="pv-tabs"><button data-pv="android">Android</button><button data-pv="iphone">iPhone</button><button data-pv="duo">Les deux</button></div>
+        <div class="phones" id="phones"></div>
+        <div class="seg test" id="test"><span>Tester :</span><button data-nb="0">vide</button><button data-nb="half">à moitié</button><button data-nb="full">pleine</button></div>
+        <div class="pv-hint" id="pv-hint">Touche la carte pour ajouter un tampon</div>
       </div>
     </div>
   </div>
@@ -71,7 +97,7 @@
           <label class="fld"><span>Ville</span><input class="inp" name="ville" required autocomplete="address-level2" placeholder="ex. Albi"></label></div>
           <div class="row" style="margin-top:12px"><label class="fld"><span>E-mail</span><input class="inp" type="email" name="email" required autocomplete="email"></label>
           <label class="fld"><span>Téléphone</span><input class="inp" type="tel" name="tel" autocomplete="tel"></label></div>
-          <label class="fld" style="margin-top:12px"><span>Type de commerce</span><select class="inp" name="metier"><option>Boulangerie</option><option>Café</option><option>Snack</option><option>Restaurant</option><option>Pizzeria</option><option>Barbier / coiffeur</option><option>Onglerie / esthétique</option><option>Fleuriste</option><option>Bar</option><option>Autre</option></select></label>
+          <label class="fld" style="margin-top:12px"><span>Type de commerce</span><select class="inp" name="metier"><option>Boulangerie</option><option>Café</option><option>Snack</option><option>Burger</option><option>Restaurant</option><option>Ramen</option><option>Pizzeria</option><option>Glacier</option><option>Bar</option><option>Barbier</option><option>Onglerie</option><option>Fleuriste</option><option>Librairie</option><option>Disquaire</option><option>Tatoueur</option><option>Atelier vélo</option><option>Autre</option></select></label>
           <p class="note">Essai gratuit de 14 jours, sans carte bancaire. Rien n'est prélevé sans ton accord.</p>
         </div>
         <button class="btn j" type="submit" style="justify-self:start">Lancer mon essai gratuit</button>
@@ -106,70 +132,139 @@
 <script>
 const H = window.HB, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const ETAPES = ["Modèle", "Ta carte", "Options", "Compte", "Prête"];
-let step = 0, c = null, nb = 4;
+let step = 0, c = null, nb = 4, pvMode = innerWidth > 1180 ? "duo" : "android", mode = "rapide", amb = "Tous", galNom = "", hist = [];
 let prix = { opts: {}, annuel: false };
 try { Object.assign(prix, JSON.parse(localStorage.getItem("hb-prix") || "{}")); } catch (e) {}
 try { const s = JSON.parse(localStorage.getItem("hb-carte") || "null"); if (s && s.nom) c = s; } catch (e) {}
+try { mode = localStorage.getItem("hb-mode") || "rapide"; } catch (e) {}
+const qr = (t, cs) => { try { const q = qrcode(0, "L"); q.addData(t); q.make(); return q.createSvgTag({ cellSize: cs || 3, margin: 0, scalable: true }); } catch (e) { return ""; } };
+const QR = qr("https://99sayso.github.io/pea-demo-x7/habitue/");
+const ico = k => `<svg viewBox="0 0 100 100" style="--fi:#FEB403">${H.icones[k].g}</svg>`;
 
-const ico = k => `<svg viewBox="0 0 100 100">${H.icones[k].g}</svg>`;
+/* historique pour « Annuler » */
+function snap() { hist.push(JSON.stringify(c)); if (hist.length > 40) hist.shift(); $("#undo").disabled = false; }
+$("#undo").onclick = () => { if (!hist.length) return; c = JSON.parse(hist.pop()); $("#undo").disabled = !hist.length; render(); };
+
+function phone(kind) {
+  const titre = kind === "android" ? "Google Wallet" : "Carte web";
+  const sous = kind === "android" ? "Aperçu réel" : "Apple Wallet bientôt";
+  return `<div class="phone ${kind === "android" ? "and" : "ios"}"><div class="in"><div class="wt">${titre} <small>${sous}</small></div>${H.walletHTML(c, nb, kind === "android" ? "android" : "web", QR)}</div></div>`;
+}
 function render() {
   if (!c) return;
-  const S = H.shop(c), html = carteHTML(S, nb);
-  ["#pv", "#pv2", "#pv3"].forEach(s => { const el = $(s); if (el) el.innerHTML = html; });
-  $("#pv-m").innerHTML = `<div style="max-width:340px;margin:0 auto">${html}</div>`;
+  const S = H.shop(c);
+  $("#phones").className = "phones " + pvMode;
+  $("#phones").innerHTML = pvMode === "duo" ? phone("android") + phone("iphone") : phone(pvMode);
+  ["#pv2", "#pv3"].forEach(s => { const el = $(s); if (el) el.innerHTML = carteHTML(S, nb); });
   try { localStorage.setItem("hb-carte", JSON.stringify(c)); } catch (e) {}
+  const d = $("#draft"); d.classList.remove("on"); void d.offsetWidth; d.classList.add("on");
   syncControls();
 }
 function syncControls() {
   $$("[data-k]").forEach(i => { if (document.activeElement !== i) i.value = c[i.dataset.k] ?? ""; });
   $$("#fonts .chip").forEach(b => b.classList.toggle("on", b.dataset.f === c.police));
-  $$("#sw button").forEach((b, i) => b.classList.toggle("on", H.couleurs[i].join() === c.couleurs.join()));
-  $$("[data-c]").forEach(i => i.value = c.couleurs[+i.dataset.c]);
-  $$("#icons button").forEach(b => b.classList.toggle("on", b.dataset.i === c.icone));
+  $$("#sw button,#sw-logo button").forEach(b => b.classList.toggle("on", b.dataset.pal === c.couleurs.join()));
+  $$("[data-c]").forEach(i => i.value = c.couleurs[+i.dataset.c] || c.couleurs[1]);
+  $$("#icons button").forEach(b => b.classList.toggle("on", !c.tampon && b.dataset.i === c.icone));
   $$("[data-st]").forEach(b => b.classList.toggle("on", b.dataset.st === (c.style || "pastille")));
   $$("[data-t]").forEach(i => i.checked = !!c[i.dataset.t]);
-  $("#logo-pv").innerHTML = c.logo ? `<img src="${c.logo}" alt="">` : "🙂"; $("#logo-x").hidden = !c.logo;
+  $$("#arts button").forEach(b => b.classList.toggle("on", (b.dataset.art || "") === (c.art || "")));
+  $$("[data-side]").forEach(b => b.classList.toggle("on", b.dataset.side === (c.artCote || "left")));
+  $$("#formes .chip").forEach(b => b.classList.toggle("on", b.dataset.v === (c.forme || "")));
+  $$("#motifs .chip").forEach(b => b.classList.toggle("on", b.dataset.v === (c.motif || (c.papier ? "papier" : ""))));
+  $$("#bandeaux .chip").forEach(b => b.classList.toggle("on", b.dataset.v === (c.bandeau || "")));
+  $$("[data-pv]").forEach(b => b.classList.toggle("on", b.dataset.pv === pvMode));
+  $$("[data-mode]").forEach(b => b.classList.toggle("on", b.dataset.mode === mode));
+  document.body.classList.toggle("rapide", mode === "rapide");
+  $("#logo-pv").innerHTML = c.logo ? `<img src="${c.logo}" alt="">` : "🙂"; $("#logo-x").hidden = !c.logo; $("#tampon-logo").hidden = !c.logo; $("#tampon-x").hidden = !c.tampon;
 }
 
-/* étape 1 : modèles */
-$("#models").innerHTML = H.modeles.map((m, i) => `<div class="model" data-m="${i}">${carteHTML(H.shop(H.depuis(m)), [4, 3, 7, 2, 5, 6, 3, 8][i])}<div class="cap"><span>${m.nom}<small>${m.metier}</small></span><span class="go">Choisir</span></div></div>`).join("");
-$("#models").addEventListener("click", e => { const m = e.target.closest("[data-m]"); if (!m) return; c = H.depuis(H.modeles[+m.dataset.m]); nb = 4; go(1); });
+/* étape 1 : galerie de modèles, filtres par ambiance, nom tapé */
+$("#amb").innerHTML = ["Tous", ...H.ambiances].map(a => `<button class="chip" data-amb="${a}">${a}</button>`).join("");
+function galerie() {
+  $$("[data-amb]").forEach(b => b.classList.toggle("on", b.dataset.amb === amb));
+  $("#models").innerHTML = H.modeles.map((m, i) => (amb === "Tous" || m.amb === amb) ? `<div class="model" data-m="${i}">${carteHTML(H.shop(Object.assign(H.depuis(m), galNom ? { nom: galNom } : {})), [4, 3, 5, 6, 2, 5, 3, 4, 5, 4, 3, 6, 3, 4, 5, 6][i] || 3)}<div class="cap"><span>${m.nom}<small>${m.metier} · ${m.amb}</small></span><span class="go">Choisir</span></div></div>` : "").join("");
+}
+$("#amb").addEventListener("click", e => { const b = e.target.closest("[data-amb]"); if (b) { amb = b.dataset.amb; galerie(); } });
+$("#gal-nom").addEventListener("input", e => { galNom = e.target.value.trim(); galerie(); });
+$("#models").addEventListener("click", e => { const m = e.target.closest("[data-m]"); if (!m) return; const mo = H.modeles[+m.dataset.m]; c = H.depuis(mo); c.metier = mo.metier; if (galNom) c.nom = galNom; nb = 4; hist = []; $("#undo").disabled = true; go(1); });
+galerie();
 
 /* étape 2 : contrôles */
-$("#fonts").innerHTML = H.polices.map(p => `<button class="chip" data-f="${p.f}" style="font-family:'${p.f}';font-weight:${p.w};${p.up ? "text-transform:uppercase;" : ""}font-size:17px">${p.nom}</button>`).join("");
-$("#sw").innerHTML = H.couleurs.map(([bg, tx, ink]) => `<button style="background:${bg}" aria-label="couleurs"><i style="background:${ink};box-shadow:-12px 0 0 ${tx}"></i></button>`).join("");
+$("#fonts").innerHTML = H.polices.map(p => `<button class="chip" data-f="${p.f}" style="font-family:'${p.f}';font-weight:${p.w};${p.up ? "text-transform:uppercase;" : ""}${p.it ? "font-style:italic;" : ""}font-size:17px">${p.nom}</button>`).join("");
+const pal = cs => `<button data-pal="${cs.join()}" style="background:${cs[0]}" aria-label="couleurs"><i style="background:${cs[2]};box-shadow:-12px 0 0 ${cs[3] || cs[1]}"></i></button>`;
+$("#sw").innerHTML = H.couleurs.map(pal).join("");
 $("#icons").innerHTML = Object.keys(H.icones).map(k => `<button data-i="${k}" title="${H.icones[k].nom}">${ico(k)}</button>`).join("");
+$("#arts").innerHTML = `<button data-art="" title="Aucune">Aucune</button>` + Object.entries(H.arts).map(([k, n]) => `<button data-art="${k}" title="${n}"><img src="img/art/${k}.webp" alt="${n}" loading="lazy"></button>`).join("");
+$("#formes").innerHTML = H.formes.map(([v, n]) => `<button class="chip" data-v="${v}">${n}</button>`).join("");
+$("#motifs").innerHTML = H.motifs.map(([v, n]) => `<button class="chip" data-v="${v}">${n}</button>`).join("");
+$("#bandeaux").innerHTML = H.bandeaux.map(([v, n]) => `<button class="chip" data-v="${v}">${n}</button>`).join("");
+let typing = null;
 document.addEventListener("input", e => {
-  const k = e.target.dataset.k, ci = e.target.dataset.c;
-  if (k) { c[k] = k === "n" ? +e.target.value : e.target.value; if (k === "n") nb = Math.min(nb, c.n); render(); }
-  if (ci != null) { c.couleurs[+ci] = e.target.value; render(); }
-});
-document.addEventListener("change", e => { const t = e.target.dataset.t; if (t) { c[t] = e.target.checked; render(); } });
-document.addEventListener("click", e => {
-  const f = e.target.closest("[data-f]"), i = e.target.closest("[data-i]"), st = e.target.closest("[data-st]"), sw = e.target.closest("#sw button");
-  if (f) c.police = f.dataset.f; else if (i) c.icone = i.dataset.i; else if (st) c.style = st.dataset.st;
-  else if (sw) c.couleurs = H.couleurs[[...sw.parentNode.children].indexOf(sw)].slice();
-  else if (e.target.closest(".preview .cx, .mob-pv .cx")) nb = nb >= c.n ? 0 : nb + 1;
-  else return;
+  const k = e.target.dataset.k, ci = e.target.dataset.c; if (!c || (!k && ci == null)) return;
+  if (!typing) snap(); clearTimeout(typing); typing = setTimeout(() => typing = null, 700);
+  if (k) { c[k] = k === "n" ? +e.target.value : e.target.value; if (k === "n") { nb = Math.min(nb, c.n); if (c.recompense) c.recompense = c.recompense.replace(/\b\d+e\b/, c.n + "e"); } }
+  if (ci != null) { c.couleurs[+ci] = e.target.value; }
   render();
 });
+document.addEventListener("change", e => { const t = e.target.dataset.t; if (t && c) { snap(); c[t] = e.target.checked; render(); } });
+document.addEventListener("click", e => {
+  const T = s => e.target.closest(s);
+  let f, x;
+  if ((x = T("[data-pv]"))) { pvMode = x.dataset.pv; return render(); }
+  if ((x = T("[data-mode]"))) { mode = x.dataset.mode; try { localStorage.setItem("hb-mode", mode); } catch (er) {} return render(); }
+  if ((x = T("[data-nb]"))) { nb = x.dataset.nb === "full" ? c.n : x.dataset.nb === "half" ? Math.floor(c.n / 2) : 0; return render(); }
+  if (T(".phones .cx")) { nb = nb >= c.n ? 0 : nb + 1; return render(); }
+  if (!c || !T(".panel")) return;
+  const act = [
+    ["[data-f]", b => c.police = b.dataset.f], ["[data-i]", b => { c.icone = b.dataset.i; c.tampon = ""; }], ["[data-st]", b => c.style = b.dataset.st],
+    ["[data-pal]", b => { const p = b.dataset.pal.split(","); c.couleurs = p.length > 3 ? p : p.concat(p[1]); }],
+    ["[data-art]", b => c.art = b.dataset.art], ["[data-side]", b => c.artCote = b.dataset.side],
+    ["#formes [data-v]", b => c.forme = b.dataset.v],
+    ["#motifs [data-v]", b => { const v = b.dataset.v; c.papier = v === "papier"; c.motif = v === "papier" ? "" : v; }],
+    ["#bandeaux [data-v]", b => { c.bandeau = b.dataset.v; c.bandeauPos = c.bandeau === "store" ? "top" : ""; c.bc = ""; }]
+  ];
+  for (const [s, fn] of act) if ((f = T(s))) { snap(); fn(f); return render(); }
+});
+
+/* logo : redimensionné, puis couleurs tirées du logo */
+function lireImage(file, cb) { const img = new Image(); img.onload = () => { cb(img); URL.revokeObjectURL(img.src); }; img.src = URL.createObjectURL(file); }
+function proposerPalettes(img) {
+  const p = H.paletteLogo(img); $("#logo-pal").hidden = !p.length; $("#sw-logo").innerHTML = p.map(pal).join("");
+}
 $("#logo-in").addEventListener("change", e => {
   const f = e.target.files[0]; if (!f) return;
-  const img = new Image(); img.onload = () => {
+  lireImage(f, img => {
     const s = Math.min(1, 220 / Math.max(img.width, img.height)), cv = document.createElement("canvas");
     cv.width = Math.round(img.width * s); cv.height = Math.round(img.height * s); cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
-    c.logo = cv.toDataURL("image/webp", .85); if (c.logo.length > 30000) c.logo = cv.toDataURL("image/jpeg", .8); render(); URL.revokeObjectURL(img.src);
-  }; img.src = URL.createObjectURL(f);
+    snap(); c.logo = cv.toDataURL("image/webp", .85); if (c.logo.length > 30000) c.logo = cv.toDataURL("image/jpeg", .8);
+    proposerPalettes(img); render();
+  });
 });
-$("#logo-x").onclick = () => { c.logo = ""; render(); };
+$("#logo-x").onclick = () => { snap(); c.logo = ""; $("#logo-pal").hidden = true; render(); };
+/* tampon : dessin importé ou logo, mis à la couleur du tampon */
+const tamponDepuis = img => { snap(); c.tampon = H.teinter(img, c.couleurs[2], 140); if (c.style === "rempli") c.style = "trait"; render(); };
+$("#tampon-in").addEventListener("change", e => { const f = e.target.files[0]; if (f) lireImage(f, tamponDepuis); });
+$("#tampon-logo").onclick = () => { const img = new Image(); img.onload = () => tamponDepuis(img); img.src = c.logo; };
+$("#tampon-x").onclick = () => { snap(); c.tampon = ""; render(); };
+
+/* Surprends-moi : un mélange tiré au sort qui reste lisible */
+$("#surprise").onclick = () => {
+  snap();
+  const r = a => a[Math.floor(Math.random() * a.length)], m = r(H.modeles.slice(0, 12));
+  const garder = { nom: c.nom, tagline: c.tagline, logo: c.logo, recompense: c.recompense, n: c.n, metier: c.metier, tampon: c.tampon };
+  c = Object.assign(H.depuis(m), garder);
+  c.couleurs = r(H.couleurs).slice(); c.police = r(H.polices).f; c.art = r(Object.keys(H.arts));
+  c.forme = r(H.formes)[0]; const mo = r(H.motifs)[0]; c.papier = mo === "papier"; c.motif = mo === "papier" ? "" : mo;
+  c.bandeau = Math.random() < .35 ? r(H.bandeaux.slice(1))[0] : ""; c.bandeauPos = c.bandeau === "store" ? "top" : ""; c.bc = "";
+  c.style = r(["rempli", "rempli", "pastille", "trait"]); if (!c.tampon) c.icone = r(Object.keys(H.icones)); c.artCote = Math.random() < .25 ? "right" : "left";
+  render();
+};
 
 /* étape 3 : options */
 H.prixWidget($("#prix"), prix, et => { try { localStorage.setItem("hb-prix", JSON.stringify(et)); } catch (e) {} });
 $("#prix [data-go]").remove();
 
-/* QR */
-const qr = (t, cs) => { try { const q = qrcode(0, "L"); q.addData(t); q.make(); return q.createSvgTag({ cellSize: cs || 3, margin: 0, scalable: true }); } catch (e) { return ""; } };
-$("#pv-qr").innerHTML = qr("https://99sayso.github.io/pea-demo-x7/habitue/");
 const lienCarte = () => new URL("carte.html#" + H.encode(c), location.href).href;
 
 /* étape 4 → 5 */
@@ -196,11 +291,11 @@ function go(k) {
   step = k;
   $$("[data-step]").forEach(s => s.hidden = +s.dataset.step !== k);
   $("#steps").innerHTML = ETAPES.map((t, i) => `${i ? '<span class="sep"></span>' : ""}<button data-go="${i}" class="${i === k ? "on" : i < k ? "ok" : ""}"><i>${i < k ? "✓" : i + 1}</i>${t}</button>`).join("");
-  $("#navcr").hidden = k === 0 || k === 4;
+  $("#navcr").hidden = k === 0 || k === 4; document.body.dataset.etape = k;
   $("#prev").hidden = k === 0;
   $("#next").hidden = k === 3;
   $("#next").textContent = k === 1 ? "C'est ma carte, on continue" : "Continuer";
-  if (k === 3) { const t = H.total(prix.opts, prix.annuel); $("#tot2").textContent = `Après l'essai : ${H.eur(t.mois)} / mois${prix.annuel ? " (annuel)" : ""}`; }
+  if (k === 3) { const sel = $("#form [name=metier]"); if (c && c.metier && [...sel.options].some(o => o.text === c.metier)) sel.value = c.metier; const t = H.total(prix.opts, prix.annuel); $("#tot2").textContent = `Après l'essai : ${H.eur(t.mois)} / mois${prix.annuel ? " (annuel)" : ""}`; }
   if (k === 4) fin();
   render(); scrollTo({ top: 0, behavior: "smooth" });
   history.replaceState(null, "", "#" + ["modele", "carte", "options", "compte", "prete"][k]);
@@ -208,7 +303,9 @@ function go(k) {
 $("#steps").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b && +b.dataset.go < step && step < 4) go(+b.dataset.go); });
 $("#prev").onclick = () => go(step - 1);
 $("#next").onclick = () => go(step + 1);
-const h = location.hash.slice(1), hk = ["modele", "carte", "options", "compte"].indexOf(h);
-go(hk > 0 && c ? hk : 0);
+const qp = new URLSearchParams(location.search), qm = H.modeles.find(m => m.id === qp.get("m"));
+if (qp.get("nom")) { galNom = qp.get("nom"); $("#gal-nom").value = galNom; galerie(); }
+if (qm) { c = H.depuis(qm); c.metier = qm.metier; if (galNom) c.nom = galNom; nb = 4; history.replaceState(null, "", location.pathname); go(1); }
+else { const h = location.hash.slice(1), hk = ["modele", "carte", "options", "compte"].indexOf(h); go(hk > 0 && c ? hk : 0); }
 </script>
 </body></html>

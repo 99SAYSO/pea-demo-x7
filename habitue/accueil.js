@@ -25,7 +25,7 @@ if (window.gsap && !reduit) {
 
 /* ---------- Héros : mascotte, cartes qui flottent, bulles ---------- */
 const stage = $("#stage"), chips = $("#chips");
-const orbs = [["#o1", 0, 6, { l: "-6%", t: "4%", r: -14, ry: 18 }], ["#o2", 2, 8, { l: "62%", t: "-2%", r: 12, ry: -22 }], ["#o3", 3, 4, { l: "58%", t: "56%", r: -8, ry: -16 }]];
+const orbs = [["#o1", 0, 5, { l: "-6%", t: "4%", r: -14, ry: 18 }], ["#o2", 2, 6, { l: "62%", t: "-2%", r: 12, ry: -22 }], ["#o3", 6, 4, { l: "58%", t: "56%", r: -8, ry: -16 }]];
 orbs.forEach(([s, i, n, p]) => { const el = $(s); el.innerHTML = card(i, n); el.style.left = p.l; el.style.top = p.t; el.dataset.r = p.r; el.dataset.ry = p.ry; });
 let mx = 0, my = 0;
 addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
@@ -40,12 +40,12 @@ let t0 = performance.now();
 })(t0);
 
 const notifs = [
-  { s: 0, t: "Café Mouette", m: "Tampon ajouté · 7/10", p: "+1" },
-  { s: 1, t: "Fournil Lulu", m: "Ta viennoiserie est offerte !", p: "OFFERT", tom: 1 },
-  { s: 2, t: "Tacos Cosmos", m: "Tu passes dans le coin ? -10 %", p: "Près de toi" },
-  { s: 4, t: "Barbier Bruno", m: "Ça fait 30 jours, on se revoit ?", p: "Relance" },
-  { s: 3, t: "Nacre", m: "Joyeux anniversaire, pose offerte 🎂", p: "Cadeau", tom: 1 },
-  { s: 5, t: "Fuoco", m: "Lucie t'a parrainé : +1 tampon", p: "+1" }
+  { s: 0, t: "Mie Mie", m: "Tampon ajouté · 5/8", p: "+1" },
+  { s: 7, t: "Lido", m: "Ta glace est offerte !", p: "OFFERT", tom: 1 },
+  { s: 2, t: "Rush", m: "Tu passes dans le coin ? Frites offertes", p: "Près de toi" },
+  { s: 4, t: "Cran", m: "Ça fait 30 jours, on se revoit ?", p: "Relance" },
+  { s: 3, t: "Bise", m: "Joyeux anniversaire, pose offerte 🎂", p: "Cadeau", tom: 1 },
+  { s: 9, t: "Nori", m: "Lucie t'a parrainé : +1 tampon", p: "+1" }
 ];
 const chipHTML = (o) => { const L = shops[o.s].loyalty; return `<div class="chp"><span class="ic" style="background:${L.ink}">${icoSVG(H.modeles[o.s].icone, L.bg)}</span><span><b>${o.t}</b><small>${o.m}</small></span><span class="pl${o.tom ? " t" : ""}">${o.p}</span></div>`; };
 let ni = 0;
@@ -66,7 +66,7 @@ function sparks(x, y, n) {
     s.animate([{ transform: "translate(-50%,-50%) scale(.3)", opacity: 1 }, { transform: `translate(${Math.cos(a) * d - 11}px,${Math.sin(a) * d - 11}px) scale(1) rotate(${Math.random() * 180}deg)`, opacity: 0 }], { duration: 800 + Math.random() * 300, easing: "cubic-bezier(.2,.8,.3,1)" }).onfinish = () => s.remove();
   }
 }
-const masc = HBmascotte($("#masc"), { onTap: () => { const r = $("#masc").getBoundingClientRect(); sparks(r.left + r.width / 2, r.top + r.height * .3, 12); pushChip({ s: 0, t: "Café Mouette", m: "Merci, à demain ! 😉", p: "+1" }); } });
+const masc = HBmascotte($("#masc"), { onTap: () => { const r = $("#masc").getBoundingClientRect(); sparks(r.left + r.width / 2, r.top + r.height * .3, 12); pushChip({ s: 1, t: "Orbite", m: "Merci, à demain ! 😉", p: "+1" }); } });
 HBmascotte($("#masc2"), { onTap: () => { const r = $("#masc2").getBoundingClientRect(); sparks(r.left + r.width / 2, r.top + r.height / 2, 10); } });
 
 /* ---------- Bandeaux ---------- */
@@ -76,7 +76,8 @@ $("#mq1").innerHTML = [...m1, ...m1].map(t => `<span>${t}</span>`).join("");
 $("#mq2").innerHTML = [...m2, ...m2, ...m2].map(t => `<span>${t}</span>`).join("");
 
 /* ---------- Essaie : la carte à tamponner ---------- */
-const choix = [0, 2, 1, 4, 3];
+const peek = $("#peek") ? HBmascotte($("#peek"), { onTap: () => {} }) : null;
+const choix = [0, 2, 1, 3, 6, 9];
 let ci = 0, n = 3, plein = false;
 const big = $("#big");
 function drawBig(nouveau) {
@@ -88,19 +89,52 @@ function drawBig(nouveau) {
 $("#styles").innerHTML = choix.map((k, i) => `<button data-s="${i}" class="${i ? "" : "on"}">${H.modeles[k].nom}</button>`).join("");
 $("#styles").addEventListener("click", e => { const b = e.target.closest("[data-s]"); if (!b) return; ci = +b.dataset.s; n = Math.min(n, shops[choix[ci]].loyalty.n - 1); plein = false; document.querySelectorAll("#styles button").forEach(x => x.classList.toggle("on", x === b)); drawBig(); });
 drawBig();
+/* tampon en bois 3D : fait par ChatGPT (3d/tampon.html), on lui envoie la case visée et on pose le tampon à l'impact */
+const t3 = $("#tamp3d"); let t3ok = false, t3att = null;
+if (t3 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { t3.src = t3.dataset.src; t3.onload = () => { t3ok = true; t3.classList.add("ok"); }; io.disconnect(); } }, { rootMargin: "400px" });
+  io.observe(t3);
+}
+function cible(i) {
+  const c = big.querySelectorAll(".cx-st i")[i], f = t3.getBoundingClientRect();
+  const r = c ? c.getBoundingClientRect() : big.getBoundingClientRect();
+  return { x: r.left + r.width / 2 - f.left, y: r.top + r.height / 2 - f.top };
+}
+window.addEventListener("message", e => {
+  if (!t3 || e.source !== t3.contentWindow || !e.data || e.data.type !== "hb-impact") return;
+  if (t3att) { const f = t3att; t3att = null; f(); }
+});
+let occupe = false;
 $("#tampon").addEventListener("click", e => {
   const L = shops[choix[ci]].loyalty;
-  if (plein) { n = 0; plein = false; drawBig(); $("#tampon").innerHTML = "TAMPON&shy;NER"; return; }
+  if (occupe) return;
+  if (plein) { n = 0; plein = false; drawBig(); $("#tampon").innerHTML = "TAMPON&shy;NER"; $("#cree-la").hidden = true; return; }
+  const poser = () => { occupe = false; poserTampon(L); };
+  if (t3ok) {
+    occupe = true;
+    const go = () => {
+      const p = cible(n), sh = shops[choix[ci]], full = n + 1 >= L.n;
+      t3.contentWindow.postMessage({ type: full ? "hb-recompense" : "hb-tampon", x: p.x, y: p.y, couleur: (sh.loyalty.stampColor || sh.c.ac || "#4A1D08") }, "*");
+      t3att = poser; setTimeout(() => { if (t3att === poser) { t3att = null; poser(); } }, 900);
+    };
+    /* sur téléphone la carte peut être hors de l'écran : on la ramène avant que le tampon tombe */
+    const r = big.getBoundingClientRect();
+    if (r.top < 70 || r.bottom > innerHeight) { big.scrollIntoView({ block: "center", behavior: "smooth" }); setTimeout(go, 450); } else go();
+  } else poser();
+});
+function poserTampon(L) {
   n++; drawBig(true);
   const t = $("#tampon"); t.classList.add("hit"); setTimeout(() => t.classList.remove("hit"), 140);
   big.classList.remove("shake"); void big.offsetWidth; big.classList.add("shake");
   const c = big.querySelectorAll(".cx-st i")[n - 1]; if (c) { const r = c.getBoundingClientRect(); sparks(r.left + r.width / 2, r.top + r.height / 2, 6); }
   if (navigator.vibrate) navigator.vibrate(18);
+  if (peek) peek.wink();
   if (n >= L.n) {
     plein = true; confetti(); $("#tampon").innerHTML = "ENCORE&nbsp;!";
+    if (peek) peek.gold(); const cta = $("#cree-la"); cta.href = "creer.html?m=" + H.modeles[choix[ci]].id; cta.hidden = false;
     toast({ s: choix[ci], t: H.modeles[choix[ci]].nom, m: `Bravo, ${L.gift} ! Montre ta carte en caisse.`, p: "OFFERT", tom: 1 });
   }
-});
+}
 /* inclinaison 3D qui suit la souris */
 const tilt = $("#tilt"), tin = tilt.querySelector(".in");
 tilt.addEventListener("pointermove", e => { const r = tilt.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; tin.style.transform = `rotateY(${x * 18}deg) rotateX(${-y * 14}deg) translateZ(10px)`; });
@@ -124,7 +158,7 @@ function confetti() {
 
 /* ---------- Cartes 3D qui tombent au défilement ---------- */
 const scene = $("#scene"), steps = document.querySelectorAll("#fall .st"), bars = document.querySelectorAll("#bar b");
-scene.innerHTML = shops.map((s, i) => `<div class="fc">${card(i, [4, 3, 7, 2, 5, 6, 3, 8][i])}</div>`).join("");
+scene.innerHTML = [0, 2, 6, 3, 5, 9, 7, 11].map((k, i) => `<div class="fc">${card(k, [4, 3, 7, 2, 5, 6, 3, 8][i])}</div>`).join("");
 const fcs = [...scene.children];
 function stepAt(p) {
   const k = Math.min(3, Math.floor(p * 4));
@@ -144,8 +178,49 @@ if (window.gsap && window.ScrollTrigger && !reduit) {
   stepAt(0);
 } else { fcs.forEach((el, i) => el.style.transform = `translateX(${(i - 3.5) * 40}px) rotate(${(i - 3.5) * 8}deg)`); stepAt(.99); }
 
+
+/* ---------- La carte papier entre dans le téléphone (3d/telephone.html, ChatGPT) ---------- */
+(() => {
+  const f = $("#tel3d"); if (!f) return;
+  const txt = ["Ta carte papier s'envole dans leur téléphone. Elle ne s'oublie plus, elle ne se froisse plus, et elle leur rappelle de revenir.", "Elle devient une vraie carte Google Wallet, rangée à côté de leur carte bancaire.", "À chaque passage, un tampon tombe. Ils le voient en direct.", "Carte pleine : une notification leur dit que c'est offert. Et ils reviennent."];
+  let prog = reduit ? 1 : 0, pret = false;
+  const send = () => { if (pret) f.contentWindow.postMessage({ type: "hb-progression", p: prog }, "*"); };
+  const io2 = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { f.src = f.dataset.src; f.onload = () => { pret = true; send(); }; io2.disconnect(); } }, { rootMargin: "600px" });
+  io2.observe(f);
+  const t = $("#poche-t"); let k0 = 0;
+  const maj = p => { prog = p; send(); const k = p < .35 ? 0 : p < .55 ? 1 : p < .75 ? 2 : 3; if (k !== k0) { k0 = k; t.textContent = txt[k]; } };
+  if (window.gsap && window.ScrollTrigger && !reduit) ScrollTrigger.create({ trigger: "#poche-pin", start: "top top", end: "+=" + (innerWidth < 900 ? 1600 : 2200), pin: true, scrub: true, onUpdate: s => maj(s.progress) });
+  else maj(1);
+})();
+
+
+/* ---------- La rue d'Albi des habitués (3d/rue.html, ChatGPT) ---------- */
+(() => {
+  const f = $("#rue3d"); if (!f) return; let pret = false, vu = false;
+  const play = () => { if (pret) f.contentWindow.postMessage({ type: "hb-rue", play: vu }, "*"); };
+  new IntersectionObserver(es => es.forEach(e => {
+    vu = e.isIntersecting;
+    if (vu && !f.src) { f.src = f.dataset.src; f.onload = () => { pret = true; play(); }; }
+    play();
+  }), { rootMargin: "200px" }).observe(f);
+})();
+
+
+/* ---------- Finitions brillantes (3d/finitions.html, ChatGPT) ---------- */
+(() => {
+  const f = $("#fin3d"); if (!f) return;
+  const W = [0, 2, 3, 5, 6, 9];
+  $("#fin-c").innerHTML = W.map((k, i) => `<button class="chip${i ? "" : " on"}" data-c="${i + 1}">${H.modeles[k].nom}</button>`).join("");
+  let fin = "dorure", c = 1, pret = false;
+  const send = m => { if (pret) f.contentWindow.postMessage(m, "*"); };
+  window.addEventListener("message", e => { if (e.source === f.contentWindow && e.data && e.data.type === "hb-finition-pret") { pret = true; send({ type: "hb-finition", finition: fin, carte: `./cartes/${c}.webp` }); } });
+  new IntersectionObserver((es, o) => { if (es.some(x => x.isIntersecting)) { f.src = f.dataset.src + "?c=1"; f.addEventListener("load", () => setTimeout(() => { pret = true; send({ type: "hb-finition", finition: fin }); }, 300), { once: true }); o.disconnect(); } }, { rootMargin: "400px" }).observe(f);
+  $("#fin-f").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; fin = b.dataset.f; $("#fin-f").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); send({ type: "hb-finition", finition: fin }); send({ type: "hb-gyro" }); });
+  $("#fin-c").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (!b) return; c = +b.dataset.c; $("#fin-c").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); send({ type: "hb-finition", carte: `./cartes/${c}.webp` }); send({ type: "hb-gyro" }); });
+})();
+
 /* ---------- Bento ---------- */
-$("#fl").innerHTML = card(1, 5);
+$("#fl").innerHTML = card(1, 4);
 const lk = $("#lk"), lkn = [notifs[1], notifs[2], notifs[0]];
 lk.innerHTML = lkn.map((o, i) => chipHTML(o).replace('class="chp"', `class="chp" style="top:${10 + i * 76}px"`)).join("");
 let lki = 0; const lkc = lk.children;
@@ -159,7 +234,47 @@ io.observe($("#avis"));
 if (window.gsap && !reduit) gsap.utils.toArray(".tile").forEach(t => gsap.from(t, { y: 60, opacity: 0, duration: 1, ease: "expo.out", scrollTrigger: { trigger: t, start: "top 88%" } }));
 
 /* ---------- Tarifs ---------- */
-H.prixWidget($("#prix"), { opts: { avis: 1, relance: 1 }, annuel: false }, et => {
+/* ---------- Galerie de modèles + kit ---------- */
+const qr = t => { try { const q = qrcode(0, "L"); q.addData(t); q.make(); return q.createSvgTag({ cellSize: 3, margin: 0, scalable: true }); } catch (e) { return ""; } };
+const QR = qr("https://99sayso.github.io/pea-demo-x7/habitue/");
+let gAmb = "Tous", gNom = "", gSel = 0;
+$("#g-amb").innerHTML = ["Tous", ...H.ambiances].map(a => `<button class="chip" data-a="${a}">${a}</button>`).join("");
+const conf = i => Object.assign(H.depuis(H.modeles[i]), gNom ? { nom: gNom } : {});
+function galerie() {
+  document.querySelectorAll("#g-amb .chip").forEach(b => b.classList.toggle("on", b.dataset.a === gAmb));
+  $("#g-row").innerHTML = H.modeles.map((m, i) => gAmb === "Tous" || m.amb === gAmb ? `<div class="g-it${i === gSel ? " on" : ""}" data-g="${i}">${carteHTML(H.shop(conf(i)), [5, 3, 6, 4, 2, 5, 3, 4, 5, 6, 3, 6, 4, 5, 3, 6][i])}<div class="cap"><span>${m.nom}<small>${m.metier} · ${m.amb}</small></span><a class="go" href="creer.html?m=${m.id}">Choisir</a></div></div>` : "").join("");
+  kit();
+}
+function kit() {
+  const c = conf(gSel), S = H.shop(c), L = S.loyalty, nom = c.nom;
+  const tit = `font-family:'${L.titleFont}';font-weight:${L.fw};${L.upper ? "text-transform:uppercase;" : ""}${L.italic ? "font-style:italic;" : ""}color:${L.titleColor}`;
+  $("#kit-g").innerHTML = `
+    <div class="kt"><div class="kt-v">${H.walletHTML(c, 5, "android", QR)}</div><b>La carte dans Google Wallet</b><p>Et la carte web sur iPhone.</p></div>
+    <div class="kt"><div class="kt-v"><div class="aff" style="background:${L.bg};color:${L.tx}">${L.art ? `<img src="${L.art.img}" alt="">` : ""}<b style="${tit}">${nom}</b><span>Ta carte de fidélité<br>en 1 scan</span><div class="aff-qr">${QR}</div><small>Pas d'appli à télécharger</small></div></div><b>L'affiche QR à poser en caisse</b><p>Prête à imprimer, en A5 ou A6.</p></div>
+    <div class="kt"><div class="kt-v"><div class="sto" style="background:${L.bg};color:${L.tx}"><small>${nom}</small><b style="${tit}">Nouveau !</b><span>Notre carte de fidélité est dans ton téléphone</span>${carteHTML(S, 3)}<em>Lien en bio</em></div></div><b>La story Instagram</b><p>Pour l'annoncer le jour même.</p></div>
+    <div class="kt"><div class="kt-v"><div class="scan"><div class="scan-cam"><i></i><span>Scanne la carte du client</span></div><div class="scan-r"><b>Léa</b><small>4 / ${L.n} · ${L.gift}</small><button>+1 tampon</button></div></div></div><b>L'écran de scan pour ton équipe</b><p>Sur n'importe quel téléphone.</p></div>`;
+  $("#kit-go").href = "creer.html?m=" + H.modeles[gSel].id + (gNom ? "&nom=" + encodeURIComponent(gNom) : "");
+}
+$("#g-amb").addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (b) { gAmb = b.dataset.a; galerie(); } });
+$("#g-nom").addEventListener("input", e => { gNom = e.target.value.trim(); galerie(); });
+$("#g-row").addEventListener("click", e => { const it = e.target.closest("[data-g]"); if (!it || e.target.closest("a")) { if (gNom && e.target.closest("a")) e.target.closest("a").href += "&nom=" + encodeURIComponent(gNom); return; } gSel = +it.dataset.g; document.querySelectorAll(".g-it").forEach(x => x.classList.toggle("on", x === it)); kit(); });
+galerie();
+/* le portefeuille 3D renvoie le modèle choisi */
+const W3D = [0, 2, 3, 5, 6, 9]; // ordre des cartes dans 3d/cartes/1..6
+addEventListener("message", e => { if (e.data && e.data.type === "hb-modele" && W3D[e.data.i] != null) location.href = "creer.html?m=" + H.modeles[W3D[e.data.i]].id + (gNom ? "&nom=" + encodeURIComponent(gNom) : ""); });
+/* le portefeuille 3D (fait par ChatGPT) ne se charge qu'à l'approche */
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { $("#wallet3d").innerHTML = `<iframe src="3d/portefeuille.html?embed=1" title="Portefeuille de cartes en 3D" loading="lazy"></iframe>`; o.disconnect(); } }, { rootMargin: "400px" }).observe($("#wallet3d"));
+
+/* ---------- Simulateur ---------- */
+let total = H.prix.base;
+function simu() {
+  const p = +$("#s-p").value, m = +$("#s-m").value / 100, n = Math.max(1, Math.ceil(total / (p * m)));
+  $("#s-pv").textContent = p + " €"; $("#s-mv").textContent = Math.round(m * 100) + " %"; $("#s-n").textContent = n;
+  $("#s-t").innerHTML = `passage${n > 1 ? "s" : ""} en plus par mois suffi${n > 1 ? "sent" : "t"} à payer ton abonnement de <b>${H.eur(total)}</b>. Soit ${n <= 4 ? "un seul habitué qui revient une fois de plus par semaine" : `${Math.ceil(n / 4)} habitués qui reviennent une fois de plus par semaine`}.`;
+}
+["#s-p", "#s-m"].forEach(s => $(s).addEventListener("input", simu));
+H.prixWidget($("#prix"), { opts: {}, annuel: false }, et => {
+  total = H.total(et.opts, et.annuel).mois; simu();
   try { localStorage.setItem("hb-prix", JSON.stringify(et)); } catch (e) {}
   const b = document.querySelector("#prix [data-t]"); if (b && b.animate) b.animate([{ transform: "scale(1.12)" }, { transform: "none" }], { duration: 300, easing: "cubic-bezier(.2,1.6,.4,1)" });
 });
