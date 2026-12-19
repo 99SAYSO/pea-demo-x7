@@ -178,7 +178,8 @@ function stepAt(p) {
 if (window.gsap && window.ScrollTrigger && !reduit) {
   const mob = innerWidth < 900;
   fcs.forEach((el, i) => gsap.set(el, { x: (i - 3.5) * (mob ? 60 : 110) + (Math.random() - .5) * 80, y: -innerHeight * (1 + Math.random() * .6), rotateX: 120 + Math.random() * 180, rotateY: (Math.random() - .5) * 300, rotateZ: (Math.random() - .5) * 120, z: Math.random() * 200 }));
-  const tl = gsap.timeline({ scrollTrigger: { trigger: "#fall", start: "top top", end: "+=" + (mob ? 1800 : 2400), pin: true, scrub: .8, onUpdate: s => stepAt(s.progress) } });
+  $("#comment").classList.add("colle");
+  const tl = gsap.timeline({ scrollTrigger: { trigger: "#comment", start: "top top", end: "bottom bottom", scrub: .8, onUpdate: s => stepAt(s.progress) } });
   fcs.forEach((el, i) => {
     const mid = 3.5, a = (i - mid) * (mob ? 7 : 9);
     tl.to(el, { x: (i - mid) * (mob ? 16 : 34), y: Math.abs(i - mid) * (mob ? 6 : 12) + 40, rotateX: 0, rotateY: 0, rotateZ: a, z: 0, duration: 1, ease: "power3.out" }, i * .14);
@@ -199,8 +200,13 @@ if (window.gsap && window.ScrollTrigger && !reduit) {
   io2.observe(f);
   const t = $("#poche-t"); let k0 = 0;
   const maj = p => { prog = p; send(); const k = p < .35 ? 0 : p < .55 ? 1 : p < .75 ? 2 : 3; if (k !== k0) { k0 = k; t.textContent = txt[k]; } };
-  if (window.gsap && window.ScrollTrigger && !reduit) ScrollTrigger.create({ trigger: "#poche-pin", start: "top top", end: "+=" + (innerWidth < 900 ? 1600 : 2200), pin: true, scrub: true, onUpdate: s => maj(s.progress) });
-  else maj(1);
+  /* défilement collant en CSS (position: sticky) au lieu d'un pin GSAP : Safari décalait le pin et le téléphone restait par-dessus la suite */
+  const sec = $("#poche");
+  if (!reduit) {
+    sec.classList.add("colle");
+    let raf = 0; const lire = () => { raf = 0; const r = sec.getBoundingClientRect(), L = r.height - innerHeight; maj(Math.max(0, Math.min(1, L > 0 ? -r.top / L : 1))); };
+    addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(lire); }, { passive: true }); addEventListener("resize", lire); lire();
+  } else maj(1);
 })();
 
 
@@ -228,6 +234,8 @@ if (window.gsap && window.ScrollTrigger && !reduit) {
   $("#fin-f").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; fin = b.dataset.f; $("#fin-f").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); send({ type: "hb-finition", finition: fin }); send({ type: "hb-gyro" }); });
   $("#fin-c").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (!b) return; c = +b.dataset.c; $("#fin-c").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); send({ type: "hb-finition", carte: `./cartes/${c}.webp` }); send({ type: "hb-gyro" }); });
 })();
+
+if (window.ScrollTrigger) { let rt = 0, h0 = 0; new ResizeObserver(() => { const h = document.body.scrollHeight; if (Math.abs(h - h0) < 4) return; h0 = h; clearTimeout(rt); rt = setTimeout(() => ScrollTrigger.refresh(), 200); }).observe(document.body); addEventListener("load", () => ScrollTrigger.refresh()); }
 
 /* ---------- Bento ---------- */
 $("#fl").innerHTML = card(1, 4);

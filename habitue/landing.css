@@ -205,3 +205,10 @@ body{overflow-x:clip}
 .fins .seg button.on{background:#4A1D08;color:#FEB403}
 #fin-c{display:flex;flex-wrap:wrap;gap:8px}
 @media (max-width:900px){.fins{grid-template-columns:1fr}.fins .fsc{aspect-ratio:4/3;border-radius:28px}.fins .seg button{padding:9px 13px;font-size:14px}}
+
+#poche.colle{height:calc(100svh + 2000px)}
+#poche.colle .poche{position:sticky;top:0}
+@media (max-width:900px){#poche.colle{height:calc(100svh + 1500px)}}
+#comment.colle{height:calc(100svh + 2400px)}
+#comment.colle .fall{position:sticky;top:0}
+@media (max-width:900px){#comment.colle{height:calc(100svh + 1800px)}}
