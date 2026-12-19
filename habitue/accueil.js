@@ -159,7 +159,7 @@ io.observe($("#avis"));
 if (window.gsap && !reduit) gsap.utils.toArray(".tile").forEach(t => gsap.from(t, { y: 60, opacity: 0, duration: 1, ease: "expo.out", scrollTrigger: { trigger: t, start: "top 88%" } }));
 
 /* ---------- Tarifs ---------- */
-H.prixWidget($("#prix"), { opts: { avis: 1, relance: 1 }, annuel: false }, et => {
+H.prixWidget($("#prix"), { opts: {}, annuel: false }, et => {
   try { localStorage.setItem("hb-prix", JSON.stringify(et)); } catch (e) {}
   const b = document.querySelector("#prix [data-t]"); if (b && b.animate) b.animate([{ transform: "scale(1.12)" }, { transform: "none" }], { duration: 300, easing: "cubic-bezier(.2,1.6,.4,1)" });
 });

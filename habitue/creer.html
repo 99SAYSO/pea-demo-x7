@@ -141,7 +141,7 @@ $("#sw").innerHTML = H.couleurs.map(([bg, tx, ink]) => `<button style="backgroun
 $("#icons").innerHTML = Object.keys(H.icones).map(k => `<button data-i="${k}" title="${H.icones[k].nom}">${ico(k)}</button>`).join("");
 document.addEventListener("input", e => {
   const k = e.target.dataset.k, ci = e.target.dataset.c;
-  if (k) { c[k] = k === "n" ? +e.target.value : e.target.value; if (k === "n") nb = Math.min(nb, c.n); render(); }
+  if (k) { c[k] = k === "n" ? +e.target.value : e.target.value; if (k === "n") { nb = Math.min(nb, c.n); if (c.recompense) c.recompense = c.recompense.replace(/\b\d+e\b/, c.n + "e"); } render(); }
   if (ci != null) { c.couleurs[+ci] = e.target.value; render(); }
 });
 document.addEventListener("change", e => { const t = e.target.dataset.t; if (t) { c[t] = e.target.checked; render(); } });
