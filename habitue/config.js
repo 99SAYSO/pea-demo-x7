@@ -6,6 +6,7 @@
 const HB = window.HB = {};
 HB.stripe = { api: "https://habitue-paiement.soundslikesayso.workers.dev", portail: "https://billing.stripe.com/p/login/dRm8wPdmh8k28V1bUX1oI00" }; // lien de production du portail client
 HB.instagram = "https://ig.me/m/habitue.fr";
+HB.wallet = "https://habitue-wallet.soundslikesayso.workers.dev"; // serveur Google Wallet (ajout de la carte, tampons, solde)
 HB.prix = {
   base: 19, essai: 14, moisAnnuel: 10,           // annuel = 10 mois payés pour 12
   inclus: ["1 carte de fidélité dessinée à ton image", "Clients illimités", "Google Wallet + carte web sur iPhone", "Scanner pour ton équipe", "Affiche QR à imprimer et story Instagram", "Notification à chaque tampon et récompense"],
