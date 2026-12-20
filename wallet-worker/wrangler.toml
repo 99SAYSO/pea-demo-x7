@@ -4,3 +4,11 @@ compatibility_date = "2026-12-01"
 
 [vars]
 ISSUER_ID = "3388000000023273915"
+
+[[kv_namespaces]]
+binding = "SHOPS"
+id = "fe146492baab431cb432938184fb6617"
+
+[[kv_namespaces]]
+binding = "CAISSE"
+id = "998969b7807c445893ece706149059c1"
