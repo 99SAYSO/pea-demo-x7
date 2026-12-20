@@ -202,6 +202,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;
 footer img{height:30px;width:auto}
 footer nav{display:flex;gap:20px;flex-wrap:wrap;font-weight:700}
 footer nav a{text-decoration:none;opacity:.75}
+footer .leg{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;width:100%}
+footer .leg a{opacity:.6;text-decoration:none}footer .leg a:hover{opacity:1;text-decoration:underline}
+.accept{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14.5px;line-height:1.45;cursor:pointer}
+.accept input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--c)}
+.legal-mini{margin-top:22px;text-align:center;font-size:12px;opacity:.55}.legal-mini a{text-decoration:underline}
 
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .rv.in{opacity:1;transform:none}

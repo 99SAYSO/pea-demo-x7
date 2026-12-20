@@ -6,6 +6,18 @@
 const HB = window.HB = {};
 HB.stripe = { api: "https://habitue-paiement.soundslikesayso.workers.dev", portail: "https://billing.stripe.com/p/login/dRm8wPdmh8k28V1bUX1oI00" }; // lien de production du portail client
 HB.instagram = "https://ig.me/m/habitue.fr";
+/* PAGES LÉGALES (mentions-legales.html, cgv.html, confidentialite.html) : remplir ici, les 3 pages suivent.
+   Un champ vide s'affiche « à compléter » en jaune sur les pages. */
+HB.legal = {
+  nom: "",            // prénom + nom de l'entrepreneur, ex. « Clément Dupont »
+  siret: "",          // 14 chiffres
+  adresse: "",        // adresse de l'entreprise (domicile ou domiciliation)
+  tel: "",            // téléphone (obligatoire dans les mentions légales)
+  immat: "",          // ex. « Registre national des entreprises (RNE) » ou « RCS d'Albi »
+  email: "habitue.fr@gmail.com",
+  ville: "Albi",      // ville des tribunaux compétents
+  maj: "20 décembre 2026"
+};
 HB.prix = {
   base: 19, essai: 14, moisAnnuel: 10,           // annuel = 10 mois payés pour 12
   inclus: ["1 carte de fidélité dessinée à ton image", "Clients illimités", "Google Wallet + carte web sur iPhone", "Scanner pour ton équipe", "Affiche QR à imprimer et story Instagram", "Notification à chaque tampon et récompense"],
