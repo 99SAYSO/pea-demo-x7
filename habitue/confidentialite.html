@@ -30,7 +30,7 @@
 <table>
   <tr><th>Données</th><th>Pourquoi</th><th>Base légale</th><th>Durée</th></tr>
   <tr><td>Prénom, e-mail, téléphone (facultatif), ville, type de commerce, nom du commerce</td><td>Créer et gérer le compte, livrer la carte, assistance, informations sur le service</td><td>Exécution du contrat</td><td>Durée de l'abonnement, puis 3 ans pour vous recontacter au sujet d'Habitué (vous pouvez refuser à tout moment)</td></tr>
-  <tr><td>Réglages et visuels de la carte (couleurs, logo, textes, récompense)</td><td>Fabriquer et afficher la carte</td><td>Exécution du contrat</td><td>Durée de l'abonnement + 30 jours</td></tr>
+  <tr><td>Réglages et visuels de la carte (couleurs, logo, textes, récompense), adresse du commerce et lien vers sa page d'avis Google selon les options choisies</td><td>Fabriquer et afficher la carte</td><td>Exécution du contrat</td><td>Durée de l'abonnement + 30 jours</td></tr>
   <tr><td>Abonnement, options, factures, historique des paiements</td><td>Facturation, comptabilité</td><td>Obligation légale</td><td>10 ans (Code de commerce)</td></tr>
   <tr><td>Code de l'écran caisse (conservé uniquement sous forme hachée, illisible) et compteurs du jour (nombre total de tampons et cadeaux, sans lien avec un client)</td><td>Protéger l'écran caisse, afficher l'activité</td><td>Exécution du contrat</td><td>Code : durée de l'abonnement. Compteurs : 3 jours</td></tr>
   <tr><td>Messages échangés (e-mail, Instagram)</td><td>Répondre à vos demandes</td><td>Intérêt légitime</td><td>3 ans après le dernier échange</td></tr>
@@ -45,7 +45,13 @@
   <li>si vous ajoutez la carte à <b>Google Wallet</b>, l'objet « carte » créé chez Google, qui contient ces mêmes informations.</li>
 </ul>
 <p>Sur la carte web, ces informations sont aussi gardées dans le stockage local de votre navigateur pour que votre carte s'affiche sans connexion. Vous pouvez les effacer en vidant les données du site dans votre navigateur.</p>
-<p>Certaines options choisies par le commerçant peuvent demander une information en plus, toujours affichée au moment où elle est demandée et toujours facultative : par exemple votre date d'anniversaire (jour et mois) pour l'option anniversaire. L'<b>alerte de proximité</b> est gérée par votre téléphone : Google ou Apple comparent votre position à l'adresse du commerce enregistrée dans la carte, et Habitué ne reçoit <b>jamais</b> votre position.</p>
+<p>Selon les options choisies par le commerçant, s'ajoutent :</p>
+<ul>
+  <li>l'<b>historique de vos passages</b> (date, nombre de tampons, boutique), pour vous envoyer des relances quand vous n'êtes pas venu depuis un moment et pour donner au commerçant des statistiques ;</li>
+  <li>le <b>code de carte de la personne qui vous a parrainé</b>, si vous avez ouvert la carte depuis son lien, pour lui offrir son tampon ;</li>
+  <li>votre <b>date d'anniversaire</b> (jour et mois, sans l'année), seulement si vous la donnez, pour recevoir un cadeau ce jour-là. Elle est toujours facultative.</li>
+</ul>
+<p>Les relances, offres et messages d'anniversaire vous sont envoyés comme des notifications de votre carte Google Wallet. Vous pouvez les couper dans les réglages de la carte, dans l'application Google Wallet. L'<b>alerte de proximité</b> est gérée par votre téléphone : Google ou Apple comparent votre position à l'adresse du commerce enregistrée dans la carte, et Habitué ne reçoit <b>jamais</b> votre position.</p>
 <p>Ces données servent uniquement à faire fonctionner la carte du commerce (base légale : l'intérêt légitime du commerçant à gérer son programme de fidélité, ou votre consentement pour les informations facultatives). Elles sont gardées tant que la carte est utilisée, et supprimées au plus tard 3 ans après le dernier passage, ou 30 jours après la fin de l'abonnement du commerçant. Elles ne sont jamais vendues ni utilisées pour de la publicité.</p>
 <p>Pour supprimer une carte Google Wallet de votre téléphone, retirez-la depuis l'application Google Wallet. Pour vos autres droits, vous pouvez vous adresser au commerce ou directement à nous : nous transmettrons.</p>
 
@@ -58,8 +64,9 @@
 <table>
   <tr><th>Prestataire</th><th>Rôle</th><th>Localisation</th></tr>
   <tr><td>Stripe Payments Europe, Ltd.</td><td>Paiement, abonnements, factures, portail client</td><td>Irlande (UE), transferts possibles vers les États-Unis</td></tr>
-  <tr><td>Cloudflare, Inc.</td><td>Serveurs du paiement, des cartes Wallet et de l'écran caisse, stockage des commerces et compteurs</td><td>Réseau mondial, siège aux États-Unis</td></tr>
+  <tr><td>Cloudflare, Inc.</td><td>Serveurs du paiement, des cartes Wallet et de l'écran caisse, stockage des commerces, compteurs et historique des passages</td><td>Réseau mondial, siège aux États-Unis</td></tr>
   <tr><td>Google (Google Ireland Ltd. / Google LLC)</td><td>Google Wallet, polices de caractères, boîte e-mail</td><td>UE et États-Unis</td></tr>
+  <tr><td>Institut national de l'information géographique et forestière (IGN), Géoplateforme</td><td>Conversion de l'adresse du commerce en coordonnées GPS pour l'alerte de proximité (seule l'adresse du commerce est envoyée)</td><td>France</td></tr>
   <tr><td>GitHub, Inc.</td><td>Hébergement des pages du site</td><td>États-Unis</td></tr>
   <tr><td>Meta Platforms Ireland Ltd.</td><td>Messagerie Instagram, si vous nous y écrivez</td><td>Irlande (UE) et États-Unis</td></tr>
 </table>
