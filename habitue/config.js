@@ -20,10 +20,11 @@ HB.prix = {
     { id: "stats",   nom: "Statistiques avancées",          prix: 3,  txt: "Qui revient, quand, et qui risque de partir.", g: "grandir" },
     { id: "saison",  nom: "Carte de saison",                prix: 4, txt: "On redessine ta carte à chaque saison : Noël, été, rentrée.", g: "parler" },
     { id: "marque",  nom: "Sans « Propulsé par Habitué »",  prix: 3,  txt: "Ta carte 100 % à ton nom.", g: "marque" },
-    { id: "carte",   nom: "Carte en plus",                  prix: 7,  txt: "Points, prépayée, abonnement ou coupon.", qte: true, g: "grandir" },
+    { id: "carte",   nom: "Carte en plus",                  prix: 7,  txt: "Points, prépayée, abonnement ou coupon.", qte: true, g: "grandir", cache: true }, // cachée tant que les autres types de cartes ne sont pas prêts
     { id: "boutique",nom: "Boutique en plus",               prix: 12, txt: "Une autre adresse, la même carte.", qte: true, g: "grandir" }
   ]
 };
+HB.prix.options = HB.prix.options.filter(o => !o.cache); // les options « cache: true » ne sont ni affichées ni vendues
 HB.prix.groupes = [["revenir", "Faire revenir", "Ils reviennent sans que tu y penses."], ["trouver", "Trouver des clients", "Tes habitués ramènent leurs amis."], ["parler", "Communiquer", "Tes offres, directement sur leur téléphone."], ["grandir", "Développer", "Plus de cartes, plus d'adresses, plus de chiffres."], ["marque", "Ta marque", ""]];
 HB.total = (opts, annuel) => { // opts = { id: quantité }
   let m = HB.prix.base; HB.prix.options.forEach(o => m += (opts[o.id] || 0) * o.prix);

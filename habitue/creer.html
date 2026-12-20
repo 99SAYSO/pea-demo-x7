@@ -97,6 +97,8 @@
           <label class="fld"><span>Ville</span><input class="inp" name="ville" required autocomplete="address-level2" placeholder="ex. Albi"></label></div>
           <div class="row" style="margin-top:12px"><label class="fld"><span>E-mail</span><input class="inp" type="email" name="email" required autocomplete="email"></label>
           <label class="fld"><span>Téléphone</span><input class="inp" type="tel" name="tel" autocomplete="tel"></label></div>
+          <label class="fld" style="margin-top:12px"><span>Adresse du commerce</span><input class="inp" name="adresse" required autocomplete="street-address" placeholder="ex. 12 rue Mariès, 81000 Albi"></label>
+          <label class="fld" style="margin-top:12px"><span>Lien pour laisser un avis Google <em style="font-style:normal;opacity:.6">(facultatif)</em></span><input class="inp" type="url" name="maps" inputmode="url" placeholder="https://g.page/r/…/review"><small class="note" style="margin:4px 0 0">Sur ta fiche Google : « Demander des avis », puis copie le lien. Tu pourras l'ajouter plus tard depuis ta caisse.</small></label>
           <label class="fld" style="margin-top:12px"><span>Type de commerce</span><select class="inp" name="metier"><option>Boulangerie</option><option>Café</option><option>Snack</option><option>Burger</option><option>Restaurant</option><option>Ramen</option><option>Pizzeria</option><option>Glacier</option><option>Bar</option><option>Barbier</option><option>Onglerie</option><option>Fleuriste</option><option>Librairie</option><option>Disquaire</option><option>Tatoueur</option><option>Atelier vélo</option><option>Autre</option></select></label>
           <p class="note">Essai gratuit de 14 jours, sans carte bancaire. Rien n'est prélevé sans ton accord.</p>
         </div>
@@ -319,7 +321,7 @@ function fin() {
     try {
       // 1. images Google Wallet de la carte (logo + une bande de tampons par nombre de tampons), gardées par le serveur
       const S = H.shop(c), heros = await H.bandesWallet(c, (k, t) => { b.textContent = `Préparation de ta carte… ${Math.round(k / t * 100)} %`; });
-      const wallet = { name: c.nom, title: c.nom, n: S.loyalty.n, reward: (c.recompense || "Récompense offerte").replace(/^./, m => m.toUpperCase()), sub: H.regles(c) || "1 tampon par passage", bg: c.couleurs[0] };
+      const wallet = { name: c.nom, title: c.nom, n: S.loyalty.n, reward: (c.recompense || "Récompense offerte").replace(/^./, m => m.toUpperCase()), sub: H.regles(c) || "1 tampon par passage", bg: c.couleurs[0], adresse: compte.adresse || "", maps: compte.maps || "" };
       const pr = await (await fetch(H.stripe.api + "/prepare", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ carte: c, wallet, logo: await H.logoCarre(c), heros }) })).json();
       if (!pr.id) throw new Error(pr.error || "préparation");
       b.textContent = "Ouverture du paiement…";
