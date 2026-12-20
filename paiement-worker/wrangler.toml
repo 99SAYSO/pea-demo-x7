@@ -2,3 +2,14 @@ name = "habitue-paiement"
 main = "worker.js"
 compatibility_date = "2026-12-01"
 # Secret à poser dans Cloudflare (Workers > habitue-paiement > Settings > Variables) : STRIPE_SECRET
+
+[[kv_namespaces]]
+binding = "SHOPS"   # HABITUE_SHOPS : fiches Wallet des commerces (lues aussi par habitue-wallet)
+id = "fe146492baab431cb432938184fb6617"
+
+[[kv_namespaces]]
+binding = "IMAGES"  # HABITUE_IMAGES : carte, logo, bandeaux, code caisse
+id = "da3ae75667504f7cbff3100d9a820bff"
+
+[triggers]
+crons = ["0 4 * * *"]  # chaque nuit : statut des abonnements Stripe

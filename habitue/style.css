@@ -339,3 +339,7 @@ body.rapide .st{display:none!important}
 .masc.gold .masc-body{filter:hue-rotate(-12deg) saturate(1.5) brightness(1.08) drop-shadow(0 0 18px rgba(255,190,0,.8))}
 .cree-la{margin-top:16px;animation:creela .6s var(--ease)}@keyframes creela{from{transform:translateY(12px) scale(.9);opacity:0}}
 @media (max-width:520px){.nav-cr{gap:8px}.nav-cr #prev{flex:0 0 auto;padding-inline:18px}.nav-cr #next{flex:1;min-width:0;white-space:normal;line-height:1.15;padding-inline:14px;text-align:center}}
+/* fin du créateur : espace caisse après le paiement */
+.fin .pro{margin-top:22px;padding-top:20px;border-top:2px dashed rgba(74,29,8,.12)}
+.fin .pro p{margin:8px 0}
+.fin .code6{display:block;font-size:44px;letter-spacing:.12em;margin:6px 0 14px;color:var(--c)}
