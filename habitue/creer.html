@@ -3,7 +3,7 @@
 <title>Créer ma carte · Habitué</title>
 <meta name="theme-color" content="#FFF6E8"><link rel="icon" href="img/smiley-jaune.svg">
 <link rel="stylesheet" href="style.css">
-<script src="../qr/carte.js"></script><script src="config.js"></script><script src="lib/qrcode.js"></script><script src="commun.js"></script>
+<script src="../qr/carte.js"></script><script src="config.js"></script><script src="lib/qrcode.js"></script><script src="commun.js"></script><script src="lib/html-to-image.js"></script><script src="rendu.js"></script>
 </head><body>
 <header class="nav"><div class="wrap">
   <a class="logo" href="./"><img src="img/logo-horizontal.svg" alt="Habitué"></a>
@@ -122,6 +122,13 @@
           <a class="btn j" id="pay">Activer mon abonnement</a>
         </div>
         <p class="note" id="fin-note"></p>
+        <div class="pro" id="pro" hidden>
+          <span class="lab">Ton espace caisse</span>
+          <p>Ton code caisse (note-le, il protège tes tampons) :</p>
+          <b class="disp code6" id="pro-code"></b>
+          <div class="acts"><a class="btn j" id="pro-caisse" target="_blank">Ouvrir l'écran caisse</a></div>
+          <p class="note">Ouvre l'écran caisse sur le téléphone ou la tablette du comptoir et ajoute-le à l'écran d'accueil. Imprime le QR de ta carte client et pose-le près de la caisse : tes clients le scannent pour l'ajouter à leur téléphone.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -135,7 +142,7 @@ const H = window.HB, $ = s => document.querySelector(s), $$ = s => [...document.
 const ETAPES = ["Modèle", "Ta carte", "Options", "Compte", "Prête"];
 let step = 0, c = null, nb = 4, pvMode = innerWidth > 1180 ? "duo" : "android", mode = "rapide", amb = "Tous", galNom = "", hist = [];
 let prix = { opts: {}, annuel: false };
-const paye = new URLSearchParams(location.search).get("paye") === "ok";
+const paye = new URLSearchParams(location.search).get("paye") === "ok", cs = new URLSearchParams(location.search).get("cs") || "";
 try { Object.assign(prix, JSON.parse(localStorage.getItem("hb-prix") || "{}")); } catch (e) {}
 try { const s = JSON.parse(localStorage.getItem("hb-carte") || "null"); if (s && s.nom) c = s; } catch (e) {}
 try { mode = localStorage.getItem("hb-mode") || "rapide"; } catch (e) {}
@@ -283,15 +290,42 @@ function fin() {
   $("#copy").onclick = async () => { try { await navigator.clipboard.writeText(url); $("#copy").textContent = "Lien copié ✓"; } catch (e) { prompt("Ton lien :", url); } };
   $("#pay").textContent = `Activer mon abonnement · ${H.eur(t.mois)}/mois`;
   const insta = () => { $("#pay").href = H.instagram; $("#pay").target = "_blank"; $("#fin-note").textContent = `Ton essai de ${H.prix.essai} jours démarre aujourd'hui. Envoie-nous « CARTE » sur Instagram et on active ta carte dans Google Wallet avec toi.`; };
-  if (paye) { $("#pay").hidden = true; $("#fin-note").innerHTML = `C'est parti : ton essai de ${H.prix.essai} jours a commencé. Tu reçois un e-mail de confirmation, et on t'écrit pour mettre ta carte dans Google Wallet.${H.stripe.portail ? ` <a href="${H.stripe.portail}" target="_blank">Gérer mon abonnement</a>` : ""}`; return; }
+  if (paye) {
+    $("#pay").hidden = true; $("#pay").style.display = "none";
+    const gerer = H.stripe.portail ? ` <a href="${H.stripe.portail}" target="_blank">Gérer mon abonnement</a>` : "";
+    $("#fin-note").innerHTML = `C'est parti : ton essai de ${H.prix.essai} jours a commencé. Tu reçois un e-mail de confirmation de Stripe.${gerer}`;
+    const montrer = f => {
+      $("#open").href = f.page; $("#fin-qr").innerHTML = qr(f.page, 2);
+      $("#copy").onclick = async () => { try { await navigator.clipboard.writeText(f.page); $("#copy").textContent = "Lien copié ✓"; } catch (e) { prompt("Ton lien :", f.page); } };
+      $("#pro").hidden = false; $("#pro-code").textContent = f.code.replace(/(\d{3})(\d{3})/, "$1 $2"); $("#pro-caisse").href = f.caisse;
+      $(".fin .qrb p").textContent = "Le QR de ta carte client : imprime-le pour ton comptoir. Tes clients le scannent et ajoutent la carte à leur téléphone.";
+    };
+    let deja = null; try { deja = JSON.parse(localStorage.getItem("hb-fin") || "null"); } catch (e) {}
+    if (cs) {
+      $("#fin-note").innerHTML = "On prépare ta carte dans Google Wallet…";
+      fetch(H.stripe.api + "/fin?cs=" + encodeURIComponent(cs)).then(r => r.json()).then(f => {
+        if (!f.code) throw new Error(f.error || "erreur");
+        try { localStorage.setItem("hb-fin", JSON.stringify(f)); } catch (e) {}
+        montrer(f); $("#fin-note").innerHTML = `C'est parti : ton essai de ${H.prix.essai} jours a commencé, et ta carte est en ligne.${gerer}`;
+      }).catch(er => { $("#fin-note").innerHTML = `Ton essai a bien commencé, mais ta carte n'a pas pu être finalisée (${er.message}). Écris-nous « CARTE » sur <a href="${H.instagram}" target="_blank">Instagram</a>, on la règle avec toi.${gerer}`; });
+    } else if (deja && deja.code) montrer(deja);
+    return;
+  }
   if (!H.stripe.api) return insta();
   $("#pay").href = "#"; $("#pay").removeAttribute("target");
   $("#fin-note").innerHTML = `${H.prix.essai} jours offerts, sans carte bancaire. Sans engagement, tu arrêtes en un clic. En activant, tu acceptes nos <a href="cgv.html" target="_blank">CGV</a>.`;
   $("#pay").onclick = async e => {
-    e.preventDefault(); const b = $("#pay"); if (b.dataset.attente) return; b.dataset.attente = 1; b.textContent = "Ouverture du paiement…";
+    e.preventDefault(); const b = $("#pay"); if (b.dataset.attente) return; b.dataset.attente = 1; b.textContent = "Préparation de ta carte…";
     let compte = {}; try { compte = JSON.parse(localStorage.getItem("hb-compte") || "{}"); } catch (er) {}
     try {
-      const r = await fetch(H.stripe.api + "/checkout", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ opts: prix.opts, annuel: !!prix.annuel, email: compte.email, prenom: compte.prenom, ville: compte.ville, tel: compte.tel, metier: compte.metier, nom: c.nom, carte: H.encode(c) }) });
+      // 1. images Google Wallet de la carte (logo + une bande de tampons par nombre de tampons), gardées par le serveur
+      const S = H.shop(c), heros = await H.bandesWallet(c, (k, t) => { b.textContent = `Préparation de ta carte… ${Math.round(k / t * 100)} %`; });
+      const wallet = { name: c.nom, title: c.nom, n: S.loyalty.n, reward: (c.recompense || "Récompense offerte").replace(/^./, m => m.toUpperCase()), sub: H.regles(c) || "1 tampon par passage", bg: c.couleurs[0] };
+      const pr = await (await fetch(H.stripe.api + "/prepare", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ carte: c, wallet, logo: await H.logoCarre(c), heros }) })).json();
+      if (!pr.id) throw new Error(pr.error || "préparation");
+      b.textContent = "Ouverture du paiement…";
+      // 2. page de paiement Stripe
+      const r = await fetch(H.stripe.api + "/checkout", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ shop: pr.id, opts: prix.opts, annuel: !!prix.annuel, email: compte.email, prenom: compte.prenom, ville: compte.ville, tel: compte.tel, metier: compte.metier, nom: c.nom }) });
       const j = await r.json(); if (!j.url) throw new Error(j.error || "erreur");
       location.href = j.url;
     } catch (er) { delete b.dataset.attente; b.textContent = `Activer mon abonnement · ${H.eur(t.mois)}/mois`; insta(); $("#fin-note").textContent = "Le paiement en ligne ne répond pas pour l'instant. Écris-nous « CARTE » sur Instagram, on active ta carte avec toi."; }

@@ -18,6 +18,7 @@ HB.legal = {
   ville: "Albi",      // ville des tribunaux compétents
   maj: "20 décembre 2026"
 };
+HB.wallet = "https://habitue-wallet.soundslikesayso.workers.dev"; // serveur Google Wallet (ajout de la carte, tampons, solde)
 HB.prix = {
   base: 19, essai: 14, moisAnnuel: 10,           // annuel = 10 mois payés pour 12
   inclus: ["1 carte de fidélité dessinée à ton image", "Clients illimités", "Google Wallet + carte web sur iPhone", "Scanner pour ton équipe", "Affiche QR à imprimer et story Instagram", "Notification à chaque tampon et récompense"],

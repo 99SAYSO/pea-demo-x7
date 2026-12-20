@@ -12,32 +12,58 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padd
 .code{margin:18px auto 0;width:180px;background:#fff;border-radius:18px;padding:12px;text-align:center;font-size:12px;font-weight:700;opacity:.9;box-shadow:0 6px 20px rgba(74,29,8,.08)}
 .code svg{width:100%;height:auto;display:block;margin-bottom:6px}
 .add{display:grid;gap:10px;margin-top:22px}
-.gw{background:#111;color:#fff;border-radius:999px;padding:14px;text-align:center;font-weight:800;opacity:.45}
+.gw{background:#111;color:#fff;border-radius:999px;padding:14px;text-align:center;font-weight:800;opacity:.45;text-decoration:none}.gw.on{opacity:1}
+.cid{display:block;font:800 15px/1 'DM Sans';letter-spacing:.08em;margin-bottom:4px}
 .tip{font-size:14px;text-align:center;opacity:.7}
 .by{margin-top:28px;display:flex;justify-content:center;align-items:center;gap:8px;font-size:13px;font-weight:700;opacity:.6;text-decoration:none}
 .by img{height:20px}
 .demo{background:var(--j);border-radius:16px;padding:10px 14px;font-size:13.5px;font-weight:700;margin-bottom:16px;text-align:center}
 </style></head><body>
 <div class="w">
-  <div class="demo">Démo : touche la carte pour ajouter un tampon, comme en caisse.</div>
+  <div class="demo" id="demo">Démo : touche la carte pour ajouter un tampon, comme en caisse.</div>
   <div class="top"><b id="nm">Ma carte</b></div>
   <div id="card"></div>
   <div class="code"><div id="qr"></div>Présente ce code en caisse</div>
-  <div class="add"><div class="gw">Ajouter à Google Wallet · bientôt</div><p class="tip">Sur iPhone : touche <b>Partager</b> puis <b>Sur l'écran d'accueil</b> pour garder ta carte.</p></div>
+  <div class="add"><a class="gw" id="gw">Ajouter à Google Wallet · bientôt</a><p class="tip">Sur iPhone : touche <b>Partager</b> puis <b>Sur l'écran d'accueil</b> pour garder ta carte.</p></div>
   <a class="by" href="./" id="by"><span>Propulsé par</span><img src="img/logo-horizontal.svg" alt="Habitué"></a>
   <p class="legal-mini"><a href="confidentialite.html#s3">Tes données</a> · <a href="mentions-legales.html">Mentions légales</a></p>
 </div>
 <script>
-const H = window.HB;
-let c; try { c = H.decode(location.hash.slice(1)); } catch (e) { c = H.depuis(H.modeles[0]); }
-const S = H.shop(c), key = "hb-n-" + location.hash.slice(1, 40);
-let n = +(localStorage.getItem(key) || 0);
-document.title = c.nom + " · carte de fidélité";
-document.getElementById("nm").textContent = c.nom;
-const draw = () => { document.getElementById("card").innerHTML = carteHTML(S, n); };
-document.getElementById("card").onclick = () => { n = n >= S.loyalty.n ? 0 : n + 1; localStorage.setItem(key, n); draw(); };
-let id = localStorage.getItem("hb-client"); if (!id) { id = Math.random().toString(36).slice(2, 10); localStorage.setItem("hb-client", id); }
-const q = qrcode(0, "M"); q.addData("HB-" + id); q.make(); document.getElementById("qr").innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
-draw();
+const H = window.HB, $ = s => document.getElementById(s), shopId = new URLSearchParams(location.search).get("s");
+const qrSvg = t => { const q = qrcode(0, "M"); q.addData(t); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); };
+if (shopId) vraie(); else demo();
+
+/* Vraie carte d'un commerce Habitué : réglages chez le serveur, tampons lus dans Google Wallet */
+async function vraie() {
+  $("demo").hidden = true;
+  let c; try { c = await (await fetch(`${H.stripe.api}/img/${encodeURIComponent(shopId)}/carte.json`)).json(); } catch (e) {}
+  if (!c || !c.couleurs) { $("card").innerHTML = "<p class='tip'>Cette carte n'existe pas ou plus.</p>"; return; }
+  const S = H.shop(c), ABC = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ", k = "hb-c-" + shopId;
+  let id = localStorage.getItem(k);
+  if (!id) { id = Array.from(crypto.getRandomValues(new Uint8Array(8)), x => ABC[x % ABC.length]).join(""); localStorage.setItem(k, id); }
+  let n = +(localStorage.getItem(k + "-n") || 0);
+  document.title = c.nom + " · carte de fidélité"; $("nm").textContent = c.nom;
+  const draw = () => { $("card").innerHTML = carteHTML(S, Math.min(n, S.loyalty.n)); };
+  $("qr").innerHTML = qrSvg(shopId + ":" + id);
+  $("qr").insertAdjacentHTML("afterend", `<span class="cid">${id.slice(0, 4)}-${id.slice(4)}</span>`);
+  const gw = $("gw"); gw.textContent = "Ajouter à Google Wallet"; gw.classList.add("on"); gw.href = `${H.wallet}/save?s=${encodeURIComponent(shopId)}&c=${id}`;
+  draw();
+  const lire = async () => { try { const j = await (await fetch(`${H.wallet}/state?s=${encodeURIComponent(shopId)}&c=${id}`)).json(); if (typeof j.n === "number" && j.n !== n) { n = j.n; localStorage.setItem(k + "-n", n); draw(); } } catch (e) {} };
+  lire(); setInterval(() => { if (!document.hidden) lire(); }, 15000);
+}
+
+/* Démo (lien avec les réglages dans l'adresse) : toucher la carte ajoute un tampon */
+function demo() {
+  let c; try { c = H.decode(location.hash.slice(1)); } catch (e) { c = H.depuis(H.modeles[0]); }
+  const S = H.shop(c), key = "hb-n-" + location.hash.slice(1, 40);
+  let n = +(localStorage.getItem(key) || 0);
+  document.title = c.nom + " · carte de fidélité";
+  $("nm").textContent = c.nom;
+  const draw = () => { $("card").innerHTML = carteHTML(S, n); };
+  $("card").onclick = () => { n = n >= S.loyalty.n ? 0 : n + 1; localStorage.setItem(key, n); draw(); };
+  let id = localStorage.getItem("hb-client"); if (!id) { id = Math.random().toString(36).slice(2, 10); localStorage.setItem("hb-client", id); }
+  $("qr").innerHTML = qrSvg("HB-" + id);
+  draw();
+}
 </script>
 </body></html>

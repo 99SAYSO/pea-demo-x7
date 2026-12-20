@@ -84,7 +84,7 @@
     return `<span class="cx-deco" style="right:-24px;bottom:-34px;font-size:150px;line-height:1;opacity:.13">${esc(k)}</span>`;
   }
   const MOT = (t, c, o) => {
-    const e = encodeURIComponent, sv = (w, h, b) => `url("data:image/svg+xml,${e(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'>${b}</svg>`)}")`;
+    const e = encodeURIComponent, sv = (w, h, b) => `url(data:image/svg+xml,${e(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'>${b}</svg>`).replace(/[()']/g, ch => "%" + ch.charCodeAt(0).toString(16))})`; // sans guillemets : le motif vit dans un attribut style="…"
     const M = {
       pois: [sv(22, 22, `<circle cx='5' cy='5' r='2.6' fill='${c}'/><circle cx='16' cy='16' r='2.6' fill='${c}'/>`), "22px 22px"],
       trame: [sv(7, 7, `<circle cx='3.5' cy='3.5' r='1.3' fill='${c}'/>`), "7px 7px"],
