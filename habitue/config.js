@@ -1,9 +1,10 @@
 /* Habitué : réglages du site (prix, options, modèles de cartes, dessins de tampons).
    PRIX : modifier ici, tout le site suit (accueil, créateur, récapitulatif). Prix en € TTC par mois.
-   STRIPE : quand Clément aura créé ses liens de paiement Stripe, les coller dans HB.stripe (mensuel / annuel). */
+   STRIPE : le paiement passe par le Worker habitue-paiement (paiement-worker/), qui relit les prix ci-dessous.
+   HB.stripe.portail = lien « portail client » de Stripe (Paramètres > Billing > Portail client > lien de connexion). */
 (function () {
 const HB = window.HB = {};
-HB.stripe = { mensuel: "", annuel: "" };          // ex. "https://buy.stripe.com/xxxx"
+HB.stripe = { api: "https://habitue-paiement.soundslikesayso.workers.dev", portail: "https://billing.stripe.com/p/login/dRm8wPdmh8k28V1bUX1oI00" }; // lien de production du portail client
 HB.instagram = "https://ig.me/m/habitue.fr";
 HB.prix = {
   base: 19, essai: 14, moisAnnuel: 10,           // annuel = 10 mois payés pour 12
