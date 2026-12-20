@@ -6,6 +6,18 @@
 const HB = window.HB = {};
 HB.stripe = { api: "https://habitue-paiement.soundslikesayso.workers.dev", portail: "https://billing.stripe.com/p/login/dRm8wPdmh8k28V1bUX1oI00" }; // lien de production du portail client
 HB.instagram = "https://ig.me/m/habitue.fr";
+/* PAGES LÉGALES (mentions-legales.html, cgv.html, confidentialite.html) : remplir ici, les 3 pages suivent.
+   Un champ vide s'affiche « à compléter » en jaune sur les pages. */
+HB.legal = {
+  nom: "Clément Chatelet",  // prénom + nom de l'entrepreneur
+  siren: "132 399 932",   // SIREN (9 chiffres) ; mettre le SIRET (14 chiffres) si besoin
+  adresse: "24 rue des Pinsons, 81000 Albi",
+  tel: "07 69 70 81 06",
+  immat: "Registre national des entreprises (RNE)",
+  email: "habitue.fr@gmail.com",
+  ville: "Albi",      // ville des tribunaux compétents
+  maj: "20 décembre 2026"
+};
 HB.wallet = "https://habitue-wallet.soundslikesayso.workers.dev"; // serveur Google Wallet (ajout de la carte, tampons, solde)
 HB.prix = {
   base: 19, essai: 14, moisAnnuel: 10,           // annuel = 10 mois payés pour 12

@@ -101,6 +101,7 @@
           <label class="fld" style="margin-top:12px"><span>Lien pour laisser un avis Google <em style="font-style:normal;opacity:.6">(facultatif)</em></span><input class="inp" type="url" name="maps" inputmode="url" placeholder="https://g.page/r/…/review"><small class="note" style="margin:4px 0 0">Sur ta fiche Google : « Demander des avis », puis copie le lien. Tu pourras l'ajouter plus tard depuis ta caisse.</small></label>
           <label class="fld" style="margin-top:12px"><span>Type de commerce</span><select class="inp" name="metier"><option>Boulangerie</option><option>Café</option><option>Snack</option><option>Burger</option><option>Restaurant</option><option>Ramen</option><option>Pizzeria</option><option>Glacier</option><option>Bar</option><option>Barbier</option><option>Onglerie</option><option>Fleuriste</option><option>Librairie</option><option>Disquaire</option><option>Tatoueur</option><option>Atelier vélo</option><option>Autre</option></select></label>
           <p class="note">Essai gratuit de 14 jours, sans carte bancaire. Rien n'est prélevé sans ton accord.</p>
+          <label class="accept"><input type="checkbox" name="cgv" value="oui" required> <span>Je m'inscris pour mon activité professionnelle et j'accepte les <a href="cgv.html" target="_blank">conditions générales de vente</a> et la <a href="confidentialite.html" target="_blank">politique de confidentialité</a>.</span></label>
         </div>
         <button class="btn j" type="submit" style="justify-self:start">Lancer mon essai gratuit</button>
       </form>
@@ -314,7 +315,7 @@ function fin() {
   }
   if (!H.stripe.api) return insta();
   $("#pay").href = "#"; $("#pay").removeAttribute("target");
-  $("#fin-note").textContent = `${H.prix.essai} jours offerts, sans carte bancaire. Sans engagement, tu arrêtes en un clic.`;
+  $("#fin-note").innerHTML = `${H.prix.essai} jours offerts, sans carte bancaire. Sans engagement, tu arrêtes en un clic. En activant, tu acceptes nos <a href="cgv.html" target="_blank">CGV</a>.`;
   $("#pay").onclick = async e => {
     e.preventDefault(); const b = $("#pay"); if (b.dataset.attente) return; b.dataset.attente = 1; b.textContent = "Préparation de ta carte…";
     let compte = {}; try { compte = JSON.parse(localStorage.getItem("hb-compte") || "{}"); } catch (er) {}
