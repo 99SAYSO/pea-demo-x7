@@ -31,6 +31,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padd
   <div class="bloc" id="ami" hidden><b>Invite un ami</b><p>Il ajoute la carte avec ton lien. À son premier passage, tu gagnes 1 tampon.</p><button class="btn j" id="ami-b">Partager mon lien</button></div>
   <div class="bloc" id="anniv" hidden><b>Ton anniversaire ?</b><p id="anniv-t">Un petit cadeau t'attend le jour J. C'est facultatif.</p><div class="row" id="anniv-f"><select id="an-j" aria-label="Jour"></select><select id="an-m" aria-label="Mois"></select><button class="btn c" id="an-ok">OK</button></div></div>
   <a class="by" href="./" id="by" hidden><span>Propulsé par</span><img src="img/logo-horizontal.svg" alt="Habitué"></a>
+  <p class="legal-mini"><a href="confidentialite.html#s3">Tes données</a> · <a href="mentions-legales.html">Mentions légales</a></p>
 </div>
 <script>
 const H = window.HB, $ = s => document.getElementById(s), shopId = new URLSearchParams(location.search).get("s");
