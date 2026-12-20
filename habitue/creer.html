@@ -134,6 +134,7 @@ const H = window.HB, $ = s => document.querySelector(s), $$ = s => [...document.
 const ETAPES = ["Modèle", "Ta carte", "Options", "Compte", "Prête"];
 let step = 0, c = null, nb = 4, pvMode = innerWidth > 1180 ? "duo" : "android", mode = "rapide", amb = "Tous", galNom = "", hist = [];
 let prix = { opts: {}, annuel: false };
+const paye = new URLSearchParams(location.search).get("paye") === "ok";
 try { Object.assign(prix, JSON.parse(localStorage.getItem("hb-prix") || "{}")); } catch (e) {}
 try { const s = JSON.parse(localStorage.getItem("hb-carte") || "null"); if (s && s.nom) c = s; } catch (e) {}
 try { mode = localStorage.getItem("hb-mode") || "rapide"; } catch (e) {}
@@ -279,10 +280,21 @@ function fin() {
   $("#open").href = url;
   $("#fin-qr").innerHTML = qr(url.length < 2300 ? url : new URL("carte.html", location.href).href, 2);
   $("#copy").onclick = async () => { try { await navigator.clipboard.writeText(url); $("#copy").textContent = "Lien copié ✓"; } catch (e) { prompt("Ton lien :", url); } };
-  const stripe = prix.annuel ? H.stripe.annuel : H.stripe.mensuel;
   $("#pay").textContent = `Activer mon abonnement · ${H.eur(t.mois)}/mois`;
-  if (stripe) { $("#pay").href = stripe; $("#fin-note").textContent = `Ton essai de ${H.prix.essai} jours démarre aujourd'hui. Tu ne paies qu'à la fin si tu continues.`; }
-  else { $("#pay").href = H.instagram; $("#pay").target = "_blank"; $("#fin-note").textContent = `Ton essai de ${H.prix.essai} jours démarre aujourd'hui. Envoie-nous « CARTE » sur Instagram et on active ta carte dans Google Wallet avec toi.`; }
+  const insta = () => { $("#pay").href = H.instagram; $("#pay").target = "_blank"; $("#fin-note").textContent = `Ton essai de ${H.prix.essai} jours démarre aujourd'hui. Envoie-nous « CARTE » sur Instagram et on active ta carte dans Google Wallet avec toi.`; };
+  if (paye) { $("#pay").hidden = true; $("#fin-note").innerHTML = `C'est parti : ton essai de ${H.prix.essai} jours a commencé. Tu reçois un e-mail de confirmation, et on t'écrit pour mettre ta carte dans Google Wallet.${H.stripe.portail ? ` <a href="${H.stripe.portail}" target="_blank">Gérer mon abonnement</a>` : ""}`; return; }
+  if (!H.stripe.api) return insta();
+  $("#pay").href = "#"; $("#pay").removeAttribute("target");
+  $("#fin-note").textContent = `${H.prix.essai} jours offerts, sans carte bancaire. Sans engagement, tu arrêtes en un clic.`;
+  $("#pay").onclick = async e => {
+    e.preventDefault(); const b = $("#pay"); if (b.dataset.attente) return; b.dataset.attente = 1; b.textContent = "Ouverture du paiement…";
+    let compte = {}; try { compte = JSON.parse(localStorage.getItem("hb-compte") || "{}"); } catch (er) {}
+    try {
+      const r = await fetch(H.stripe.api + "/checkout", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ opts: prix.opts, annuel: !!prix.annuel, email: compte.email, prenom: compte.prenom, ville: compte.ville, tel: compte.tel, metier: compte.metier, nom: c.nom, carte: H.encode(c) }) });
+      const j = await r.json(); if (!j.url) throw new Error(j.error || "erreur");
+      location.href = j.url;
+    } catch (er) { delete b.dataset.attente; b.textContent = `Activer mon abonnement · ${H.eur(t.mois)}/mois`; insta(); $("#fin-note").textContent = "Le paiement en ligne ne répond pas pour l'instant. Écris-nous « CARTE » sur Instagram, on active ta carte avec toi."; }
+  };
 }
 
 /* navigation */
@@ -306,6 +318,7 @@ $("#next").onclick = () => go(step + 1);
 const qp = new URLSearchParams(location.search), qm = H.modeles.find(m => m.id === qp.get("m"));
 if (qp.get("nom")) { galNom = qp.get("nom"); $("#gal-nom").value = galNom; galerie(); }
 if (qm) { c = H.depuis(qm); c.metier = qm.metier; if (galNom) c.nom = galNom; nb = 4; history.replaceState(null, "", location.pathname); go(1); }
+else if (paye && c) { history.replaceState(null, "", location.pathname); go(4); }
 else { const h = location.hash.slice(1), hk = ["modele", "carte", "options", "compte"].indexOf(h); go(hk > 0 && c ? hk : 0); }
 </script>
 </body></html>

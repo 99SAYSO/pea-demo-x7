@@ -1,0 +1,4 @@
+name = "habitue-paiement"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+# Secret à poser dans Cloudflare (Workers > habitue-paiement > Settings > Variables) : STRIPE_SECRET
