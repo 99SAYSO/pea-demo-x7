@@ -175,6 +175,9 @@ dialog .link{width:100%;margin-top:8px}
 .box-input:focus{border-color:var(--sun);outline:0}
 .sheetNote{font-size:14px;opacity:.75;margin:0 0 14px}
 #regForm{margin-top:10px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 16px}.kpi{background:var(--paper);border-radius:18px;padding:12px 14px}.kpi b{display:block;font-size:26px;font-weight:800;letter-spacing:-.03em}.kpi span{font-size:13.5px;opacity:.75}
+.kpi.alerte{background:#FFE2D9}.bars{display:flex;align-items:flex-end;gap:6px;height:110px;margin:8px 0 4px}.bars i{flex:1;background:var(--sun);border-radius:7px 7px 3px 3px;min-height:3px;position:relative}.bars i b{position:absolute;top:-19px;left:0;right:0;text-align:center;font-size:12px;font-style:normal}
+.barl{display:flex;gap:6px;font-size:11.5px;opacity:.65;margin-bottom:16px}.barl span{flex:1;text-align:center}.toplist{margin:6px 0 8px;padding:0;list-style:none}.toplist li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
 .option{width:100%;justify-content:flex-start;border-bottom:1px solid var(--line);gap:10px;min-height:57px;font-weight:690;font-size:16px;text-align:left;letter-spacing:-.02em}
 .option>span{flex:1}
 .option small{font-size:13px;color:var(--muted);font-weight:680;letter-spacing:.03em}
@@ -301,7 +304,9 @@ const API=window.API={
     store.save('demo:'+shop,data);return {n};
   },
   async campagne(){await new Promise(r=>setTimeout(r,400));return {ok:true}},
-  async reglages(adresse,maps){await new Promise(r=>setTimeout(r,400));return {adresse,maps,lieu:!!adresse}},
+  async reglages(r){await new Promise(x=>setTimeout(x,400));return {...r,lieu:!!r.adresse}},
+  async stats(){await new Promise(r=>setTimeout(r,300));return {clients:148,revenants:96,nouveaux:23,actifs:81,risque:17,perdus:30,parraines:9,cadeaux:41,
+    semaines:[52,61,58,70,66,74,69,83],jours:[38,41,44,52,71,88,20],top:[{client:'MOKA-2026',visites:31},{client:'ENCO-RE09',visites:27},{client:'K7PX-2M4Q',visites:22},{client:'B3RT-9WZA',visites:19},{client:'TQ8N-HV2C',visites:17}]}},
   async reset(shop,client){
     const data=await this.demo(shop,client);
     if(data.clients[client]!==10)throw failure('CONFLICT');
@@ -334,10 +339,11 @@ if(!DEMO){
       if(!/^[A-Z0-9_-]{4,64}$/i.test(client))throw failure('UNKNOWN');
       return shape(await call('/state',client));
     },
-    async stamp(shop,client,delta){const j=await call('/stamp',client,{body:{delta}});return {n:j.n,today:j.today}},
-    async reset(shop,client){return call('/reset',client,{body:{}})},
+    async stamp(shop,client,delta,extra){const j=await call('/stamp',client,{body:{delta,boutique:boutiqueNo(),...(extra||{})}});return {n:j.n,today:j.today}},
+    async reset(shop,client){return call('/reset',client,{body:{boutique:boutiqueNo()}})},
     async campagne(titre,texte){return call('/campagne',null,{body:{titre,texte}})},
-    async reglages(adresse,maps){return call('/reglages',null,{body:{adresse,maps}})}
+    async reglages(r){return call('/reglages',null,{body:r})},
+    async stats(){return call('/stats',null)}
   });
 }
 // Interface
@@ -497,9 +503,31 @@ function menu(){
 /* Options payées : campagnes (option « push ») et réglages adresse / avis Google */
 const info=()=>session?.info||{};
 const aOption=k=>DEMO||!info().options||!!info().options[k];
+const boutiqueNo=()=>Math.min((info().boutiques||1)-1,+(store.read('boutique:'+SHOP)||0));
 function outils(){
- return (aOption('push')?option('campagne','send','Envoyer un message à mes clients',info().campagneDuJour?'Envoyé aujourd’hui':''):'')
-  +((DEMO||info().kv)?option('reglages','pin','Adresse et avis Google',info().adresse?'':'À compléter'):'');
+ const nb=DEMO?2:(info().boutiques||1);
+ return (aOption('stats')?option('stats','scan','Statistiques',''):'')
+  +(nb>1?option('boutique','shop','Boutique de cette caisse','n° '+(boutiqueNo()+1)+' / '+nb):'')
+  +(aOption('push')?option('campagne','send','Envoyer un message à mes clients',info().campagneDuJour?'Envoyé aujourd’hui':''):'')
+  +((DEMO||info().kv)?option('reglages','pin','Réglages de ta carte',info().adresse?'':'Adresse à compléter'):'');
+}
+function boutiqueSuivante(){
+ const nb=DEMO?2:(info().boutiques||1),b=(boutiqueNo()+1)%nb;store.save('boutique:'+SHOP,b);sheet.close();toast('Cette caisse compte pour la boutique n° '+(b+1));
+}
+async function statsVue(){
+ modal('Statistiques','<div class="center" style="padding:30px"><div class="spinner"></div></div>');
+ let s;try{s=await API.stats()}catch(er){modal('Statistiques',`<p class="sheetNote">${esc(er.msg||'Statistiques indisponibles pour le moment.')}</p>`);return}
+ const pc=s.clients?Math.round(s.revenants/s.clients*100):0,max=Math.max(1,...s.semaines),maxj=Math.max(1,...s.jours);
+ const J=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'],jp=s.jours.indexOf(Math.max(...s.jours));
+ modal('Statistiques',`<div class="kpis">
+ <div class="kpi"><b>${fmt(s.clients)}</b><span>clients</span></div><div class="kpi"><b>${pc} %</b><span>reviennent au moins 2 fois</span></div>
+ <div class="kpi"><b>${fmt(s.actifs)}</b><span>venus ces 30 jours</span></div><div class="kpi"><b>${fmt(s.nouveaux)}</b><span>nouveaux ces 30 jours</span></div>
+ <div class="kpi${s.risque?' alerte':''}"><b>${fmt(s.risque)}</b><span>habitués qui risquent de partir (30 à 60 j sans venir)</span></div><div class="kpi"><b>${fmt(s.cadeaux)}</b><span>cadeaux offerts${s.parraines?' · '+s.parraines+' amis parrainés':''}</span></div></div>
+ <span class="label">Passages par semaine</span><div class="bars">${s.semaines.map(n=>`<i style="height:${Math.round(n/max*100)}%"><b>${n}</b></i>`).join('')}</div>
+ <div class="barl">${s.semaines.map((_,i)=>`<span>${i===7?'Cette sem.':'S-'+(7-i)}</span>`).join('')}</div>
+ <span class="label">Jours d’affluence${s.jours[jp]?' · surtout le '+J[jp].toLowerCase()+'.':''}</span><div class="bars" style="height:70px">${s.jours.map(n=>`<i style="height:${Math.round(n/maxj*100)}%"></i>`).join('')}</div>
+ <div class="barl">${J.map(j=>`<span>${j}</span>`).join('')}</div>
+ ${s.top.length?`<span class="label">Tes meilleurs habitués</span><ul class="toplist">${s.top.map(t=>`<li><span>${esc(t.client)}</span><b>${t.visites} passages</b></li>`).join('')}</ul>`:''}`);
 }
 function campagne(){
  modal('Message à tes clients',`<p class="sheetNote">Il arrive en notification sur la carte Google Wallet de tous tes clients. Un message par jour au maximum.</p>
@@ -514,16 +542,24 @@ function campagne(){
  };
 }
 function reglages(){
- const i=info();
- modal('Adresse et avis Google',`<form id="regForm"><label><span class="label">Adresse du commerce</span><input class="box-input" id="regA" maxlength="160" placeholder="12 rue Mariès, 81000 Albi" value="${esc(i.adresse||'')}"></label>
- ${aOption('proxi')?`<p class="sheetNote">${i.lieu?'Ta carte peut s’afficher sur le téléphone de tes clients quand ils passent près d’ici.':'Sert à l’alerte de proximité.'}</p>`:''}
+ const i=info(),nb=DEMO?2:(i.boutiques||1),autres=i.autres||[];
+ modal('Réglages de ta carte',`<form id="regForm"><label><span class="label">Adresse du commerce</span><input class="box-input" id="regA" maxlength="160" placeholder="12 rue Mariès, 81000 Albi" value="${esc(i.adresse||'')}"></label>
+ ${Array.from({length:nb-1},(_,k)=>`<label><span class="label">Adresse de la boutique n° ${k+2}</span><input class="box-input regB" maxlength="160" value="${esc(autres[k]?.adresse||'')}"></label>`).join('')}
+ ${aOption('proxi')?`<p class="sheetNote">${i.lieu?'Ta carte peut s’afficher sur le téléphone de tes clients quand ils passent près de ta boutique.':'Sert à l’alerte de proximité.'}</p>`:''}
  <label><span class="label">Lien pour laisser un avis Google</span><input class="box-input" id="regM" type="url" inputmode="url" maxlength="400" placeholder="https://g.page/r/…/review" value="${esc(i.maps||'')}"></label>
  <p class="sheetNote">Sur ta fiche Google : « Demander des avis », puis copie le lien.${aOption('avis')?' Après chaque cadeau, on invite ton client à laisser un avis.':''}</p>
+ ${aOption('relance')?`<label><span class="label">Relancer un client absent depuis</span><select class="box-input" id="regJ">${[14,21,30,45,60,90].map(j=>`<option value="${j}"${(i.relanceJours||30)===j?' selected':''}>${j} jours</option>`).join('')}</select></label>
+ <label><span class="label">Message de relance</span><textarea class="box-input" id="regT" rows="2" maxlength="200" placeholder="Ça fait un moment qu'on ne t'a pas vu ! Passe nous voir.">${esc(i.relanceTexte||'')}</textarea></label>`:''}
+ ${aOption('anniv')?`<label><span class="label">Cadeau d’anniversaire</span><input class="box-input" id="regC" maxlength="60" placeholder="un café offert" value="${esc(i.annivCadeau||'')}"></label>
+ <p class="sheetNote">Envoyé le jour J aux clients qui ont donné leur date sur leur carte.</p>`:''}
  <button class="primary" type="submit">Enregistrer ${icon('check')}</button></form>`);
- placeSheet();
  $('#regForm').onsubmit=async e=>{
    e.preventDefault();const b=e.submitter||$('#regForm button');if(b.disabled)return;b.disabled=true;
-   try{const j=await API.reglages($('#regA').value.trim(),$('#regM').value.trim());session.info=Object.assign(session.info||{},j);store.save(sessionKey,session);sheet.close();
+   const r={adresse:$('#regA').value.trim(),maps:$('#regM').value.trim()};
+   if(nb>1)r.autres=[...document.querySelectorAll('.regB')].map(x=>x.value.trim());
+   if($('#regJ')){r.relanceJours=+$('#regJ').value;r.relanceTexte=$('#regT').value.trim()}
+   if($('#regC'))r.annivCadeau=$('#regC').value.trim();
+   try{const j=await API.reglages(r);session.info=Object.assign(session.info||{},j);store.save(sessionKey,session);sheet.close();
      toast(j.adresse&&!j.lieu?'Enregistré, mais adresse introuvable : vérifie-la':'Enregistré')}
    catch(er){b.disabled=false;toast(er.msg||'Enregistrement impossible pour le moment.')}
  };
@@ -822,7 +858,7 @@ const actions={
  manual:()=>manual(screen==='problem'&&/^[a-z0-9]{8}$/i.test(client)?client:''),
  sample:()=>find('MOKA2026'),simulate:()=>scan(session.shop+':MOKA2026'),
  home:()=>home(),minus:()=>adjust(-1),plus:()=>adjust(1),stamp,undo,reset,
- retry:()=>retry?.(),logout:()=>login(session?.title),campagne,reglages,
+ retry:()=>retry?.(),logout:()=>login(session?.title),campagne,reglages,stats:statsVue,boutique:boutiqueSuivante,
  restore:()=>{if(!DEMO)return;store.clear(countKey());API.restore(session.shop,session.title);home('Données de démo restaurées')}
 };
 document.addEventListener('click',e=>{
