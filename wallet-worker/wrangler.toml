@@ -16,7 +16,7 @@ id = "998969b7807c445893ece706149059c1"
 [[d1_databases]]
 binding = "DB"   # clients et passages (relances, anniversaires, parrainage, statistiques)
 database_name = "habitue"
-database_id = "A_CREER"
+database_id = "a7d63ab7-8b72-4946-8bd6-09ad4e12643d"
 
 [triggers]
 crons = ["0 * * * *"]  # toutes les heures : relances et anniversaires (le code ne fait rien avant 9h et après 20h)
