@@ -11,8 +11,8 @@ HB.instagram = "https://ig.me/m/habitue.fr";
 HB.legal = {
   nom: "Clément Chatelet",  // prénom + nom de l'entrepreneur
   siren: "132 399 932",   // SIREN (9 chiffres) ; mettre le SIRET (14 chiffres) si besoin
-  adresse: "",        // adresse complète : « 24 rue des Pinsons, code postal, ville »
-  tel: "",            // téléphone (obligatoire dans les mentions légales)
+  adresse: "24 rue des Pinsons, 81000 Albi",
+  tel: "07 69 70 81 06",
   immat: "Registre national des entreprises (RNE)",
   email: "habitue.fr@gmail.com",
   ville: "Albi",      // ville des tribunaux compétents
