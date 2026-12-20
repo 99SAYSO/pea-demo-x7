@@ -25,7 +25,7 @@ export function grille(src) {
   const n = re => { const m = src.match(re); return m ? +m[1] : null; };
   const g = { base: n(/base:\s*(\d+(?:\.\d+)?)/), essai: n(/essai:\s*(\d+)/), moisAnnuel: n(/moisAnnuel:\s*(\d+)/), options: {} };
   for (const m of src.matchAll(/\{\s*id:\s*"([a-z]+)",\s*nom:\s*"([^"]+)",\s*prix:\s*(\d+(?:\.\d+)?)([^}]*)\}/g))
-    g.options[m[1]] = { nom: m[2], prix: +m[3], qte: /qte:\s*true/.test(m[4]) };
+    if (!/cache:\s*true/.test(m[4])) g.options[m[1]] = { nom: m[2], prix: +m[3], qte: /qte:\s*true/.test(m[4]) };
   if (!g.base || !g.essai || !g.moisAnnuel || Object.keys(g.options).length < 5) throw new Error("grille de prix illisible");
   return g;
 }
@@ -67,6 +67,8 @@ const octets = (u, type) => { const m = /^data:([a-z/]+);base64,(.+)$/.exec(u ||
 const slug = t => (String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 24) || "commerce");
 const hasard = (n, abc) => { const r = crypto.getRandomValues(new Uint8Array(n)); return Array.from(r, x => abc[x % abc.length]).join(""); };
 const stripe = (cle, chemin, init = {}) => fetch("https://api.stripe.com/v1/" + chemin, Object.assign({}, init, { headers: Object.assign({ authorization: "Bearer " + cle }, init.headers || {}) })).then(async r => { const j = await r.json(); if (!r.ok) throw new Error((j.error && j.error.message) || "Stripe a refusé"); return j; });
+/* lien « laisser un avis » : seulement une adresse Google (fiche, Maps, g.page, lien court) */
+const lienAvis = v => { try { const u = new URL(String(v || "").trim()); return u.protocol === "https:" && /(^|\.)(google\.[a-z.]+|goo\.gl|g\.page)$/.test(u.hostname) ? u.href.slice(0, 400) : ""; } catch (e) { return ""; } };
 const SEPT_JOURS = 7 * 86400;
 
 /* Après le paiement : écrit la fiche du commerce (une seule fois), rend les images permanentes, crée le code caisse */
@@ -82,7 +84,7 @@ async function fin(env, cle, cs) {
   const sub = ses.subscription || {}, W = p.wallet;
   await env.SHOPS.put(id, JSON.stringify({
     name: W.name, city: ses.metadata.ville || "", title: W.title, n: W.n, reward: W.reward, sub: W.sub, bg: W.bg,
-    logo: `${SOI}/img/${id}/logo.png`, maps: "", page: liens.page, hero: `${SOI}/img/${id}/hero-{n}.jpg`,
+    logo: `${SOI}/img/${id}/logo.png`, maps: W.maps || "", adresse: W.adresse || "", page: liens.page, hero: `${SOI}/img/${id}/hero-{n}.jpg`,
     email: (ses.customer_details && ses.customer_details.email) || ses.customer_email || "", stripe_customer: ses.customer || "", stripe_sub: sub.id || "",
     statut: sub.status || "trialing", options: Object.fromEntries((ses.metadata.opts || "").split(",").filter(Boolean).map(x => { const [k, q] = x.split(":"); return [k, +q || 1]; })), formule: ses.metadata.formule || "",
     caisse: await sha(code), cree: new Date().toISOString()
@@ -147,7 +149,7 @@ export default {
       if (!logo || logo.length > 800e3 || heros.some(h => !h || h.length > 400e3)) return rep({ error: "images illisibles" }, 400, origin);
       const id = slug(W.name) + "-" + hasard(4, "abcdefghjkmnpqrstuvwxyz23456789");
       const ttl = { expirationTtl: SEPT_JOURS };
-      const wallet = { name: t(W.name, 60), title: t(W.title || W.name, 60), n, reward: t(W.reward, 80), sub: t(W.sub, 80), bg: W.bg };
+      const wallet = { name: t(W.name, 60), title: t(W.title || W.name, 60), n, reward: t(W.reward, 80), sub: t(W.sub, 80), bg: W.bg, adresse: t(W.adresse, 160), maps: lienAvis(W.maps) };
       const carte = JSON.stringify(d.carte || {}).slice(0, 200e3);
       await env.IMAGES.put("carte:" + id, JSON.stringify({ wallet }), ttl);
       await env.IMAGES.put(`img:${id}:carte.json`, carte, ttl);

@@ -171,6 +171,10 @@ dialog .primary{min-height:62px}
 dialog .link{width:100%;margin-top:8px}
 .manual-input{width:100%;text-align:center;letter-spacing:.12em;font-size:clamp(24px,7vw,32px);font-weight:780;background:var(--paper);border:2px solid var(--line);border-radius:17px;height:74px;margin-bottom:15px;text-transform:uppercase}
 .manual-input::placeholder{color:#bd9d7c}
+.box-input{display:block;width:100%;background:var(--paper);border:2px solid var(--line);border-radius:17px;padding:13px 15px;font:inherit;font-size:17px;color:var(--ink);margin:6px 0 13px;resize:vertical}
+.box-input:focus{border-color:var(--sun);outline:0}
+.sheetNote{font-size:14px;opacity:.75;margin:0 0 14px}
+#regForm{margin-top:10px}
 .option{width:100%;justify-content:flex-start;border-bottom:1px solid var(--line);gap:10px;min-height:57px;font-weight:690;font-size:16px;text-align:left;letter-spacing:-.02em}
 .option>span{flex:1}
 .option small{font-size:13px;color:var(--muted);font-weight:680;letter-spacing:.03em}
@@ -296,6 +300,8 @@ const API=window.API={
     data.clients[client]=n;data.today.tampons=Math.max(0,data.today.tampons+delta);
     store.save('demo:'+shop,data);return {n};
   },
+  async campagne(){await new Promise(r=>setTimeout(r,400));return {ok:true}},
+  async reglages(adresse,maps){await new Promise(r=>setTimeout(r,400));return {adresse,maps,lieu:!!adresse}},
   async reset(shop,client){
     const data=await this.demo(shop,client);
     if(data.clients[client]!==10)throw failure('CONFLICT');
@@ -316,20 +322,22 @@ if(!DEMO){
       if(j.error==='arrete')throw failure('STOPPED');
       if(j.error==='code')throw failure(opt.code?'BAD_PIN':'UNAUTHORIZED');
       if(j.error==='commerce'||j.error==='client')throw failure('UNKNOWN');
-      throw failure(r.status>=500?'OFFLINE':'OTHER');
+      throw Object.assign(failure(r.status>=500?'OFFLINE':'OTHER'),{msg:j.msg});
     }
     return j;
   };
   const shape=j=>({n:j.n,max:j.max,reward:j.reward,title:j.title||j.name,bg:j.bg,logo:j.logo,today:j.today});
   Object.assign(API,{
-    async login(shop,code){const j=await call('/login',null,{code,post:true});store.save(codeKey,code);return {shop:SHOP,title:j.title||j.name}},
+    async login(shop,code){const j=await call('/login',null,{code,post:true});store.save(codeKey,code);return {shop:SHOP,title:j.title||j.name,info:j}},
     async state(shop,client){
-      if(!client){const j=await call('/login',null,{post:true});return {today:j.today}}
+      if(!client){const j=await call('/login',null,{post:true});return {today:j.today,info:j}}
       if(!/^[A-Z0-9_-]{4,64}$/i.test(client))throw failure('UNKNOWN');
       return shape(await call('/state',client));
     },
     async stamp(shop,client,delta){const j=await call('/stamp',client,{body:{delta}});return {n:j.n,today:j.today}},
-    async reset(shop,client){return call('/reset',client,{body:{}})}
+    async reset(shop,client){return call('/reset',client,{body:{}})},
+    async campagne(titre,texte){return call('/campagne',null,{body:{titre,texte}})},
+    async reglages(adresse,maps){return call('/reglages',null,{body:{adresse,maps}})}
   });
 }
 // Interface
@@ -352,6 +360,7 @@ const symbols={
   check:'<path d="m4 12 5 5L20 6"/>',undo:'<path d="M9 4 3 10l6 6M4 10h10q7 0 7 6t-7 5"/>',
   wifi:'<path d="m3 3 18 18M2 9q2-2 5-3m4-1q6-1 11 4M5 13q3-3 6-3m5 .5 3 2.5m-11 4q4-4 8 0m-4 3v.1"/>',
   unknown:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M8.5 8.5l4 4m0-4-4 4"/>',
+  send:'<path d="M21 3 3 10.5l7 3 3 7.5L21 3Zm-11 10.5L21 3"/>',pin:'<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/>',
   pause:'<circle cx="12" cy="12" r="9.5"/><path d="M9.5 8v8m5-8v8"/>',out:'<path d="M9 3H4v18h5m5-14 5 5-5 5m5-5H9"/>'
 };
 const icon=name=>`<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${symbols[name]}</svg>`;
@@ -466,7 +475,7 @@ function connect(){
  if(pin.length!==6){$('#pinError').textContent='Entre les 6 chiffres du code caisse.';return}
  run(async()=>{
    const result=await API.login(shop,pin);pin='';
-   session={shop:result?.shop||shop,title:result?.title||shop};
+   session={shop:result?.shop||shop,title:result?.title||shop,info:result?.info||null};
    store.save(sessionKey,session);home();
  },()=>login(shop));
 }
@@ -482,7 +491,42 @@ function menu(){
  ${option('demoABONNE00','pause','Abonnement arrêté')}
  <p class="demoNote">QR de test <b>${esc(session.shop)}:MOKA2026</b></p>
  ${button('restore','Restaurer les données de démo','link')}`:''}
+ ${outils()}
  ${option('logout','out','Déconnecter la caisse')}`);
+}
+/* Options payées : campagnes (option « push ») et réglages adresse / avis Google */
+const info=()=>session?.info||{};
+const aOption=k=>DEMO||!info().options||!!info().options[k];
+function outils(){
+ return (aOption('push')?option('campagne','send','Envoyer un message à mes clients',info().campagneDuJour?'Envoyé aujourd’hui':''):'')
+  +((DEMO||info().kv)?option('reglages','pin','Adresse et avis Google',info().adresse?'':'À compléter'):'');
+}
+function campagne(){
+ modal('Message à tes clients',`<p class="sheetNote">Il arrive en notification sur la carte Google Wallet de tous tes clients. Un message par jour au maximum.</p>
+ <form id="campForm"><label><span class="label">Titre</span><input class="box-input" id="campT" maxlength="40" required placeholder="Ex. Nouveau : le cookie pistache"></label>
+ <label><span class="label">Message</span><textarea class="box-input" id="campX" rows="4" maxlength="300" required placeholder="Ex. Ce week-end, un tampon en plus pour tout achat d'un cookie."></textarea></label>
+ <button class="primary" type="submit">Envoyer à tous mes clients ${icon('send')}</button></form>`);
+ placeSheet();
+ $('#campForm').onsubmit=async e=>{
+   e.preventDefault();const b=e.submitter||$('#campForm button');if(b.disabled)return;b.disabled=true;
+   try{await API.campagne($('#campT').value.trim(),$('#campX').value.trim());if(session.info)session.info.campagneDuJour=true;sheet.close();toast('Message envoyé à tes clients')}
+   catch(er){b.disabled=false;toast(er.msg||(er.code==='OFFLINE'?'Pas de réseau, réessaie.':'Envoi impossible pour le moment.'))}
+ };
+}
+function reglages(){
+ const i=info();
+ modal('Adresse et avis Google',`<form id="regForm"><label><span class="label">Adresse du commerce</span><input class="box-input" id="regA" maxlength="160" placeholder="12 rue Mariès, 81000 Albi" value="${esc(i.adresse||'')}"></label>
+ ${aOption('proxi')?`<p class="sheetNote">${i.lieu?'Ta carte peut s’afficher sur le téléphone de tes clients quand ils passent près d’ici.':'Sert à l’alerte de proximité.'}</p>`:''}
+ <label><span class="label">Lien pour laisser un avis Google</span><input class="box-input" id="regM" type="url" inputmode="url" maxlength="400" placeholder="https://g.page/r/…/review" value="${esc(i.maps||'')}"></label>
+ <p class="sheetNote">Sur ta fiche Google : « Demander des avis », puis copie le lien.${aOption('avis')?' Après chaque cadeau, on invite ton client à laisser un avis.':''}</p>
+ <button class="primary" type="submit">Enregistrer ${icon('check')}</button></form>`);
+ placeSheet();
+ $('#regForm').onsubmit=async e=>{
+   e.preventDefault();const b=e.submitter||$('#regForm button');if(b.disabled)return;b.disabled=true;
+   try{const j=await API.reglages($('#regA').value.trim(),$('#regM').value.trim());session.info=Object.assign(session.info||{},j);store.save(sessionKey,session);sheet.close();
+     toast(j.adresse&&!j.lieu?'Enregistré, mais adresse introuvable : vérifie-la':'Enregistré')}
+   catch(er){b.disabled=false;toast(er.msg||'Enregistrement impossible pour le moment.')}
+ };
 }
 function manual(value=''){
  modal('Code client',`<p>Entre les 8 lettres et chiffres indiqués sous le QR code de la carte.</p>
@@ -507,6 +551,7 @@ async function refresh(){
  const saved=store.read(countKey());totals=saved?.day===todayKey()?saved:null;counters();
  try{
    const state=await API.state(session.shop,null);
+   if(state?.info&&session){session.info=state.info;store.save(sessionKey,session)}
    if(seq===refreshSeq&&screen==='home')counters(state?.today);
  }catch(e){
    if(seq!==refreshSeq||screen!=='home'||sheet.open)return;
@@ -777,7 +822,7 @@ const actions={
  manual:()=>manual(screen==='problem'&&/^[a-z0-9]{8}$/i.test(client)?client:''),
  sample:()=>find('MOKA2026'),simulate:()=>scan(session.shop+':MOKA2026'),
  home:()=>home(),minus:()=>adjust(-1),plus:()=>adjust(1),stamp,undo,reset,
- retry:()=>retry?.(),logout:()=>login(session?.title),
+ retry:()=>retry?.(),logout:()=>login(session?.title),campagne,reglages,
  restore:()=>{if(!DEMO)return;store.clear(countKey());API.restore(session.shop,session.title);home('Données de démo restaurées')}
 };
 document.addEventListener('click',e=>{

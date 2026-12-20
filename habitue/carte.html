@@ -16,7 +16,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padd
 .cid{display:block;font:800 15px/1 'DM Sans';letter-spacing:.08em;margin-bottom:4px}
 .tip{font-size:14px;text-align:center;opacity:.7}
 .by{margin-top:28px;display:flex;justify-content:center;align-items:center;gap:8px;font-size:13px;font-weight:700;opacity:.6;text-decoration:none}
-.by img{height:20px}
+.by img{height:20px}.by[hidden]{display:none}
 .demo{background:var(--j);border-radius:16px;padding:10px 14px;font-size:13.5px;font-weight:700;margin-bottom:16px;text-align:center}
 </style></head><body>
 <div class="w">
@@ -25,7 +25,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padd
   <div id="card"></div>
   <div class="code"><div id="qr"></div>Présente ce code en caisse</div>
   <div class="add"><a class="gw" id="gw">Ajouter à Google Wallet · bientôt</a><p class="tip">Sur iPhone : touche <b>Partager</b> puis <b>Sur l'écran d'accueil</b> pour garder ta carte.</p></div>
-  <a class="by" href="./" id="by"><span>Propulsé par</span><img src="img/logo-horizontal.svg" alt="Habitué"></a>
+  <a class="by" href="./" id="by" hidden><span>Propulsé par</span><img src="img/logo-horizontal.svg" alt="Habitué"></a>
   <p class="legal-mini"><a href="confidentialite.html#s3">Tes données</a> · <a href="mentions-legales.html">Mentions légales</a></p>
 </div>
 <script>
@@ -48,12 +48,14 @@ async function vraie() {
   $("qr").insertAdjacentHTML("afterend", `<span class="cid">${id.slice(0, 4)}-${id.slice(4)}</span>`);
   const gw = $("gw"); gw.textContent = "Ajouter à Google Wallet"; gw.classList.add("on"); gw.href = `${H.wallet}/save?s=${encodeURIComponent(shopId)}&c=${id}`;
   draw();
-  const lire = async () => { try { const j = await (await fetch(`${H.wallet}/state?s=${encodeURIComponent(shopId)}&c=${id}`)).json(); if (typeof j.n === "number" && j.n !== n) { n = j.n; localStorage.setItem(k + "-n", n); draw(); } } catch (e) {} };
+  const lire = async () => { try { const j = await (await fetch(`${H.wallet}/state?s=${encodeURIComponent(shopId)}&c=${id}`)).json(); $("by").hidden = j.by === false; // option « Sans Propulsé par Habitué »
+ if (typeof j.n === "number" && j.n !== n) { n = j.n; localStorage.setItem(k + "-n", n); draw(); } } catch (e) {} };
   lire(); setInterval(() => { if (!document.hidden) lire(); }, 15000);
 }
 
 /* Démo (lien avec les réglages dans l'adresse) : toucher la carte ajoute un tampon */
 function demo() {
+  $("by").hidden = false;
   let c; try { c = H.decode(location.hash.slice(1)); } catch (e) { c = H.depuis(H.modeles[0]); }
   const S = H.shop(c), key = "hb-n-" + location.hash.slice(1, 40);
   let n = +(localStorage.getItem(key) || 0);

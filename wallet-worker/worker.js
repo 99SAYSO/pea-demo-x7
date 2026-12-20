@@ -8,7 +8,11 @@
    GET  /state?s=&c=                       → { n, max } ; avec l'en-tête x-caisse : fiche complète + compteurs du jour
    POST /login?s=      (x-caisse: code)    → vérifie le code caisse, renvoie le commerce + compteurs du jour
    POST /stamp?s=&c=   (x-caisse) { delta } → ajoute (ou retire si négatif, pour « Annuler ») des tampons, notifie le téléphone
-   POST /reset?s=&c=   (x-caisse)          → cadeau remis : la carte repart à 0
+   POST /reset?s=&c=   (x-caisse)          → cadeau remis : la carte repart à 0 (+ invitation à laisser un avis Google si option « avis »)
+   POST /campagne?s=   (x-caisse) { titre, texte } → message + notification sur toutes les cartes du commerce (option « push », 1 par jour)
+   POST /reglages?s=   (x-caisse) { adresse?, maps? } → adresse (alerte de proximité) et lien d'avis Google du commerce
+   Options payées (S.options, écrites par habitue-paiement) : marque = pas de « Propulsé par Habitué », avis, proxi (Google Wallet
+   affiche la carte près de l'adresse : merchantLocations), push. Les commerces du QR de table (sans S.options) ont tout.
    <client> = code de 8 caractères (sans 0/O/1/I), gardé dans le téléphone du client, imprimé sous le QR. Insensible à la casse. */
 const SHOPS_URL = "https://99sayso.github.io/pea-demo-x7/qr/wallet/shops.json";
 const API = "https://walletobjects.googleapis.com/walletobjects/v1";
@@ -39,11 +43,23 @@ const T = (s, lang = "fr") => ({ defaultValue: { language: lang, value: s } });
 function classOf(env, id, S) {
   const uris = [];
   if (S.page) uris.push({ uri: S.page, description: S.pageLabel || "Ma carte", id: "page" });
-  if (S.maps) uris.push({ uri: S.maps, description: "Laisser un avis Google", id: "avis" });
+  if (S.maps && opt(S, "avis")) uris.push({ uri: S.maps, description: "Laisser un avis Google", id: "avis" });
   const c = { id: `${env.ISSUER_ID}.${id}`, issuerName: S.name, programName: S.title || S.name, programLogo: { sourceUri: { uri: S.logo } },
     hexBackgroundColor: S.bg, reviewStatus: "UNDER_REVIEW", countryCode: "FR" };
   if (uris.length) c.linksModuleData = { uris };
+  if (opt(S, "proxi") && S.lieux && S.lieux.length) c.merchantLocations = S.lieux.slice(0, 10).map(l => ({ latitude: l.lat, longitude: l.lng }));
   return c;
+}
+const opt = (S, k) => !S.options || !!S.options[k];
+/* lien « laisser un avis » : seulement une adresse Google (fiche, Maps, g.page, lien court) */
+const lienAvis = v => { try { const u = new URL(String(v || "").trim()); return u.protocol === "https:" && /(^|\.)(google\.[a-z.]+|goo\.gl|g\.page)$/.test(u.hostname) ? u.href.slice(0, 400) : ""; } catch (e) { return ""; } };
+/* adresse → coordonnées (Géoplateforme de l'IGN, gratuite, sans clé, adresses françaises) */
+async function geocode(adresse) {
+  try {
+    const j = await (await fetch("https://data.geopf.fr/geocodage/search?limit=1&q=" + encodeURIComponent(adresse))).json();
+    const f = j.features && j.features[0]; if (!f || f.properties.score < 0.45) return null;
+    return { adresse: f.properties.label, lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0] };
+  } catch (e) { return null; }
 }
 const fmt = c => c.length === 8 ? c.slice(0, 4) + "-" + c.slice(4) : c;
 function objectOf(env, id, S, client, n) {
@@ -61,7 +77,7 @@ const sha = async t => Array.from(new Uint8Array(await crypto.subtle.digest("SHA
 // Commerces : d'abord le KV HABITUE_SHOPS (écrit par habitue-paiement après paiement), sinon qr/wallet/shops.json (QR de table).
 async function shopOf(env, id) {
   if (!id) return null;
-  if (env.SHOPS) { const k = await env.SHOPS.get(id, "json"); if (k) return k; }
+  if (env.SHOPS) { const k = await env.SHOPS.get(id, "json"); if (k) return Object.defineProperty(k, "_kv", { value: true }); }
   const shops = await (await fetch(SHOPS_URL, { cf: { cacheTtl: 60 } })).json();
   return shops[id] || null;
 }
@@ -78,8 +94,27 @@ async function count(env, id, dt, dg) {
   const t = await today(env, id); t.tampons = Math.max(0, t.tampons + dt); t.cadeaux = Math.max(0, t.cadeaux + dg);
   await env.CAISSE.put(`jour:${id}:${day()}`, JSON.stringify(t), { expirationTtl: 3 * 86400 });
 }
+/* Message (et notification) sur une carte ou sur toutes les cartes du commerce. Google : 3 notifications max par carte et par jour. */
+async function message(auth, url, header, body, jours = 7) {
+  const now = Date.now(), d = t => ({ date: new Date(t).toISOString() });
+  return fetch(url + "/addMessage", { method: "POST", headers: auth, body: JSON.stringify({ message: { id: "m" + now, header, body, messageType: "TEXT_AND_NOTIFY", displayInterval: { start: d(now), end: d(now + jours * 86400e3) } } }) });
+}
+/* Fiche Habitué (KV) → classe Google Wallet : géocode l'adresse et met à jour liens et lieux quand ils changent */
+async function sync(env, id, S, force) {
+  if (!S._kv) return;
+  let chg = false;
+  if (S.adresse && !(S.lieux && S.lieux.length)) { const l = await geocode(S.adresse); if (l) { S.lieux = [l]; chg = true; } }
+  const c = classOf(env, id, S), sig = await sha(JSON.stringify([c.linksModuleData || null, c.merchantLocations || null]));
+  if (force || S.sync !== sig) {
+    const r = await fetch(`${API}/loyaltyClass/${c.id}`, { method: "PATCH", headers: { authorization: "Bearer " + (await token(env)), "content-type": "application/json" },
+      body: JSON.stringify({ linksModuleData: c.linksModuleData || { uris: [] }, merchantLocations: c.merchantLocations || [], reviewStatus: "UNDER_REVIEW" }) });
+    if (r.ok || r.status === 404) { S.sync = sig; chg = true; } // 404 : pas encore de client, la classe sera créée complète au 1er ajout
+  }
+  if (chg) await env.SHOPS.put(id, JSON.stringify(S));
+}
+const reglages = S => ({ options: S.options || null, adresse: (S.lieux && S.lieux[0] && S.lieux[0].adresse) || S.adresse || "", lieu: !!(S.lieux && S.lieux.length), maps: S.maps || "", kv: !!S._kv });
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
     const u = new URL(req.url);
     if (u.pathname === "/") return json({ ok: true, issuer: env.ISSUER_ID, key: !!(env.SA_JSON || env.SA_KEY), kv: !!env.SHOPS });
@@ -90,7 +125,33 @@ export default {
     const code = req.headers.get("x-caisse") || u.searchParams.get("k");
     if (u.pathname === "/login") {
       if (!(await caisseOK(env, S, code))) return json({ error: "code", msg: "Code caisse incorrect" }, 403);
-      return json({ ok: true, name: S.name, title: S.title || S.name, bg: S.bg, logo: S.logo, max: S.n, reward: S.reward, today: await today(env, id) });
+      if (ctx && S._kv) ctx.waitUntil(sync(env, id, S).catch(() => {}));
+      const camp = env.CAISSE ? await env.CAISSE.get(`camp:${id}:${day()}`) : null;
+      return json({ ok: true, name: S.name, title: S.title || S.name, bg: S.bg, logo: S.logo, max: S.n, reward: S.reward, today: await today(env, id), ...reglages(S), campagneDuJour: !!camp });
+    }
+    if (u.pathname === "/reglages" && req.method === "POST") {
+      if (!(await caisseOK(env, S, code))) return json({ error: "code", msg: "Code caisse incorrect" }, 403);
+      if (!S._kv) return json({ error: "demo", msg: "Réglages réservés aux commerces Habitué" }, 400);
+      let b = {}; try { b = await req.json(); } catch (e) {}
+      if (typeof b.adresse === "string" && b.adresse.trim() !== (S.adresse || "")) { S.adresse = b.adresse.trim().slice(0, 160); S.lieux = []; }
+      if (typeof b.maps === "string") { const m = lienAvis(b.maps); if (b.maps.trim() && !m) return json({ error: "maps", msg: "Ce lien n'est pas un lien Google" }, 400); S.maps = m; }
+      await sync(env, id, S, true);
+      return json({ ok: true, ...reglages(S) });
+    }
+    if (u.pathname === "/campagne" && req.method === "POST") {
+      if (!(await caisseOK(env, S, code))) return json({ error: "code", msg: "Code caisse incorrect" }, 403);
+      if (!opt(S, "push")) return json({ error: "option", msg: "Option Campagnes non activée" }, 403);
+      let b = {}; try { b = await req.json(); } catch (e) {}
+      const titre = String(b.titre || "").trim().slice(0, 40), texte = String(b.texte || "").trim().slice(0, 300);
+      if (titre.length < 2 || texte.length < 3) return json({ error: "texte", msg: "Écris un titre et un message" }, 400);
+      const k = `camp:${id}:${day()}`;
+      if (env.CAISSE && await env.CAISSE.get(k)) return json({ error: "quota", msg: "Une campagne par jour : réessaie demain" }, 429);
+      const auth = { authorization: "Bearer " + (await token(env)), "content-type": "application/json" };
+      const r = await message(auth, `${API}/loyaltyClass/${env.ISSUER_ID}.${id}`, titre, texte, 14);
+      if (r.status === 404) return json({ error: "vide", msg: "Aucun client n'a encore ajouté ta carte" }, 409);
+      if (!r.ok) return json({ error: "google", msg: "Google Wallet n'a pas répondu", detail: (await r.text()).slice(0, 300) }, 502);
+      if (env.CAISSE) await env.CAISSE.put(k, JSON.stringify({ titre, texte, quand: new Date().toISOString() }), { expirationTtl: 2 * 86400 });
+      return json({ ok: true });
     }
     if (!client) return json({ error: "client", msg: "Code client manquant" }, 400);
     const oid = `${env.ISSUER_ID}.${id}-${client}`;
@@ -102,7 +163,7 @@ export default {
     const cur = await fetch(`${API}/loyaltyObject/${oid}`, { headers: auth });
     const n = cur.ok ? parseInt(((await cur.json()).loyaltyPoints?.balance?.string || "0"), 10) || 0 : 0;
     const info = { n, max: S.n, reward: S.reward, title: S.title || S.name, name: S.name, bg: S.bg, logo: S.logo, client: fmt(client), connu: cur.ok };
-    if (u.pathname === "/state") return json(req.headers.get("x-caisse") ? { ...info, today: await today(env, id) } : { n, max: S.n });
+    if (u.pathname === "/state") return json(req.headers.get("x-caisse") ? { ...info, today: await today(env, id) } : { n, max: S.n, by: !opt(S, "marque") });
     if ((u.pathname === "/stamp" || u.pathname === "/reset") && req.method === "POST") {
       if (!(await caisseOK(env, S, code))) return json({ error: "code", msg: "Code caisse incorrect" }, 403);
       let body = {}; try { body = await req.json(); } catch (e) {}
@@ -117,6 +178,8 @@ export default {
       if (o.heroImage) patch.heroImage = o.heroImage;
       const r = await fetch(cur.ok ? `${API}/loyaltyObject/${oid}` : `${API}/loyaltyObject`, { method: cur.ok ? "PATCH" : "POST", headers: auth, body: JSON.stringify(cur.ok ? patch : o) });
       if (!r.ok) return json({ error: "google", msg: "Google Wallet n'a pas répondu", detail: (await r.text()).slice(0, 300) }, 502);
+      if (u.pathname === "/reset" && cur.ok && S.maps && opt(S, "avis")) // cadeau remis : on l'invite à laisser un avis (lien en bas de la carte)
+        ctx.waitUntil(message(auth, `${API}/loyaltyObject/${oid}`, "Merci d'être un habitué !", `Ton avis aide beaucoup ${S.name}. Touche « Laisser un avis Google » en bas de ta carte, ça prend 10 secondes.`).catch(() => {}));
       if (u.pathname === "/reset") await count(env, id, 0, 1); else if (body.cadeauAnnule) await count(env, id, 0, -1); else await count(env, id, next - n, 0);
       return json({ ...info, n: next, today: await today(env, id) });
     }
