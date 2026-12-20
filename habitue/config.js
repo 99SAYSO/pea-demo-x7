@@ -4,7 +4,7 @@
    HB.stripe.portail = lien « portail client » de Stripe (Paramètres > Billing > Portail client > lien de connexion). */
 (function () {
 const HB = window.HB = {};
-HB.stripe = { api: "https://habitue-paiement.soundslikesayso.workers.dev", portail: "https://billing.stripe.com/p/login/test_aFa14n1sr7CX4UleE29MY00" }; // lien de TEST : remplacer par le lien de production
+HB.stripe = { api: "https://habitue-paiement.soundslikesayso.workers.dev", portail: "https://billing.stripe.com/p/login/dRm8wPdmh8k28V1bUX1oI00" }; // lien de production du portail client
 HB.instagram = "https://ig.me/m/habitue.fr";
 HB.prix = {
   base: 19, essai: 14, moisAnnuel: 10,           // annuel = 10 mois payés pour 12
