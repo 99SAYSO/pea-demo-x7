@@ -214,7 +214,7 @@ function drawCard(){$("#card").innerHTML=carteHTML(S,n,face);
  $("#mini").innerHTML=Array.from({length:L.n||10},(_,k)=>`<i class="${k<n?"f":""}"></i>`).join("")}
 drawCard();
 $("#card").onclick=()=>{if(face==="recto"){face="verso";drawCard();return}if(n>=L.n){n=0;toast("Carte remise à zéro");}else{n++;if(n===L.n)toast("🎉 "+L.reward+" !");}localStorage.setItem(KEY,n);drawCard()};
-const CID=localStorage.getItem("qr-client")||(()=>{const c=Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>b.toString(16).padStart(2,"0")).join("");localStorage.setItem("qr-client",c);return c})();
+const CID=localStorage.getItem("qr-client")||(()=>{const A="23456789ABCDEFGHJKLMNPQRSTUVWXYZ",c=Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>A[b%32]).join("");localStorage.setItem("qr-client",c);return c})();
 $("#wal").onclick=()=>{const W=window.WALLET_URL;if(W&&!/iPhone|iPad/.test(navigator.userAgent)){location.href=W+"/save?s="+encodeURIComponent(SID)+"&c="+CID;return}toast(W?"Sur iPhone, garde cette page : Apple Wallet arrive bientôt":"Démo : la vraie carte s'ajoute à Google Wallet")};
 /* avis */
 $("#rate").innerHTML=[1,2,3,4,5].map(k=>`<button data-r="${k}" aria-label="${k} étoiles">★</button>`).join("");
