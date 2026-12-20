@@ -17,6 +17,9 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padd
 .tip{font-size:14px;text-align:center;opacity:.7}
 .by{margin-top:28px;display:flex;justify-content:center;align-items:center;gap:8px;font-size:13px;font-weight:700;opacity:.6;text-decoration:none}
 .by img{height:20px}.by[hidden]{display:none}
+.bloc{margin-top:16px;background:#fff;border-radius:22px;padding:16px 18px;box-shadow:0 6px 20px rgba(74,29,8,.08)}.bloc[hidden]{display:none}
+.bloc b{display:block;font:800 17px/1.25 'DM Sans';margin-bottom:4px}.bloc p{font-size:14.5px;opacity:.75;margin:0 0 12px}
+.bloc .btn{padding:12px 20px;font-size:15px}.bloc .row{display:flex;gap:8px}.bloc select{flex:1;font:600 16px 'DM Sans';padding:11px;border-radius:14px;border:2px solid var(--b);background:var(--cr);color:var(--c)}
 .demo{background:var(--j);border-radius:16px;padding:10px 14px;font-size:13.5px;font-weight:700;margin-bottom:16px;text-align:center}
 </style></head><body>
 <div class="w">
@@ -25,6 +28,8 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padd
   <div id="card"></div>
   <div class="code"><div id="qr"></div>Présente ce code en caisse</div>
   <div class="add"><a class="gw" id="gw">Ajouter à Google Wallet · bientôt</a><p class="tip">Sur iPhone : touche <b>Partager</b> puis <b>Sur l'écran d'accueil</b> pour garder ta carte.</p></div>
+  <div class="bloc" id="ami" hidden><b>Invite un ami</b><p>Il ajoute la carte avec ton lien. À son premier passage, tu gagnes 1 tampon.</p><button class="btn j" id="ami-b">Partager mon lien</button></div>
+  <div class="bloc" id="anniv" hidden><b>Ton anniversaire ?</b><p id="anniv-t">Un petit cadeau t'attend le jour J. C'est facultatif.</p><div class="row" id="anniv-f"><select id="an-j" aria-label="Jour"></select><select id="an-m" aria-label="Mois"></select><button class="btn c" id="an-ok">OK</button></div></div>
   <a class="by" href="./" id="by" hidden><span>Propulsé par</span><img src="img/logo-horizontal.svg" alt="Habitué"></a>
   <p class="legal-mini"><a href="confidentialite.html#s3">Tes données</a> · <a href="mentions-legales.html">Mentions légales</a></p>
 </div>
@@ -40,7 +45,8 @@ async function vraie() {
   if (!c || !c.couleurs) { $("card").innerHTML = "<p class='tip'>Cette carte n'existe pas ou plus.</p>"; return; }
   const S = H.shop(c), ABC = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ", k = "hb-c-" + shopId;
   let id = localStorage.getItem(k);
-  if (!id) { id = Array.from(crypto.getRandomValues(new Uint8Array(8)), x => ABC[x % ABC.length]).join(""); localStorage.setItem(k, id); }
+  const parrain = new URLSearchParams(location.search).get("p");
+  if (!id) { id = Array.from(crypto.getRandomValues(new Uint8Array(8)), x => ABC[x % ABC.length]).join(""); localStorage.setItem(k, id); if (parrain) localStorage.setItem(k + "-p", parrain); }
   let n = +(localStorage.getItem(k + "-n") || 0);
   document.title = c.nom + " · carte de fidélité"; $("nm").textContent = c.nom;
   const draw = () => { $("card").innerHTML = carteHTML(S, Math.min(n, S.loyalty.n)); };
@@ -51,6 +57,32 @@ async function vraie() {
   const lire = async () => { try { const j = await (await fetch(`${H.wallet}/state?s=${encodeURIComponent(shopId)}&c=${id}`)).json(); $("by").hidden = j.by === false; // option « Sans Propulsé par Habitué »
  if (typeof j.n === "number" && j.n !== n) { n = j.n; localStorage.setItem(k + "-n", n); draw(); } } catch (e) {} };
   lire(); setInterval(() => { if (!document.hidden) lire(); }, 15000);
+  options(id, k);
+}
+
+/* Options parrainage et anniversaire : fiche client chez le serveur */
+async function options(id, k) {
+  let st; try { st = await (await fetch(`${H.wallet}/state?s=${encodeURIComponent(shopId)}&c=${id}`)).json(); } catch (e) { return; }
+  const envoyer = b => fetch(`${H.wallet}/client?s=${encodeURIComponent(shopId)}&c=${id}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(b) }).then(r => r.json()).catch(() => ({}));
+  const p = localStorage.getItem(k + "-p");
+  if (p && st.parrain) { await envoyer({ parrain: p }); localStorage.removeItem(k + "-p"); }
+  if (st.parrain) {
+    $("ami").hidden = false;
+    $("ami-b").onclick = async () => {
+      const url = new URL(`carte.html?s=${encodeURIComponent(shopId)}&p=${id}`, location.href).href, titre = document.title;
+      if (navigator.share) { try { await navigator.share({ title: titre, text: "Ajoute cette carte de fidélité, on gagne tous les deux :", url }); } catch (e) {} }
+      else { try { await navigator.clipboard.writeText(url); $("ami-b").textContent = "Lien copié ✓"; } catch (e) { prompt("Ton lien :", url); } }
+    };
+  }
+  if (st.anniv) {
+    $("anniv").hidden = false;
+    const fait = a => { $("anniv-f").hidden = true; $("anniv-f").style.display = "none"; $("anniv-t").textContent = `C'est noté : le ${a.slice(3)}/${a.slice(0, 2)}, un cadeau t'attend.`; };
+    if (st.monAnniv) fait(st.monAnniv);
+    const M = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+    $("an-j").innerHTML = "<option value=''>Jour</option>" + Array.from({ length: 31 }, (_, i) => `<option>${String(i + 1).padStart(2, "0")}</option>`).join("");
+    $("an-m").innerHTML = "<option value=''>Mois</option>" + M.map((m, i) => `<option value="${String(i + 1).padStart(2, "0")}">${m}</option>`).join("");
+    $("an-ok").onclick = async () => { const j = $("an-j").value, m = $("an-m").value; if (!j || !m) return; const r = await envoyer({ anniv: m + "-" + j }); if (r.anniv) fait(r.anniv); };
+  }
 }
 
 /* Démo (lien avec les réglages dans l'adresse) : toucher la carte ajoute un tampon */
