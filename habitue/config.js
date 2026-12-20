@@ -9,11 +9,11 @@ HB.instagram = "https://ig.me/m/habitue.fr";
 /* PAGES LÉGALES (mentions-legales.html, cgv.html, confidentialite.html) : remplir ici, les 3 pages suivent.
    Un champ vide s'affiche « à compléter » en jaune sur les pages. */
 HB.legal = {
-  nom: "",            // prénom + nom de l'entrepreneur, ex. « Clément Dupont »
-  siret: "",          // 14 chiffres
-  adresse: "",        // adresse de l'entreprise (domicile ou domiciliation)
+  nom: "Clément Chatelet",  // prénom + nom de l'entrepreneur
+  siren: "132 399 932",   // SIREN (9 chiffres) ; mettre le SIRET (14 chiffres) si besoin
+  adresse: "",        // adresse complète : « 24 rue des Pinsons, code postal, ville »
   tel: "",            // téléphone (obligatoire dans les mentions légales)
-  immat: "",          // ex. « Registre national des entreprises (RNE) » ou « RCS d'Albi »
+  immat: "Registre national des entreprises (RNE)",
   email: "habitue.fr@gmail.com",
   ville: "Albi",      // ville des tribunaux compétents
   maj: "20 décembre 2026"
