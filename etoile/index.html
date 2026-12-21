@@ -60,6 +60,7 @@ header p{position:relative;color:#c9d1dd;margin-top:12px;max-width:24ch;font-siz
 model-viewer{flex:1;width:100%;min-height:0;--poster-color:transparent;background:transparent}
 .hint{position:relative;text-align:center;font-weight:700;font-size:13px;color:var(--g);padding-bottom:4px}
 .cta{position:relative;margin:10px 16px calc(16px + var(--sab));height:64px;border-radius:34px;background:linear-gradient(180deg,var(--o2),var(--o));color:var(--n);font-weight:900;font-size:17px;display:flex;justify-content:center;align-items:center;gap:10px;width:calc(100% - 32px);box-shadow:0 10px 24px rgba(217,164,65,.25)}
+.cr{position:relative;font-size:10.5px;opacity:.55;text-align:center;padding:0 20px 6px;font-weight:600}
 .noar{display:none;position:relative;text-align:center;font-weight:700;font-size:13px;margin:0 20px 14px;color:var(--g)}
 </style>
 </head>
@@ -81,24 +82,26 @@ model-viewer{flex:1;width:100%;min-height:0;--poster-color:transparent;backgroun
  <div class="zel"></div>
  <div class="top"><span class="chip">L'Étoile d'Orient · 3D</span><button class="x" id="close" aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
  <h2 id="sn"></h2><p class="d" id="sd"></p>
- <model-viewer id="mv" camera-controls touch-action="pan-y" shadow-intensity="1.1" shadow-softness=".8" exposure="1.1" environment-image="neutral" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor" camera-orbit="0deg 84deg auto" min-camera-orbit="-40deg 55deg auto" max-camera-orbit="40deg 95deg auto" interaction-prompt="none" alt="Plat en 3D">
+ <model-viewer id="mv" auto-rotate-delay="0" rotation-per-second="18deg" camera-controls touch-action="pan-y" shadow-intensity="1.1" shadow-softness=".8" exposure="1.1" environment-image="neutral" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor" camera-orbit="0deg 84deg auto" min-camera-orbit="-40deg 55deg auto" max-camera-orbit="40deg 95deg auto" interaction-prompt="none" alt="Plat en 3D">
   <button slot="ar-button" class="cta"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>Le poser sur ma table</button>
   <div slot="progress-bar"></div>
  </model-viewer>
  <p class="hint">Glissez pour tourner · pincez pour zoomer</p>
+ <p class="cr" id="cr"></p>
  <p class="noar" id="noar">Ouvrez cette page sur un iPhone ou un Android pour le voir sur votre table.</p>
 </div>
 <script>
 const PLATS=[
+ {id:"kebab",n:"Exemple de plat scanné",d:"Vrai plat scanné en 3D. Vos plats seront scannés comme ça, sur place.",tag:"Scan 3D réel",big:1,img:"../golden/img/scan_t.jpg",glb:"../ag3d/ar/models/scan-exemple.glb",usdz:"../ag3d/ar/models/scan-exemple.usdz",cr:"Scan 3D « Kebab » par Enlil Scan, licence CC BY 4.0"},
  {id:"couscous",n:"Couscous royal",d:"Semoule roulée à la main, agneau, merguez, poulet et légumes du bouillon. Existe aussi en version végétarienne.",tag:"La signature",big:1},
  {id:"tajine",n:"Tajine sucré-salé",d:"Agneau mijoté aux pruneaux, amandes grillées et sésame.",tag:"Mijoté maison"},
  {id:"chorba",n:"Chorba",d:"Soupe d'agneau à la tomate, pois chiches, vermicelles et coriandre fraîche.",tag:"Recette familiale"},
  {id:"brick",n:"Bricks",d:"Feuilles croustillantes, farce maison, citron et persil.",tag:"Entrée"},
  {id:"patis",n:"Pâtisseries orientales",d:"Makroud amandes et agrumes, cornes de gazelle, baklawa.",tag:"Spécialité de la maison"}];
 const $=s=>document.querySelector(s);
-$("#list").innerHTML=PLATS.map(x=>`<button class="it ${x.big?"big":""}" data-id="${x.id}"><span class="ph" style="background-image:url(img/${x.id}.webp)"></span><span style="display:flex;flex-direction:column;gap:5px"><span class="tag">${x.tag}</span><b>${x.n}</b><small>${x.d}</small><span class="badge">Voir en 3D</span></span></button>`).join("");
+$("#list").innerHTML=PLATS.map(x=>`<button class="it ${x.big?"big":""}" data-id="${x.id}"><span class="ph" style="background-image:url(${x.img||"img/"+x.id+".webp"})"></span><span style="display:flex;flex-direction:column;gap:5px"><span class="tag">${x.tag}</span><b>${x.n}</b><small>${x.d}</small><span class="badge">Voir en 3D</span></span></button>`).join("");
 const mv=$("#mv");
-function open(id){const x=PLATS.find(p=>p.id===id);if(!x)return;$("#sn").textContent=x.n;$("#sd").textContent=x.d;mv.src="models/"+x.id+".glb";$("#sheet").classList.add("on");history.replaceState(null,"","#"+id)}
+function open(id){const x=PLATS.find(p=>p.id===id);if(!x)return;$("#sn").textContent=x.n;$("#sd").textContent=x.d;$("#cr").textContent=x.cr||"";if(x.usdz){mv.setAttribute("ios-src",x.usdz);mv.setAttribute("auto-rotate","");mv.setAttribute("camera-orbit","30deg 62deg auto");mv.setAttribute("min-camera-orbit","auto auto auto");mv.setAttribute("max-camera-orbit","auto auto auto")}else{mv.removeAttribute("ios-src");mv.removeAttribute("auto-rotate");mv.setAttribute("camera-orbit","0deg 84deg auto");mv.setAttribute("min-camera-orbit","-40deg 55deg auto");mv.setAttribute("max-camera-orbit","40deg 95deg auto")}mv.src=x.glb||"models/"+x.id+".glb";$("#sheet").classList.add("on");history.replaceState(null,"","#"+id)}
 $("#list").onclick=e=>{const b=e.target.closest("[data-id]");if(b)open(b.dataset.id)};
 $("#close").onclick=()=>{$("#sheet").classList.remove("on");history.replaceState(null,"",location.pathname)};
 mv.addEventListener("load",()=>{if(!mv.canActivateAR)$("#noar").style.display="block"});
