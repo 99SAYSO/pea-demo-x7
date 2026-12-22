@@ -7,8 +7,8 @@
 <title>La carte en 3D · Le Pékin Albi</title>
 <meta name="theme-color" content="#5a0a10">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Noto+Serif+SC:wght@900&display=swap" rel="stylesheet">
-<script type="module" src="lib/model-viewer.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Noto+Serif+SC:wght@900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<script src="../../3d/solide.js"></script>
 <style>
 :root{--g:#8e121c;--gd:#5a0a10;--gk:#2a0508;--o:#e8b64a;--c:#fbf1e1;--m:#d9b9a8;--out:cubic-bezier(.23,1,.32,1);--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -112,14 +112,14 @@ rel.addEventListener("pointerdown",e=>{drag=true;rel.setPointerCapture(e.pointer
 rel.addEventListener("pointermove",e=>{if(!drag)return;const r=rel.getBoundingClientRect();ry=((e.clientX-r.left)/r.width-.5)*40;rx=-((e.clientY-r.top)/r.height-.5)*30;tilt()});
 rel.addEventListener("pointerup",()=>setTimeout(()=>drag=false,1200));
 function open(id){const x=PLATS.find(p=>p.id===id);if(!x)return;$("#sn").textContent=x.n;$("#sd").textContent=x.d;$("#sp").textContent=x.ex?"":eur(x.p);$("#cr").textContent=x.cr||"";
- if(x.glb){mv.style.display="";rel.style.display="none";mv.setAttribute("camera-orbit","30deg 62deg auto");mv.setAttribute("min-camera-orbit","auto auto auto");mv.setAttribute("max-camera-orbit","auto auto auto");if(x.usdz)mv.setAttribute("ios-src",x.usdz);else mv.removeAttribute("ios-src");mv.src=x.glb;$("#sb").textContent="Vue 3D";$("#hint").textContent="Glisse pour tourner · pince pour zoomer";cancelAnimationFrame(anim)}
+ if(x.glb){mv.style.display="";rel.style.display="none";mv.setAttribute("camera-orbit","30deg 62deg auto");mv.setAttribute("min-camera-orbit","auto auto auto");mv.setAttribute("max-camera-orbit","auto auto auto");if(x.usdz)mv.setAttribute("ios-src",x.usdz);else mv.removeAttribute("ios-src");mv.setAttribute("src",x.glb);$("#sb").textContent="Vue 3D";$("#hint").textContent="Glisse pour tourner · pince pour zoomer";cancelAnimationFrame(anim)}
  else{mv.style.display="none";rel.style.display="";rel.style.backgroundImage=`url(${x.img})`;$("#sb").textContent="Photo en relief";$("#hint").textContent="Bouge le doigt sur la photo · le scan 3D arrive après le shooting";$("#noar").style.display="none";cancelAnimationFrame(anim);anim=requestAnimationFrame(sway)}
  $("#sheet").classList.add("on");history.replaceState(null,"","#"+id)}
 $("#list").onclick=e=>{const b=e.target.closest("[data-id]");if(b)open(b.dataset.id)};
 $("#close").onclick=()=>{$("#sheet").classList.remove("on");cancelAnimationFrame(anim);history.replaceState(null,"",location.pathname)};
 mv.addEventListener("load",()=>{$("#noar").style.display=mv.canActivateAR?"none":"block"});
 if(location.hash)open(location.hash.slice(1));
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+Solide.start(PLATS,"sw.js");
 </script>
 </body>
 </html>

@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#f2be2e">
 <link rel="icon" href="../img/icon-192.png"><link rel="apple-touch-icon" href="../img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
-<script type="module" src="lib/model-viewer.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<script src="../../3d/solide.js"></script>
 <style>
 :root{--k:#111110;--k3:#2a2926;--y:#f2be2e;--p:#f4efe2;--g:#8f8a7e;--out:cubic-bezier(.23,1,.32,1);--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -76,11 +76,12 @@ const eur=n=>n.toFixed(2).replace(".",",")+" €";
 const $=s=>document.querySelector(s);
 $("#list").innerHTML=PLATS.map(x=>`<button class="it ${x.glb?"":"soon"}" data-id="${x.id}"><span class="ph" style="background-image:url(${x.img})"></span><span><b>${x.n}</b><small>${x.d}</small>${x.ex?"":`<span class="pr num">${eur(x.p)}</span>`}<br><span class="badge">${x.glb?(x.ex?"Voir le scan en 3D":"Voir en 3D"):"Scan à venir"}</span></span></button>`).join("");
 const mv=$("#mv");if(/app=1/.test(location.search))$("#back").hidden=false;
-function open(id){const x=PLATS.find(p=>p.id===id);if(!x||!x.glb)return;$("#sn").textContent=x.n;$("#sd").textContent=x.d;$("#cr").textContent=x.cr||"";mv.src=x.glb;if(x.usdz)mv.setAttribute("ios-src",x.usdz);$("#sheet").classList.add("on");history.replaceState(null,"","#"+id)}
+function open(id){const x=PLATS.find(p=>p.id===id);if(!x||!x.glb)return;$("#sn").textContent=x.n;$("#sd").textContent=x.d;$("#cr").textContent=x.cr||"";mv.setAttribute("src",x.glb);if(x.usdz)mv.setAttribute("ios-src",x.usdz);$("#sheet").classList.add("on");history.replaceState(null,"","#"+id)}
 $("#list").onclick=e=>{const b=e.target.closest("[data-id]");if(b)open(b.dataset.id)};
 $("#close").onclick=()=>{$("#sheet").classList.remove("on");history.replaceState(null,"",location.pathname)};
 mv.addEventListener("load",()=>{if(!mv.canActivateAR)$("#noar").style.display="block"});
 if(location.hash)open(location.hash.slice(1));
+Solide.start(PLATS,"sw.js");
 </script>
 </body>
 </html>

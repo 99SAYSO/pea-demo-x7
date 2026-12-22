@@ -1,5 +1,3 @@
-const C="etoile-3d-v2";
-const PRE=["./","index.html","lib/model-viewer.min.js","models/couscous.glb","models/tajine.glb","models/chorba.glb","models/brick.glb","models/patis.glb","img/couscous.webp","img/tajine.webp","img/chorba.webp","img/brick.webp","img/patis.webp","../golden/img/scan_t.jpg","../ag3d/ar/models/scan-exemple.glb","../ag3d/ar/models/scan-exemple.usdz","../img/icon-192.png","../img/icon-180.png"];
-self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(PRE.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
-self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x.startsWith("etoile-3d")).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
-self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request).then(res=>{if(res.ok&&new URL(e.request.url).origin===location.origin){const cl=res.clone();caches.open(C).then(c=>c.put(e.request,cl))}return res}).catch(()=>caches.match("index.html"))))});
+const NOM="etoile-3d",V=3,FICHIERS=["img/couscous.webp", "img/tajine.webp", "img/chorba.webp", "img/brick.webp", "img/patis.webp", "../golden/img/scan_t.jpg", "../img/icon-192.png", "../img/icon-180.png"];
+const CHEMIN_3D="../3d/";
+importScripts("../3d/sw-core.js");

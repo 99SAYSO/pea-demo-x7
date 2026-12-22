@@ -7,8 +7,8 @@
 <title>La carte en 3D · Les Délices de Shaïnez Albi</title>
 <meta name="theme-color" content="#2a110b">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Playfair+Display:ital,wght@0,800;0,900;1,700&display=swap" rel="stylesheet">
-<script type="module" src="lib/model-viewer.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Playfair+Display:ital,wght@0,800;0,900;1,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<script src="../3d/solide.js"></script>
 <style>
 :root{--k:#1c0b06;--d:#2a110b;--r:#8f2d1b;--r2:#5a1c10;--s:#e7a93c;--c:#f7ebd6;--m:#c9a98c;--g:#1f6b5a;--out:cubic-bezier(.23,1,.32,1);--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -132,14 +132,14 @@ rel.addEventListener("pointerdown",e=>{drag=true;rel.setPointerCapture(e.pointer
 rel.addEventListener("pointermove",e=>{if(!drag)return;const r=rel.getBoundingClientRect();ry=((e.clientX-r.left)/r.width-.5)*50;rx=-((e.clientY-r.top)/r.height-.5)*40+10;tilt()});
 rel.addEventListener("pointerup",()=>setTimeout(()=>drag=false,1200));
 function open(id){const x=PLATS.find(p=>p.id===id);if(!x)return;$("#sn").textContent=x.n;$("#sd").textContent=x.d;$("#sp").textContent=x.p?eur(x.p):"";$("#cr").textContent=x.cr||"";
- if(x.glb){mv.style.display="";rel.style.display="none";$("#sheet").classList.add("ar");mv.setAttribute("camera-orbit","30deg 62deg auto");if(x.usdz)mv.setAttribute("ios-src",x.usdz);else mv.removeAttribute("ios-src");mv.src=x.glb;$("#sb").textContent="Vue 3D";$("#hint").textContent="Glisse pour tourner · pince pour zoomer";cancelAnimationFrame(anim)}
+ if(x.glb){mv.style.display="";rel.style.display="none";$("#sheet").classList.add("ar");mv.setAttribute("camera-orbit","30deg 62deg auto");if(x.usdz)mv.setAttribute("ios-src",x.usdz);else mv.removeAttribute("ios-src");mv.setAttribute("src",x.glb);$("#sb").textContent="Vue 3D";$("#hint").textContent="Glisse pour tourner · pince pour zoomer";cancelAnimationFrame(anim)}
  else{mv.style.display="none";rel.style.display="";$("#sheet").classList.remove("ar");$("#rimg").src=x.img;$("#sb").textContent="Photo en relief";$("#hint").textContent="Bouge le doigt sur le plat · le scan 3D arrive après le shooting";$("#noar").style.display="none";cancelAnimationFrame(anim);anim=requestAnimationFrame(sway)}
  $("#sheet").classList.add("on");history.replaceState(null,"","#"+id)}
 $("#list").onclick=e=>{const b=e.target.closest("[data-id]");if(b)open(b.dataset.id)};
 $("#close").onclick=()=>{$("#sheet").classList.remove("on");cancelAnimationFrame(anim);history.replaceState(null,"",location.pathname)};
 mv.addEventListener("load",()=>{$("#noar").style.display=mv.canActivateAR?"none":"block"});
 if(location.hash)open(location.hash.slice(1));
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+Solide.start(PLATS,"sw.js");
 </script>
 </body>
 </html>

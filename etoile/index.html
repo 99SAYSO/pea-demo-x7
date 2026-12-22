@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#0f1b2d">
 <link rel="icon" href="../img/icon-192.png"><link rel="apple-touch-icon" href="../img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:ital,wght@1,600&family=Archivo:wght@400..900&display=swap" rel="stylesheet">
-<script type="module" src="lib/model-viewer.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:ital,wght@1,600&family=Archivo:wght@400..900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<script src="../3d/solide.js"></script>
 <style>
 :root{--n:#0f1b2d;--n2:#16263d;--n3:#243856;--o:#d9a441;--o2:#f1cf7a;--c:#f6eedd;--t:#c4572e;--g:#9aa6b8;--out:cubic-bezier(.23,1,.32,1);--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -98,15 +98,16 @@ const PLATS=[
  {id:"chorba",n:"Chorba",d:"Soupe d'agneau à la tomate, pois chiches, vermicelles et coriandre fraîche.",tag:"Recette familiale"},
  {id:"brick",n:"Bricks",d:"Feuilles croustillantes, farce maison, citron et persil.",tag:"Entrée"},
  {id:"patis",n:"Pâtisseries orientales",d:"Makroud amandes et agrumes, cornes de gazelle, baklawa.",tag:"Spécialité de la maison"}];
+PLATS.forEach(x=>{x.glb=x.glb||"models/"+x.id+".glb";x.img=x.img||"img/"+x.id+".webp"});
 const $=s=>document.querySelector(s);
 $("#list").innerHTML=PLATS.map(x=>`<button class="it ${x.big?"big":""}" data-id="${x.id}"><span class="ph" style="background-image:url(${x.img||"img/"+x.id+".webp"})"></span><span style="display:flex;flex-direction:column;gap:5px"><span class="tag">${x.tag}</span><b>${x.n}</b><small>${x.d}</small><span class="badge">Voir en 3D</span></span></button>`).join("");
 const mv=$("#mv");
-function open(id){const x=PLATS.find(p=>p.id===id);if(!x)return;$("#sn").textContent=x.n;$("#sd").textContent=x.d;$("#cr").textContent=x.cr||"";if(x.usdz){mv.setAttribute("ios-src",x.usdz);mv.setAttribute("auto-rotate","");mv.setAttribute("camera-orbit","30deg 62deg auto");mv.setAttribute("min-camera-orbit","auto auto auto");mv.setAttribute("max-camera-orbit","auto auto auto")}else{mv.removeAttribute("ios-src");mv.removeAttribute("auto-rotate");mv.setAttribute("camera-orbit","0deg 84deg auto");mv.setAttribute("min-camera-orbit","-40deg 55deg auto");mv.setAttribute("max-camera-orbit","40deg 95deg auto")}mv.src=x.glb||"models/"+x.id+".glb";$("#sheet").classList.add("on");history.replaceState(null,"","#"+id)}
+function open(id){const x=PLATS.find(p=>p.id===id);if(!x)return;$("#sn").textContent=x.n;$("#sd").textContent=x.d;$("#cr").textContent=x.cr||"";if(x.usdz){mv.setAttribute("ios-src",x.usdz);mv.setAttribute("auto-rotate","");mv.setAttribute("camera-orbit","30deg 62deg auto");mv.setAttribute("min-camera-orbit","auto auto auto");mv.setAttribute("max-camera-orbit","auto auto auto")}else{mv.removeAttribute("ios-src");mv.removeAttribute("auto-rotate");mv.setAttribute("camera-orbit","0deg 84deg auto");mv.setAttribute("min-camera-orbit","-40deg 55deg auto");mv.setAttribute("max-camera-orbit","40deg 95deg auto")}mv.setAttribute("src",x.glb);$("#sheet").classList.add("on");history.replaceState(null,"","#"+id)}
 $("#list").onclick=e=>{const b=e.target.closest("[data-id]");if(b)open(b.dataset.id)};
 $("#close").onclick=()=>{$("#sheet").classList.remove("on");history.replaceState(null,"",location.pathname)};
 mv.addEventListener("load",()=>{if(!mv.canActivateAR)$("#noar").style.display="block"});
 if(location.hash)open(location.hash.slice(1));
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+Solide.start(PLATS,"sw.js");
 </script>
 </body>
 </html>

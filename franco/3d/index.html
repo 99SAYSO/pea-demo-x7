@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#f5c04e">
 <link rel="icon" href="../img/w-choco.png"><link rel="apple-touch-icon" href="../img/w-choco.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Kaushan+Script&family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
-<script type="module" src="lib/model-viewer.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Kaushan+Script&family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<script src="../../3d/solide.js"></script>
 <style>
 :root{--k:#1a0f0a;--k3:#33231a;--y:#f5c04e;--p:#f4efe2;--g:#8f8a7e;--out:cubic-bezier(.23,1,.32,1);--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -105,12 +105,12 @@ const eur=n=>n.toFixed(2).replace(".",",")+" €";
 const $=s=>document.querySelector(s);
 $("#list").innerHTML=PLATS.map(x=>`<button class="it ${x.glb?"":"soon"}" data-id="${x.id}"><span class="ph" style="background-image:url(${x.img})"></span><span><b>${x.n}</b><small>${x.d}</small>${x.ex?"":`<span class="pr num">${eur(x.p)}</span>`}<span class="badge">${x.glb?"Voir en 3D":"Bientôt"}</span></span></button>`).join("");
 const mv=$("#mv");
-function open(id){const x=PLATS.find(p=>p.id===id);if(!x||!x.glb)return;$("#sn").textContent=x.n;$("#sd").textContent=x.d;$("#cr").textContent=x.cr||"";const rel=!!x.rel;if(rel){mv.removeAttribute("auto-rotate");mv.setAttribute("camera-orbit","0deg 84deg auto");mv.setAttribute("min-camera-orbit","-35deg 60deg auto");mv.setAttribute("max-camera-orbit","35deg 95deg auto")}else{mv.setAttribute("auto-rotate","");mv.setAttribute("camera-orbit","30deg 62deg auto");mv.setAttribute("min-camera-orbit","auto auto auto");mv.setAttribute("max-camera-orbit","auto auto auto")}mv.src=x.glb;if(x.usdz)mv.setAttribute("ios-src",x.usdz);else mv.removeAttribute("ios-src");$("#sheet").classList.add("on");history.replaceState(null,"","#"+id)}
+function open(id){const x=PLATS.find(p=>p.id===id);if(!x||!x.glb)return;$("#sn").textContent=x.n;$("#sd").textContent=x.d;$("#cr").textContent=x.cr||"";const rel=!!x.rel;if(rel){mv.removeAttribute("auto-rotate");mv.setAttribute("camera-orbit","0deg 84deg auto");mv.setAttribute("min-camera-orbit","-35deg 60deg auto");mv.setAttribute("max-camera-orbit","35deg 95deg auto")}else{mv.setAttribute("auto-rotate","");mv.setAttribute("camera-orbit","30deg 62deg auto");mv.setAttribute("min-camera-orbit","auto auto auto");mv.setAttribute("max-camera-orbit","auto auto auto")}mv.setAttribute("src",x.glb);if(x.usdz)mv.setAttribute("ios-src",x.usdz);else mv.removeAttribute("ios-src");$("#sheet").classList.add("on");history.replaceState(null,"","#"+id)}
 $("#list").onclick=e=>{const b=e.target.closest("[data-id]");if(b)open(b.dataset.id)};
 $("#close").onclick=()=>{$("#sheet").classList.remove("on");history.replaceState(null,"",location.pathname)};
 mv.addEventListener("load",()=>{if(!mv.canActivateAR)$("#noar").style.display="block"});
 if(location.hash)open(location.hash.slice(1));
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+Solide.start(PLATS,"sw.js");
 </script>
 </body>
 </html>
