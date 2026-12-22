@@ -15,7 +15,7 @@ const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.
 const ic=document.createElement("link");ic.rel="icon";ic.href=S.icon;document.head.appendChild(ic);
 const r=document.documentElement.style;for(const k in S.c)r.setProperty("--"+k,S.c[k]);r.setProperty("--fd","'"+S.display+"'");r.setProperty("--fb","'"+S.body+"'");r.setProperty("--tt",S.upper?"uppercase":"none");r.setProperty("--dw",S.dw||400);if(S.dw>=800&&S.upper)r.setProperty("--h1","40px");r.setProperty("--ls",S.ls||".005em");document.documentElement.classList.toggle("photo",!!S.photo);document.documentElement.classList.toggle("light",!!S.light);})();
 </script>
-<script type="module" src="../golden/ar/lib/model-viewer.min.js"></script>
+<script src="../3d/solide.js"></script>
 <style>
 :root{--out:cubic-bezier(.23,1,.32,1);--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -199,7 +199,7 @@ let mv=null;
 function openS(i){const d=S.dishes[i];$("#sn").textContent=d.n;$("#sd").textContent=d.d;$("#sp").textContent=eur(d.p);
  const st=$("#stage");
  if(d.m3d){$("#sb").textContent="En 3D";if(!mv){mv=document.createElement("model-viewer");["camera-controls","auto-rotate","ar"].forEach(a=>mv.setAttribute(a,""));Object.entries({"touch-action":"pan-y","auto-rotate-delay":"0","rotation-per-second":"20deg","shadow-intensity":"1.1","shadow-softness":".8",exposure:"1.05","environment-image":"neutral","ar-modes":"webxr scene-viewer quick-look","ar-scale":"fixed","ar-placement":"floor","camera-orbit":"30deg 62deg auto","interaction-prompt":"none",alt:"Plat en 3D"}).forEach(([k,v])=>mv.setAttribute(k,v));}
-  st.innerHTML="";st.appendChild(mv);mv.src=d.m3d;if(d.ios)mv.setAttribute("ios-src",d.ios);else mv.removeAttribute("ios-src");
+  st.innerHTML="";st.appendChild(mv);mv.setAttribute("src",d.m3d);if(d.ios)mv.setAttribute("ios-src",d.ios);else mv.removeAttribute("ios-src");
   $("#hint").textContent="Glisse pour tourner · pince pour zoomer";$("#arb").className="cta pr";$("#arb").innerHTML=ARR+"Le voir sur ma table";}
  else{$("#sb").textContent="Photo";st.innerHTML=`<div class="still"><img src="${d.img}" alt=""></div>`;$("#hint").textContent="";$("#arb").className="cta off";$("#arb").innerHTML="3D : scanné sur place à l'installation";}
  $("#sheet").classList.add("on");history.pushState(null,"","#menu")}
@@ -221,7 +221,8 @@ $("#rate").innerHTML=[1,2,3,4,5].map(k=>`<button data-r="${k}" aria-label="${k} 
 $("#rate").onclick=e=>{const b=e.target.closest("[data-r]");if(!b)return;const r=+b.dataset.r;$$("#rate button").forEach((x,k)=>x.classList.toggle("on",k<r));if(r>=4)setTimeout(()=>window.open(S.maps,"_blank"),350);else toast("Merci ! On transmet ton retour à l'équipe.")};
 let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2600)}
 /* hors ligne : on met tout en cache dès l'ouverture */
-if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>{const urls=[location.pathname+location.search,"shops.js","carte.js","../golden/ar/lib/model-viewer.min.js",S.logo,(S.loyalty||{}).stamp,(S.loyalty||{}).rewardImg,(S.loyalty||{}).logo,S.icon,S.hero,...S.dishes.flatMap(d=>[d.img,d.m3d].filter(Boolean))].filter(Boolean).map(u=>new URL(u,location.href).href);r.active&&r.active.postMessage({warm:urls})}).catch(()=>{})}
+Solide.start(S.dishes);
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>{const urls=[location.pathname+location.search,"shops.js","carte.js","../3d/solide.js","../3d/model-viewer.min.js",S.logo,(S.loyalty||{}).stamp,(S.loyalty||{}).rewardImg,(S.loyalty||{}).logo,S.icon,S.hero,...S.dishes.flatMap(d=>[d.img].filter(Boolean))].filter(Boolean).map(u=>new URL(u,location.href).href);r.active&&r.active.postMessage({warm:urls})}).catch(()=>{})}
 </script>
 </body>
 </html>

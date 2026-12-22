@@ -104,3 +104,9 @@ Ne jamais lui demander de coder un écran sans mockup validé au préalable.
 - Clément trouve l'interface de Claude (mise en page, typo, textes) plus récente que celle de ChatGPT, qui peut faire « vieillot ».
 - ChatGPT sert pour les idées, les images et les animations. Claude garde la main sur l'interface : en reprenant un fichier ChatGPT, moderniser la mise en page, la typo et les textes à sa façon au lieu de copier à l'identique.
 - Maquettes ChatGPT : toujours exiger de vrais écrans d'app en production (niveau Uber Eats/Deliveroo), aucun décor illustré. Pasta e Amore : la fidélité reste la carte interactive de Claude (FIDV).
+
+## Cartes 3D : chargement solide (22/12/2026)
+- Toute carte 3D charge `3d/solide.js` (jamais `model-viewer` directement) puis appelle `Solide.start(PLATS,"sw.js")`. Le plat se donne avec `mv.setAttribute("src",…)`. Modèle à copier : `krousty/3d/`.
+- Un `.glb` fait 1,5 Mo au plus. Un scan brut doit être allégé avant d'être mis en ligne.
+- Si un `.glb` est remplacé sous le même nom, augmenter `VERSION` dans `3d/solide.js`.
+- Un `sw.js` n'efface que ses propres caches (`startsWith("nom-")`), jamais ceux des autres boutiques.
