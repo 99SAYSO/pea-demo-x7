@@ -325,15 +325,17 @@ if(!DEMO){
     const j=await r.json().catch(()=>({}));
     if(!r.ok){
       if(j.error==='arrete')throw failure('STOPPED');
+      if(j.error==='essais')throw failure('ESSAIS');
+      if(j.error==='solde')throw failure('CONFLICT');
       if(j.error==='code')throw failure(opt.code?'BAD_PIN':'UNAUTHORIZED');
       if(j.error==='commerce'||j.error==='client')throw failure('UNKNOWN');
       throw Object.assign(failure(r.status>=500?'OFFLINE':'OTHER'),{msg:j.msg});
     }
     return j;
   };
-  const shape=j=>({n:j.n,max:j.max,reward:j.reward,title:j.title||j.name,bg:j.bg,logo:j.logo,today:j.today});
+  const shape=j=>({connu:j.connu!==false,regle:j.regle||'',double:j.double||'',mi:!!j.mi,n:j.n,max:j.max,reward:j.reward,title:j.title||j.name,bg:j.bg,logo:j.logo,today:j.today});
   Object.assign(API,{
-    async login(shop,code){const j=await call('/login',null,{code,post:true});store.save(codeKey,code);return {shop:SHOP,title:j.title||j.name,info:j}},
+    async login(shop,code){const j=await call('/login',null,{code,post:true}).catch(e=>{if(e.code==='STOPPED')store.save(codeKey,code);throw e});store.save(codeKey,code);return {shop:SHOP,title:j.title||j.name,info:j}},
     async state(shop,client){
       if(!client){const j=await call('/login',null,{post:true});return {today:j.today,info:j}}
       if(!/^[A-Z0-9_-]{4,64}$/i.test(client))throw failure('UNKNOWN');
@@ -343,7 +345,12 @@ if(!DEMO){
     async reset(shop,client){return call('/reset',client,{body:{boutique:boutiqueNo()}})},
     async campagne(titre,texte){return call('/campagne',null,{body:{titre,texte}})},
     async reglages(r){return call('/reglages',null,{body:r})},
-    async stats(){return call('/stats',null)}
+    async stats(){return call('/stats',null)},
+    // Abonnement arrêté : ouvre la page de paiement pour reprendre la même carte (serveur habitue-paiement)
+    async reactiver(){
+      let r;try{r=await fetch('https://habitue-paiement.soundslikesayso.workers.dev/reactiver',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({shop:SHOP,code:store.read(codeKey)||''})})}catch(e){throw failure('OFFLINE')}
+      const j=await r.json().catch(()=>({}));if(!j.url)throw Object.assign(failure('OTHER'),{msg:j.error});return j.url;
+    }
   });
 }
 // Interface
@@ -454,7 +461,7 @@ function help(){
  modal('Code caisse',`<p>Entre le nom de ton commerce et le code à six chiffres fourni par le responsable. Ce téléphone restera connecté.</p>${DEMO?button('fill','Utiliser le code 123456','primary'):button('close','Compris','primary')}`);
 }
 function login(name=DEMO?'Café Moka':(SHOPNAME||SHOP),message=''){
- pin='';session=null;store.clear(sessionKey);totals=null;
+ pin='';session=null;store.clear(sessionKey);store.clear('caisse:'+SHOP);totals=null;
  show('login',`<header>${brand}${button('help',icon('help')+'Aide','pill')}</header>
  <div class="welcome column">${boutique}<h1>Bonjour !</h1><p>Une seule connexion par téléphone.</p></div>
  <label><span class="label">Nom du commerce</span><span class="field">${icon('shop')}<input id="shop" type="text" name="shop" autocomplete="organization" placeholder="Ton commerce" maxlength="60" enterkeyhint="done" value="${esc(name)}"${DEMO?'':' readonly'}>${icon('edit')}</span></label>
@@ -508,7 +515,7 @@ function outils(){
  const nb=DEMO?2:(info().boutiques||1);
  return (aOption('stats')?option('stats','scan','Statistiques',''):'')
   +(nb>1?option('boutique','shop','Boutique de cette caisse','n° '+(boutiqueNo()+1)+' / '+nb):'')
-  +(aOption('push')?option('campagne','send','Envoyer un message à mes clients',info().campagneDuJour?'Envoyé aujourd’hui':''):'')
+  +(aOption('push')?option('campagne','send','Envoyer un message à mes clients',info().campagnesRestantes===0?'3 envoyés aujourd’hui':''):'')
   +((DEMO||info().kv)?option('reglages','pin','Réglages de ta carte',info().adresse?'':'Adresse à compléter'):'');
 }
 function boutiqueSuivante(){
@@ -530,14 +537,14 @@ async function statsVue(){
  ${s.top.length?`<span class="label">Tes meilleurs habitués</span><ul class="toplist">${s.top.map(t=>`<li><span>${esc(t.client)}</span><b>${t.visites} passages</b></li>`).join('')}</ul>`:''}`);
 }
 function campagne(){
- modal('Message à tes clients',`<p class="sheetNote">Il arrive en notification sur la carte Google Wallet de tous tes clients. Un message par jour au maximum.</p>
+ modal('Message à tes clients',`<p class="sheetNote">Il arrive en notification sur la carte Google Wallet de tous tes clients. Trois messages par jour au maximum.</p>
  <form id="campForm"><label><span class="label">Titre</span><input class="box-input" id="campT" maxlength="40" required placeholder="Ex. Nouveau : le cookie pistache"></label>
  <label><span class="label">Message</span><textarea class="box-input" id="campX" rows="4" maxlength="300" required placeholder="Ex. Ce week-end, un tampon en plus pour tout achat d'un cookie."></textarea></label>
  <button class="primary" type="submit">Envoyer à tous mes clients ${icon('send')}</button></form>`);
  placeSheet();
  $('#campForm').onsubmit=async e=>{
    e.preventDefault();const b=e.submitter||$('#campForm button');if(b.disabled)return;b.disabled=true;
-   try{await API.campagne($('#campT').value.trim(),$('#campX').value.trim());if(session.info)session.info.campagneDuJour=true;sheet.close();toast('Message envoyé à tes clients')}
+   try{await API.campagne($('#campT').value.trim(),$('#campX').value.trim());if(session.info?.campagnesRestantes)session.info.campagnesRestantes--;sheet.close();toast('Message envoyé à tes clients')}
    catch(er){b.disabled=false;toast(er.msg||(er.code==='OFFLINE'?'Pas de réseau, réessaie.':'Envoi impossible pour le moment.'))}
  };
 }
@@ -650,12 +657,13 @@ const idLine=()=>`<div class="identifier">${icon('card')}<span class="ellipsis">
 function customer(){
  delta=1;
  show('customer',`<header>${back()}<span class="caption">Carte client</span>${smile('shopLogo')}</header>
- <div class="column balance"><h1>Client trouvé !</h1>${idLine()}</div>${pass()}
- <div class="quantity column"><p>Tampons à ajouter</p><div class="stepper">
+ <div class="column balance"><h1>${card.connu===false?'Nouvelle carte':'Client trouvé !'}</h1>${idLine()}${card.connu===false?'<p>Premier passage avec ce code. Si tu l’as tapé, vérifie-le.</p>':''}</div>${pass()}
+ <div class="quantity column"><p>${esc(card.double&&card.double===jourNom()?'Aujourd’hui, tampons doublés':card.regle||'Tampons à ajouter')}</p><div class="stepper">
  ${button('minus',icon('minus'),'','Retirer un tampon')}<b aria-live="polite" id="amount">1</b>${button('plus',icon('plus'),'','Ajouter un tampon')}</div></div>
  ${button('stamp',icon('stamp')+'<span></span>','primary stampBtn')}`);
- adjust(0);
+ adjust(card.double&&card.double===jourNom()?1:0);
 }
+const jourNom=()=>new Date().toLocaleDateString('fr-FR',{weekday:'long'});
 function adjust(change){
  delta=Math.min(card.max-card.n,Math.max(1,delta+change));
  $('#amount').textContent=delta;
@@ -667,7 +675,7 @@ function stamp(){
  const amount=delta;
  run(async()=>{
    const {n}=await API.stamp(session.shop,client,amount);
-   card.n=n;counters({...totals,tampons:(totals?.tampons||0)+amount});
+   card.n=n;card.connu=true;counters({...totals,tampons:(totals?.tampons||0)+amount});
    deadline=Date.now()+10000;undoDelta=amount;
    if(n>=card.max)reward(true);else success(amount);
  },()=>find(client));
@@ -696,11 +704,11 @@ function undo(){
  },()=>find(client));
 }
 function success(amount){
- const left=card.max-card.n;
+ const left=card.max-card.n,mi=Math.floor(card.max/2); // même case « CADEAU » que sur la carte
  show('result',`<header>${brand}</header><div class="resultBody column grow">
  ${celebration(false)}<h1 class="resultTag" style="font-family:inherit;letter-spacing:-.02em">${icon('check')}+${amount} tampon${amount>1?'s':''} validé${amount>1?'s':''}</h1>
  <div class="display total">${card.n}<small> / ${card.max}</small></div>
- <p>Plus que ${left} avant ta récompense</p></div>
+ <p>${card.mi&&card.n>=mi&&card.n-amount<mi?'Mi-parcours : offre-lui son petit cadeau !':`Plus que ${left} avant ta récompense`}</p></div>
  <footer>${button('home','Client suivant '+icon('arrow'),'primary')}${undoLink()}</footer>`,'pop');
  countdown();
 }
@@ -735,6 +743,7 @@ const errors={
  OFFLINE:['wifi','Pas de réseau','Vérifie ta connexion, puis réessaie. Le solde sera vérifié avant de continuer.'],
  STOPPED:['pause','Abonnement arrêté','Le responsable du commerce doit réactiver son abonnement pour utiliser la caisse.'],
  CONFLICT:['card','Carte modifiée','Le solde de la carte a changé. Recharge-la pour vérifier le total.'],
+ ESSAIS:['pause','Trop d’essais','Le code caisse a été mal tapé trop souvent. Attends 15 minutes, puis réessaie.'],
  OTHER:['help','Service indisponible','Impossible de vérifier la carte pour le moment. Réessaie dans un instant.']
 };
 function problem(code,again){
@@ -750,7 +759,7 @@ function problem(code,again){
  show('problem',`<header>${brand}</header><div class="column grow">
  <div class="errorArt center"><svg class="spark" viewBox="30 0 200 155" aria-hidden="true">${sparkles}</svg><div class="round center">${icon(ic)}</div></div>
  <h1>${title}</h1><p>${esc(code==='SHOP'?'Demande au client sa carte « '+session.title+' ».':detail)}</p>
- </div>${manualRetry?button('manual',icon('keyboard')+'Taper le code client','primary'):button('retry',(code==='CONFLICT'?'Recharger la carte':'Réessayer')+icon('arrow'),'primary')}
+ </div>${manualRetry?button('manual',icon('keyboard')+'Taper le code client','primary'):code==='STOPPED'&&!DEMO&&store.read('caisse:'+SHOP)?button('reactiver','Reprendre mon abonnement'+icon('arrow'),'primary'):button('retry',(code==='CONFLICT'?'Recharger la carte':'Réessayer')+icon('arrow'),'primary')}
  ${button(session?'home':'logout',session?'Retour au scan':'Retour à la connexion','link')}`);
 }
 async function run(fn,again){
@@ -858,7 +867,7 @@ const actions={
  manual:()=>manual(screen==='problem'&&/^[a-z0-9]{8}$/i.test(client)?client:''),
  sample:()=>find('MOKA2026'),simulate:()=>scan(session.shop+':MOKA2026'),
  home:()=>home(),minus:()=>adjust(-1),plus:()=>adjust(1),stamp,undo,reset,
- retry:()=>retry?.(),logout:()=>login(session?.title),campagne,reglages,stats:statsVue,boutique:boutiqueSuivante,
+ retry:()=>retry?.(),logout:()=>login(session?.title),campagne,reglages,stats:statsVue,reactiver:async()=>{toast('Ouverture du paiement…');try{location.href=await API.reactiver()}catch(er){toast(er.msg||'Impossible pour le moment, réessaie.')}},boutique:boutiqueSuivante,
  restore:()=>{if(!DEMO)return;store.clear(countKey());API.restore(session.shop,session.title);home('Données de démo restaurées')}
 };
 document.addEventListener('click',e=>{

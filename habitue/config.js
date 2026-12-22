@@ -109,8 +109,17 @@ HB.modeles = [
   M({ id: "bar", metier: "Bar", amb: "Sobre", nom: "Le Comptoir", tagline: "Happy hour 18h-20h", police: "Anton", couleurs: ["#FEB403", "#4A1D08", "#4A1D08", "#4A1D08"], icone: "biere", n: 10, style: "pastille", recompense: "ta 10e pinte offerte" })
 ];
 
+/* Une carte peut venir d'un lien ou du serveur, donc de n'importe qui : on ne garde que des couleurs, images et nombres valides
+   (le dessin met ces valeurs directement dans la page, un texte piégé y deviendrait du code). */
+const COUL = /^#[0-9a-f]{3,8}$/i, IMG = /^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/;
+HB.propre = c => { c = Object.assign({}, c); const d = ["#FFF6E8", "#4A1D08", "#FEB403", "#4A1D08"], k = Array.isArray(c.couleurs) ? c.couleurs : [];
+  c.couleurs = d.map((x, i) => COUL.test(k[i]) ? k[i] : i === 3 && COUL.test(k[1]) ? k[1] : x);
+  c.logo = IMG.test(c.logo) ? c.logo : ""; c.tampon = IMG.test(c.tampon) ? c.tampon : ""; c.bc = COUL.test(c.bc) ? c.bc : "";
+  c.art = Object.hasOwn(HB.arts, c.art) ? c.art : ""; c.icone = Object.hasOwn(HB.icones, c.icone) ? c.icone : "smiley";
+  c.n = Math.max(1, Math.min(20, parseInt(c.n, 10) || 10)); return c; };
 /* Réglages du créateur → objet « shop » compris par le moteur qr/carte.js */
 HB.shop = function (c) {
+  c = HB.propre(c);
   const P = HB.polices.find(p => p.f === c.police) || HB.polices[0];
   const ic = c.tampon ? { g: `<image href="${c.tampon}" x="6" y="6" width="88" height="88" preserveAspectRatio="xMidYMid meet"/>` } : (HB.icones[c.icone] || HB.icones.smiley);
   const [bg, tx, ink] = c.couleurs, titre = c.couleurs[3] || tx, n = +c.n || 10, style = c.style || "pastille";

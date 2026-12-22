@@ -27,7 +27,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padd
   <div class="top"><b id="nm">Ma carte</b></div>
   <div id="card"></div>
   <div class="code"><div id="qr"></div>Présente ce code en caisse</div>
-  <div class="add"><a class="gw" id="gw">Ajouter à Google Wallet · bientôt</a><p class="tip">Sur iPhone : touche <b>Partager</b> puis <b>Sur l'écran d'accueil</b> pour garder ta carte.</p></div>
+  <div class="add"><a class="gw" id="gw">Ajouter à Google Wallet · bientôt</a><p class="tip">Sur iPhone : touche <b>Partager</b> puis <b>Sur l'écran d'accueil</b>. C'est important : sans ça, Safari peut oublier ta carte au bout de 7 jours.</p></div>
   <div class="bloc" id="ami" hidden><b>Invite un ami</b><p>Il ajoute la carte avec ton lien. À son premier passage, tu gagnes 1 tampon.</p><button class="btn j" id="ami-b">Partager mon lien</button></div>
   <div class="bloc" id="anniv" hidden><b>Ton anniversaire ?</b><p id="anniv-t">Un petit cadeau t'attend le jour J. C'est facultatif.</p><div class="row" id="anniv-f"><select id="an-j" aria-label="Jour"></select><select id="an-m" aria-label="Mois"></select><button class="btn c" id="an-ok">OK</button></div></div>
   <a class="by" href="./" id="by" hidden><span>Propulsé par</span><img src="img/logo-horizontal.svg" alt="Habitué"></a>
@@ -45,8 +45,13 @@ async function vraie() {
   if (!c || !c.couleurs) { $("card").innerHTML = "<p class='tip'>Cette carte n'existe pas ou plus.</p>"; return; }
   const S = H.shop(c), ABC = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ", k = "hb-c-" + shopId;
   let id = localStorage.getItem(k);
-  const parrain = new URLSearchParams(location.search).get("p");
+  const q = new URLSearchParams(location.search), parrain = q.get("p");
+  /* iPhone : la carte posée sur l'écran d'accueil n'a pas la mémoire de Safari. Le code client voyage donc dans l'adresse (c=),
+     lu seulement depuis l'écran d'accueil : un lien copié et partagé ne donne jamais la carte de quelqu'un d'autre. */
+  const accueil = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+  if (!id && accueil && /^[2-9A-HJ-NP-Z]{8}$/.test(q.get("c") || "")) { id = q.get("c"); localStorage.setItem(k, id); }
   if (!id) { id = Array.from(crypto.getRandomValues(new Uint8Array(8)), x => ABC[x % ABC.length]).join(""); localStorage.setItem(k, id); if (parrain) localStorage.setItem(k + "-p", parrain); }
+  if (navigator.standalone === false) { q.set("c", id); q.delete("p"); history.replaceState(null, "", "?" + q); }
   let n = +(localStorage.getItem(k + "-n") || 0);
   document.title = c.nom + " · carte de fidélité"; $("nm").textContent = c.nom;
   const draw = () => { $("card").innerHTML = carteHTML(S, Math.min(n, S.loyalty.n)); };
@@ -65,7 +70,7 @@ async function options(id, k) {
   let st; try { st = await (await fetch(`${H.wallet}/state?s=${encodeURIComponent(shopId)}&c=${id}`)).json(); } catch (e) { return; }
   const envoyer = b => fetch(`${H.wallet}/client?s=${encodeURIComponent(shopId)}&c=${id}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(b) }).then(r => r.json()).catch(() => ({}));
   const p = localStorage.getItem(k + "-p");
-  if (p && st.parrain) { await envoyer({ parrain: p }); localStorage.removeItem(k + "-p"); }
+  if (p && st.parrain) { const r = await envoyer({ parrain: p }); if (r.ok) localStorage.removeItem(k + "-p"); }
   if (st.parrain) {
     $("ami").hidden = false;
     $("ami-b").onclick = async () => {
