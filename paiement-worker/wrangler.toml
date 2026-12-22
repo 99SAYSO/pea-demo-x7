@@ -13,3 +13,8 @@ id = "da3ae75667504f7cbff3100d9a820bff"
 
 [triggers]
 crons = ["0 4 * * *"]  # chaque nuit : statut des abonnements Stripe
+
+[[ratelimits]]
+name = "LIMITE"        # créations de carte et ouvertures de paiement, par connexion
+namespace_id = "7301"
+simple = { limit = 10, period = 60 }

@@ -18,6 +18,7 @@
   <div data-step="0">
     <h1 class="disp">Pars d'un modèle qui te ressemble.</h1>
     <p class="sub">Tape le nom de ton commerce : toutes les cartes se mettent à ton nom.</p>
+    <p class="note" id="deja" hidden>Tu as déjà créé une carte ici. <a href="?paye=ok">Revoir ma carte et mon code caisse</a></p>
     <div class="gal-top">
       <input class="inp gal-nom" id="gal-nom" maxlength="26" placeholder="Le nom de ton commerce" autocomplete="organization">
       <div class="chips" id="amb"></div>
@@ -89,7 +90,7 @@
   <!-- 4. Compte -->
   <div data-step="3" hidden>
     <h1 class="disp">Dernière étape, et c'est parti.</h1>
-    <p class="sub">On te crée ton espace et on t'envoie ton affiche QR.</p>
+    <p class="sub">On te crée ta carte, ton QR à imprimer et ta caisse.</p>
     <div class="edit">
       <form class="panel" id="form">
         <div class="grp"><div class="row">
@@ -143,7 +144,7 @@
 const H = window.HB, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const ETAPES = ["Modèle", "Ta carte", "Options", "Compte", "Prête"];
 let step = 0, c = null, nb = 4, pvMode = innerWidth > 1180 ? "duo" : "android", mode = "rapide", amb = "Tous", galNom = "", hist = [];
-let prix = { opts: {}, annuel: false };
+let carteLocale = true, prix = { opts: {}, annuel: false };
 const paye = new URLSearchParams(location.search).get("paye") === "ok", cs = new URLSearchParams(location.search).get("cs") || "";
 try { Object.assign(prix, JSON.parse(localStorage.getItem("hb-prix") || "{}")); } catch (e) {}
 try { const s = JSON.parse(localStorage.getItem("hb-carte") || "null"); if (s && s.nom) c = s; } catch (e) {}
@@ -200,6 +201,7 @@ $("#amb").addEventListener("click", e => { const b = e.target.closest("[data-amb
 $("#gal-nom").addEventListener("input", e => { galNom = e.target.value.trim(); galerie(); });
 $("#models").addEventListener("click", e => { const m = e.target.closest("[data-m]"); if (!m) return; const mo = H.modeles[+m.dataset.m]; c = H.depuis(mo); c.metier = mo.metier; if (galNom) c.nom = galNom; nb = 4; hist = []; $("#undo").disabled = true; go(1); });
 galerie();
+try { $("#deja").hidden = !JSON.parse(localStorage.getItem("hb-fin") || "null"); } catch (e) {}
 
 /* étape 2 : contrôles */
 $("#fonts").innerHTML = H.polices.map(p => `<button class="chip" data-f="${p.f}" style="font-family:'${p.f}';font-weight:${p.w};${p.up ? "text-transform:uppercase;" : ""}${p.it ? "font-style:italic;" : ""}font-size:17px">${p.nom}</button>`).join("");
@@ -297,6 +299,7 @@ function fin() {
     const gerer = H.stripe.portail ? ` <a href="${H.stripe.portail}" target="_blank">Gérer mon abonnement</a>` : "";
     $("#fin-note").innerHTML = `C'est parti : ton essai de ${H.prix.essai} jours a commencé. Tu reçois un e-mail de confirmation de Stripe.${gerer}`;
     const montrer = f => {
+      if (!carteLocale) fetch(`${H.stripe.api}/img/${encodeURIComponent(f.id)}/carte.json`).then(r => r.json()).then(j => { c = H.propre(j); render(); }).catch(() => {}); // payé depuis un autre navigateur
       $("#open").href = f.page; $("#fin-qr").innerHTML = qr(f.page, 2);
       $("#copy").onclick = async () => { try { await navigator.clipboard.writeText(f.page); $("#copy").textContent = "Lien copié ✓"; } catch (e) { prompt("Ton lien :", f.page); } };
       $("#pro").hidden = false; $("#pro-code").textContent = f.code.replace(/(\d{3})(\d{3})/, "$1 $2"); $("#pro-caisse").href = f.caisse;
@@ -308,7 +311,7 @@ function fin() {
       fetch(H.stripe.api + "/fin?cs=" + encodeURIComponent(cs)).then(r => r.json()).then(f => {
         if (!f.code) throw new Error(f.error || "erreur");
         try { localStorage.setItem("hb-fin", JSON.stringify(f)); } catch (e) {}
-        montrer(f); $("#fin-note").innerHTML = `C'est parti : ton essai de ${H.prix.essai} jours a commencé, et ta carte est en ligne.${gerer}`;
+        montrer(f); $("#fin-note").innerHTML = (f.reprise ? "Ton abonnement a repris : ta carte et les tampons de tes clients sont de retour." : `C'est parti : ton essai de ${H.prix.essai} jours a commencé, et ta carte est en ligne.`) + gerer;
       }).catch(er => { $("#fin-note").innerHTML = `Ton essai a bien commencé, mais ta carte n'a pas pu être finalisée (${er.message}). Écris-nous « CARTE » sur <a href="${H.instagram}" target="_blank">Instagram</a>, on la règle avec toi.${gerer}`; });
     } else if (deja && deja.code) montrer(deja);
     return;
@@ -322,7 +325,7 @@ function fin() {
     try {
       // 1. images Google Wallet de la carte (logo + une bande de tampons par nombre de tampons), gardées par le serveur
       const S = H.shop(c), heros = await H.bandesWallet(c, (k, t) => { b.textContent = `Préparation de ta carte… ${Math.round(k / t * 100)} %`; });
-      const wallet = { name: c.nom, title: c.nom, n: S.loyalty.n, reward: (c.recompense || "Récompense offerte").replace(/^./, m => m.toUpperCase()), sub: H.regles(c) || "1 tampon par passage", bg: c.couleurs[0], adresse: compte.adresse || "", maps: compte.maps || "" };
+      const wallet = { name: c.nom, title: c.nom, n: S.loyalty.n, reward: (c.recompense || "Récompense offerte").replace(/^./, m => m.toUpperCase()), sub: H.regles(c) || "1 tampon par passage", bg: c.couleurs[0], bienvenue: !!c.bienvenue, double: c.double || "", mi: !!c.mi, adresse: compte.adresse || "", maps: compte.maps || "" };
       const pr = await (await fetch(H.stripe.api + "/prepare", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ carte: c, wallet, logo: await H.logoCarre(c), heros }) })).json();
       if (!pr.id) throw new Error(pr.error || "préparation");
       b.textContent = "Ouverture du paiement…";
@@ -355,7 +358,7 @@ $("#next").onclick = () => go(step + 1);
 const qp = new URLSearchParams(location.search), qm = H.modeles.find(m => m.id === qp.get("m"));
 if (qp.get("nom")) { galNom = qp.get("nom"); $("#gal-nom").value = galNom; galerie(); }
 if (qm) { c = H.depuis(qm); c.metier = qm.metier; if (galNom) c.nom = galNom; nb = 4; history.replaceState(null, "", location.pathname); go(1); }
-else if (paye && c) { history.replaceState(null, "", location.pathname); go(4); }
+else if (paye && (c || cs)) { if (!c) { carteLocale = false; c = H.depuis(H.modeles[0]); } go(4); } // l'adresse garde la session : recharger la page réaffiche le code caisse
 else { const h = location.hash.slice(1), hk = ["modele", "carte", "options", "compte"].indexOf(h); go(hk > 0 && c ? hk : 0); }
 </script>
 </body></html>
