@@ -111,7 +111,11 @@ function defile(){
     if(scene.parentNode!==p) p.append(scene);
   }else{
     if(scene.parentNode!==corps) corps.insertBefore(scene,$('main'));
-    scene.classList.toggle('la',y>h*.42);
+    // passage de relais au défilement : la prothésiste s'efface, puis la main apparaît
+    const entre=(a,b)=>Math.min(1,Math.max(0,(y/h-a)/(b-a)));
+    const sort=1-entre(.06,.3), hero=$('.hero');
+    hero.style.setProperty('--accueil',sort); hero.style.pointerEvents=sort<.3?'none':'';
+    scene.style.setProperty('--main',entre(.28,.46));
   }
   let s=parties[0]; for(const p of parties) if(p.getBoundingClientRect().top<h*.55) s=p;
   if(s!==courante){ courante=s; if(!enJeu) toute(+s.dataset.pose) }

@@ -50,6 +50,7 @@ main{overflow-x:clip}
 .hero-g{text-align:right;margin-right:-1.5vw;z-index:1;margin-top:-6vh}
 .hey{font-size:clamp(40px,5.3vw,88px);line-height:1;color:var(--rose);white-space:nowrap}
 .lead{margin:20px 0 26px auto;max-width:31ch;font-size:19px;text-wrap:pretty}
+.lead,.cta{padding-right:3.4vw}
 .cta{display:flex;gap:20px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
 .hero-d{z-index:1;margin-left:-1vw;margin-top:-6vh}
 h1{position:relative;font:400 clamp(90px,11.6vw,196px)/1 Playball,cursive;color:var(--rose);width:max-content;text-shadow:0 2px 0 #7d0b52,0 0 50px #ff2fa866}
@@ -63,7 +64,7 @@ h1 img{position:absolute;width:.44em;left:-.13em;top:-.2em;transform:rotate(-14d
 
 /* bandeaux léopard */
 .bande{position:relative;z-index:2;overflow:hidden;background:url(img/leopard.webp) 0 0/190px;padding:9px 0;margin:0 -2vw;box-shadow:0 10px 40px #0009}
-.b1{transform:rotate(-1.3deg);margin-top:-30px}.b2{transform:rotate(1.3deg);margin-block:60px 30px;z-index:0}
+.b1{transform:rotate(-1.3deg);margin-top:-30px;z-index:0}.b2{transform:rotate(1.3deg);margin-block:60px 30px;z-index:0}
 .bande>div{display:flex;width:max-content;animation:file 46s linear infinite}
 .bande span{display:flex;align-items:center;font-family:Bodoni,serif;font-weight:600;font-size:17px;line-height:1;white-space:nowrap}
 .bande em{font-style:normal;background:#140c18;padding:9px 20px;border-radius:7px}
@@ -71,8 +72,9 @@ h1 img{position:absolute;width:.44em;left:-.13em;top:-.2em;transform:rotate(-14d
 @keyframes file{to{transform:translateX(-50%)}}
 
 /* la main */
-.scene{position:fixed;z-index:1;right:var(--marge);top:0;width:min(33vw,480px);height:100svh;pointer-events:none;opacity:0;transform:translateY(16vh);transition:opacity .5s,transform .9s var(--sortie)}
-.scene.la{opacity:1;transform:none}
+.scene{position:fixed;z-index:1;right:var(--marge);top:0;width:min(33vw,480px);height:100svh;pointer-events:none;opacity:var(--main,0);transform:translateY(calc((1 - var(--main,0))*9vh))}
+/* l'accueil s'efface avant que la main arrive */
+.hero>:not(.deco){opacity:var(--accueil,1)}
 .halo{position:absolute;inset:14% -22% 4%;background:radial-gradient(closest-side,#ff1f9fa8,#c40a7a4d 58%,#0000)}
 .main{position:absolute;top:92px;left:50%;height:calc(100svh - 92px + 6vh);aspect-ratio:904/1949;transform:translateX(-52%)}
 .main .base{position:absolute;inset:0;width:100%;height:100%}
@@ -209,6 +211,7 @@ footer b{color:var(--texte);font-weight:600}.demo{margin-left:auto}
   .hero{grid-template-columns:1fr;padding-top:74px;min-height:0;text-align:center;justify-items:center}
   .hero::before{left:-10%;width:120%;top:26%;height:70%}
   .hero-g,.hero-d{margin:0;text-align:center}
+  .hero>*,.hero-g>*{opacity:1!important}.lead,.cta{padding-right:0}
   .hero-g{display:contents}
   .hey{order:1;font-size:40px}.hero-d{order:2;display:contents}
   h1{order:2;font-size:112px;margin:2px 0 0}h1 img{left:auto;right:-.3em;top:-.02em;transform:rotate(16deg)}
