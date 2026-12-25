@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Naïa Nail Club · Pose d'ongles et nail art à Toulouse</title>
+<meta name="description" content="French, chrome, strass et nail art à la main. Choisis ta pose, essaie-la sur la main et réserve ton créneau.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f0b13">
+<link rel="icon" href="img/coeur.webp">
+<link rel="preload" href="fonts/bodoni-moda-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/playball-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="fond" aria-hidden="true"></div>
+<canvas id="poussiere" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a class="logo" href="#accueil"><b>Naïa</b><span>Nail Club</span></a>
+  <nav aria-label="Sections">
+    <a href="#poses">Poses</a><a href="#sets">Derniers sets</a><a href="#tarifs">Tarifs</a><a href="#infos">Infos</a><a href="#machine">Machine</a>
+  </nav>
+  <a class="btn petit" href="#resa">Réserver</a>
+</header>
+
+<!-- La main : fixe à droite sur ordinateur, posée dans les sections sur téléphone -->
+<aside class="scene" id="scene" aria-live="polite">
+  <div class="halo" aria-hidden="true"></div>
+  <div class="main" id="main"><img class="base" src="img/main.webp" alt="Main qui porte la pose choisie" width="904" height="1949"></div>
+  <p class="porte"><small>Sur la main</small><b id="porteNom">French Signature</b><span id="porteInfo">XL, carrée, dès 75 €</span></p>
+</aside>
+
+<main>
+<section class="hero" id="accueil" data-pose="0">
+  <img class="deco d1" src="img/papillon.webp" alt="">
+  <img class="deco d2" src="img/papillon2.webp" alt="">
+  <div class="hero-g">
+    <p class="hey">Salut, moi c’est</p>
+    <p class="lead">Des poses longues, des sets qui claquent et des French bien nettes. À Toulouse, sur rendez-vous.</p>
+    <p class="cta"><a class="btn" href="#resa">Réserver ma pose</a><a class="lien" href="#poses">Voir les poses</a></p>
+  </div>
+  <img class="naia" src="img/naia.webp" alt="Naïa, prothésiste ongulaire, souriante en chemise de satin rose" width="1158" height="1500" fetchpriority="high">
+  <div class="hero-d">
+    <h1><img src="img/couronne.webp" alt=""><span>Naïa</span></h1>
+    <ul><li>Du court au XXL, toutes les formes</li><li>French et nail art à la main</li><li>Uniquement sur rendez-vous</li></ul>
+  </div>
+</section>
+
+<div class="bande b1" data-bande></div>
+
+<div class="col">
+<section id="poses" data-pose="0">
+  <img class="charm" src="img/papillon.webp" alt="">
+  <h2>Choisis <i>ta pose</i></h2>
+  <p class="sous">Touche une pose, la main l’essaie pour toi.</p>
+  <div class="porte-main" data-porte></div>
+  <div class="poses" id="grille"></div>
+</section>
+
+<section id="sets" data-pose="1">
+  <div class="tete"><h2>Les derniers <i>sets</i></h2><div class="fleches"><button type="button" data-g="-1" aria-label="Précédent">‹</button><button type="button" data-g="1" aria-label="Suivant">›</button></div></div>
+  <div class="rail" id="rail"></div>
+</section>
+
+<section id="artiste" class="artiste" data-pose="2">
+  <div class="medaillon"><img class="cr" src="img/couronne.webp" alt=""><div><img src="img/naia.webp" alt="Portrait de Naïa" loading="lazy"></div></div>
+  <div>
+    <h2>Ta <i>prothésiste</i></h2>
+    <p>Je fais les poses que tu gardes en capture d’écran : XL, ballerines, chrome, strass et French peintes à la main. Chaque pose est limée à ta main et pensée pour tenir jusqu’au prochain rendez-vous.</p>
+    <p>Envoie ta photo d’inspiration, je m’occupe du reste.</p>
+    <p class="puces"><span>Toulouse</span><span>Photos d’inspiration bienvenues</span></p>
+  </div>
+</section>
+
+<section id="tarifs" data-pose="3">
+  <img class="charm" src="img/coeurs.webp" alt="">
+  <h2>Les <i>tarifs</i></h2>
+  <div class="tarifs">
+    <div class="satin carte">
+      <h3>Pose complète</h3>
+      <dl><div><dt>Court</dt><dd>45 €</dd></div><div><dt>Mi-long</dt><dd>50 €</dd></div><div><dt>Long</dt><dd>60 €</dd></div><div><dt>XL</dt><dd>70 €</dd></div><div><dt>XXL</dt><dd>80 €</dd></div></dl>
+      <p>Forme, couleur et finition comprises.</p>
+    </div>
+    <div class="leo carte"><div>
+      <h3>À ta façon</h3>
+      <dl><div><dt>French</dt><dd>+5 €</dd></div><div><dt>Chrome</dt><dd>+10 €</dd></div><div><dt>Forme évasée</dt><dd>+10 €</dd></div><div><dt>Nail art à la main <small>par ongle</small></dt><dd>+3 €</dd></div><div><dt>Strass et bijoux <small>par ongle</small></dt><dd>+2 €</dd></div></dl>
+    </div></div>
+    <div class="leo carte large"><div>
+      <h3>Entretien</h3>
+      <dl class="deux"><div><dt>Remplissage</dt><dd>dès 40 €</dd></div><div><dt>Dépose</dt><dd>15 €</dd></div><div><dt>Ongle cassé</dt><dd>5 €</dd></div><div><dt>Semi-permanent</dt><dd>30 €</dd></div></dl>
+    </div></div>
+  </div>
+  <p class="sous">Le prix final dépend de la longueur, de la forme et du dessin. Envoie ta photo pour un devis exact.</p>
+  <a class="btn" href="#resa">Réserver ma pose</a>
+</section>
+
+<section id="infos" data-pose="4">
+  <div class="satin avant">
+    <img class="charm" src="img/noeud.webp" alt="">
+    <h2>Avant de <i>réserver</i></h2>
+    <div class="six">
+      <div><h3>Acompte</h3><p>15 € pour bloquer ton créneau, déduits du total.</p></div>
+      <div><h3>Retard</h3><p>Après 15 minutes, on décale le rendez-vous.</p></div>
+      <div><h3>Annulation</h3><p>Préviens 48 h avant et ton acompte est reporté.</p></div>
+      <div><h3>Paiement</h3><p>Carte, espèces ou virement instantané.</p></div>
+      <div><h3>Viens seule</h3><p>Le studio est petit : une cliente à la fois.</p></div>
+      <div><h3>Ongles nus</h3><p>Une ancienne pose à retirer ? Ajoute la dépose.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="machine" data-pose="5">
+  <h2>Laisse la machine <i>choisir</i></h2>
+  <p class="sous">Cinq rouleaux, un par doigt. Ce qui tombe se pose sur la main.</p>
+  <div class="porte-main" data-porte></div>
+  <div class="bandit" id="bandit">
+    <div class="caisse satin">
+      <div class="lampes" aria-hidden="true"></div>
+      <p class="enseigne">Tente ta pose</p>
+      <div class="rouleaux" id="rouleaux"></div>
+      <div class="pied">
+        <div aria-live="polite"><b id="resNom">Prête à jouer ?</b><span id="resInfo">Tire le levier ou touche Lancer.</span></div>
+        <button class="btn blanc" type="button" id="lancer">Lancer</button>
+        <a class="btn contour" href="#resa" id="prendre">Je la veux</a>
+      </div>
+    </div>
+    <button class="levier" type="button" id="levier" aria-label="Tirer le levier"><span></span></button>
+  </div>
+</section>
+
+<section id="questions" data-pose="6">
+  <img class="charm" src="img/cristaux.webp" alt="">
+  <h2>Questions <i>rapides</i></h2>
+  <div class="leo faq"><div>
+    <details open><summary>Je peux venir avec une photo ?</summary><p>Oui, envoie-la en réservant : je te donne le prix et je bloque le bon temps.</p></details>
+    <details><summary>Ça dure combien de temps ?</summary><p>Compte 2 à 3 heures pour une pose complète, un peu plus avec du nail art.</p></details>
+    <details><summary>Ça tient combien de temps ?</summary><p>Environ trois semaines, puis on passe au remplissage.</p></details>
+    <details><summary>Tu prends sans rendez-vous ?</summary><p>Non, chaque cliente a le fauteuil pour elle toute seule.</p></details>
+    <details><summary>Tu répares la pose d’un autre salon ?</summary><p>Je préfère la déposer et repartir sur une base propre.</p></details>
+  </div></div>
+</section>
+</div>
+
+<div class="bande b2" data-bande></div>
+
+<div class="col">
+<section id="resa" data-pose="7">
+  <div class="satin resa">
+    <img class="charm g" src="img/papillon2.webp" alt="">
+    <div><h2>Prends ta <i>place</i></h2><p>Dis-moi ce que tu veux et quand. Je te réponds avec un horaire et le lien de l’acompte.</p></div>
+    <form id="form">
+      <label>Prénom<input name="prenom" autocomplete="given-name" required></label>
+      <label>Téléphone<input name="tel" type="tel" autocomplete="tel" required></label>
+      <label>Pose<select name="pose" id="choixPose"></select></label>
+      <label>Longueur<select name="longueur" id="choixLong"><option>Court</option><option>Mi-long</option><option>Long</option><option>XL</option><option>XXL</option></select></label>
+      <button class="btn noir" type="submit">Demander mon créneau</button>
+    </form>
+    <p class="merci" id="merci" tabindex="-1" hidden></p>
+  </div>
+</section>
+<footer><b>Naïa Nail Club</b><span>Toulouse, sur rendez-vous</span><a href="#poses">Poses</a><a href="#tarifs">Tarifs</a><a href="#infos">Infos</a><span class="demo">Site de démonstration par @sijavaisun</span></footer>
+</div>
+<div class="lisere" aria-hidden="true"></div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
