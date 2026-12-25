@@ -44,9 +44,10 @@ main{overflow-x:clip}
 .nav .btn{margin-left:auto}
 
 /* accueil */
-.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:1fr minmax(0,min(44vw,68svh)) 1fr;align-items:center;padding:72px var(--marge) 0;isolation:isolate}
+.hero{position:relative;z-index:1;min-height:100svh;display:grid;grid-template-columns:1fr minmax(0,min(44vw,68svh)) 1fr;align-items:center;padding:72px var(--marge) 0;isolation:isolate}
 .hero::before{content:"";position:absolute;z-index:-1;left:44%;top:18%;width:52vw;height:78%;background:radial-gradient(closest-side,#ff1f9f8c,#c40a7a3d 55%,#0000)}
-.naia{align-self:end;width:auto;height:calc(100svh - 104px);max-width:none;justify-self:center}
+/* Naïa reste en place pendant que la page défile, puis laisse la main apparaître au même endroit */
+.naia{position:fixed;left:var(--nx,52%);bottom:0;transform:translateX(-50%);width:auto;height:calc(100svh - 104px);max-width:none;pointer-events:none}
 .hero-g{text-align:right;margin-right:-1.5vw;z-index:1;margin-top:-6vh}
 .hey{font-size:clamp(40px,5.3vw,88px);line-height:1;color:var(--rose);white-space:nowrap}
 .lead{margin:20px 0 26px auto;max-width:31ch;font-size:19px;text-wrap:pretty}
@@ -72,8 +73,11 @@ h1 img{position:absolute;width:.44em;left:-.13em;top:-.2em;transform:rotate(-14d
 @keyframes file{to{transform:translateX(-50%)}}
 
 /* la main */
-.scene{position:fixed;z-index:1;right:var(--marge);top:0;width:min(33vw,480px);height:100svh;pointer-events:none;opacity:var(--main,0);transform:translateY(calc((1 - var(--main,0))*9vh))}
-/* l'accueil s'efface avant que la main arrive */
+.scene{position:fixed;z-index:2;right:var(--marge);top:0;width:min(33vw,480px);height:100svh;pointer-events:none;visibility:hidden;transform:translateX(calc(var(--ecart,0px)*(1 - var(--glisse,0))))}
+/* la main se dessine des ongles vers le poignet, là où était Naïa, puis glisse à droite */
+.scene.la{visibility:visible}
+.scene .halo{opacity:var(--glisse,0)}.scene .porte{opacity:var(--porte,0)}
+.scene.trace .main{-webkit-mask:linear-gradient(#000 calc(var(--trace)*1% - 13%),#0000 calc(var(--trace)*1%));mask:linear-gradient(#000 calc(var(--trace)*1% - 13%),#0000 calc(var(--trace)*1%))}
 .hero>:not(.deco){opacity:var(--accueil,1)}
 .halo{position:absolute;inset:14% -22% 4%;background:radial-gradient(closest-side,#ff1f9fa8,#c40a7a4d 58%,#0000)}
 .main{position:absolute;top:92px;left:50%;height:calc(100svh - 92px + 6vh);aspect-ratio:904/1949;transform:translateX(-52%)}
@@ -211,7 +215,8 @@ footer b{color:var(--texte);font-weight:600}.demo{margin-left:auto}
   .hero{grid-template-columns:1fr;padding-top:74px;min-height:0;text-align:center;justify-items:center}
   .hero::before{left:-10%;width:120%;top:26%;height:70%}
   .hero-g,.hero-d{margin:0;text-align:center}
-  .hero>*,.hero-g>*{opacity:1!important}.lead,.cta{padding-right:0}
+  .hero>*,.hero-g>*{opacity:1!important}.place{display:none}.naia{position:static;transform:none;visibility:visible!important}
+  .scene .halo,.scene .porte{opacity:1}.scene.trace .main{-webkit-mask:none;mask:none}.lead,.cta{padding-right:0}
   .hero-g{display:contents}
   .hey{order:1;font-size:40px}.hero-d{order:2;display:contents}
   h1{order:2;font-size:112px;margin:2px 0 0}h1 img{left:auto;right:-.3em;top:-.02em;transform:rotate(16deg)}
@@ -219,13 +224,13 @@ footer b{color:var(--texte);font-weight:600}.demo{margin-left:auto}
   .naia{order:5;height:auto;width:min(96%,390px);margin-top:14px}
   .hero-d ul{display:none}
   .d1{left:5%;top:150px;width:44px}.d2{right:3%;bottom:44%;width:44px}
-  .b1{margin-top:-26px}
+  .b1{margin-top:-26px;z-index:2}
   .bande span{font-size:15px}.bande{background-size:150px}
   .col section{width:100%;padding:56px 0}
   footer{width:100%}.demo{margin-left:0}
   .charm{width:58px;top:40px}
   .porte-main{display:block;position:relative;height:min(46svh,400px);margin:10px calc(var(--marge)*-1) 0;overflow:hidden;-webkit-mask:linear-gradient(#000 82%,#0000);mask:linear-gradient(#000 82%,#0000)}
-  .scene{position:absolute;inset:0;width:auto;height:100%;right:0;opacity:1;transform:none}
+  .scene{position:absolute;inset:0;width:auto;height:100%;right:0;visibility:visible;transform:none}
   #machine .porte-main{height:min(37svh,330px);margin-top:4px}#machine .main{width:min(62vw,260px)}#machine .porte{display:none}
   .halo{inset:0 6%}
   .main{top:8px;height:auto;width:min(76vw,310px);transform:translateX(-54%)}

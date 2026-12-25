@@ -111,17 +111,26 @@ function defile(){
     if(scene.parentNode!==p) p.append(scene);
   }else{
     if(scene.parentNode!==corps) corps.insertBefore(scene,$('main'));
-    // passage de relais au défilement : la prothésiste s'efface, puis la main apparaît
-    const entre=(a,b)=>Math.min(1,Math.max(0,(y/h-a)/(b-a)));
-    const sort=1-entre(.06,.3), hero=$('.hero');
-    hero.style.setProperty('--accueil',sort); hero.style.pointerEvents=sort<.3?'none':'';
-    scene.style.setProperty('--main',entre(.28,.46));
+    // passage de relais, comme un fondu de film : Naïa ne bouge pas et s'efface,
+    // la main se dessine à sa place, puis glisse à droite
+    const entre=(a,b)=>Math.min(1,Math.max(0,(y/h-a)/(b-a))), doux=t=>t*t*(3-2*t);
+    const naia=1-entre(.17,.35), trace=entre(.12,.54)*116, st=scene.style, hero=$('.hero');
+    hero.style.setProperty('--accueil',naia); hero.style.pointerEvents=naia<.3?'none':'';
+    $('.naia').style.visibility=naia?'':'hidden';
+    scene.classList.toggle('la',trace>0); scene.classList.toggle('trace',trace<116);
+    st.setProperty('--trace',trace); st.setProperty('--glisse',doux(entre(.25,.43))); st.setProperty('--porte',entre(.5,.58));
   }
   let s=parties[0]; for(const p of parties) if(p.getBoundingClientRect().top<h*.55) s=p;
   if(s!==courante){ courante=s; if(!enJeu) toute(+s.dataset.pose) }
 }
 let att=false; addEventListener('scroll',()=>{ if(!att){att=true; requestAnimationFrame(()=>{att=false; defile()})} },{passive:true});
-addEventListener('resize',()=>{defile(); caler()});
+function reperes(){ // centre de Naïa et distance jusqu'à la place finale de la main
+  if(mobile.matches) return;
+  const p=$('.place').getBoundingClientRect(), nx=p.left+p.width/2;
+  $('.hero').style.setProperty('--nx',nx+'px');
+  const s=scene.style; s.setProperty('--ecart',nx-(scene.offsetLeft+scene.offsetWidth/2)+'px');
+}
+addEventListener('resize',()=>{defile(); reperes(); caler()});
 
 /* ---------- La machine ---------- */
 const N=POSES.length, TOURS=5, bandit=$('#bandit'), rouleaux=$('#rouleaux'), lancer=$('#lancer'), levier=$('#levier');
@@ -215,7 +224,7 @@ $$('.col h2,.poses,.rail,.medaillon,.artiste>div:last-child,.tarifs,.avant,.band
   });
 })();
 
-caler(); defile(); if(document.fonts) document.fonts.ready.then(caler);
+caler(); defile(); reperes(); if(document.fonts) document.fonts.ready.then(()=>{caler(); reperes()});
 /* les poses se chargent à l'avance pour changer sans attente */
 addEventListener('load',()=>{ for(let p=1;p<N;p++) for(let f=0;f<5;f++) ongle(p,f) });
 })();
