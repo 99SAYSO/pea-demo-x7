@@ -224,7 +224,7 @@ footer b{color:var(--texte);font-weight:600}.demo{margin-left:auto}
   .naia{order:5;height:auto;width:min(96%,390px);margin-top:14px}
   .hero-d ul{display:none}
   .d1{left:5%;top:150px;width:44px}.d2{right:3%;bottom:44%;width:44px}
-  .b1{margin-top:-26px}
+  .b1{margin-top:-26px;z-index:2}
   .bande span{font-size:15px}.bande{background-size:150px}
   .col section{width:100%;padding:56px 0}
   footer{width:100%}.demo{margin-left:0}
