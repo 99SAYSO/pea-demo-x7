@@ -16,7 +16,7 @@
    GET  /stats?s=      (x-caisse)          → statistiques (option « stats »)
    Tâche planifiée (toutes les heures, 9h-20h) : relances des clients absents (option « relance ») et anniversaires (option « anniv »).
    D1 : DB = habitue (tables clients et passages, créées toutes seules). Parrainage (option « parrain ») : au 1er tampon d'un client
-   venu par le lien d'un ami, l'ami gagne 1 tampon (5 par mois au plus). Boutique en plus : plusieurs adresses (S.lieux), boutique choisie en caisse.
+   venu par le lien d'un ami, les deux gagnent 1 tampon (5 par mois au plus pour celui qui invite, une seule fois pour l'invité). Boutique en plus : plusieurs adresses (S.lieux), boutique choisie en caisse.
    Options payées (S.options, écrites par habitue-paiement) : marque = pas de « Propulsé par Habitué », avis, proxi (Google Wallet
    affiche la carte près de l'adresse : merchantLocations), push. Les commerces du QR de table (sans S.options) ont tout.
    <client> = code de 8 caractères (sans 0/O/1/I), gardé dans le téléphone du client, imprimé sous le QR. Insensible à la casse. */
@@ -172,17 +172,19 @@ async function db(env) {
   return env.DB;
 }
 const fiche = async (D, id, c) => D && await D.prepare("SELECT * FROM clients WHERE shop = ? AND client = ?").bind(id, c).first();
-/* Ajoute (ou retire) des tampons sur la carte Google d'un client, avec notification. Renvoie false si la carte n'existe pas chez Google. */
+/* Ajoute (ou retire) des tampons sur la carte Google d'un client, avec notification. Renvoie le nouveau total, ou null si Google n'a pas pu le faire. */
 async function crediter(env, auth, id, S, c, k, header, body) {
   const oid = `${env.ISSUER_ID}.${id}-${c}`, cur = await fetch(`${API}/loyaltyObject/${oid}`, { headers: auth });
-  if (!cur.ok) return false;
+  if (!cur.ok) return null;
   const n = parseInt(((await cur.json()).loyaltyPoints?.balance?.string || "0"), 10) || 0, next = Math.max(0, Math.min(S.n, n + k)), o = objectOf(env, id, S, c, next);
   const patch = { loyaltyPoints: o.loyaltyPoints, notifyPreference: "notifyOnUpdate" }; if (o.heroImage) patch.heroImage = o.heroImage;
-  await fetch(`${API}/loyaltyObject/${oid}`, { method: "PATCH", headers: auth, body: JSON.stringify(patch) });
-  if (header) await message(auth, `${API}/loyaltyObject/${oid}`, header, body, 7, true);
-  return true;
+  const r = await fetch(`${API}/loyaltyObject/${oid}`, { method: "PATCH", headers: auth, body: JSON.stringify(patch) });
+  if (!r.ok) return null; // pas de « tu gagnes 1 tampon » si le tampon n'est pas sur la carte
+  if (header) await message(auth, `${API}/loyaltyObject/${oid}`, header, body, 7, true).catch(() => {});
+  return next;
 }
-/* Après chaque passage en caisse : fiche client + historique ; 1er passage d'un filleul → +1 tampon au parrain */
+/* Après chaque passage en caisse : fiche client + historique ; 1er passage d'un filleul → +1 tampon au parrain.
+   Renvoie true quand le client vient de gagner, lui aussi, son tampon de parrainage (à créditer par l'appelant). */
 async function noter(env, auth, id, S, c, delta, gift, annule, boutique, plusTard) {
   const D = await db(env); if (!D) return;
   const now = Date.now(), f = await fiche(D, id, c), vis = gift || annule ? 0 : delta > 0 ? 1 : delta < 0 ? -1 : 0;
@@ -195,6 +197,7 @@ async function noter(env, auth, id, S, c, delta, gift, annule, boutique, plusTar
     const mois = await D.prepare("SELECT COUNT(*) AS n FROM clients WHERE shop = ? AND parrain = ? AND parrain_ok > ?").bind(id, f.parrain, now - 30 * JOUR).first();
     await D.prepare("UPDATE clients SET parrain_ok = ? WHERE shop = ? AND client = ?").bind(now, id, c).run();
     if ((mois && mois.n) < 5) plusTard(crediter(env, auth, id, S, f.parrain, 1, "Merci pour ton ami !", `Ton ami est passé chez ${S.name} : tu gagnes 1 tampon.`).catch(() => {}));
+    return true;
   }
 }
 /* Statistiques du commerce */
@@ -355,8 +358,10 @@ export default {
       if (u.pathname === "/reset" && cur.ok && S.maps && opt(S, "avis")) // cadeau remis : on l'invite à laisser un avis (lien en bas de la carte)
         ctx.waitUntil(message(auth, `${API}/loyaltyObject/${oid}`, "Merci d'être un habitué !", `Ton avis aide beaucoup ${S.name}. Touche « Laisser un avis Google » en bas de ta carte, ça prend 10 secondes.`, 7, true).catch(() => {}));
       // le tampon est déjà chez Google : un souci d'historique ne doit pas afficher une erreur (le commerçant tamponnerait deux fois)
-      await noter(env, auth, id, S, client, next - n, u.pathname === "/reset", !!body.cadeauAnnule, Math.max(0, Math.min(boutiques(S) - 1, parseInt(body.boutique, 10) || 0)), p => ctx.waitUntil(p)).catch(e => console.log("historique", String(e.message || e)));
-      return json({ ...info, n: next, today: await today(env, id) });
+      const filleul = await noter(env, auth, id, S, client, next - n, u.pathname === "/reset", !!body.cadeauAnnule, Math.max(0, Math.min(boutiques(S) - 1, parseInt(body.boutique, 10) || 0)), p => ctx.waitUntil(p)).catch(e => console.log("historique", String(e.message || e)));
+      // venu grâce à un ami : son tampon à lui, tout de suite, pour que la caisse affiche le bon total
+      const avec = filleul === true && next < S.n ? await crediter(env, auth, id, S, client, 1, "Bienvenue !", `Tu viens de la part d'un ami : 1 tampon de plus chez ${S.name}.`).catch(() => null) : null;
+      return json({ ...info, n: avec ?? next, ...(avec != null ? { filleul: true } : {}), today: await today(env, id) });
     }
   }
 };

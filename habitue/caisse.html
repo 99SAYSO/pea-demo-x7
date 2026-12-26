@@ -341,7 +341,7 @@ if(!DEMO){
       if(!/^[A-Z0-9_-]{4,64}$/i.test(client))throw failure('UNKNOWN');
       return shape(await call('/state',client));
     },
-    async stamp(shop,client,delta,extra){const j=await call('/stamp',client,{body:{delta,boutique:boutiqueNo(),...(extra||{})}});return {n:j.n,today:j.today}},
+    async stamp(shop,client,delta,extra){const j=await call('/stamp',client,{body:{delta,boutique:boutiqueNo(),...(extra||{})}});return {n:j.n,today:j.today,filleul:!!j.filleul}},
     async reset(shop,client){return call('/reset',client,{body:{boutique:boutiqueNo()}})},
     async campagne(titre,texte){return call('/campagne',null,{body:{titre,texte}})},
     async reglages(r){return call('/reglages',null,{body:r})},
@@ -674,10 +674,10 @@ function adjust(change){
 function stamp(){
  const amount=delta;
  run(async()=>{
-   const {n}=await API.stamp(session.shop,client,amount);
+   const {n,filleul}=await API.stamp(session.shop,client,amount);
    card.n=n;card.connu=true;counters({...totals,tampons:(totals?.tampons||0)+amount});
    deadline=Date.now()+10000;undoDelta=amount;
-   if(n>=card.max)reward(true);else success(amount);
+   if(n>=card.max)reward(true);else success(amount,filleul);
  },()=>find(client));
 }
 function undoLink(){
@@ -703,12 +703,12 @@ function undo(){
    customer();toast('Ajout annulé');
  },()=>find(client));
 }
-function success(amount){
+function success(amount,filleul){
  const left=card.max-card.n,mi=Math.floor(card.max/2); // même case « CADEAU » que sur la carte
  show('result',`<header>${brand}</header><div class="resultBody column grow">
  ${celebration(false)}<h1 class="resultTag" style="font-family:inherit;letter-spacing:-.02em">${icon('check')}+${amount} tampon${amount>1?'s':''} validé${amount>1?'s':''}</h1>
  <div class="display total">${card.n}<small> / ${card.max}</small></div>
- <p>${card.mi&&card.n>=mi&&card.n-amount<mi?'Mi-parcours : offre-lui son petit cadeau !':`Plus que ${left} avant ta récompense`}</p></div>
+ ${filleul?'<p>Venu grâce à un ami : 1 tampon offert en plus.</p>':''}<p>${card.mi&&card.n>=mi&&card.n-amount<mi?'Mi-parcours : offre-lui son petit cadeau !':`Plus que ${left} avant ta récompense`}</p></div>
  <footer>${button('home','Client suivant '+icon('arrow'),'primary')}${undoLink()}</footer>`,'pop');
  countdown();
 }
