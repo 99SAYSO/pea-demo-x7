@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bien Plié · Compose ton tacos</title>
+<meta name="description" content="Pose ta viande, tes frites et tes sauces sur la galette. On la plie, on la grille, tu passes la chercher.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b5a34">
+<link rel="icon" href="img/icone.png">
+<link rel="preload" href="fonts/bagel-fat-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-etape="accueil">
+<div class="comptoir" aria-hidden="true"></div>
+
+<header>
+  <a class="logo" href="./">Bien Plié</a>
+  <p class="ou">Tacos français, pliés minute</p>
+</header>
+
+<main id="scene">
+  <h1><span class="mot g">Tu le<br>remplis.</span> <span class="mot d">On le<br>plie.</span></h1>
+
+  <p class="fin" aria-hidden="true">Plié,<br>grillé,<br>à toi.</p>
+
+  <img class="papier" src="img/papier.webp" alt="">
+  <canvas id="tacos" role="img" aria-label="Ta galette"></canvas>
+  <img class="coupe" src="img/coupe.webp" alt="Tacos grillé, coupé en deux">
+  <img class="presse" src="img/presse.webp" alt="">
+  <div class="vapeur" id="vapeur" aria-hidden="true"></div>
+
+  <section class="bacs" id="bacs" aria-label="Viandes, frites et fromage"></section>
+  <section class="sauces" id="sauces" aria-label="Sauces"></section>
+
+  <aside class="ticket" id="ticket" aria-live="polite">
+    <p class="t-logo">Bien Plié</p>
+    <p class="t-num">Ticket n° 47</p>
+    <ul id="lignes"></ul>
+    <p class="t-total"><span>Total</span><b id="total">3,00 €</b></p>
+  </aside>
+
+  <p class="aide" id="aide"></p>
+  <button class="btn" id="action" type="button">Ouvrir la galette</button>
+</main>
+
+<div class="voile" id="voile" hidden>
+  <form class="retrait" id="retrait" autocomplete="off">
+    <button class="fermer" type="button" id="fermer" aria-label="Fermer">×</button>
+    <div class="avant">
+      <h2>Il t’attend<br>au chaud.</h2>
+      <label for="prenom">Ton prénom</label>
+      <input id="prenom" name="prenom" maxlength="20" placeholder="Pour l’écrire sur le papier">
+      <fieldset><legend>Tu passes quand ?</legend><div class="heures" id="heures"></div></fieldset>
+      <button class="btn plein" type="submit">Lancer le grill<span id="total2"></span></button>
+    </div>
+    <div class="apres">
+      <h2 id="merci">C’est sur le grill.</h2>
+      <p id="quand"></p>
+      <button class="btn plein" type="button" id="refaire">Refaire un tacos</button>
+    </div>
+    <p class="demo">Site de démonstration : aucune commande n’est envoyée.</p>
+  </form>
+</div>
+
+<div class="outil" id="outil" aria-hidden="true">
+  <img class="tenu" id="tenu" alt="">
+  <img class="pince ouverte" src="img/pince-ouverte.webp" alt="">
+  <img class="pince fermee" src="img/pince-fermee.webp" alt="">
+  <img class="flacon" id="flacon" alt="">
+</div>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>
