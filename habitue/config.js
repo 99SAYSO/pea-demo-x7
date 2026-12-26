@@ -27,7 +27,7 @@ HB.prix = {
     { id: "relance", nom: "Relances automatiques",          prix: 6,  txt: "« Ça fait 30 jours, on t'offre le café ? » envoyé tout seul.", g: "revenir" },
     { id: "push",    nom: "Campagnes illimitées",           prix: 6,  txt: "Envoie tes offres et nouveautés sur leur téléphone (Google limite à 3 par jour, c'est largement assez).", g: "parler" },
     { id: "avis",    nom: "Avis Google",                    prix: 4,  txt: "On invite tes clients à laisser un avis Google après une récompense.", g: "trouver" },
-    { id: "parrain", nom: "Parrainage",                     prix: 4,  txt: "Un tampon offert quand un habitué ramène un ami.", g: "trouver" },
+    { id: "parrain", nom: "Parrainage",                     prix: 4,  txt: "Un tampon pour chacun quand un habitué ramène un ami.", g: "trouver" },
     { id: "anniv",   nom: "Anniversaire automatique",       prix: 3,  txt: "Un cadeau envoyé le jour de son anniversaire.", g: "revenir" },
     { id: "stats",   nom: "Statistiques avancées",          prix: 3,  txt: "Qui revient, quand, et qui risque de partir.", g: "grandir" },
     { id: "saison",  nom: "Carte de saison",                prix: 4, txt: "On redessine ta carte à chaque saison : Noël, été, rentrée.", g: "parler" },
