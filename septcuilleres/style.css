@@ -155,6 +155,6 @@ img{display:block;-webkit-user-drag:none}
   .chai{display:none}
   #heure{top:calc(var(--u)*330);font-size:calc(var(--u)*25)}
   .retrait{width:calc(var(--u)*394);padding:calc(var(--u)*30) calc(var(--u)*24) calc(var(--u)*20);font-size:calc(var(--u)*18)}
-  .retrait h2{font-size:calc(var(--u)*42)}.retrait input{font-size:max(16px,calc(var(--u)*18))}
+  .retrait h2{font-size:calc(var(--u)*35)}.retrait input{font-size:max(16px,calc(var(--u)*18))}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;transition-duration:.01s!important;transition-delay:0s!important}}
