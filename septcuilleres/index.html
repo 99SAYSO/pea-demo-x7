@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sept Cuillères · Compose ton thali</title>
+<meta name="description" content="Sept bols, sept cuillères : tu composes ton plateau indien, on ferme le couvercle, tu passes le chercher.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#d9596b">
+<link rel="icon" href="img/icone.png">
+<link rel="preload" href="fonts/yatra-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-etape="compose">
+<div class="mur" aria-hidden="true"></div>
+<main id="scene">
+  <h1 class="logo"><img src="img/cloche.webp" alt="Sept Cuillères"></h1>
+  <div class="consigne" aria-live="polite"><p id="titre"></p><p id="aide"></p></div>
+
+  <div class="comptoir" aria-hidden="true"></div>
+  <section class="marmites" id="marmites" aria-label="Plats au choix"></section>
+
+  <div class="plateau" id="plateau"><img src="img/plateau.webp" alt="" draggable="false"></div>
+  <img class="cloche" src="img/cloche.webp" alt="">
+  <img class="naan" src="img/naan.webp" alt="Pain naan offert">
+  <img class="chai" src="img/chai.webp" alt="">
+
+  <aside class="ticket" id="ticket">
+    <p class="t-nom">Sept Cuillères</p>
+    <ul id="lignes"></ul>
+    <p class="t-total"><span>Total</span><b id="total">0,00 €</b></p>
+  </aside>
+  <button class="sonnette" id="sonnette" type="button" aria-label="Commander"><img src="img/sonnette.webp" alt="" draggable="false"><span>Commander</span></button>
+  <p class="retour"><button type="button" id="annuler">Annuler</button><button type="button" id="vider">Tout vider</button></p>
+  <button class="btn" id="heure" type="button">Choisir mon heure</button>
+</main>
+
+<div class="voile" id="voile" hidden>
+  <form class="retrait" id="retrait" autocomplete="off">
+    <button class="fermer" type="button" id="fermer" aria-label="Fermer">×</button>
+    <div class="avant">
+      <h2>Tu passes quand ?</h2>
+      <label for="prenom">Ton prénom</label>
+      <input id="prenom" name="prenom" maxlength="20" placeholder="Pour l’écrire sur le sac">
+      <fieldset><legend>Heure de retrait</legend><div class="heures" id="heures"></div></fieldset>
+      <button class="btn plein" type="submit">Je réserve <span id="total2"></span></button>
+    </div>
+    <div class="apres">
+      <h2 id="merci"></h2><p id="quand"></p>
+      <button class="btn plein" type="button" id="refaire">Refaire un plateau</button>
+    </div>
+    <p class="demo">Site de démonstration : aucune commande n’est envoyée.</p>
+  </form>
+</div>
+
+<div class="louche" id="louche" aria-hidden="true"><div class="l-corps"><img src="img/louche.webp" alt=""><i id="charge"></i></div></div>
+<script src="app.js?v=1"></script>
+</body>
+</html>
