@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La Trempette · Compose ta boîte de fraises au chocolat</title>
+<meta name="description" content="Choisis ton chocolat, trempe tes six fraises, ajoute filets, paillettes et lettres. Ta boîte est prête.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbe3ec">
+<link rel="icon" href="img/icone.png">
+<link rel="apple-touch-icon" href="img/icone.png">
+<link rel="preload" href="fonts/lobster-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header>
+  <a class="logo" href="./">La Trempette</a>
+  <nav aria-label="Boîtes toutes prêtes">
+    <button type="button" data-idee="valentin">Saint-Valentin</button>
+    <button type="button" data-idee="mariage">Mariage</button>
+    <button type="button" data-idee="anniv">Anniversaire</button>
+  </nav>
+</header>
+
+<main id="scene">
+  <div class="store" aria-hidden="true"><img src="img/store.webp" alt="" width="2400" height="443"><img src="img/store.webp" alt=""><img src="img/store.webp" alt=""></div>
+
+  <h1 aria-label="Compose ta boîte de fraises">
+    <svg viewBox="0 0 1000 176" aria-hidden="true">
+      <defs>
+        <path id="arc" d="M10 150 Q500 74 990 150"/>
+        <linearGradient id="or" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".45" stop-color="#d79a35"/><stop offset=".6" stop-color="#fff0bd"/><stop offset="1" stop-color="#b87820"/></linearGradient>
+        <linearGradient id="fr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2487e"/><stop offset="1" stop-color="#b50f45"/></linearGradient>
+      </defs>
+      <g text-anchor="middle" stroke-linejoin="round">
+        <text class="c1"><textPath href="#arc" startOffset="50%">Compose ta boîte de fraises</textPath></text>
+        <text class="c2"><textPath href="#arc" startOffset="50%">Compose ta boîte de fraises</textPath></text>
+        <text class="c3"><textPath href="#arc" startOffset="50%">Compose ta boîte de fraises</textPath></text>
+      </g>
+    </svg>
+  </h1>
+
+  <section class="trempe" aria-label="Choix du chocolat">
+    <h2>On trempe ?</h2>
+    <div class="bol" id="bol"><img src="img/bol.webp" alt="" width="460" height="369"><canvas id="choco" width="460" height="369"></canvas><i class="onde"></i></div>
+    <p class="dans">Bain de <b id="nomchoco"></b></p>
+    <div class="chocos" id="chocos" role="radiogroup" aria-label="Chocolat"></div>
+    <p class="mode">Glisse une fraise dans le bol, ou touche-la.</p>
+  </section>
+
+  <section class="boite" id="boite" aria-label="Ta boîte de six fraises">
+    <img src="img/boite.webp" alt="" width="1500" height="1018">
+    <p class="mot" id="mot" role="status"></p>
+  </section>
+
+  <div class="sous">
+    <p id="compte" aria-live="polite"></p>
+    <button class="doux" id="recommencer" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.2-5.1M5 3.5v4.4h4.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Recommencer</button>
+  </div>
+
+  <section class="plus" aria-label="Décorations">
+    <h2>Un petit plus</h2>
+    <label>Décor<select id="motif"><option value="">Sans décor</option><option value="filets">Filets</option><option value="marbre">Marbré</option></select></label>
+    <label>Couleur du décor<select id="motifcoul"></select></label>
+    <label>Paillettes<select id="paillettes"></select></label>
+    <label class="mots">Tes lettres en chocolat<input id="lettres" maxlength="6" placeholder="LOVE, 30, L+M" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done"></label>
+    <label>Couleur des lettres<select id="lettrescoul"></select></label>
+  </section>
+
+  <section class="caisse" aria-label="Ta commande">
+    <div class="machine" id="machine"><img src="img/caisse.webp" alt="" width="520" height="526"><output id="ecran">29,00</output></div>
+    <label class="cocktail"><span>Version cocktail</span><select id="infusion"><option value="">Sans alcool</option><option value="Rhum vanille">Rhum vanille +4 €</option><option value="Amaretto">Amaretto +4 €</option><option value="Crème de whisky">Crème de whisky +4 €</option></select></label>
+    <div class="plaque"><img src="img/plaque.webp" alt="" width="460" height="318"><b>18+</b></div>
+    <p class="loi">L’abus d’alcool est dangereux pour la santé, à consommer avec modération.</p>
+    <button class="btn" id="ajouter" type="button"><span>Ajouter au panier</span><b id="prix">29 €</b></button>
+  </section>
+</main>
+
+<dialog id="panier" aria-labelledby="titrepanier">
+  <canvas id="photo" width="1000" height="679" role="img" aria-label="Ta boîte composée"></canvas>
+  <h2 id="titrepanier">Ta boîte est prête</h2>
+  <ul id="lignes"></ul>
+  <div class="actions"><button class="doux" id="modifier" type="button">Modifier</button><button class="btn" id="commander" type="button">Commander</button></div>
+  <p class="demo">Boutique de démonstration : aucune commande n’est envoyée.</p>
+</dialog>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>
