@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr" data-style="nude">
+<head>
+<meta charset="utf-8">
+<title>Image de l’aperçu, à joindre à la réponse</title>
+<meta name="robots" content="noindex">
+<!-- Deux téléphones et le nom de l'activité, en 1470 x 745. Mêmes réglages que l'aperçu, après le #. i = autre titre que le nom. -->
+<link rel="stylesheet" href="style.css?v=1">
+<script src="reglages.js?v=1"></script>
+<style>
+html,body{width:100vw;height:100vh;overflow:hidden}
+body,[data-style=studio] body{background:var(--mur)}
+:root{--mur:linear-gradient(#ecdccf,#cba994);--mot:#2b1913}
+[data-style=cerise]{--mur:linear-gradient(#ffdcdd,#f3b3ba);--mot:#8a0f24}
+[data-style=studio]{--mur:linear-gradient(#aeb8c4,#e3e7ec);--mot:#0e1013}
+[data-style=dragee]{--mur:linear-gradient(#ff8dbb,#ffb9d4);--mot:#8c0f47}
+[data-style=nuit]{--mur:linear-gradient(#a0085f80,#a0085f80),#d9117f url(../naia/img/satin-rose.webp) center/cover;--mot:#fff}
+.vue{position:absolute;left:50%;top:50%;width:1470px;height:745px;transform:translate(-50%,-50%) scale(var(--k,1));color:var(--mot)}
+.mot{position:absolute;left:86px;top:0;bottom:0;width:600px;display:flex;flex-direction:column;justify-content:center}
+.mot h1{width:100%;opacity:1!important;animation:none!important;color:inherit;transform:none!important;text-wrap:balance}
+.mot p{margin-top:22px;font-size:31px;line-height:1.2;font-weight:500}
+.mot small{position:absolute;left:4px;bottom:56px;font-size:27px;font-weight:500}
+[data-style=nuit] .mot h1{color:#fff}
+[data-style=dragee] .mot p{margin-top:42px}
+.tel{position:absolute;border-radius:52px;background:#101014;padding:11px;box-shadow:0 34px 64px #0000004d}
+.ecran{width:316px;height:640px;border-radius:41px;overflow:hidden;background:var(--sol)}
+iframe{border:0;display:block;width:390px;height:790px;transform:scale(.8103);transform-origin:0 0}
+</style>
+</head>
+<body>
+<div class="vue">
+  <div class="mot"><h1 id="t"></h1><p id="l"></p><small>Votre site, en aperçu</small></div>
+  <div class="tel" style="left:728px;top:40px;transform:rotate(-4deg)"><div class="ecran"><iframe id="a" title="Accueil" scrolling="no"></iframe></div></div>
+  <div class="tel" style="left:1078px;top:46px;transform:rotate(4deg)"><div class="ecran"><iframe id="b" title="Suite de la page" scrolling="no"></iframe></div></div>
+</div>
+<script>
+const R=window.R, q=new URLSearchParams(location.hash.slice(1)), t=document.getElementById('t'), i=(q.get('i')||'').slice(0,60);
+document.documentElement.style.setProperty('--k',Math.min(innerWidth/1470,innerHeight/745));
+t.textContent=i||(R.style==='cerise'||R.style==='studio'?R.lignes(R.nom):R.nom);
+const l=document.getElementById('l'); if(i) l.remove(); else R.ecris(l);
+if(i) document.querySelector('.mot small').textContent='Aperçu gratuit';
+document.fonts.load('40px '+getComputedStyle(t).fontFamily.split(',')[0],'Éa').then(()=>R.ajuste(t,R.style==='cerise'?150:138,54,3));
+const a=document.getElementById('a'), b=document.getElementById('b');
+a.src='./'+location.hash; b.src='./?2'+location.hash;
+b.onload=()=>setTimeout(()=>{ const w=b.contentWindow; w.document.documentElement.style.scrollBehavior='auto'; w.scrollTo(0,w.document.querySelector(q.get('b')||'#photos').offsetTop+26) },1200);
+</script>
+</body>
+</html>

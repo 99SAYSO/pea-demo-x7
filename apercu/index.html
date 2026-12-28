@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr" data-style="nude">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>L’aperçu de votre site</title>
+<meta name="description" content="Votre page d’accueil, avec votre nom et votre ville. Touchez une pose, la main l’essaie.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f5ede5">
+<meta property="og:title" content="L’aperçu de votre site">
+<meta property="og:description" content="Votre page d’accueil, avec votre nom et votre ville.">
+<meta property="og:image" content="https://99sayso.github.io/pea-demo-x7/apercu/partage.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="../naia/img/tip0.webp">
+<link rel="stylesheet" href="style.css?v=1">
+<script src="reglages.js?v=1"></script>
+</head>
+<body>
+<p class="bandeau"><b>Aperçu gratuit</b> <span>Vos vraies photos remplaceront les exemples.</span></p>
+
+<header class="hero" id="haut">
+  <div class="enseigne">
+    <h1 id="nom"></h1>
+    <p id="ligne"></p>
+  </div>
+  <div class="scene">
+    <div class="decor" aria-hidden="true"></div>
+    <div class="main" id="main"><img class="base" src="../naia/img/main.webp" alt="Main qui porte la pose choisie" width="904" height="1949"></div>
+  </div>
+  <div class="essai">
+    <p class="choix" aria-live="polite"><b id="poseNom"></b><span>Touchez pour essayer</span></p>
+    <div class="poses" id="poses" role="group" aria-label="Poses à essayer"></div>
+    <a class="btn seul" href="#rdv">Prendre rendez-vous</a>
+  </div>
+</header>
+
+<main>
+  <section id="photos">
+    <h2>Les dernières poses</h2>
+    <div class="galerie" id="galerie"></div>
+  </section>
+
+  <section id="tarifs">
+    <h2>Les tarifs</h2>
+    <dl id="prix"></dl>
+  </section>
+
+  <section id="infos">
+    <h2>Où et quand</h2>
+    <dl id="pratique"></dl>
+  </section>
+
+  <section id="rdv">
+    <div class="carte">
+      <h2>Prendre rendez-vous</h2>
+      <form id="form">
+        <div class="retenue"><img id="tip" alt=""><p><small>Pose choisie</small><b id="tipNom"></b></p></div>
+        <fieldset><legend>Jour</legend><div class="choixs" id="jours"></div></fieldset>
+        <fieldset><legend>Heure</legend><div class="choixs" id="heures"></div></fieldset>
+        <button class="btn" type="submit">Demander ce créneau</button>
+      </form>
+      <p class="merci" id="merci" tabindex="-1" hidden></p>
+    </div>
+  </section>
+</main>
+
+<footer><b id="nomBas"></b><span id="ligneBas"></span><small>Aperçu préparé par Sijavaisun.<br>Images d’exemple faites par IA.</small></footer>
+<a class="barre" href="#rdv"><span class="btn">Prendre rendez-vous</span></a>
+<script src="app.js?v=1"></script>
+</body>
+</html>
