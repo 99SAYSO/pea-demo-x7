@@ -75,7 +75,7 @@ function peindre(i, o = {}) {
   if (e.motif) {
     x.save();
     if (o.motif < 1) { // le décor se trace en diagonale
-      const d = o.motif * (L + H); x.beginPath(); x.moveTo(0, 0); x.lineTo(d, 0); x.lineTo(0, d); x.fill(); x.clip();
+      const d = o.motif * (L + H); x.beginPath(); x.moveTo(0, 0); x.lineTo(d, 0); x.lineTo(0, d); x.clip();
     }
     x.drawImage(teinte(e.motif, COUL[e.motifCoul]), 0, 0); x.restore();
   }
@@ -278,7 +278,7 @@ async function demarrer() {
     masque.append(cv); corps.append(masque, gant); el.append(corps); $('#boite').append(el);
     fraises.push({ el, corps, masque, cv, ctx: cv.getContext('2d'), gant, x: 0, y: 0, s: 1, r: 0, occupe: false }); gestes(i); peindre(i);
   });
-  choisir(choco); compter();
+  choisir(choco); compter(); document.body.classList.add('pret');
   for (const [s, o] of [['#motif', 'motif'], ['#motifcoul', 'motif'], ['#paillettes', 'paillettes']]) {
     $(s).addEventListener('pointerdown', () => { if ($(s).value && (o !== 'motif' || $('#motif').value)) prendre(o); });
     $(s).addEventListener('change', () => {

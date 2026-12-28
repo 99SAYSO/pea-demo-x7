@@ -112,6 +112,9 @@ dialog li:last-child{border:0;font-weight:900;font-size:1.25em}
 .actions>*{flex:1;height:5.2rem;min-height:0}
 .demo{margin-top:1.4rem;font-size:max(12px,1.2rem);color:#7c3b4d}
 
+.trempe,.boite,.sous{opacity:0;transition:opacity .3s}
+.pret :is(.trempe,.boite,.sous){opacity:1}
+
 /* tablette tenue debout */
 @media(max-aspect-ratio:1/1) and (min-width:600px){
   html{font-size:min(calc(100vw/82),calc(100dvh/117.5))}
