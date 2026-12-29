@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Visuel d’annonce : plusieurs métiers, plusieurs sites</title>
 <meta name="robots" content="noindex">
-<!-- Visuel de 1470 x 745 à joindre aux annonces. m = métiers séparés par des virgules (cinq, ou trois pour des téléphones plus grands avec le titre à gauche), t = titre, n = noms et v = villes, séparés par des points-virgules. Avec trois métiers : | dans t ou p va à la ligne, p = petite phrase sous le titre. f = couleur du fond, sans le # -->
+<!-- Visuel de 1470 x 745 à joindre aux annonces. m = métiers séparés par des virgules (cinq, ou trois pour des téléphones plus grands avec le titre à gauche), t = titre, n = noms, v = villes et l = phrases sous le nom, séparés par des points-virgules. Avec trois métiers : | dans t ou p va à la ligne, p = petite phrase sous le titre. f = couleur du fond, sans le # -->
 <link rel="stylesheet" href="style.css?v=2">
 <style>
 html,body{width:100vw;height:100vh;overflow:hidden;background:#fff6ec}
@@ -22,7 +22,7 @@ iframe{border:0;display:block;width:390px;height:804px;transform:scale(.6718);tr
 <body>
 <div class="vue"><h1 id="t"></h1><div id="tels"></div></div>
 <script>
-const q=new URLSearchParams(location.hash.slice(1)), ms=(q.get('m')||'coiffure,plombier,snack,massage,barbier').split(','), ns=(q.get('n')||'Atelier Margaux;Durand Plomberie;Le Gros Bon;Les Mains de Lina;Le Vieux Rasoir').split(';'), vs=(q.get('v')||'Albi').split(';');
+const q=new URLSearchParams(location.hash.slice(1)), ms=(q.get('m')||'coiffure,plombier,snack,massage,barbier').split(','), ns=(q.get('n')||'Atelier Margaux;Durand Plomberie;Le Gros Bon;Les Mains de Lina;Le Vieux Rasoir').split(';'), vs=(q.get('v')||'Albi').split(';'), ls=(q.get('l')||'').split(';');
 document.documentElement.style.setProperty('--k',Math.min(innerWidth/1470,innerHeight/745));
 const trois=ms.length<4, vue=document.querySelector('.vue'), lignes=(e,x)=>x.split('|').forEach((l,i)=>e.append(...(i?[document.createElement('br')]:[]),l));
 if(/^[0-9a-f]{6}$/i.test(q.get('f')||'')) document.body.style.background='#'+q.get('f');
@@ -31,7 +31,7 @@ const h=document.getElementById('t'); lignes(h,q.get('t')||'Votre site, à votre
 // le titre remplit la place sans déborder : une ligne au-dessus de cinq téléphones, ou une colonne à gauche de trois
 const ajuster=()=>{ h.style.fontSize=corps+'px'; const l=h.scrollWidth; if(l>maxi) h.style.fontSize=Math.floor(corps*maxi/l)+'px' }; ajuster(); document.fonts?.ready.then(ajuster);
 ms.slice(0,5).forEach((m,i)=>{ const d=document.createElement('div'), e=document.createElement('div'), f=document.createElement('iframe'); d.className='tel'; e.className='ecran';
-  d.style.setProperty('--x',(trois?478+i*326:36+i*282)+'px'); d.style.setProperty('--h',(trois?[42,96,42]:[176,214,176,214,176])[i]+'px'); f.scrolling='no'; f.src=`./?a${i}#m=${encodeURIComponent(m)}&n=${encodeURIComponent(ns[i]||'Votre nom')}&v=${encodeURIComponent(vs[i]||vs[0])}`; e.append(f); d.append(e); document.getElementById('tels').append(d) });
+  d.style.setProperty('--x',(trois?478+i*326:36+i*282)+'px'); d.style.setProperty('--h',(trois?[42,96,42]:[176,214,176,214,176])[i]+'px'); f.scrolling='no'; f.src=`./?a${i}#m=${encodeURIComponent(m)}&n=${encodeURIComponent(ns[i]||'Votre nom')}&v=${encodeURIComponent(vs[i]||vs[0])}${ls[i]?'&l='+encodeURIComponent(ls[i]):''}`; e.append(f); d.append(e); document.getElementById('tels').append(d) });
 </script>
 </body>
 </html>
