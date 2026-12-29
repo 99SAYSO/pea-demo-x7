@@ -1,13 +1,13 @@
 /* Réglages de l'aperçu, lus après le # de l'adresse : rien n'est envoyé ni enregistré.
    m = métier (voir metiers.js)   n = nom de l'activité   v = ville   l = phrase sous le nom
-   s = prestations « Coupe:25 €;Couleur » (3 à 6)   a = lieu, adresse   h = horaires   z = zone d'intervention
+   s = prestations « Coupe:25 €;Couleur » (3 à 6)   a = lieu, adresse   h = horaires (camions : « Mardi:Allenjoie;Mercredi:Morvillars »)   z = zone d'intervention
    c1 = fond, c2 = texte, c3 = couleur forte (codes à 6 caractères, sans #)   u = numéros de photos de départ */
 (function(){
   const q=new URLSearchParams(location.hash.slice(1)), T=window.METIERS;
   const lis=(k,n)=>(q.get(k)||'').replace(/\s+/g,' ').trim().slice(0,n);
   const cle=Object.prototype.hasOwnProperty.call(T,q.get('m'))?q.get('m'):'coiffure', M=T[cle];
   const ville=lis('v',40), a=v=>/^le\s/i.test(v)?'au '+v.slice(3):/^les\s/i.test(v)?'aux '+v.slice(4):'à '+v;
-  const R=window.R={cle,M,ville,a,nom:lis('n',48)||'Votre nom',ligne:lis('l',80),lieu:lis('a',90),heures:lis('h',120),zone:lis('z',80)};
+  const R=window.R={cle,M,ville,a,nom:lis('n',48)||'Votre nom',ligne:lis('l',80),lieu:lis('a',90),heures:lis('h',220),zone:lis('z',80)};
   R.presta=lis('s',400)?lis('s',400).split(';').map(x=>x.split(':').map(y=>y.trim())).filter(x=>x[0]).slice(0,6):null;
   R.photo=(id,w)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=68`;
   const r=document.documentElement; r.dataset.metier=cle; r.dataset.compo=M.compo; r.dataset.titre=M.titre; r.dataset.form=M.form;
