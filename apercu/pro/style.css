@@ -1,0 +1,278 @@
+@font-face{font-family:Gloock;src:url(fonts/gloock-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Caprasimo;src:url(fonts/caprasimo-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Bowlby;src:url(fonts/bowlby-one-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Young Serif";src:url(fonts/young-serif-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Big Shoulders";src:url(fonts/big-shoulders-display-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:Bricolage;src:url(fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Archivo;src:url(fonts/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Fraunces;src:url(fonts/fraunces-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Rozha;src:url(../fonts/rozha-one-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Bagel;src:url(../fonts/bagel-fat-one-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Bodoni;src:url(../../naia/fonts/bodoni-moda-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+
+/* ---------- Écriture par métier ---------- */
+:root{--titre:Gloock,serif;--gras:400;--serre:-.02em;--ligne:.98;--r:0px;--rb:99px;--marge:20px;--sortie:cubic-bezier(.22,1,.36,1)}
+[data-titre=Caprasimo]{--titre:Caprasimo,serif;--serre:-.01em;--ligne:.95;--r:26px}
+[data-titre=Bowlby]{--titre:Bowlby,sans-serif;--serre:-.02em;--ligne:.94;--r:18px;--rb:16px}
+[data-titre="Young Serif"]{--titre:"Young Serif",serif;--serre:-.025em;--r:4px}
+[data-titre="Big Shoulders"]{--titre:"Big Shoulders",sans-serif;--gras:850;--serre:-.012em;--ligne:.82;--rb:0px}
+[data-titre=Bricolage]{--titre:Bricolage,sans-serif;--gras:750;--serre:-.05em;--ligne:.88;--r:22px;--rb:99px}
+[data-titre=Archivo]{--titre:Archivo,sans-serif;--gras:820;--serre:-.045em;--ligne:.92;--r:14px;--rb:14px}
+[data-titre=Fraunces]{--titre:Fraunces,serif;--gras:560;--serre:-.035em;--ligne:.94;--r:20px}
+[data-titre=Rozha]{--titre:Rozha,serif;--serre:-.01em;--ligne:.92;--r:10px}
+[data-titre=Bagel]{--titre:Bagel,sans-serif;--serre:-.01em;--ligne:.96;--r:28px}
+:is([data-titre=Bagel],[data-titre=Gloock],[data-titre=Caprasimo]) #ligne{margin-top:14px!important}
+[data-titre=Bodoni]{--titre:Bodoni,serif;--gras:560;--serre:-.03em;--ligne:1;--r:2px;--rb:2px}
+[data-metier=renovation]{--r:6px;--rb:6px}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--sol);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{font:450 17px/1.5 Figtree,system-ui,sans-serif;color:var(--encre);background:var(--sol);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:2.5px solid var(--encre);outline-offset:3px}
+h1,h2,.legende b,.merci,footer b{font-family:var(--titre);font-weight:var(--gras);letter-spacing:var(--serre)}
+[data-titre=Archivo] :is(h1,h2){font-stretch:112%}
+[data-capitales] :is(h1,h2){text-transform:uppercase}
+h2{font-size:42px;line-height:1;text-wrap:balance}
+[data-capitales] h2{font-size:62px;line-height:.86}
+[data-titre=Bowlby] h2{font-size:34px}
+
+.bandeau{height:30px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;font-size:13px;line-height:1;white-space:nowrap;background:#17130f;color:#fff}
+.bandeau b{font-weight:650}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border:0;border-radius:var(--rb);background:var(--fort);color:var(--surfort);font-weight:650;font-size:17.5px;line-height:1;cursor:pointer;transition:transform .16s ease-out,filter .2s}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.45;cursor:default}
+@media(hover:hover){.btn:not(:disabled):hover,.barre:hover .btn{filter:brightness(1.08)}}
+.vide{display:inline-block;font:550 15px/1.2 Figtree,system-ui,sans-serif;letter-spacing:0;color:var(--doux);border:1.5px dashed currentColor;border-radius:99px;padding:6px 14px 7px;white-space:nowrap}
+
+/* ---------- Accueil ---------- */
+.hero{position:relative;height:calc(100svh - 30px);min-height:600px;max-height:900px;overflow:hidden;isolation:isolate}
+h1{line-height:var(--ligne);white-space:pre-line;text-wrap:balance}
+#ligne{font-size:18px;line-height:1.3;font-weight:500}
+.cadre{overflow:hidden}
+.cadre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.btn.seul{display:none}
+.choix{scrollbar-width:none}
+.choix::-webkit-scrollbar{display:none}
+
+/* plein : la photo prend tout l'écran, le nom est posé dessus */
+[data-compo=plein] .cadre{position:absolute;inset:0;z-index:-1}
+[data-compo=plein] .cadre::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(to top,var(--sol) 4%,color-mix(in srgb,var(--sol) 78%,#0000) 30%,#0000 66%)}
+[data-compo=plein] .hero{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:88px}
+[data-compo=plein] .enseigne{padding:0 var(--marge)}
+[data-compo=plein] #ligne{margin-top:12px;color:var(--encre)}
+[data-compo=plein] .choix{display:flex;gap:8px;overflow-x:auto;padding:18px var(--marge) 12px}
+.mot span{display:flex;align-items:center;min-height:44px;padding:0 17px;border-radius:var(--rb);font-weight:600;font-size:16px;white-space:nowrap;background:color-mix(in srgb,var(--sol) 45%,#0000);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--encre) 42%,#0000);transition:background .2s,color .2s}
+.mot[aria-pressed=true] span{background:var(--encre);color:var(--sol);box-shadow:none}
+@keyframes lever{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes recule{from{transform:scale(1.12)}}
+.entre{animation:lever .8s var(--sortie),recule 1.1s var(--sortie)}
+
+/* cadre : un aplat, le nom, et la photo dans une forme */
+[data-compo=cadre] .hero{display:flex;flex-direction:column;padding:20px 0 84px}
+[data-compo=cadre] .enseigne{order:-1;padding:0 var(--marge);text-align:center}
+[data-compo=cadre] #ligne{margin-top:8px;color:var(--doux)}
+[data-compo=cadre] .cadre{position:relative;flex:1;min-height:0;margin:16px var(--marge) 0;background:var(--pan)}
+[data-forme=arche] .cadre{border-radius:999px 999px 0 0;margin-inline:34px}
+[data-forme=rond] .cadre{border-radius:50%;align-self:center;aspect-ratio:1;flex:0 1 auto;height:min(46svh,86vw);margin-block:22px 6px}
+[data-forme=pilule] .cadre{border-radius:999px;margin-inline:54px}
+[data-forme=carre] .cadre{border-radius:var(--r);box-shadow:0 0 0 6px var(--encre)}
+@media(max-width:860px){[data-forme=carre] .hero{--marge:22px}}
+[data-forme=coupe] .cadre{margin-inline:0;clip-path:polygon(0 13%,100% 0,100% 87%,0 100%)}
+[data-forme=coupe] .enseigne{text-align:left}
+[data-metier=renovation] .cadre{box-shadow:none}
+[data-metier=renovation] .enseigne{text-align:left}
+.legende{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:14px var(--marge) 0;line-height:1.15}
+.legende b{font-size:24px;white-space:nowrap}
+[data-capitales] .legende b{font-size:32px;text-transform:uppercase}
+[data-titre=Bowlby] .legende b{font-size:20px}
+.legende span{font-size:14.5px;color:var(--doux);white-space:nowrap}
+[data-compo=cadre] .choix{display:flex;justify-content:safe center;gap:10px;overflow-x:auto;padding:10px var(--marge) 8px}
+.rond{flex:0 0 56px;height:56px;border-radius:50%;padding:3px;transition:transform .2s ease-out}
+.rond img{width:100%;height:100%;object-fit:cover;border-radius:inherit;transition:box-shadow .2s}
+.rond[aria-pressed=true] img{box-shadow:0 0 0 2px var(--sol),0 0 0 5px var(--encre)}
+.rond:active,.pot:active{transform:scale(.92)}
+[data-forme=carre] .rond,[data-forme=coupe] .rond{border-radius:12px}
+[data-metier=renovation] .rond{border-radius:6px}
+@media(hover:hover){.rond:hover{transform:translateY(-2px)}}
+[data-compo=cadre] .entre{animation:bulle .75s var(--sortie),recule 1s var(--sortie)}
+@keyframes bulle{from{clip-path:circle(0 at 50% 100%)}to{clip-path:circle(150% at 50% 100%)}}
+
+/* panneau : la photo en haut, un grand aplat, le nom à cheval sur les deux */
+[data-compo=panneau] .hero{display:grid;grid-template:minmax(0,1fr) auto auto/100%;background:var(--pan);color:var(--surpan)}
+[data-compo=panneau] .cadre{position:relative;grid-area:1/1}
+[data-compo=panneau] .enseigne{grid-area:2/1;z-index:2;padding:0 var(--marge);margin-top:calc(var(--h,70px)*-.5)}
+[data-compo=panneau] #ligne{margin-top:8px;opacity:.86}
+[data-compo=panneau] .cadre::after{content:"";position:absolute;inset:auto 0 0;height:120px;z-index:2;background:linear-gradient(#0000,var(--pan))}
+[data-compo=panneau] .essai{grid-area:3/1;padding:12px var(--marge) 88px}
+[data-compo=panneau] .choix{display:block}
+[data-compo=panneau] .mot{display:block;width:100%;text-align:left;border-top:1.5px solid color-mix(in srgb,var(--surpan) 26%,#0000)}
+[data-compo=panneau] .mot span{min-height:46px;padding:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;font-size:19px;font-weight:550;color:inherit;opacity:.72;transition:opacity .2s,padding .35s var(--sortie)}
+[data-compo=panneau] .mot span::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--fort);margin-right:0;margin-left:-11px;scale:0;transition:scale .3s var(--sortie),margin .35s var(--sortie)}
+[data-metier=coiffure] .mot span::before,[data-metier=foodtruck] .mot span::before{background:#ff7a55}
+[data-metier=fleuriste] .mot span::before{background:#c9233b}
+[data-compo=panneau] .mot[aria-pressed=true] span{opacity:1;background:none;color:inherit}
+[data-compo=panneau] .mot[aria-pressed=true] span::before{scale:1;margin:0 12px 0 0}
+@media(hover:hover){[data-compo=panneau] .mot:hover span{opacity:1}}
+[data-compo=panneau] .entre{animation:glisse .8s var(--sortie),recule 1.1s var(--sortie)}
+@keyframes glisse{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+
+/* peintre : le nom est peint sur le mur */
+[data-metier=peintre]{transition:none}
+[data-metier=peintre] :is(.hero,h1,#ligne,.legende){transition:color .5s}
+[data-metier=peintre],[data-metier=peintre] body{transition:background .6s}
+[data-metier=peintre] .cadre::after{display:none}
+[data-metier=peintre] .cadre img{object-position:58% 100%}
+.teinte{position:absolute;inset:0;background:var(--mur);mix-blend-mode:multiply;mask-size:cover;-webkit-mask-size:cover;mask-position:58% 100%;-webkit-mask-position:58% 100%;opacity:0;transition:background .6s,opacity .5s}
+.teinte.pret{opacity:1}
+[data-metier=peintre] .hero{justify-content:space-between;padding-bottom:0}
+[data-metier=peintre] .enseigne{padding-top:26px}
+[data-metier=peintre] .essai{background:var(--sol);padding:2px 0 88px;transition:background .6s}
+[data-metier=peintre] .choix{justify-content:space-between;gap:0;padding-top:10px}
+.pot{flex:0 0 50px;height:50px;border-radius:50%;background:var(--h);box-shadow:0 0 0 2px var(--encre);transition:transform .2s ease-out,box-shadow .25s}
+.pot[aria-pressed=true]{box-shadow:0 0 0 3px var(--sol),0 0 0 6px var(--encre);transform:scale(.88)}
+
+/* ---------- Suite de la page ---------- */
+section{padding:64px var(--marge) 0}
+#liste{margin-top:18px}
+#liste li{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px;border-bottom:1.5px solid var(--trait)}
+#liste li:last-child{border:0}
+#liste .n{font-size:20px;line-height:1.2;font-weight:550}
+#liste .p{font-family:var(--titre);font-weight:var(--gras);font-size:24px;white-space:nowrap}
+[data-form=devis] #liste{display:grid;gap:10px}
+[data-form=devis] #liste li{display:block;border:0}
+.travail{display:flex;align-items:center;gap:16px;width:100%;text-align:left;border-radius:var(--r);background:color-mix(in srgb,var(--encre) 7%,#0000);padding:8px;transition:background .2s}
+.travail img{flex:0 0 92px;width:92px;height:76px;object-fit:cover;border-radius:max(0px,calc(var(--r) - 6px))}
+.travail .n{flex:1}
+.fleche{width:11px;height:11px;border:solid currentColor;border-width:2.5px 2.5px 0 0;rotate:45deg;margin-right:14px;transition:translate .25s var(--sortie)}
+@media(hover:hover){.travail:hover{background:color-mix(in srgb,var(--encre) 12%,#0000)}.travail:hover .fleche{translate:4px 0}}
+
+.galerie{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+figure{position:relative;overflow:hidden;border-radius:var(--r);background:var(--trait);aspect-ratio:4/5}
+figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--sortie)}
+@media(hover:hover){figure:hover img{transform:scale(1.03)}}
+figure:first-child{grid-column:1/-1;aspect-ratio:1/1}
+/* plein : deux colonnes décalées */
+[data-compo=plein] .galerie{display:block;columns:2;column-gap:10px}
+[data-compo=plein] figure{break-inside:avoid;margin-bottom:10px;aspect-ratio:3/4}
+[data-compo=plein] figure:first-child{aspect-ratio:3/4}
+[data-compo=plein] figure:nth-child(2){aspect-ratio:1}
+[data-compo=plein] figure:nth-child(3){aspect-ratio:1}
+[data-compo=plein] figure:nth-child(4){aspect-ratio:3/4}
+[data-compo=plein] figure:nth-child(5){display:none}
+/* cadre : une bande qui défile */
+[data-compo=cadre] .galerie{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--marge)*-1);padding-inline:var(--marge);scroll-padding:var(--marge);scrollbar-width:none}
+[data-compo=cadre] .galerie::-webkit-scrollbar{display:none}
+[data-compo=cadre] figure{flex:0 0 72%;aspect-ratio:3/4;scroll-snap-align:start}
+[data-compo=panneau] figure:nth-child(n+4){display:none}
+
+dl{margin-top:14px}
+dl>div{display:flex;justify-content:space-between;align-items:center;gap:18px;min-height:60px;border-bottom:1.5px solid var(--trait)}
+dl>div:last-child{border:0}
+dt{font-size:18px}
+dd{text-align:right;font-weight:600;text-wrap:balance;padding:10px 0}
+
+#demande{padding-bottom:20px}
+.carte{background:var(--pan);color:var(--surpan);border-radius:max(var(--r),0px);padding:30px 18px 18px}
+.carte{--trait:color-mix(in srgb,var(--surpan) 34%,#0000);--doux:color-mix(in srgb,var(--surpan) 82%,#0000)}
+.carte .btn{background:var(--surpan);color:var(--pan)}
+[data-metier=plombier] .carte .btn,[data-metier=paysagiste] .carte .btn,[data-metier=restaurant] .carte .btn,[data-metier=renovation] .carte .btn,[data-metier=cils] .carte .btn,[data-metier=barbier] .carte .btn,[data-metier=menuisier] .carte .btn,[data-metier=snack] .carte .btn{background:var(--fort);color:var(--surfort)}
+[data-metier=electricien] .carte .btn,[data-metier=electricien] .carte input:checked+span{background:#ffd60a;color:#121212}
+[data-metier=peintre] .carte .btn,[data-metier=peintre] .carte input:checked+span{background:var(--fort);color:var(--surfort)}
+fieldset{border:0;margin-top:20px;min-width:0}
+legend{font-weight:650;font-size:16px}
+.choixs{display:grid;gap:7px;margin-top:9px}
+.choixs.q{grid-template-columns:repeat(4,1fr)}
+.choixs.t{grid-template-columns:repeat(3,1fr)}
+.choixs.libre{display:flex;flex-wrap:wrap}
+.choixs label{position:relative;cursor:pointer}
+.choixs input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.choixs span{display:flex;align-items:center;justify-content:center;min-height:46px;font-size:15.5px;font-weight:550;white-space:nowrap;border-radius:min(var(--r),14px);box-shadow:inset 0 0 0 1.5px var(--trait);transition:background .18s,color .18s}
+.choixs.libre span{padding:0 14px}
+.choixs input:checked+span{background:var(--surpan);color:var(--pan);box-shadow:none}
+.choixs input:focus-visible+span{outline:2.5px solid var(--surpan);outline-offset:2px}
+form .btn{width:100%;margin-top:22px}
+.envois{display:flex;gap:8px;margin-top:9px;align-items:stretch}
+.ajout{flex:1;min-height:64px;padding:0 10px;border-radius:min(var(--r),14px);border:1.5px dashed var(--doux);font-weight:600;font-size:15.5px}
+.ajout.fini{border-style:solid}
+.jointe{width:64px;height:64px;object-fit:cover;border-radius:min(var(--r),12px);animation:pousse .35s var(--sortie)}
+@keyframes pousse{from{transform:scale(.6);opacity:0}}
+.panier{margin-top:9px}
+.panier li{display:grid;grid-template-columns:58px 1fr 44px 22px 44px;align-items:center;gap:8px;padding:8px 0;border-top:1.5px solid var(--trait)}
+.panier img{width:58px;height:58px;object-fit:cover;border-radius:min(var(--r),14px)}
+.panier .n{font-weight:600;line-height:1.2;padding-left:4px}
+.panier b{text-align:center;font-weight:700}
+.pas{height:44px;border-radius:50%;font-size:22px;line-height:1;box-shadow:inset 0 0 0 1.5px var(--trait);transition:background .18s,color .18s,transform .16s}
+.pas:active{transform:scale(.92)}
+.pas:disabled{opacity:.4}
+.pris .pas:last-child{background:var(--surpan);color:var(--pan)}
+.merci{font-size:29px;line-height:1.12;margin-top:18px;outline:0}
+.merci small{display:block;margin-top:12px;font:450 16px/1.45 Figtree,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--doux)}
+
+footer{padding:44px var(--marge) 116px;display:grid;gap:3px}
+footer b{font-size:30px;line-height:1.02}
+[data-capitales] footer b{text-transform:uppercase;font-size:40px}
+footer span{color:var(--doux)}
+footer small{margin-top:16px;font-size:14px;color:var(--doux)}
+.barre{position:fixed;inset:auto 0 0;z-index:10;padding:10px 16px calc(12px + env(safe-area-inset-bottom));transition:transform .35s var(--sortie),opacity .25s}
+.barre .btn{width:100%;box-shadow:0 10px 26px #0004}
+.barre.loin{transform:translateY(110%);opacity:0}
+@media(max-width:350px){.bandeau{font-size:11.5px;gap:4px}.legende span{display:none}}
+
+/* arrivée */
+html:not(.pret) h1{opacity:0}
+.pret h1,.pret #ligne,.pret .essai{animation:pose .7s var(--sortie) backwards}
+.pret #ligne{animation-delay:.08s}
+.pret .essai{animation-delay:.14s}
+@keyframes pose{from{translate:0 18px;opacity:0}}
+
+/* ---------- Ordinateur ---------- */
+@media(min-width:861px){
+  :root{--marge:max(40px,calc((100vw - 1180px)/2))}
+  .hero{max-height:none;min-height:560px}
+  .btn.seul{display:inline-flex;margin-top:26px}
+  .barre{display:none}
+  #ligne{font-size:21px}
+  h2{font-size:56px}
+  [data-capitales] h2{font-size:84px}
+  section{padding-top:100px}
+  [data-compo=plein] .hero{padding-bottom:52px}
+  [data-compo=plein] .cadre::after{background:linear-gradient(to right,var(--sol) 2%,color-mix(in srgb,var(--sol) 70%,#0000) 34%,#0000 70%)}
+  [data-compo=plein] .choix{padding-bottom:0}
+  [data-compo=plein] .btn.seul{margin-left:var(--marge)}
+  [data-metier=peintre] .legende{justify-content:flex-start}
+  [data-metier=peintre] .choix{justify-content:flex-start;gap:12px;padding-bottom:4px}
+  [data-metier=peintre] .essai{background:none}
+  [data-compo=cadre] .hero{display:grid;grid-template:1fr auto auto 1fr/minmax(0,1.05fr) minmax(0,1fr);column-gap:56px;padding:0 var(--marge)}
+  [data-compo=cadre] .enseigne{grid-area:2/1;padding:0;text-align:left}
+  [data-compo=cadre] .essai{grid-area:3/1;padding-top:20px}
+  [data-compo=cadre] .cadre{grid-area:1/2/5/3;margin:40px 0 0;align-self:stretch}
+  [data-forme=rond] .cadre{align-self:center;justify-self:center;height:auto;width:min(100%,calc(100svh - 130px));margin:0}
+  [data-forme=pilule] .cadre{margin:36px 60px}
+  [data-forme=carre] .cadre{margin:46px 0}
+  [data-forme=coupe] .cadre{margin:0 calc(var(--marge)*-1) 0 0;clip-path:polygon(16% 0,100% 0,100% 100%,0 100%)}
+  [data-compo=cadre] .legende{padding:0;justify-content:flex-start}
+  [data-compo=cadre] .choix{padding:14px 6px 8px;margin-left:-6px;justify-content:flex-start}
+  .rond{flex-basis:68px;height:68px}
+  [data-compo=panneau] .hero{grid-template:1fr auto auto 1fr/minmax(0,1fr) minmax(0,1.15fr)}
+  [data-compo=panneau] .cadre{grid-area:1/2/5/3}
+  [data-compo=panneau] .cadre::after{display:none}
+  [data-compo=panneau] .enseigne{grid-area:2/1;margin:0;padding-right:40px}
+  [data-compo=panneau] .essai{grid-area:3/1;padding:22px 40px 0 var(--marge)}
+  .galerie,[data-compo=plein] .galerie,[data-compo=cadre] .galerie{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-inline:0;padding-inline:0;overflow:visible}
+  figure,figure:first-child,[data-compo] figure:nth-child(n){grid-column:auto;aspect-ratio:4/5;margin:0;display:block}
+  [data-compo] figure:first-child{grid-area:span 2/span 2;aspect-ratio:auto}
+  #prestations,#infos{display:grid;grid-template-columns:1fr 1.4fr;gap:40px}
+  #liste{margin-top:0}
+  [data-form=devis] #liste{grid-template-columns:1fr 1fr}
+  .carte{display:grid;grid-template-columns:1fr 1.3fr;gap:48px;padding:52px}
+  .carte fieldset:first-child{margin-top:0}
+  .merci{margin-top:0}
+  footer{padding-bottom:60px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
