@@ -6,8 +6,9 @@ const FORMES={
   rdv:{appel:'Prendre rendez-vous',titre:'Prendre rendez-vous',envoi:'Demander ce créneau',liste:'Les prestations'},
   devis:{appel:'Demander un devis',titre:'Demander un devis',envoi:'Envoyer ma demande',liste:'Les travaux'},
   table:{appel:'Réserver une table',titre:'Réserver une table',envoi:'Réserver',liste:'À la carte'},
-  commande:{appel:'Commander',titre:'Passer commande',envoi:'Commander',liste:'À la carte'}
-}, F=FORMES[M.form];
+  commande:{appel:'Commander',titre:'Passer commande',envoi:'Commander',liste:'À la carte'},
+  evenement:{appel:'Demander un devis',titre:'Demander un devis',envoi:'Envoyer ma demande',liste:'Pour vos événements'}
+}, F={...FORMES[M.form],...M.f};
 /* les prestations de l'activité, sinon celles du métier ; les photos suivent l'ordre */
 const S=R.presta?R.presta.map((x,i)=>({nom:x[0],prix:x[1],p:M.s[i%M.s.length][1],o:M.s[i%M.s.length][2]})):M.s.map(x=>({nom:x[0],p:x[1],o:x[2]}));
 const photo=(id,w,o,alt)=>{ const i=new Image(); i.decoding='async'; i.alt=alt||''; if(o) i.style.objectPosition=o; i.src=U(id,w); return i };
@@ -76,7 +77,7 @@ function murs(){
 const liste=$('#liste'), nb=S.map(()=>0);
 S.forEach((s,i)=>{
   const l=el('li'), n=el('span','n',s.nom);
-  if(M.form==='devis'){ const b=el('button','travail'); b.type='button'; b.append(photo(s.p,220,s.o),n,el('i','fleche')); b.onclick=()=>{ choisir(i); $('#demande').scrollIntoView({behavior:calme?'auto':'smooth'}) }; l.append(b) }
+  if(M.form==='devis'||M.form==='evenement'){ const b=el('button','travail'); b.type='button'; b.append(photo(s.p,220,s.o),n,el('i','fleche')); b.onclick=()=>{ choisir(i); $('#demande').scrollIntoView({behavior:calme?'auto':'smooth'}) }; l.append(b) }
   else { l.append(n,s.prix?el('b','p',s.prix):vide('votre prix')) }
   liste.append(l);
 });
@@ -90,7 +91,10 @@ const prat=$('#pratique'), rang=(a,b)=>{ const d=el('div'), dd=el('dd'); d.appen
 if(M.form==='devis'){
   $('#infos h2').textContent=R.ville?R.a(R.ville).replace(/^./,x=>x.toUpperCase())+' et autour':'Près de chez vous';
   rang('Secteur',R.zone||vide('votre rayon')); rang('Téléphone',vide('votre numéro')); rang('Garantie décennale',vide('votre assurance')); if(R.heures) rang('Horaires',R.heures);
-}else if(M.tournee){
+}else if(M.form==='evenement'){
+  $('#infos h2').textContent=R.ville?R.a(R.ville).replace(/^./,x=>x.toUpperCase())+' et autour':'Là où vous êtes';
+  rang('Secteur',R.zone||vide('votre rayon')); rang('Téléphone',vide('votre numéro')); rang('Tarifs',vide('vos formules')); if(R.heures) rang('Horaires',R.heures);
+}else if(M.tournee&&!R.lieu){
   $('#infos h2').textContent='Où nous trouver';
   ['Mardi soir','Jeudi midi','Vendredi soir','Samedi'].forEach(j=>rang(j,vide('votre emplacement')));
 }else{
@@ -114,6 +118,12 @@ if(M.form==='devis'){
   let k=0; b.onclick=()=>{ if(k>=3) return; const im=photo(M.g[k],200,'','Photo ajoutée, exemple'); im.className='jointe'; g.insertBefore(im,b); k++; b.textContent=k<3?'Encore une':'3 photos jointes'; b.disabled=k===3; if(k===3) b.classList.add('fini') };
   bloc('Pour quand','t','quand',['Urgent','Ce mois-ci','Plus tard'],1);
   resume=()=>`${form.presta.value}, ${form.quand.value.toLowerCase()}${k?', avec '+k+(k>1?' photos':' photo'):''}.`;
+}
+if(M.form==='evenement'){
+  presta(M.presta||'Votre événement'); bloc(M.q[0],M.q[1].length>3?'q':'t','plus',M.q[1],M.q[2]);
+  const mois=[1,2,3].map(k=>{ const d=new Date(); d.setDate(1); d.setMonth(d.getMonth()+k); const m=new Intl.DateTimeFormat('fr-FR',{month:'long'}).format(d); return [m.replace(/^./,x=>x.toUpperCase()),m] });
+  bloc('Pour quand','q','quand',[...mois,['Après','plus tard']],1);
+  resume=()=>`${form.presta.value}, ${form.plus.value.replace(/^E/,'e').replace(/^C/,'c')}${M.q[3]}, ${form.quand.value}.`;
 }
 if(M.form==='commande'){
   const f=el('fieldset'), g=el('ul','panier'); f.append(el('legend','','Votre commande'),g); form.append(f);

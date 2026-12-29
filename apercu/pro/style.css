@@ -145,8 +145,8 @@ section{padding:64px var(--marge) 0}
 #liste li:last-child{border:0}
 #liste .n{font-size:20px;line-height:1.2;font-weight:550}
 #liste .p{font-family:var(--titre);font-weight:var(--gras);font-size:24px;white-space:nowrap}
-[data-form=devis] #liste{display:grid;gap:10px}
-[data-form=devis] #liste li{display:block;border:0}
+:is([data-form=devis],[data-form=evenement]) #liste{display:grid;gap:10px}
+:is([data-form=devis],[data-form=evenement]) #liste li{display:block;border:0}
 .travail{display:flex;align-items:center;gap:16px;width:100%;text-align:left;border-radius:var(--r);background:color-mix(in srgb,var(--encre) 7%,#0000);padding:8px;transition:background .2s}
 .travail img{flex:0 0 92px;width:92px;height:76px;object-fit:cover;border-radius:max(0px,calc(var(--r) - 6px))}
 .travail .n{flex:1}
@@ -182,7 +182,7 @@ dd{text-align:right;font-weight:600;text-wrap:balance;padding:10px 0}
 .carte{background:var(--pan);color:var(--surpan);border-radius:max(var(--r),0px);padding:30px 18px 18px}
 .carte{--trait:color-mix(in srgb,var(--surpan) 34%,#0000);--doux:color-mix(in srgb,var(--surpan) 82%,#0000)}
 .carte .btn{background:var(--surpan);color:var(--pan)}
-[data-metier=plombier] .carte .btn,[data-metier=paysagiste] .carte .btn,[data-metier=restaurant] .carte .btn,[data-metier=renovation] .carte .btn,[data-metier=cils] .carte .btn,[data-metier=barbier] .carte .btn,[data-metier=menuisier] .carte .btn,[data-metier=snack] .carte .btn{background:var(--fort);color:var(--surfort)}
+[data-metier=plombier] .carte .btn,[data-metier=paysagiste] .carte .btn,[data-metier=restaurant] .carte .btn,[data-metier=renovation] .carte .btn,[data-metier=cils] .carte .btn,[data-metier=barbier] .carte .btn,[data-metier=menuisier] .carte .btn,[data-metier=snack] .carte .btn,[data-metier=pizza] .carte .btn,[data-metier=traiteur] .carte .btn{background:var(--fort);color:var(--surfort)}
 [data-metier=electricien] .carte .btn,[data-metier=electricien] .carte input:checked+span{background:#ffd60a;color:#121212}
 [data-metier=peintre] .carte .btn,[data-metier=peintre] .carte input:checked+span{background:var(--fort);color:var(--surfort)}
 fieldset{border:0;margin-top:20px;min-width:0}
@@ -270,7 +270,7 @@ html:not(.pret) h1{opacity:0}
   [data-compo] figure:first-child{grid-area:span 2/span 2;aspect-ratio:auto}
   #prestations,#infos{display:grid;grid-template-columns:1fr 1.4fr;gap:40px}
   #liste{margin-top:0}
-  [data-form=devis] #liste{grid-template-columns:1fr 1fr}
+  :is([data-form=devis],[data-form=evenement]) #liste{grid-template-columns:1fr 1fr}
   .carte{display:grid;grid-template-columns:1fr 1.3fr;gap:48px;padding:52px}
   .carte fieldset:first-child{margin-top:0}
   .merci{margin-top:0}
