@@ -5,18 +5,18 @@
 <title>Image de l’aperçu, à joindre à la réponse</title>
 <meta name="robots" content="noindex">
 <!-- Deux téléphones et le nom de l'activité, en 1470 x 745. Mêmes réglages que l'aperçu, après le #. i = autre titre que le nom, b = partie montrée à droite. -->
-<link rel="stylesheet" href="style.css?v=1">
-<script src="metiers.js?v=1"></script>
-<script src="reglages.js?v=1"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script src="metiers.js?v=2"></script>
+<script src="reglages.js?v=2"></script>
 <style>
 html,body{width:100vw;height:100vh;overflow:hidden}
 body{background:var(--pan);color:var(--surpan)}
 [data-compo=panneau] body{background:var(--sol);color:var(--encre)}
 .vue{position:absolute;left:50%;top:50%;width:1470px;height:745px;transform:translate(-50%,-50%) scale(var(--k,1))}
-.mot{position:absolute;left:80px;top:0;bottom:0;width:606px;display:flex;flex-direction:column;justify-content:center}
-.mot h1{width:100%;opacity:1!important;animation:none!important;color:inherit}
-.mot p{margin-top:22px;font-size:31px;line-height:1.2;font-weight:550}
-.mot small{position:absolute;left:4px;bottom:54px;font-size:27px;font-weight:550}
+.gauche{position:absolute;left:80px;top:0;bottom:0;width:606px;display:flex;flex-direction:column;justify-content:center}
+.gauche h1{width:100%;opacity:1!important;animation:none!important;color:inherit}
+.gauche p{margin-top:22px;font-size:31px;line-height:1.2;font-weight:550}
+.gauche small{position:absolute;left:4px;bottom:54px;font-size:27px;font-weight:550}
 .tel{position:absolute;border-radius:52px;background:#0c0c0e;padding:11px;box-shadow:0 34px 64px #0000004d}
 .ecran{width:316px;height:640px;border-radius:41px;overflow:hidden;background:var(--sol)}
 iframe{border:0;display:block;width:390px;height:790px;transform:scale(.8103);transform-origin:0 0}
@@ -24,7 +24,7 @@ iframe{border:0;display:block;width:390px;height:790px;transform:scale(.8103);tr
 </head>
 <body>
 <div class="vue">
-  <div class="mot"><h1 id="t"></h1><p id="l"></p><small>Votre site, en aperçu</small></div>
+  <div class="gauche"><h1 id="t"></h1><p id="l"></p><small>Votre site, en aperçu</small></div>
   <div class="tel" style="left:728px;top:40px;transform:rotate(-4deg)"><div class="ecran"><iframe id="a" title="Accueil" scrolling="no"></iframe></div></div>
   <div class="tel" style="left:1078px;top:46px;transform:rotate(4deg)"><div class="ecran"><iframe id="b" title="Suite de la page" scrolling="no"></iframe></div></div>
 </div>
@@ -34,7 +34,7 @@ const R=window.R, q=new URLSearchParams(location.hash.slice(1)), t=document.getE
 r.style.setProperty('--k',Math.min(innerWidth/1470,innerHeight/745));
 t.textContent=i||(R.M.compo==='plein'||R.M.capitales?R.lignes(R.nom):R.nom);
 const l=document.getElementById('l'); if(i) l.remove(); else R.ecris(l);
-if(i) document.querySelector('.mot small').textContent='Aperçu gratuit';
+if(i) document.querySelector('.gauche small').textContent='Aperçu gratuit';
 const s=getComputedStyle(t);
 document.fonts.load(`${s.fontWeight} 40px ${s.fontFamily.split(',')[0]}`,'Éa').then(()=>R.ajuste(t,R.M.capitales?210:138,50,3));
 const a=document.getElementById('a'), b=document.getElementById('b');
