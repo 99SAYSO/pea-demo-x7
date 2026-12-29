@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>L’aperçu de votre site</title>
+<meta name="description" content="Votre page d’accueil, avec votre nom, votre ville et votre métier.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="L’aperçu de votre site">
+<meta property="og:description" content="Votre page d’accueil, avec votre nom, votre ville et votre métier.">
+<meta property="og:image" content="https://99sayso.github.io/pea-demo-x7/apercu/pro/partage.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+<script src="metiers.js?v=1"></script>
+<script src="reglages.js?v=1"></script>
+</head>
+<body>
+<p class="bandeau"><b>Aperçu gratuit</b> <span>Vos vraies photos remplaceront les exemples.</span></p>
+
+<header class="hero" id="haut">
+  <div class="cadre" id="cadre" aria-hidden="true"></div>
+  <div class="enseigne">
+    <h1 id="nom"></h1>
+    <p id="ligne"></p>
+  </div>
+  <div class="essai">
+    <div class="choix" id="choix" role="group"></div>
+    <a class="btn seul" href="#demande"></a>
+  </div>
+</header>
+
+<main>
+  <section id="prestations"><h2></h2><ul id="liste"></ul></section>
+  <section id="photos"><h2></h2><div class="galerie" id="galerie"></div></section>
+  <section id="infos"><h2></h2><dl id="pratique"></dl></section>
+  <section id="demande">
+    <div class="carte">
+      <h2></h2>
+      <form id="form"></form>
+      <p class="merci" id="merci" tabindex="-1" hidden></p>
+    </div>
+  </section>
+</main>
+
+<footer><b id="nomBas"></b><span id="ligneBas"></span><small>Aperçu préparé par Sijavaisun.<br>Photos d’exemple : Unsplash.</small></footer>
+<a class="barre" href="#demande"><span class="btn"></span></a>
+<script src="app.js?v=1"></script>
+</body>
+</html>
