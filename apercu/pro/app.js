@@ -96,7 +96,9 @@ if(M.form==='devis'){
   rang('Secteur',R.zone||vide('votre rayon')); rang('Téléphone',vide('votre numéro')); rang('Tarifs',vide('vos formules')); if(R.heures) rang('Horaires',R.heures);
 }else if(M.tournee&&!R.lieu){
   $('#infos h2').textContent='Où nous trouver';
-  ['Mardi soir','Jeudi midi','Vendredi soir','Samedi'].forEach(j=>rang(j,vide('votre emplacement')));
+  const tour=(R.heures||'').split(';').map(x=>x.split(':').map(y=>y.trim())).filter(x=>x[0]&&x[1]);
+  if(tour.length) tour.slice(0,7).forEach(x=>rang(x[0],x[1]));
+  else ['Mardi soir','Jeudi midi','Vendredi soir','Samedi'].forEach(j=>rang(j,vide('votre emplacement')));
 }else{
   $('#infos h2').textContent='Où et quand';
   rang('Adresse',R.lieu||vide(R.ville?R.ville+', votre adresse':'votre adresse')); rang('Horaires',R.heures||vide('vos horaires'));
