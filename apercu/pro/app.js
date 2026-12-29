@@ -65,7 +65,7 @@ function murs(){
     $$('#choix button').forEach((x,k)=>x.setAttribute('aria-pressed',k===i)) };
   M.t.forEach(([n,h],i)=>{ const x=el('button','pot'); x.type='button'; x.setAttribute('aria-label',n); x.style.setProperty('--h',h); x.onclick=()=>peindre(i); choix.append(x) });
   /* seul le mur prend la teinte : le bois et les plantes gardent leur couleur */
-  im.decode().then(()=>{ const w=500, h=Math.round(w*im.naturalHeight/im.naturalWidth), c=document.createElement('canvas'), x=c.getContext('2d'); c.width=w; c.height=h; x.drawImage(im,0,0,w,h);
+  im.decode().then(()=>{ const w=900, h=Math.round(w*im.naturalHeight/im.naturalWidth), c=document.createElement('canvas'), x=c.getContext('2d'); c.width=w; c.height=h; x.drawImage(im,0,0,w,h);
     try{ const d=x.getImageData(0,0,w,h), a=d.data, lisse=(u,v,t)=>{ t=Math.min(1,Math.max(0,(t-u)/(v-u))); return t*t*(3-2*t) };
       for(let i=0;i<a.length;i+=4){ const mx=Math.max(a[i],a[i+1],a[i+2]), mn=Math.min(a[i],a[i+1],a[i+2]), sat=mx?(mx-mn)/mx:0; a[i+3]=255*(1-lisse(.05,.13,sat))*lisse(120,170,mx) }
       x.putImageData(d,0,0); voile.style.maskImage=voile.style.webkitMaskImage=`url(${c.toDataURL()})`; voile.classList.add('pret') }catch(e){ voile.classList.add('pret') } });
