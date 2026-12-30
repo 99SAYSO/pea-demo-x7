@@ -91,13 +91,14 @@ const prat=$('#pratique'), rang=(a,b)=>{ const d=el('div'), dd=el('dd'); d.appen
 if(M.form==='devis'){
   $('#infos h2').textContent=R.ville?R.a(R.ville).replace(/^./,x=>x.toUpperCase())+' et autour':'Près de chez vous';
   rang('Secteur',R.zone||vide('votre rayon')); rang('Téléphone',vide('votre numéro')); rang('Garantie décennale',vide('votre assurance')); if(R.heures) rang('Horaires',R.heures);
-}else if(M.form==='evenement'){
+}else if(M.form==='evenement'&&!M.tournee){
   $('#infos h2').textContent=R.ville?R.a(R.ville).replace(/^./,x=>x.toUpperCase())+' et autour':'Là où vous êtes';
   rang('Secteur',R.zone||vide('votre rayon')); rang('Téléphone',vide('votre numéro')); rang('Tarifs',vide('vos formules')); if(R.heures) rang('Horaires',R.heures);
 }else if(M.tournee&&!R.lieu){
-  $('#infos h2').textContent='Où nous trouver';
+  $('#infos h2').textContent=M.marches?'Les prochains marchés':'Où nous trouver';
   const tour=(R.heures||'').split(';').map(x=>x.split(':').map(y=>y.trim())).filter(x=>x[0]&&x[1]);
   if(tour.length) tour.slice(0,7).forEach(x=>rang(x[0],x[1]));
+  else if(M.marches) ['Ce week-end','Le week-end suivant','Toute l’année'].forEach((j,i)=>rang(j,vide(['votre marché','votre marché','votre boutique ou dépôt'][i])));
   else ['Mardi soir','Jeudi midi','Vendredi soir','Samedi'].forEach(j=>rang(j,vide('votre emplacement')));
 }else{
   $('#infos h2').textContent='Où et quand';
